@@ -12,6 +12,7 @@ from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
+    friendly_fire_cost,
     move_facts,
     ranked_attack_pairs,
     recent_immunities,
@@ -286,7 +287,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                            if move == "trickroom" and trick_room else {}),
                         **({"consecutive_protection_success_at_most": round(1 / 3 ** min(protect_count, 6), 4)}
                            if protection_repeat and move in PROTECTION_MOVES else {}),
-                        **(move_facts(option, target_id, partner, foes, wide_guard, immunities, gravity=gravity)
+                        **(move_facts(option, target_id, partner, foes, wide_guard, immunities, gravity=gravity, attacker=active)
                            if matchup_facts else {}),
                         **(_switch_facts(option, slot.get("active"), foes, gravity=gravity) if matchup_facts else {}),
                     },
@@ -327,14 +328,21 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             ))
             for slot in slots
         ]
-        for first, second in product(*ordered_ids):
+        def pair_risk(pair):
+            first, second = (slot["options"][index] for slot, index in zip(slots, pair))
+            return (
+                friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity)
+                + friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity)
+            )
+
+        for first, second in sorted(product(*ordered_ids), key=pair_risk):
             try:
                 return build({"slot_0": first, "slot_1": second})
             except InvalidChoice:
                 continue
         return choice.fallback()
 
-    ranked_pairs = ranked_attack_pairs(slots) if matchup_facts else []
+    ranked_pairs = ranked_attack_pairs(slots, gravity=gravity) if matchup_facts else []
     return replace(
         choice,
         prompt={
@@ -349,7 +357,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 "Return one id from each slot's list. Each id already includes its target. " + (
                     "Compare the two choices as a turn. Use target HP, move power and type matchup "
                     "to judge likely knockouts. Type multipliers exclude abilities and are not damage estimates. "
-                    "Check friendly fire and Wide Guard before choosing spread moves. "
+                    "Rankings account for ally damage and Protect. Check the partner who will actually be on the field. "
+                    "Check Wide Guard before choosing spread moves. "
                     "Start with ranked_attack_pairs when shown. Immune targets add zero pressure. "
                     "The score measures likely offensive pressure, not damage or knockout odds. "
                     "Choose unlisted pairs when a switch, support move, or knockout plan is better. "

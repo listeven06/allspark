@@ -23,10 +23,14 @@ TYPE_MATCHUPS = {
     "steel": ("ice rock fairy", "fire water electric steel", ""),
     "fairy": ("fighting dragon dark", "fire poison steel", ""),
 }
-ALLY_SPREAD = {"earthquake", "discharge", "surf", "bulldoze", "sludgewave", "explosion", "selfdestruct", "petalblizzard"}
+ALLY_SPREAD = {
+    "earthquake", "discharge", "surf", "bulldoze", "sludgewave", "explosion",
+    "selfdestruct", "petalblizzard", "boomburst", "lavaplume", "brutalswing",
+    "mistyexplosion", "paraboliccharge",
+}
 FOE_SPREAD = {
     "rockslide", "heatwave", "dazzlinggleam", "makeitrain", "icywind", "electroweb",
-    "snarl", "hypervoice", "muddywater", "waterspout", "eruption", "blizzard",
+    "snarl", "hypervoice", "muddywater", "waterspout", "eruption", "blizzard", "bleakwindstorm",
 }
 SPECIAL_TYPE_RULES = {"freezedry", "flyingpress", "thousandarrows"}
 
@@ -85,20 +89,44 @@ def type_multiplier(move_type, pokemon, *, gravity=False):
     return value
 
 
-def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, gravity=False):
+def ally_hit_multiplier(move, move_type, ally, *, gravity=False, attacker=None):
+    """Estimate a spread move's type matchup with its ally."""
+    ability = _id(str(ally.get("ability") or ""))
+    item = _id(str(ally.get("item") or ""))
+    attacker_ability = _id(str((attacker or {}).get("ability") or ""))
+    grounded = gravity or item == "ironball" or ally.get("grounded") is True
+    if move_type == "ground" and not grounded and item == "airballoon":
+        return 0
+    if attacker_ability not in {"moldbreaker", "teravolt", "turboblaze"}:
+        if ability == "levitate" and move_type == "ground" and not grounded:
+            return 0
+        if ability == "soundproof" and move == "boomburst":
+            return 0
+        if ability in {"voltabsorb", "motordrive", "lightningrod"} and move_type == "electric":
+            return 0
+        if ability in {"waterabsorb", "stormdrain", "dryskin"} and move_type == "water":
+            return 0
+        if ability == "flashfire" and move_type == "fire":
+            return 0
+    return type_multiplier(move_type, ally, gravity=grounded)
+
+
+def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, gravity=False, attacker=None):
     """Describe visible matchup facts without estimating unobserved stats."""
     move = option.get("move_id")
     move_type = str(option.get("move_type") or "").lower()
     if option.get("type") != "move" or str(option.get("category") or "").lower() not in {"physical", "special"}:
         return {}
-    spread = move in ALLY_SPREAD or move in FOE_SPREAD
+    hits_ally = move in ALLY_SPREAD or option.get("target_type") == "allAdjacent"
+    spread = hits_ally or move in FOE_SPREAD or option.get("target_type") == "allAdjacentFoes"
     facts = {}
-    if move in ALLY_SPREAD and partner and not partner.get("fainted"):
-        facts["friendly_fire"] = (
-            "Can hit your partner if it stays in. Check its immunity or Protect."
-        )
-        if move_type == "ground" and not gravity and str(partner.get("ability") or "").lower() == "levitate":
-            facts["friendly_fire"] += " Its revealed Levitate normally grants Ground immunity."
+    if hits_ally:
+        facts["hits_partner"] = True
+        if partner and not partner.get("fainted"):
+            multiplier = ally_hit_multiplier(move, move_type, partner, gravity=gravity, attacker=attacker)
+            if multiplier is not None:
+                facts["partner_type_multiplier"] = multiplier
+        facts["friendly_fire"] = "Check the ally on the field after switches, or pair with reliable Protect."
     if spread and wide_guard:
         facts["opponent_wide_guard"] = "Currently shown. Normally blocks this move against foes."
     if move_type not in TYPE_MATCHUPS or move in SPECIAL_TYPE_RULES:
@@ -153,7 +181,27 @@ def _pressure(option):
     return score
 
 
-def ranked_attack_pairs(slots):
+def friendly_fire_cost(option, ally_action, ally, attacker, gravity):
+    if not option.get("hits_partner"):
+        return 0
+    if ally_action.get("move_id") in {"protect", "detect", "kingsshield", "spikyshield",
+                                     "banefulbunker", "obstruct", "silktrap", "burningbulwark"}:
+        if "consecutive_protection_success_at_most" not in ally_action:
+            return 0
+    if ally_action["type"] == "switch":
+        multiplier = ally_hit_multiplier(option["move_id"], str(option.get("move_type") or "").lower(),
+                                         ally_action, gravity=gravity, attacker=attacker)
+    elif not ally or ally.get("fainted"):
+        return 0
+    else:
+        multiplier = option.get("partner_type_multiplier")
+    power = option.get("base_power")
+    power = power if isinstance(power, (int, float)) and power > 0 else 80
+    # Unknown coverage is treated like a neutral hit, never like an immunity.
+    return power * (1 if multiplier is None else multiplier) * 1.5
+
+
+def ranked_attack_pairs(slots, *, gravity=False):
     """Shortlist immediate offensive pressure without constraining model choices."""
     scored_slots = [
         [(option, _pressure(option)) for option in slot["options"]]
@@ -164,6 +212,8 @@ def ranked_attack_pairs(slots):
         if first["type"] == second["type"] == "switch" and first["species"] == second["species"]:
             continue
         score = first_score + second_score
+        score -= friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity)
+        score -= friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity)
         if score > 0:
             ranked.append((score, first["id"], second["id"]))
     ranked.sort(key=lambda pair: -pair[0])
