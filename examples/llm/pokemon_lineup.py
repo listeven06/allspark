@@ -171,6 +171,22 @@ class PracticeLineup:
             ):
                 self.first_pick_results[first["action"]].append(outcome)
 
+    def _remember_card(self, card):
+        if not isinstance(card, dict) or not isinstance(card.get("species"), str):
+            return
+        key = species_id(card["species"])
+        previous = self.cards.get(key, {})
+        merged = {**previous, **card}
+        # Roster summaries may show only some moves or return move objects.
+        moves = {}
+        for move in [*(previous.get("moves") or []), *(card.get("moves") or [])]:
+            if isinstance(move, dict):
+                move = move.get("move_id") or move.get("id") or move.get("name")
+            if isinstance(move, str) and move:
+                moves[species_id(move)] = move
+        merged["moves"] = list(moves.values())
+        self.cards[key] = merged
+
     def observe(self, observation):
         if not isinstance(observation, dict):
             return
@@ -180,9 +196,7 @@ class PracticeLineup:
             groups.extend(rosters.values())
         for cards in groups:
             for card in cards if isinstance(cards, list) else ():
-                if isinstance(card, dict) and isinstance(card.get("species"), str):
-                    card_id = species_id(card["species"])
-                    self.cards[card_id] = {**self.cards.get(card_id, {}), **card}
+                self._remember_card(card)
 
     def _opponent_ids(self, observation, seat, agent_id=None):
         _, opponent, _ = draft_rosters(observation, seat, agent_id)
@@ -254,9 +268,7 @@ class PracticeLineup:
         known_opponents = self._roster_ids(theirs)
         self.seen_opponent.update(known_opponents)
         for entry in ours + theirs:
-            if isinstance(entry, dict) and isinstance(entry.get("species"), str):
-                name = species_id(entry["species"])
-                self.cards[name] = {**self.cards.get(name, {}), **entry}
+            self._remember_card(entry)
         self.draft_visibility = {
             "source": source,
             "opponent_revealed": [self.cards.get(name, {}).get("species", name) for name in sorted(known_opponents)],

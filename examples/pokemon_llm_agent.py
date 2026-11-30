@@ -244,18 +244,40 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     foes = observation.get("opponent_active_pokemon")
     foes = foes if isinstance(foes, list) else []
     cards = cards or {}
+    opponent_side = {"p1": "p2", "p2": "p1"}.get(own_side)
+    shown_moves = {}
+    occupants = {}
+    for line in observation.get("protocol_log") or ():
+        event = line.split("|") if isinstance(line, str) else []
+        if len(event) < 4:
+            continue
+        position = event[2].split(":", 1)[0]
+        if position[:2] != opponent_side:
+            continue
+        if event[1] in {"switch", "drag", "replace"}:
+            occupants[position] = _species_id(event[3].split(",", 1)[0])
+        elif event[1] == "move" and position in occupants:
+            shown_moves.setdefault(occupants[position], set()).add(_species_id(event[3]))
     threats = []
+    threat_evidence = {}
     for foe in foes:
         if not isinstance(foe, dict) or foe.get("fainted"):
             continue
-        card = cards.get(_species_id(foe.get("species") or ""), {})
-        categories = {attack["category"] for _, attack in draft_attacks(card)}
+        species = _species_id(foe.get("species") or "")
+        card = cards.get(species, {})
+        attacks = {name: attack["category"] for name, attack in draft_attacks(card)}
+        for name in shown_moves.get(species, ()):
+            if name in DRAFT_DATA["moves"]:
+                attacks[name] = DRAFT_DATA["moves"][name]["category"]
+        categories = set(attacks.values())
         investment = card_role(card)[3]
-        if investment in categories:
-            threats.append(investment)
-        else:
-            threats.extend(sorted(categories))
-    opponent_side = {"p1": "p2", "p2": "p1"}.get(own_side)
+        assigned = [investment] if investment in categories else sorted(categories)
+        source = "revealed_moves"
+        if not assigned and not card.get("moves"):
+            assigned = DRAFT_DATA["observed_preset_categories"].get(species, [])
+            source = "historical_preset" if assigned else "unknown"
+        threats.extend(assigned)
+        threat_evidence[species] = {"source": source, "categories": assigned, "attacks": attacks}
     if opponent_side:
         foes = [
             {**foe, "stat_stages": _current_stages(foe, logged_boosts.get(opponent_side + letter, {}))}
@@ -501,6 +523,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 entry["score_gap"] = round(selected_score - entry["score"], 1)
         audit.update(chosen_score=selected_score, alternatives=alternatives,
                      active_side_setup=sorted(active_setup), opposing_attack_categories=threats,
+                     opposing_attack_evidence=threat_evidence,
                      estimated_ally_speeds=own_speeds, estimated_opponent_speeds=foe_speeds)
 
     return replace(

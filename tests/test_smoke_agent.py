@@ -302,3 +302,26 @@ def test_setup_uses_speed_matchups_and_partner_cover():
     assert _setup_value(boost, own, {}, []) == 0
     assert _setup_value(boost, own, partner, []) > 0
     assert _setup_value(boost, {**own, "stat_stages": {"atk": 2}}, partner, []) == 0
+
+
+
+def test_screen_evidence_survives_sparse_roster_and_uses_observed_attacks():
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    lineup = PracticeLineup(None)
+    lineup.observe({"available_cards": [{"species": "Iron Hands", "moves": ["Drain Punch"]}]})
+    lineup.observe({"opponent_roster": [{"species": "Iron Hands", "moves": []}]})
+    assert lineup.cards["ironhands"]["moves"] == ["Drain Punch"]
+    state = _state(_doubles([_move("tackle", [1])], [PASS]))
+    state.raw["observation"] = {
+        "opponent_active_pokemon": [{"species": "milotic"}, {"species": "ironhands"}],
+        "protocol_log": ["|switch|p2a: Milotic|Milotic, L50|100/100",
+                         "|move|p2a: Milotic|Ice Beam|p1a: Tornadus"],
+    }
+    audit = {}
+    numbered_doubles_choice(state.legal_actions[0], state, seat_position=0, audit=audit)
+    assert audit["opposing_attack_categories"] == ["special", "physical"]
+    evidence = audit["opposing_attack_evidence"]
+    assert evidence["ironhands"]["source"] == "historical_preset"
+    assert evidence["milotic"]["attacks"] == {"icebeam": "special"}
