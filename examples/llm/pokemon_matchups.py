@@ -625,7 +625,7 @@ def risky_move_cost(option, partner, own):
     return cost
 
 
-def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learned=None, all_pairs=False):
+def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learned=None, all_pairs=False, projection=None):
     """Shortlist immediate offensive pressure without constraining model choices."""
     scored_slots = [
         [(option, _pressure(option)) for option in slot["options"]]
@@ -643,6 +643,11 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
             continue
         score = first_score + second_score
         setup_scores = (_setup_value(first, slots[0], second, threats), _setup_value(second, slots[1], first, threats))
+        reply = projection((first, second)) if projection else None
+        if reply:
+            setup_scores = tuple(value * 0.35 if option.get("move_id") in {"reflect", "lightscreen"} else value
+                                 for option, value in zip((first, second), setup_scores))
+            score += reply["score"]
         score += sum(setup_scores)
         score += _priority_value(first, first_score) + _priority_value(second, second_score)
         score += _status_value(first, second, second_score) + _status_value(second, first, first_score)
@@ -659,9 +664,9 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
                              if (feature := battle_feature(option, slot)))
                 score += sum(learned.get(plan, 0) for option, partner in ((first, second), (second, first))
                              if (plan := risky_move_plan(option, partner)))
-            ranked.append((score, first["id"], second["id"], setup_scores))
+            ranked.append((score, first["id"], second["id"], setup_scores, reply))
     ranked.sort(key=lambda pair: -pair[0])
     return [
-        {"slot_0": first_id, "slot_1": second_id, "pressure": round(score, 1), "setup_points": setup_scores}
-        for score, first_id, second_id, setup_scores in (ranked if all_pairs else ranked[:4])
+        {"slot_0": first_id, "slot_1": second_id, "pressure": round(score, 1), "setup_points": setup_scores, **({"projection": reply} if reply else {})}
+        for score, first_id, second_id, setup_scores, reply in (ranked if all_pairs else ranked[:4])
     ]

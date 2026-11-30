@@ -9,6 +9,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from examples.llm import pokemon
+from examples.llm.pokemon_projection import combatant, prepare_projection
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_lineup import DRAFT_DATA, card_role, card_types, draft_attacks, draft_rosters
 from examples.llm.pokemon_learning import BOOST_STAT, train_battle_policy
@@ -219,7 +220,7 @@ def _current_stages(pokemon, logged):
     }
 
 
-def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None, audit=None):
+def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None, audit=None, project_replies=True):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -271,7 +272,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 attacks[name] = DRAFT_DATA["moves"][name]["category"]
         categories = set(attacks.values())
         investment = card_role(card)[3]
-        assigned = [investment] if investment in categories else sorted(categories)
+        assigned = sorted(categories) if project_replies or investment not in categories else [investment]
         source = "revealed_moves"
         if not assigned and not card.get("moves"):
             assigned = DRAFT_DATA["observed_preset_categories"].get(species, [])
@@ -284,6 +285,17 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             if isinstance(foe, dict) else foe
             for letter, foe in zip("ab", foes)
         ]
+    if project_replies and matchup_facts:
+        foes = [combatant(foe, cards) if foe else foe for foe in foes]
+        for letter, foe in zip("ab", foes):
+            if foe:
+                entered = entries.get((opponent_side or "") + letter, (None, None))[1]
+                foe["fresh_entry"] = current_turn == 1 or (
+                    turn is not None and entered is not None and 0 <= turn - entered <= 1
+                )
+        for slot in choice.prompt["slots"]:
+            if slot.get("active"):
+                slot["active"] = combatant(slot["active"], cards)
     wide_guard = "wideguard" in _condition_ids(observation.get("opponent_side_conditions"))
     active_setup = SETUP_CONDITIONS & _condition_ids(observation.get("side_conditions"))
     active_setup |= SETUP_CONDITIONS & _condition_ids(observation.get("your_side_conditions"))
@@ -489,14 +501,20 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         return choice.fallback()
 
     learned = battle_policy.adjustments if matchup_facts and battle_policy else {}
+    projection = None
+    if project_replies and matchup_facts:
+        projected_speeds = [speed_for(foe, foe.get("stat_stages", {}), foe_wind) if foe else None for foe in foes]
+        projection = prepare_projection(slots, foes, threat_evidence, cards, own_speeds, projected_speeds,
+                                        active_setup, trick_room, gravity, terrain)
     scored_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats,
-                                       learned=learned, all_pairs=True) if matchup_facts else []
-    ranked_pairs = [pair for pair in scored_pairs if pair["pressure"] > 0][:4]
+                                       learned=learned, all_pairs=True, projection=projection) if matchup_facts else []
+    ranked_pairs = [pair for pair in scored_pairs if projection or pair["pressure"] > 0][:4]
 
     if audit is not None:
         chosen = fallback()
         alternatives = {}
         selected_score = None
+        selected_projection = None
         for pair in scored_pairs:
             try:
                 action_pair = build(pair)
@@ -505,8 +523,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             score = pair["pressure"]
             if action_pair == chosen:
                 selected_score = score
+                selected_projection = pair.get("projection")
             elif "runner_up" not in alternatives:
-                alternatives["runner_up"] = {"action": action_pair, "score": score, "setup_points": pair["setup_points"]}
+                alternatives["runner_up"] = {"action": action_pair, "score": score, "setup_points": pair["setup_points"],
+                                                "projection": pair.get("projection")}
+            forecast = pair.get("projection") or {}
+            if forecast.get("early_ko_targets") and "early_ko" not in alternatives:
+                alternatives["early_ko"] = {"action": action_pair, "score": score, "projection": forecast}
             for slot in slots:
                 action = action_pair[f"slot_{slot['slot']}"]
                 move = action.get("move_id")
@@ -517,11 +540,22 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 else:
                     continue
                 if category not in alternatives:
-                    alternatives[category] = {"action": action_pair, "score": score, "setup_points": pair["setup_points"]}
+                    alternatives[category] = {"action": action_pair, "score": score, "setup_points": pair["setup_points"],
+                                                "projection": pair.get("projection")}
         for entry in alternatives.values():
             if selected_score is not None:
                 entry["score_gap"] = round(selected_score - entry["score"], 1)
-        audit.update(chosen_score=selected_score, alternatives=alternatives,
+        if project_replies:
+            audit["observed_board"] = [
+                [{"species": mon.get("species"), "hp": mon.get("current_hp_fraction")} if mon else None
+                 for mon in side] for side in ([slot.get("active") for slot in slots], foes)
+            ]
+            events = observation.get("protocol_log") or []
+            starts = [i for i, line in enumerate(events) if isinstance(line, str) and line.startswith("|turn|")]
+            start = starts[-2] if len(starts) >= 2 else 0
+            audit["recent_events"] = [line for line in events[start:] if isinstance(line, str)
+                                      and line.startswith(("|turn|", "|move|", "|faint|", "|switch|", "|-sidestart|"))]
+        audit.update(projection=selected_projection, chosen_score=selected_score, alternatives=alternatives,
                      active_side_setup=sorted(active_setup), opposing_attack_categories=threats,
                      opposing_attack_evidence=threat_evidence,
                      estimated_ally_speeds=own_speeds, estimated_opponent_speeds=foe_speeds)

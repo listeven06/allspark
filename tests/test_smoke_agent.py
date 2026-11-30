@@ -325,3 +325,88 @@ def test_screen_evidence_survives_sparse_roster_and_uses_observed_attacks():
     evidence = audit["opposing_attack_evidence"]
     assert evidence["ironhands"]["source"] == "historical_preset"
     assert evidence["milotic"]["attacks"] == {"icebeam": "special"}
+
+def _projection_board(first, second, allies, foe, cards, turn=1, project=True):
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    template = _doubles(first, second)
+    for slot, mon in zip(template["input"]["action"]["slots"], allies):
+        slot["active"] = mon
+    state = _state(template)
+    state.raw["observation"] = {"turn": turn, "opponent_active_pokemon": [foe]}
+    audit = {}
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0, cards=cards,
+                                     audit=audit, project_replies=project)
+    return choice.fallback(), audit
+
+
+def _attack(name, power, category, element):
+    return {**_move(name, [1]), "base_power": power, "category": category, "move_type": element}
+
+
+def _status(name):
+    return {**_move(name, []), "category": "status", "base_power": 0}
+
+
+def test_eruption_screen_value_and_early_ko():
+    allies = [{"species": "klefki", "ability": "Prankster"}, {"species": "rillaboom"}]
+    cards = {"torkoal": {"moves": ["Eruption"]}}
+    alternatives = [_status("lightscreen"), _attack("tackle", 35, "physical", "normal")]
+    def run(hp, options):
+        return _projection_board(options, [PASS], allies,
+                                 {"species": "torkoal", "current_hp_fraction": hp}, cards)
+    decision, full = run(1, alternatives)
+    _, weak = run(0.15, alternatives)
+    assert decision["slot_0"]["move_id"] == "lightscreen"
+    assert full["alternatives"]["lightscreen"]["projection"]["score"] > weak["alternatives"]["lightscreen"]["projection"]["score"]
+    decision, audit = run(0.15, alternatives + [_attack("waterpulse", 60, "special", "water")])
+    assert audit["projection"]["early_ko_targets"] == [1]
+    assert decision["slot_0"]["move_id"] == "waterpulse"
+
+
+@pytest.mark.parametrize("enemy_speed,early", [(150, True), (90, True), (210, False)])
+def test_tailwind_ko_window(enemy_speed, early):
+    allies = [{"species": "tornadus", "ability": "Prankster"}, {"species": "gholdengo", "speed": 100}]
+    foe = {"species": "torkoal", "speed": enemy_speed, "current_hp_fraction": 0.1}
+    _, audit = _projection_board([_status("tailwind"), _attack("tackle", 1, "physical", "normal")],
+                                 [_attack("shadowball", 80, "special", "ghost")], allies, foe,
+                                 {"torkoal": {"moves": ["Eruption"]}})
+    wind = audit["alternatives"]["tailwind"]
+    assert bool(wind["projection"]["early_ko_targets"]) == early
+    if enemy_speed == 150:
+        assert wind["score_gap"] == 0
+
+
+def test_switch_reset_competes_with_ko_and_unsafe_reserve():
+    allies = [{"species": "gholdengo", "boosts": {"spa": -2}}, {"species": "klefki"}]
+    foe = {"species": "torkoal", "current_hp_fraction": 1}
+    cards = {"torkoal": {"moves": ["Eruption"]}}
+    attack = _attack("shadowball", 80, "special", "ghost")
+    def run(hp, reserve):
+        return _projection_board([attack, _switch(reserve)], [_attack("tackle", 20, "physical", "normal")],
+                                 allies, {**foe, "current_hp_fraction": hp}, cards)
+    safe, _ = run(1, "milotic")
+    assert safe["slot_0"]["type"] == "switch"
+    strike, _ = run(0.05, "milotic")
+    assert strike["slot_0"]["type"] == "move"
+    fragile = {**_switch("ironbundle"), "current_hp_fraction": 0.05}
+    _, audit = _projection_board([attack, fragile], [PASS], allies, foe, cards)
+    assert audit["alternatives"]["switch"]["projection"]["estimated_remaining_hp"][0] == 0
+    assert audit["alternatives"]["switch"]["score_gap"] > 0
+
+
+def test_mixed_categories_and_fake_out_cover():
+    cards = {"klefki": {"moves": ["Dazzling Gleam", "Foul Play"], "evs": {"atk": 252}}}
+    allies = [{"species": "incineroar"}, {"species": "sylveon"}]
+    def run(turn, ability):
+        return _projection_board([_attack("fakeout", 40, "physical", "normal"), _status("protect")],
+                                 [_status("calmmind"), _attack("moonblast", 95, "special", "fairy")],
+                                 allies, {"species": "klefki", "ability": ability}, cards, turn=turn)
+    _, fresh = run(1, "Prankster")
+    _, stale = run(3, "Prankster")
+    _, immune = run(1, "Inner Focus")
+    assert set(fresh["opposing_attack_categories"]) == {"physical", "special"}
+    covered = fresh["alternatives"]["calmmind"]
+    assert covered["action"]["slot_0"]["move_id"] == "fakeout"
+    assert covered["projection"]["score"] > immune["alternatives"]["calmmind"]["projection"]["score"]
+    assert stale["alternatives"]["calmmind"]["action"]["slot_0"]["move_id"] != "fakeout"

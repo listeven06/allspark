@@ -146,7 +146,7 @@ def _practice_reasons(choice, decision):
     return reasons
 
 
-def create_practice_agent(*, memory_directory=None, evaluation_label=None):
+def create_practice_agent(*, memory_directory=None, evaluation_label=None, project_replies=True):
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
     from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
     from examples.llm.pokemon_learning import chosen_features, train_battle_policy
@@ -192,7 +192,7 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None):
         lineup.record_opening(observation, opening_name)
         audit = {}
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards,
-                                         battle_policy=battle_policy, audit=audit)
+                                         battle_policy=battle_policy, audit=audit, project_replies=project_replies)
         for slot in choice.prompt["slots"]:
             active = slot.get("active") or {}
             if active.get("species") and active.get("types") and not active.get("is_terastallized"):
