@@ -33,6 +33,11 @@ FOE_SPREAD = {
     "snarl", "hypervoice", "muddywater", "waterspout", "eruption", "blizzard", "bleakwindstorm",
 }
 SPECIAL_TYPE_RULES = {"freezedry", "flyingpress", "thousandarrows"}
+TERRAINS = {"grassyterrain", "psychicterrain", "electricterrain", "mistyterrain"}
+POSITIVE_PRIORITY = {
+    "fakeout", "extremespeed", "aquajet", "bulletpunch", "iceshard", "machpunch",
+    "quickattack", "shadowsneak", "suckerpunch", "vacuumwave", "accelerock", "watershuriken",
+}
 
 
 def _id(name):
@@ -111,14 +116,45 @@ def ally_hit_multiplier(move, move_type, ally, *, gravity=False, attacker=None):
     return type_multiplier(move_type, ally, gravity=grounded)
 
 
-def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, gravity=False, attacker=None):
+def grounded(pokemon, gravity=False):
+    item = _id(str(pokemon.get("item") or ""))
+    ability = _id(str(pokemon.get("ability") or ""))
+    if gravity or item == "ironball":
+        return True
+    if type(pokemon.get("grounded")) is bool:
+        return pokemon["grounded"]
+    types = [pokemon.get("tera_type")] if pokemon.get("is_terastallized") else pokemon.get("types")
+    if item == "airballoon" or ability == "levitate":
+        return False
+    if isinstance(types, (list, tuple)) and types and all(isinstance(t, str) for t in types):
+        return "flying" not in {t.lower() for t in types}
+    return None
+
+
+def priority_blocked(option, target, foes, terrain, gravity):
+    priority = option.get("priority")
+    if type(priority) is not int:
+        move = option.get("move_id")
+        priority = int(move in POSITIVE_PRIORITY or (move == "grassyglide" and terrain == "grassyterrain"))
+    if priority <= 0:
+        return False
+    abilities = {"armortail", "queenlymajesty", "dazzling"}
+    return (terrain == "psychicterrain" and grounded(target, gravity) is True) or any(
+        isinstance(foe, dict) and not foe.get("fainted")
+        and _id(str(foe.get("ability") or "")) in abilities for foe in foes
+    )
+
+
+def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, gravity=False, attacker=None, terrain=None):
     """Describe visible matchup facts without estimating unobserved stats."""
     move = option.get("move_id")
     move_type = str(option.get("move_type") or "").lower()
     if option.get("type") != "move" or str(option.get("category") or "").lower() not in {"physical", "special"}:
         return {}
     hits_ally = move in ALLY_SPREAD or option.get("target_type") == "allAdjacent"
-    spread = hits_ally or move in FOE_SPREAD or option.get("target_type") == "allAdjacentFoes"
+    spread = hits_ally or move in FOE_SPREAD or option.get("target_type") == "allAdjacentFoes" or (
+        move == "expandingforce" and terrain == "psychicterrain" and grounded(attacker or {}, gravity) is True
+    )
     facts = {}
     if hits_ally:
         facts["hits_partner"] = True
@@ -143,8 +179,27 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
             "position": position,
             "species": target.get("species"),
             "hp_fraction": target.get("current_hp_fraction"),
-            "type_multiplier": type_multiplier(move_type, target, gravity=gravity),
+            "type_multiplier": ally_hit_multiplier(move, move_type, target, gravity=gravity, attacker=attacker),
         }
+        target_grounded = grounded(target, gravity) is True
+        user_grounded = grounded(attacker or {}, gravity) is True
+        terrain_multiplier = 1
+        if user_grounded and (terrain, move_type) in {
+            ("grassyterrain", "grass"), ("electricterrain", "electric"), ("psychicterrain", "psychic"),
+        }:
+            terrain_multiplier = 1.3
+        if user_grounded and terrain == "psychicterrain" and move == "expandingforce":
+            terrain_multiplier *= 1.5
+        if target_grounded and (
+            (terrain == "grassyterrain" and move in {"earthquake", "bulldoze", "magnitude"})
+            or (terrain == "mistyterrain" and move_type == "dragon")
+        ):
+            terrain_multiplier *= 0.5
+        if terrain_multiplier != 1:
+            matchup["terrain_multiplier"] = terrain_multiplier
+        if priority_blocked(option, target, foes, terrain, gravity):
+            matchup["type_multiplier"] = 0
+            matchup["blocked_priority"] = True
         defense_stat = "def" if option["category"].lower() == "physical" else "spd"
         stage = target.get("stat_stages", {}).get(defense_stat, 0)
         if stage:
@@ -174,14 +229,15 @@ def _pressure(option):
             hit_chance = accuracy / 100
     spread_factor = 0.75 if len(matchups) > 1 else 1
     score = power * hit_chance * spread_factor * option.get("attack_stage_multiplier", 1) * sum(
-        target.get("type_multiplier", 0) / target.get("defense_stage_multiplier", 1) for target in matchups
+        target.get("type_multiplier", 0) * target.get("terrain_multiplier", 1)
+        / target.get("defense_stage_multiplier", 1) for target in matchups
     )
     if option.get("usual_self_drops") and option.get("attack_stage_multiplier", 1) < 1:
         score *= 0.85
     return score
 
 
-def friendly_fire_cost(option, ally_action, ally, attacker, gravity):
+def friendly_fire_cost(option, ally_action, ally, attacker, gravity, terrain=None):
     if not option.get("hits_partner"):
         return 0
     if ally_action.get("move_id") in {"protect", "detect", "kingsshield", "spikyshield",
@@ -189,6 +245,7 @@ def friendly_fire_cost(option, ally_action, ally, attacker, gravity):
         if "consecutive_protection_success_at_most" not in ally_action:
             return 0
     if ally_action["type"] == "switch":
+        ally = ally_action
         multiplier = ally_hit_multiplier(option["move_id"], str(option.get("move_type") or "").lower(),
                                          ally_action, gravity=gravity, attacker=attacker)
     elif not ally or ally.get("fainted"):
@@ -197,11 +254,14 @@ def friendly_fire_cost(option, ally_action, ally, attacker, gravity):
         multiplier = option.get("partner_type_multiplier")
     power = option.get("base_power")
     power = power if isinstance(power, (int, float)) and power > 0 else 80
+    if terrain == "grassyterrain" and option.get("move_id") in {"earthquake", "bulldoze", "magnitude"}:
+        if grounded(ally, gravity) is True:
+            power *= 0.5
     # Unknown coverage is treated like a neutral hit, never like an immunity.
     return power * (1 if multiplier is None else multiplier) * 1.5
 
 
-def ranked_attack_pairs(slots, *, gravity=False):
+def ranked_attack_pairs(slots, *, gravity=False, terrain=None):
     """Shortlist immediate offensive pressure without constraining model choices."""
     scored_slots = [
         [(option, _pressure(option)) for option in slot["options"]]
@@ -212,8 +272,8 @@ def ranked_attack_pairs(slots, *, gravity=False):
         if first["type"] == second["type"] == "switch" and first["species"] == second["species"]:
             continue
         score = first_score + second_score
-        score -= friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity)
-        score -= friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity)
+        score -= friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity, terrain)
+        score -= friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity, terrain)
         if score > 0:
             ranked.append((score, first["id"], second["id"]))
     ranked.sort(key=lambda pair: -pair[0])

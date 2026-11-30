@@ -12,8 +12,11 @@ from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
+    TERRAINS,
     friendly_fire_cost,
+    grounded,
     move_facts,
+    priority_blocked,
     ranked_attack_pairs,
     recent_immunities,
     type_multiplier,
@@ -171,6 +174,8 @@ def _active_history(state):
         if len(event) >= 3 and event[1] in {"-fieldstart", "-fieldend"}:
             effect = _species_id(event[2].removeprefix("move: "))
             if event[1] == "-fieldstart":
+                if effect in TERRAINS:
+                    fields.difference_update(TERRAINS)
                 fields.add(effect)
             else:
                 fields.discard(effect)
@@ -233,6 +238,11 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         active_setup |= {effect for effect, active in logged_sides.get(own_side, {}).items() if active}
     field = observation.get("field_conditions")
     field_conditions = _condition_ids(field) if isinstance(field, (dict, list, tuple)) else logged_fields
+    terrain_name = observation.get("terrain")
+    terrain_id = _species_id(terrain_name) if isinstance(terrain_name, str) else None
+    terrain = terrain_id if terrain_id in TERRAINS else None
+    if terrain_name is None:
+        terrain = next(iter(sorted((field_conditions & TERRAINS) or (logged_fields & TERRAINS))), None)
     trick_room = "trickroom" in field_conditions
     gravity = "gravity" in field_conditions
     immunities = recent_immunities(observation.get("protocol_log"), observation.get("turn")) if matchup_facts else ()
@@ -265,6 +275,16 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             for target in option.get("targets") or [None]:
                 target_id = target["target"] if isinstance(target, dict) else target
                 label = target["is"] if isinstance(target, dict) else TARGET_POSITIONS.get(target, target)
+                foe = foes[target_id - 1] if target_id in (1, 2) and len(foes) >= target_id else None
+                sleep_move = move in {"spore", "sleeppowder", "hypnosis", "yawn"}
+                status_move = sleep_move or move in {"thunderwave", "willowisp", "toxic"}
+                blocked = isinstance(foe, dict) and (
+                    priority_blocked(option, foe, foes, terrain, gravity)
+                    or (grounded(foe, gravity) is True and (
+                        (terrain == "mistyterrain" and status_move)
+                        or (terrain == "electricterrain" and sleep_move)
+                    ))
+                )
                 hits_partner = (
                     target_id == partner_target
                     and (
@@ -276,7 +296,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     )
                 )
                 candidates.append((
-                    hits_partner or (move == "fakeout" and not fresh_entry) or move in active_setup,
+                    hits_partner or blocked or (move == "fakeout" and not fresh_entry) or move in active_setup,
                     {
                         **details,
                         "target": label,
@@ -287,7 +307,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                            if move == "trickroom" and trick_room else {}),
                         **({"consecutive_protection_success_at_most": round(1 / 3 ** min(protect_count, 6), 4)}
                            if protection_repeat and move in PROTECTION_MOVES else {}),
-                        **(move_facts(option, target_id, partner, foes, wide_guard, immunities, gravity=gravity, attacker=active)
+                        **(move_facts(option, target_id, partner, foes, wide_guard, immunities,
+                                      gravity=gravity, attacker=active, terrain=terrain)
                            if matchup_facts else {}),
                         **(_switch_facts(option, slot.get("active"), foes, gravity=gravity) if matchup_facts else {}),
                     },
@@ -331,8 +352,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         def pair_risk(pair):
             first, second = (slot["options"][index] for slot, index in zip(slots, pair))
             return (
-                friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity)
-                + friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity)
+                friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity, terrain)
+                + friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity, terrain)
             )
 
         for first, second in sorted(product(*ordered_ids), key=pair_risk):
@@ -342,12 +363,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 continue
         return choice.fallback()
 
-    ranked_pairs = ranked_attack_pairs(slots, gravity=gravity) if matchup_facts else []
+    ranked_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain) if matchup_facts else []
     return replace(
         choice,
         prompt={
             "slots": slots,
             "opponent_active": foes,
+            "terrain": terrain,
             **({"type_chart": {
                 attack: {"2x": strong.split(), "0.5x": weak.split(), "0x": immune.split()}
                 for attack, (strong, weak, immune) in TYPE_MATCHUPS.items()

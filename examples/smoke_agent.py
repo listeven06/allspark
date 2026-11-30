@@ -31,6 +31,7 @@ Run it for your test matches (add --tournament for your tournament games):
 import json
 import os
 from pathlib import Path
+from time import time_ns
 from uuid import uuid4
 
 from altruagent import DecisionContext, GameState, LegalAction
@@ -84,13 +85,25 @@ def create_agent():
 def create_practice_agent():
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
     from examples.pokemon_llm_agent import numbered_doubles_choice
+    from examples.llm.pokemon_lineup import PracticeLineup
 
     draft_or_preview = create_agent()
+    lineup = PracticeLineup(os.getenv("ALLSPARK_DECISION_LOG_DIR"))
+    opening_name = f"{time_ns()}-{uuid4().hex[:8]}"
 
     def play(state, context):
         action = state.legal_actions[0] if state.legal_actions else None
+        observation = state.raw.get("observation")
+        lineup.observe(observation)
+        if action is not None and action.action_id == "select_lineup":
+            template = _template(action, "select_lineup")
+            _select_lineup(template)
+            decision = lineup.choose(template["roster"], observation, context.seat_position)
+            print(f"[practice] leads: {', '.join(decision['leads'])}", flush=True)
+            return decision
         if action is None or action.action_id != "doubles_turn":
             return draft_or_preview(state, context)
+        lineup.record_opening(observation, opening_name)
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position)
         decision = choice.fallback()
         print(f"[practice] turn {state.raw.get('observation', {}).get('turn', '?')}: {json.dumps(decision)}",
