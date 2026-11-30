@@ -125,6 +125,9 @@ def _practice_reasons(choice, decision):
                 facts.append(f"{option['stab_multiplier']:g}× STAB")
             if option.get("has_priority"):
                 facts.append("priority can act before normal attacks")
+            if option.get("attack_stat_stage", 0) < 0:
+                facts.append(f"attack stat at {option['attack_stat_stage']} "
+                             f"({option['attack_stage_multiplier']:.0%} of normal)")
             reasons[key] = "Chosen for pressure" + (f" ({', '.join(facts)})." if facts else " in the selected pair.")
     return reasons
 
@@ -132,9 +135,11 @@ def _practice_reasons(choice, decision):
 def create_practice_agent():
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
     from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
+    from examples.llm.pokemon_learning import chosen_features, train_battle_policy
     from examples.llm.pokemon_lineup import PracticeLineup, species_id
 
-    lineup = PracticeLineup(os.getenv("ALLSPARK_DECISION_LOG_DIR"))
+    lineup = PracticeLineup(os.getenv("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces")
+    battle_policy = train_battle_policy(lineup.directory)
 
     def guarded_draft(state, context):
         if state.legal_actions and all(action.action_id.startswith("draft_pick:") for action in state.legal_actions):
@@ -162,7 +167,8 @@ def create_practice_agent():
                 decisions.append({"phase": "draft", "action": decision.action_id})
             return decision
         lineup.record_opening(observation, opening_name)
-        choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards)
+        choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards,
+                                         battle_policy=battle_policy)
         for slot in choice.prompt["slots"]:
             active = slot.get("active") or {}
             if active.get("species") and active.get("types") and not active.get("is_terastallized"):
@@ -171,13 +177,16 @@ def create_practice_agent():
         decision = choice.fallback()
         reasons = _practice_reasons(choice, decision)
         turn = observation.get("turn") if isinstance(observation, dict) else None
-        decisions.append({"phase": "moving", "turn": turn, "action": decision, "reasons": reasons})
+        decisions.append({"phase": "moving", "turn": turn, "action": decision, "reasons": reasons,
+                          "features": chosen_features(choice.prompt["slots"], decision)})
         print(f"[practice] Player {context.seat_position + 1} turn {turn}: "
               f"{json.dumps({'action': decision, 'reasons': reasons}, ensure_ascii=False)}", flush=True)
         return decision
 
     def on_match_end(outcome, context, termination_reason):
         lineup.record_result(outcome, context, decisions, termination_reason)
+        trained = train_battle_policy(lineup.directory)
+        print(f"[learning] Refitted battle policy on {trained.sample_count} completed seat records.", flush=True)
 
     play.on_match_end = on_match_end
     return play

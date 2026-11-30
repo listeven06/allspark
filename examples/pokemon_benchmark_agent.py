@@ -24,6 +24,10 @@ class SeatBenchmarkAgent:
             print(f"[benchmark] Player {context.seat_position + 1}: {version}", flush=True)
         return self._agent.choose_action(state, context)
 
+    def on_match_end(self, outcome, context, termination_reason):
+        if self._agent is not None:
+            self._agent.on_match_end(outcome, context, termination_reason)
+
 
 def create_agent() -> SeatBenchmarkAgent:
     seat = os.environ.get("ALLSPARK_MATCHUP_SEAT", "1")

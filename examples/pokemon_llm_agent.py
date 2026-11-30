@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_lineup import card_role
+from examples.llm.pokemon_learning import train_battle_policy
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
@@ -206,7 +207,7 @@ def _current_stages(pokemon, logged):
     }
 
 
-def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None):
+def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -307,6 +308,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             elif move == "foulplay":
                 attack_stat = None
             attack_stage = stages.get(attack_stat, 0)
+            attack_mod = stage_multiplier(attack_stage)
+            option = {**option, "attack_stage_multiplier": attack_mod, "damage_stat": attack_stat}
             details = {k: v for k, v in option.items() if k not in ("option", "targets")}
             for target in option.get("targets") or [None]:
                 target_id = target["target"] if isinstance(target, dict) else target
@@ -337,8 +340,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                             foe, active, card_role(cards.get(_species_id(foe.get("species") or ""), {}))[3],
                         )} if status_move and not blocked else {}),
                         **({"has_priority": True} if positive_priority(option, active, terrain, gravity) else {}),
-                        **({"attack_stage_multiplier": stage_multiplier(attack_stage)}
-                           if attack_stage else {}),
+                        **({"attack_stat_stage": attack_stage} if attack_stage else {}),
                         **({"attack_uses": "user Defense"} if move == "bodypress" else
                            {"attack_uses": "target Attack"} if move == "foulplay" else {}),
                         **({"usual_self_drops": SELF_DROPS[move]} if move in SELF_DROPS else {}),
@@ -362,6 +364,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "incoming_type_pressure": incoming_type_pressure(active, foes, gravity),
             "main_attack_stat": main_stat,
             "visible_foes": sum(isinstance(foe, dict) and not foe.get("fainted") for foe in foes),
+            "drop_costs_ko": any(foe.get("drop_costs_ko") for option in available
+                                 for foe in option.get("foe_matchups", ())),
         })
 
     def build(answer):
@@ -408,7 +412,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 continue
         return choice.fallback()
 
-    ranked_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats) if matchup_facts else []
+    learned = battle_policy.adjustments if matchup_facts and battle_policy else {}
+    ranked_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats,
+                                       learned=learned) if matchup_facts else []
     return replace(
         choice,
         prompt={
@@ -416,6 +422,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "opponent_active": foes,
             "terrain": terrain,
             "threat_categories": threats,
+            **({"historical_policy_adjustments": learned} if learned else {}),
             **({"type_chart": {
                 attack: {"2x": strong.split(), "0.5x": weak.split(), "0x": immune.split()}
                 for attack, (strong, weak, immune) in TYPE_MATCHUPS.items()
@@ -424,7 +431,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "instructions": (
                 "Return one id from each slot's list. Each id already includes its target. " + (
                     "Compare the two choices as a turn. Use target HP, move power and type matchup "
-                    "to judge likely knockouts. The pressure ranking includes known STAB, type effectiveness, "
+                    "to judge likely knockouts. An Attack drop of one stage reduces ordinary physical damage "
+                    "to roughly two-thirds. A rough damage range omits unrevealed effects. "
+                    "The pressure ranking includes known STAB, type effectiveness, "
                     "accuracy, spread, terrain, and stat stages. It is not a damage calculation. "
                     "Rankings account for ally damage and Protect. Check the partner who will actually be on the field. "
                     "Check Wide Guard before choosing spread moves. "
@@ -450,12 +459,15 @@ def create_agent(
     load_dotenv()
     strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
     strategy = strategy_path.read_text(encoding="utf-8")
-    adapters = {**pokemon.ADAPTERS, "doubles_turn": partial(numbered_doubles_choice, matchup_facts=matchup_facts)}
+    directory = os.environ.get("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces"
+    battle_policy = train_battle_policy(directory) if record and matchup_facts else None
+    adapters = {**pokemon.ADAPTERS, "doubles_turn": partial(
+        numbered_doubles_choice, matchup_facts=matchup_facts, battle_policy=battle_policy,
+    )}
     if matchup_facts:
         adapters["draft_pick"] = paired_draft_actions
     options = {"adapters": adapters, "pokemon_strategy": strategy}
-    directory = os.environ.get("ALLSPARK_DECISION_LOG_DIR")
-    if record and directory:
+    if record:
         return RecordingPokemonAgent(
             provider_from_env(), Path(directory), matchup_facts=matchup_facts, **options
         )

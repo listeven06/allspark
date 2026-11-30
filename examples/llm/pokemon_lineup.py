@@ -194,13 +194,13 @@ class PracticeLineup:
             return
         self.recorded = True
 
-    def record_result(self, outcome, context, decisions, termination_reason):
+    def record_result(self, outcome, context, decisions, termination_reason, *, policy=PRACTICE_POLICY):
         if self.directory is None or outcome not in OUTCOME_POINTS:
             return
         lineup = next((row["action"] for row in decisions if row["phase"] == "team_preview"), {})
         match = sha256(context.session_id.encode()).hexdigest()[:20]
         row = {
-            "match": match, "seat": context.seat_position, "policy": PRACTICE_POLICY,
+            "match": match, "seat": context.seat_position, "policy": policy,
             "outcome": outcome, "termination_reason": termination_reason, "our_leads": lineup.get("leads", []),
             "opponent_leads": self.opposing_leads, "decisions": decisions,
         }

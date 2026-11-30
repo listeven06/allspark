@@ -8,6 +8,8 @@ from time import monotonic
 from uuid import uuid4
 
 from altruagent import DecisionContext, GameState, LegalAction
+from examples.llm.pokemon_learning import chosen_features, train_battle_policy
+from examples.llm.pokemon_lineup import PracticeLineup
 from examples.llm_agent import LLMAgent
 
 
@@ -30,11 +32,27 @@ class RecordingPokemonAgent(LLMAgent):
         self._trace_model = getattr(provider, "model", None)
         self._matchup_facts = matchup_facts
         self._trace_enabled = True
+        self._learning = PracticeLineup(directory)
+        self._decisions = []
+        self._battle_slots = []
+
+    def _action_choice(self, state):
+        choice = super()._action_choice(state)
+        self._battle_slots = choice.prompt.get("slots", []) if choice.kind == "doubles_turn" else []
+        return choice
 
     def choose_action(self, state, context):
         start = monotonic()
         calls = self.decision_calls
         decision = super().choose_action(state, context)
+        if (context.game_type or "").startswith("pokemon"):
+            observation = state.raw.get("observation")
+            self._learning.record_opening(observation, self._trace_path.stem)
+            recorded = _result(decision, monotonic() - start, self.decision_calls - calls)
+            self._decisions.append({
+                "phase": state.phase, "action": recorded["action"], "reasons": recorded["summary"],
+                "features": chosen_features(self._battle_slots, recorded["action"]),
+            })
         if self._trace_enabled and (context.game_type or "").startswith("pokemon"):
             row = {
                 "phase": state.phase,
@@ -57,6 +75,12 @@ class RecordingPokemonAgent(LLMAgent):
                 self._trace_enabled = False
                 self._log(f"[trace] Recording stopped: {type(error).__name__}")
         return decision
+
+    def on_match_end(self, outcome, context, termination_reason):
+        self._learning.record_result(outcome, context, self._decisions, termination_reason,
+                                     policy="llm-matchup" if self._matchup_facts else "llm-baseline")
+        trained = train_battle_policy(self._learning.directory)
+        self._log(f"[learning] Refitted battle policy on {trained.sample_count} completed seat records.")
 
 
 def replay_decision(path: Path, number: int, *, strategy_path: Path | None = None) -> dict:

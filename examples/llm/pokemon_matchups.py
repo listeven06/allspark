@@ -2,6 +2,8 @@
 
 from itertools import product
 
+from examples.llm.pokemon_learning import battle_feature
+
 # Attack type -> super-effective, resisted, and immune defending types.
 TYPE_MATCHUPS = {
     "normal": ("", "rock steel", "ghost"),
@@ -317,6 +319,17 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
         if not (gravity and move_type == "ground") and (move, _id(target.get("species") or "")) in immunities:
             matchup.pop("type_multiplier")
             matchup["last_turn"] = "Immune to this move. Prefer another move or target."
+        damage_option = {**option, "stab_multiplier": stab}
+        spread_damage = spread and sum(isinstance(foe, dict) and not foe.get("fainted") for foe in foes) > 1
+        hp_range = estimated_damage_range(damage_option, matchup, attacker or {}, target, spread=spread_damage)
+        if hp_range is not None:
+            matchup["rough_damage_hp_fraction"] = hp_range
+            hp = matchup.get("hp_fraction")
+            if option.get("attack_stage_multiplier", 1) < 1 and type(hp) in (int, float) and hp_range[1] < hp:
+                unlowered = estimated_damage_range({**damage_option, "attack_stage_multiplier": 1}, matchup,
+                                                   attacker or {}, target, spread=spread_damage)
+                if unlowered is not None and unlowered[0] >= hp:
+                    matchup["drop_costs_ko"] = True
         matchups.append({key: value for key, value in matchup.items() if value is not None})
     if matchups:
         facts["foe_matchups"] = matchups
@@ -325,6 +338,40 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
 
 def stage_multiplier(stage):
     return (2 + max(0, stage)) / (2 - min(0, stage))
+
+
+def estimated_damage_range(option, target, attacker, defender, *, spread=False):
+    """Rough HP fraction range when the server reveals both combat stats."""
+    move = option.get("move_id")
+    if move in {"ruination", "superfang", "naturesmadness", "seismictoss", "nightshade"}:
+        return None
+    if move in SPECIAL_TYPE_RULES or "last_turn" in target:
+        return None
+    attacker_stats = attacker.get("stats")
+    defender_stats = defender.get("stats")
+    attack_stat = option.get("damage_stat")
+    defense_stat = "def" if option.get("category", "").lower() == "physical" or move in PHYSICAL_DEFENSE_SPECIAL_MOVES else "spd"
+    attack_source = defender_stats if move == "foulplay" else attacker_stats
+    if not isinstance(attack_source, dict) or not isinstance(defender_stats, dict):
+        return None
+    attack = attack_source.get("atk" if move == "foulplay" else attack_stat)
+    defense = defender_stats.get(defense_stat)
+    max_hp = defender.get("max_hp") or defender_stats.get("hp")
+    power = option.get("base_power")
+    level = attacker.get("level", 50)
+    effectiveness = target.get("type_multiplier")
+    values = (attack, defense, max_hp, power, level)
+    if not all(type(value) in (int, float) and value > 0 for value in values):
+        return None
+    if effectiveness is None:
+        return None
+    attack *= option.get("attack_stage_multiplier", 1) * target.get("borrowed_attack_multiplier", 1)
+    defense *= target.get("defense_stage_multiplier", 1)
+    damage = ((2 * level / 5 + 2) * power * attack / defense / 50 + 2)
+    damage *= effectiveness * option.get("stab_multiplier", 1) * target.get("terrain_multiplier", 1)
+    if spread:
+        damage *= 0.75
+    return [round(0.85 * damage / max_hp, 3), round(damage / max_hp, 3)]
 
 
 def _pressure(option):
@@ -351,6 +398,8 @@ def _pressure(option):
     )
     if option.get("usual_self_drops") and option.get("attack_stage_multiplier", 1) < 1:
         score *= 0.85
+    if any(target.get("drop_costs_ko") for target in matchups):
+        score *= 0.75
     return score
 
 
@@ -479,12 +528,13 @@ def _defensive_value(option, own, ally, ally_score):
         improves_matchup = any(
             row.get("into_active") is not None and row["into_active"] > row["into_reserve"] for row in incoming
         )
-        if reset_value >= 2 and (ally_score > 0 or improves_matchup):
-            return 45 * reset_value + 20 * improves_matchup
+        lost_ko = own.get("drop_costs_ko") and reset_value >= 1
+        if (reset_value >= 2 or lost_ko) and (ally_score > 0 or improves_matchup):
+            return 45 * reset_value + 20 * improves_matchup + (25 if lost_ko else 0)
     return 0
 
 
-def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=()):
+def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learned=None):
     """Shortlist immediate offensive pressure without constraining model choices."""
     scored_slots = [
         [(option, _pressure(option)) for option in slot["options"]]
@@ -506,6 +556,9 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=()):
         score -= friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity, terrain)
         score -= friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity, terrain)
         if score > 0:
+            if learned:
+                score += sum(learned.get(feature, 0) for option, slot in zip((first, second), slots)
+                             if (feature := battle_feature(option, slot)))
             ranked.append((score, first["id"], second["id"]))
     ranked.sort(key=lambda pair: -pair[0])
     return [
