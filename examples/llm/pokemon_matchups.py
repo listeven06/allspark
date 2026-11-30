@@ -129,7 +129,12 @@ def _pressure(option):
     if option.get("opponent_wide_guard"):
         return 0
     accuracy = option.get("accuracy")
-    hit_chance = accuracy / 100 if type(accuracy) in (float, int) and 0 < accuracy <= 100 else 1
+    hit_chance = 1
+    if type(accuracy) in (float, int):
+        if 0 <= accuracy <= 1:
+            hit_chance = accuracy
+        elif 1 < accuracy <= 100:
+            hit_chance = accuracy / 100
     spread_factor = 0.75 if len(matchups) > 1 else 1
     return power * hit_chance * spread_factor * sum(
         target.get("type_multiplier", 0) for target in matchups
