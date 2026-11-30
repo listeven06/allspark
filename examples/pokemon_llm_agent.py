@@ -14,9 +14,9 @@ from examples.llm.pokemon_lineup import card_role
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
+    STATUS_MOVES,
     ally_hit_multiplier,
     friendly_fire_cost,
-    grounded,
     incoming_type_pressure,
     move_facts,
     positive_priority,
@@ -24,6 +24,8 @@ from examples.llm.pokemon_matchups import (
     ranked_attack_pairs,
     recent_immunities,
     stage_multiplier,
+    status_blocked,
+    status_target_facts,
 )
 from examples.llm.providers import provider_from_env
 from examples.llm_agent import LLMAgent
@@ -310,14 +312,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 target_id = target["target"] if isinstance(target, dict) else target
                 label = target["is"] if isinstance(target, dict) else TARGET_POSITIONS.get(target, target)
                 foe = foes[target_id - 1] if target_id in (1, 2) and len(foes) >= target_id else None
-                sleep_move = move in {"spore", "sleeppowder", "hypnosis", "yawn"}
-                status_move = sleep_move or move in {"thunderwave", "willowisp", "toxic"}
+                status_move = move in STATUS_MOVES and isinstance(foe, dict)
+                status_fails = status_move and status_blocked(move, foe, foes, terrain, gravity, active)
                 blocked = isinstance(foe, dict) and (
-                    priority_blocked(option, foe, foes, terrain, gravity, active)
-                    or (grounded(foe, gravity) is True and (
-                        (terrain == "mistyterrain" and status_move)
-                        or (terrain == "electricterrain" and sleep_move)
-                    ))
+                    priority_blocked(option, foe, foes, terrain, gravity, active) or status_fails
                 )
                 hits_partner = (
                     target_id == partner_target
@@ -335,6 +333,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                         **details,
                         "target": label,
                         "target_position": target_id,
+                        **({"status_target": status_target_facts(
+                            foe, active, card_role(cards.get(_species_id(foe.get("species") or ""), {}))[3],
+                        )} if status_move and not blocked else {}),
                         **({"has_priority": True} if positive_priority(option, active, terrain, gravity) else {}),
                         **({"attack_stage_multiplier": stage_multiplier(attack_stage)}
                            if attack_stage else {}),

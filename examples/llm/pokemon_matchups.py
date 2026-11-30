@@ -39,6 +39,8 @@ POSITIVE_PRIORITY = {
     "fakeout", "extremespeed", "aquajet", "bulletpunch", "iceshard", "machpunch",
     "quickattack", "shadowsneak", "suckerpunch", "vacuumwave", "accelerock", "watershuriken",
 }
+SLEEP_MOVES = {"spore", "sleeppowder", "hypnosis", "yawn"}
+STATUS_MOVES = SLEEP_MOVES | {"thunderwave", "willowisp", "toxic", "stunspore"}
 
 
 def _id(name):
@@ -178,6 +180,58 @@ def _shown_speed(pokemon):
     if not isinstance(speed, (float, int)) and isinstance(stats, dict):
         speed = stats.get("spe")
     return speed if isinstance(speed, (float, int)) and speed > 0 else None
+
+
+def status_blocked(move, target, foes, terrain, gravity, attacker):
+    """Reject a known failed status attempt using revealed facts."""
+    sleep = move in SLEEP_MOVES
+    ability = _id(str(target.get("ability") or ""))
+    item = _id(str(target.get("item") or ""))
+    status = _id(str(target.get("status") or target.get("status_condition") or ""))
+    types = [target.get("tera_type")] if target.get("is_terastallized") else target.get("types")
+    if isinstance(types, str):
+        types = [types]
+    types = {_id(element) for element in types or () if isinstance(element, str)}
+    if target.get("fainted") or status not in {"", "none", "healthy", "nostatus"}:
+        return True
+    if grounded(target, gravity) is True and (terrain == "mistyterrain" or (terrain == "electricterrain" and sleep)):
+        return True
+    if move in {"spore", "sleeppowder", "stunspore"} and ("grass" in types or item == "safetygoggles"):
+        return True
+    if move == "thunderwave" and types & {"ground", "electric"}:
+        return True
+    if move == "stunspore" and "electric" in types:
+        return True
+    if move == "willowisp" and "fire" in types:
+        return True
+    if move == "toxic" and types & {"poison", "steel"} and _id(str(attacker.get("ability") or "")) != "corrosion":
+        return True
+    attacker_ability = _id(str(attacker.get("ability") or ""))
+    if attacker_ability == "prankster" and (
+        "dark" in types or priority_blocked({"priority": 1}, target, foes, terrain, gravity, attacker)
+    ):
+        return True
+    if attacker_ability not in {"moldbreaker", "teravolt", "turboblaze"}:
+        if ability in {"goodasgold", "magicbounce", "purifyingsalt", "comatose"}:
+            return True
+        if ability == "overcoat" and move in {"spore", "sleeppowder", "stunspore"}:
+            return True
+        if sleep and (ability in {"insomnia", "vitalspirit"} or any(
+            isinstance(foe, dict) and not foe.get("fainted")
+            and _id(str(foe.get("ability") or "")) == "sweetveil" for foe in foes
+        )):
+            return True
+    return False
+
+
+def status_target_facts(target, attacker, attack_category):
+    own_speed = _shown_speed(attacker)
+    foe_speed = _shown_speed(target)
+    return {
+        "hp_fraction": target.get("current_hp_fraction"),
+        "shown_faster": own_speed is not None and foe_speed is not None and foe_speed > own_speed,
+        "attack_category": attack_category,
+    }
 
 
 def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, gravity=False, attacker=None, terrain=None):
@@ -351,6 +405,37 @@ def _priority_value(option, attack_score):
     return 0
 
 
+def _status_value(option, partner_action, partner_score):
+    target = option.get("status_target")
+    if target is None:
+        return 0
+    move = option.get("move_id")
+    health = target.get("hp_fraction")
+    focus = any(
+        foe.get("position") == option.get("target_position") and foe.get("type_multiplier", 0) > 0
+        for foe in partner_action.get("foe_matchups", ())
+    )
+    if move in SLEEP_MOVES:
+        score = 75 if move != "yawn" else 40
+        if target.get("shown_faster") and move != "yawn":
+            score *= 0.85
+    elif move in {"thunderwave", "stunspore"}:
+        score = 50 if target.get("shown_faster") else 28
+    elif move == "willowisp" and target.get("attack_category") == "physical":
+        score = 55
+    else:
+        score = 0
+    if partner_score > 0 and not focus:
+        score *= 1.35
+    if isinstance(health, (int, float)) and 0 < health <= 0.25:
+        score *= 0.4
+    accuracy = option.get("accuracy")
+    if type(accuracy) not in (int, float):
+        accuracy = {"hypnosis": 60, "sleeppowder": 75, "stunspore": 75,
+                    "thunderwave": 90, "willowisp": 85}.get(move, 100)
+    return score * (accuracy / 100 if accuracy > 1 else accuracy)
+
+
 def incoming_type_pressure(active, foes, gravity=False):
     """Approximate pressure from opposing STAB, excluding unknown coverage."""
     pressure = 0
@@ -409,8 +494,11 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=()):
     for (first, first_score), (second, second_score) in product(*scored_slots):
         if first["type"] == second["type"] == "switch" and first["species"] == second["species"]:
             continue
+        if "status_target" in first and "status_target" in second and first["target_position"] == second["target_position"]:
+            continue
         score = first_score + second_score
         score += _priority_value(first, first_score) + _priority_value(second, second_score)
+        score += _status_value(first, second, second_score) + _status_value(second, first, first_score)
         score += _support_value(first, slots[1], second_score, threats)
         score += _support_value(second, slots[0], first_score, threats)
         score += _defensive_value(first, slots[0], slots[1], second_score)

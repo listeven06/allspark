@@ -109,6 +109,11 @@ def _practice_reasons(choice, decision):
             reasons[key] = "Boost the partner’s attack instead of attacking from this slot."
         elif move == "fakeout":
             reasons[key] = "Use the entry-turn flinch opportunity to give the partner room to act."
+        elif move in {"spore", "sleeppowder", "hypnosis", "yawn"}:
+            reasons[key] = "Pressure this foe with sleep so the partner has more room to act."
+        elif move in {"willowisp", "thunderwave", "stunspore"}:
+            reasons[key] = ("Reduce the threat from physical attacks." if move == "willowisp"
+                            else "Slow the target and create a better Speed matchup.")
         elif move in {"protect", "detect", "followme"}:
             reasons[key] = ("Redirect likely single-target pressure away from the partner." if move == "followme"
                             else "Cover incoming pressure or an ally’s spread move this turn.")
