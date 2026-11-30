@@ -14,6 +14,7 @@ from examples.llm.pokemon_lineup import card_role
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
+    ally_hit_multiplier,
     friendly_fire_cost,
     grounded,
     incoming_type_pressure,
@@ -21,7 +22,7 @@ from examples.llm.pokemon_matchups import (
     priority_blocked,
     ranked_attack_pairs,
     recent_immunities,
-    type_multiplier,
+    stage_multiplier,
 )
 from examples.llm.providers import provider_from_env
 from examples.llm_agent import LLMAgent
@@ -112,8 +113,8 @@ def _switch_facts(option, active, foes, *, gravity=False):
             if not isinstance(attack_type, str):
                 continue
             attack_type = attack_type.lower()
-            incoming = type_multiplier(attack_type, option, gravity=gravity)
-            current = type_multiplier(attack_type, active or {}, gravity=gravity)
+            incoming = ally_hit_multiplier("", attack_type, option, gravity=gravity, attacker=foe)
+            current = ally_hit_multiplier("", attack_type, active or {}, gravity=gravity, attacker=foe)
             if incoming is not None:
                 matchup.append({
                     "foe": foe.get("species"), "attack_type": attack_type,
@@ -254,6 +255,11 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     trick_room = "trickroom" in field_conditions
     gravity = "gravity" in field_conditions
     immunities = recent_immunities(observation.get("protocol_log"), observation.get("turn")) if matchup_facts else ()
+    known_types = {
+        _species_id(active["species"]): active["types"]
+        for slot in choice.prompt["slots"] if isinstance((active := slot.get("active")), dict)
+        and isinstance(active.get("species"), str) and active.get("types") and not active.get("is_terastallized")
+    }
     for slot in choice.prompt["slots"]:
         key = f"slot_{slot['slot']}"
         candidates = []
@@ -273,11 +279,30 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         active = slot.get("active") or {}
         logged = logged_boosts.get(matching_positions[0], {}) if len(matching_positions) == 1 else {}
         stages = _current_stages(active, logged)
+        role_card = cards.get(species, {})
+        attacker, _, utility, investment = card_role(role_card)
+        categories = {item.get("category", "").lower() for item in slot["options"]}
+        if investment is None:
+            investment = "special" if "special" in categories and "physical" not in categories else "physical"
+        main_stat = "spa" if investment == "special" else "atk"
+        if role_card.get("moves") and any(_species_id(move) == "bodypress" for move in role_card["moves"] if isinstance(move, str)):
+            main_stat = "def"
         protect_turn, protect_count = protection.get(matching_positions[0], (None, 0)) if len(matching_positions) == 1 else (None, 0)
         protection_repeat = turn is not None and protect_turn == turn - 1
         for option in slot["options"]:
+            if option.get("type") == "switch" and isinstance(option.get("species"), str):
+                reserve_id = _species_id(option["species"])
+                reserve = cards.get(reserve_id, {})
+                option = {
+                    "types": reserve.get("types") or known_types.get(reserve_id),
+                    "ability": reserve.get("ability"), "item": reserve.get("item"), **option,
+                }
             move = option.get("move_id")
             attack_stat = {"physical": "atk", "special": "spa"}.get(option.get("category", "").lower())
+            if move == "bodypress":
+                attack_stat = "def"
+            elif move == "foulplay":
+                attack_stat = None
             attack_stage = stages.get(attack_stat, 0)
             details = {k: v for k, v in option.items() if k not in ("option", "targets")}
             for target in option.get("targets") or [None]:
@@ -308,8 +333,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     {
                         **details,
                         "target": label,
-                        **({"attack_stage_multiplier": (2 + max(0, attack_stage)) / (2 - min(0, attack_stage))}
+                        **({"attack_stage_multiplier": stage_multiplier(attack_stage)}
                            if attack_stage else {}),
+                        **({"attack_uses": "user Defense"} if move == "bodypress" else
+                           {"attack_uses": "target Attack"} if move == "foulplay" else {}),
                         **({"usual_self_drops": SELF_DROPS[move]} if move in SELF_DROPS else {}),
                         **({"effect": "Ends active Trick Room. Use only if reversing Speed order helps."}
                            if move == "trickroom" and trick_room else {}),
@@ -325,11 +352,12 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         retained = [item for item in candidates if not item[0]] or candidates
         available = [{"id": index, **details} for index, (_, details, _) in enumerate(retained)]
         answers[key] = [answer for _, _, answer in retained]
-        attacker, _, utility, _ = card_role(cards.get(species, {}))
         slots.append({
             **slot, "stat_stages": stages, "options": available,
             "primary_attacker": attacker, "support_tools": utility,
             "incoming_type_pressure": incoming_type_pressure(active, foes, gravity),
+            "main_attack_stat": main_stat,
+            "visible_foes": sum(isinstance(foe, dict) and not foe.get("fainted") for foe in foes),
         })
 
     def build(answer):

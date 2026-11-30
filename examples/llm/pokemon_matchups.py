@@ -34,6 +34,7 @@ FOE_SPREAD = {
 }
 SPECIAL_TYPE_RULES = {"freezedry", "flyingpress", "thousandarrows"}
 TERRAINS = {"grassyterrain", "psychicterrain", "electricterrain", "mistyterrain"}
+PHYSICAL_DEFENSE_SPECIAL_MOVES = {"psyshock", "psystrike", "secretsword"}
 POSITIVE_PRIORITY = {
     "fakeout", "extremespeed", "aquajet", "bulletpunch", "iceshard", "machpunch",
     "quickattack", "shadowsneak", "suckerpunch", "vacuumwave", "accelerock", "watershuriken",
@@ -200,10 +201,17 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
         if priority_blocked(option, target, foes, terrain, gravity):
             matchup["type_multiplier"] = 0
             matchup["blocked_priority"] = True
-        defense_stat = "def" if option["category"].lower() == "physical" else "spd"
-        stage = target.get("stat_stages", {}).get(defense_stat, 0)
+        defense_stat = "def" if option["category"].lower() == "physical" or move in PHYSICAL_DEFENSE_SPECIAL_MOVES else "spd"
+        target_stages = target.get("stat_stages", {})
+        stage = target_stages.get(defense_stat, 0)
         if stage:
-            matchup["defense_stage_multiplier"] = (2 + max(0, stage)) / (2 - min(0, stage))
+            matchup["defense_stage_multiplier"] = stage_multiplier(stage)
+        if move == "foulplay":
+            matchup["borrowed_attack_multiplier"] = stage_multiplier(target_stages.get("atk", 0))
+        if defense_stat == "def" and _id(str(target.get("ability") or "")) == "stamina":
+            matchup["raises_foe_defense"] = True
+        if defense_stat == "spd" and target_stages.get("def", 0) >= 2:
+            matchup["boosted_defense_threat"] = True
         if not (gravity and move_type == "ground") and (move, _id(target.get("species") or "")) in immunities:
             matchup.pop("type_multiplier")
             matchup["last_turn"] = "Immune to this move. Prefer another move or target."
@@ -211,6 +219,10 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
     if matchups:
         facts["foe_matchups"] = matchups
     return facts
+
+
+def stage_multiplier(stage):
+    return (2 + max(0, stage)) / (2 - min(0, stage))
 
 
 def _pressure(option):
@@ -230,6 +242,9 @@ def _pressure(option):
     spread_factor = 0.75 if len(matchups) > 1 else 1
     score = power * hit_chance * spread_factor * option.get("attack_stage_multiplier", 1) * sum(
         target.get("type_multiplier", 0) * target.get("terrain_multiplier", 1)
+        * target.get("borrowed_attack_multiplier", 1)
+        * (0.85 if target.get("raises_foe_defense") and (target.get("hp_fraction") or 1) >= 0.4 else 1)
+        * (1.25 if target.get("boosted_defense_threat") else 1)
         / target.get("defense_stage_multiplier", 1) for target in matchups
     )
     if option.get("usual_self_drops") and option.get("attack_stage_multiplier", 1) < 1:
@@ -290,16 +305,34 @@ def incoming_type_pressure(active, foes, gravity=False):
 
 
 def _defensive_value(option, own, ally, ally_score):
-    if ally_score <= 0:
-        return 0
     move = option.get("move_id")
     own_pressure = own.get("incoming_type_pressure", 0)
     ally_pressure = ally.get("incoming_type_pressure", 0)
-    if move in {"protect", "detect"} and "consecutive_protection_success_at_most" not in option:
+    if ally_score > 0 and move in {"protect", "detect"} and "consecutive_protection_success_at_most" not in option:
         return 55 * max(0, own_pressure - 2)
-    if move == "followme":
+    if ally_score > 0 and move == "followme":
         # Prefer redirection if the support can take the likely hits better.
         return 45 * max(0, ally_pressure - max(2, own_pressure))
+    if option["type"] == "switch":
+        incoming = option.get("incoming_foe_type_matchups", ())
+        known_foes = {row["foe"] for row in incoming if row.get("foe") and row["into_active"] is not None}
+        if not known_foes or len(known_foes) < own.get("visible_foes", 0):
+            return 0
+        if any(row["into_reserve"] > 1 for row in incoming):
+            return 0
+        current_hp = option.get("current_hp_fraction")
+        if isinstance(current_hp, (float, int)) and current_hp < 0.35:
+            return 0
+        stages = own.get("stat_stages", {})
+        main_stat = own.get("main_attack_stat")
+        reset_value = -min(0, stages.get(main_stat, 0))
+        reset_value += 0.5 * sum(-min(0, stages.get(stat, 0)) for stat in ("def", "spd", "spe"))
+        reset_value -= max(0, stages.get(main_stat, 0))
+        improves_matchup = any(
+            row.get("into_active") is not None and row["into_active"] > row["into_reserve"] for row in incoming
+        )
+        if reset_value >= 2 and (ally_score > 0 or improves_matchup):
+            return 45 * reset_value + 20 * improves_matchup
     return 0
 
 

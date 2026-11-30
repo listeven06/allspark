@@ -89,15 +89,16 @@ def _record_draft_choices(decide):
 def create_practice_agent():
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
     from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
-    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.llm.pokemon_lineup import PracticeLineup, species_id
+
+    lineup = PracticeLineup(os.getenv("ALLSPARK_DECISION_LOG_DIR"))
 
     def guarded_draft(state, context):
         if state.legal_actions and all(action.action_id.startswith("draft_pick:") for action in state.legal_actions):
-            return paired_draft_actions(state)[0]
+            return lineup.choose_draft(paired_draft_actions(state), state.raw.get("observation"), context.seat_position)
         return choose_action(state, context)
 
     draft_or_preview = _record_draft_choices(guarded_draft)
-    lineup = PracticeLineup(os.getenv("ALLSPARK_DECISION_LOG_DIR"))
     opening_name = f"{time_ns()}-{uuid4().hex[:8]}"
 
     def play(state, context):
@@ -114,6 +115,11 @@ def create_practice_agent():
             return draft_or_preview(state, context)
         lineup.record_opening(observation, opening_name)
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards)
+        for slot in choice.prompt["slots"]:
+            active = slot.get("active") or {}
+            if active.get("species") and active.get("types") and not active.get("is_terastallized"):
+                lineup.cards.setdefault(species_id(active["species"]), {})["types"] = active["types"]
+        lineup.record_defense_threats(choice.prompt["opponent_active"], opening_name)
         decision = choice.fallback()
         print(f"[practice] turn {state.raw.get('observation', {}).get('turn', '?')}: {json.dumps(decision)}",
               flush=True)

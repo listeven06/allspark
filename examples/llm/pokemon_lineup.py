@@ -14,6 +14,8 @@ SUPPORT_MOVES = {
 }
 DEFENSIVE_MOVES = {"protect", "detect", "recover", "rest", "substitute"}
 SUPPORT_ABILITIES = {"prankster", "intimidate", "psychicsurge", "friendguard", "telepathy"}
+DEFENSE_BYPASS = {"haze", "clearsmog", "sacredsword", "taunt"}
+STAMINA_COUNTERS = {"earthpower", "aurasphere", "focusblast"}
 
 
 def species_id(value):
@@ -34,17 +36,17 @@ def card_role(card):
     return attacker, attacks, utility, investment
 
 
-def _load_openings(directory):
+def _load_observations(directory, prefix, size):
     openings = Counter()
     if directory is None:
         return openings
-    paths = sorted(directory.glob("openings-*.json"), key=lambda path: path.name, reverse=True)[:200]
+    paths = sorted(directory.glob(f"{prefix}-*.json"), key=lambda path: path.name, reverse=True)[:200]
     for path in paths:
         try:
             leads = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if isinstance(leads, list) and len(leads) == 2 and all(isinstance(item, str) for item in leads):
+        if isinstance(leads, list) and len(leads) == size and all(isinstance(item, str) for item in leads):
             openings[tuple(sorted(map(species_id, leads)))] += 1
     return openings
 
@@ -53,8 +55,10 @@ class PracticeLineup:
     def __init__(self, directory):
         self.cards = {}
         self.directory = Path(directory) if directory else None
-        self.openings = _load_openings(self.directory)
+        self.openings = _load_observations(self.directory, "openings", 2)
+        self.defense_threats = _load_observations(self.directory, "defense-threat", 1)
         self.recorded = False
+        self.recorded_threats = set()
 
     def observe(self, observation):
         if not isinstance(observation, dict):
@@ -69,17 +73,43 @@ class PracticeLineup:
                     card_id = species_id(card["species"])
                     self.cards[card_id] = {**self.cards.get(card_id, {}), **card}
 
-    def choose(self, roster, observation, seat=None):
+    def _opponent_ids(self, observation, seat):
         observation = observation if isinstance(observation, dict) else {}
         opponent = observation.get("opponent_roster")
         if not isinstance(opponent, list) and seat in (0, 1):
             rosters = observation.get("rosters")
             if isinstance(rosters, dict):
                 opponent = rosters.get(f"p{2 - seat}", rosters.get(str(1 - seat)))
-        opponent_ids = {
+        return {
             species_id(name)
             for entry in opponent if isinstance((name := entry.get("species") if isinstance(entry, dict) else entry), str)
         } if isinstance(opponent, list) else set()
+
+    def _defense_threat(self, opponent_ids):
+        return any(
+            species_id(str(self.cards.get(name, {}).get("ability", ""))) == "stamina"
+            or self.defense_threats.get((name,), 0) >= 1
+            for name in opponent_ids
+        )
+
+    def _counter_value(self, card):
+        moves = {species_id(move) for move in card.get("moves", ()) if isinstance(move, str)}
+        attacker, _, _, investment = card_role(card)
+        return 4 * bool(moves & STAMINA_COUNTERS) + 2 * bool(moves & DEFENSE_BYPASS) + int(
+            attacker and investment == "special"
+        )
+
+    def choose_draft(self, actions, observation, seat):
+        if not isinstance(observation, dict) or not self._defense_threat(self._opponent_ids(observation, seat)):
+            return actions[0]
+        legal_cards = {
+            f"draft_pick:{card['card_id']}": card for card in observation.get("available_cards") or ()
+            if isinstance(card, dict) and "card_id" in card
+        }
+        return max(actions, key=lambda action: self._counter_value(legal_cards.get(action.action_id, {})))
+
+    def choose(self, roster, observation, seat=None):
+        opponent_ids = self._opponent_ids(observation, seat)
         predicted = max(
             (pair for pair in self.openings if set(pair) <= opponent_ids),
             key=self.openings.get, default=None,
@@ -103,7 +133,27 @@ class PracticeLineup:
             )
 
         leads = list(max(combinations(roster, 2), key=score))
-        return {"type": "select_lineup", "bring": leads + [name for name in roster if name not in leads][:2], "leads": leads}
+        reserves = [name for name in roster if name not in leads]
+        if self._defense_threat(opponent_ids):
+            reserves.sort(key=lambda name: -self._counter_value(self.cards.get(species_id(name), {})))
+        return {"type": "select_lineup", "bring": leads + reserves[:2], "leads": leads}
+
+    def record_defense_threats(self, foes, match_name):
+        if self.directory is None:
+            return
+        for foe in foes:
+            if not isinstance(foe, dict) or not isinstance(foe.get("species"), str):
+                continue
+            species = species_id(foe["species"])
+            if species in self.recorded_threats or foe.get("stat_stages", {}).get("def", 0) < 2:
+                continue
+            try:
+                self.directory.mkdir(parents=True, exist_ok=True)
+                path = self.directory / f"defense-threat-{match_name}-{species}.json"
+                path.write_text(json.dumps([species]), encoding="utf-8")
+            except OSError:
+                continue
+            self.recorded_threats.add(species)
 
     def record_opening(self, observation, match_name):
         if self.directory is None or self.recorded or not isinstance(observation, dict) or observation.get("turn") != 1:
