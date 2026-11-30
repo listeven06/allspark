@@ -152,7 +152,8 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None):
 
     def guarded_draft(state, context):
         if state.legal_actions and all(action.action_id.startswith("draft_pick:") for action in state.legal_actions):
-            return lineup.choose_draft(paired_draft_actions(state), state.raw.get("observation"), context.seat_position)
+            return lineup.choose_draft(paired_draft_actions(state, context.agent_id), state.raw.get("observation"),
+                                       context.seat_position, context.agent_id)
         return choose_action(state, context)
 
     draft_or_preview = _record_draft_choices(guarded_draft)
@@ -166,7 +167,7 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None):
         if action is not None and action.action_id == "select_lineup":
             template = _template(action, "select_lineup")
             _select_lineup(template)
-            decision = lineup.choose(template["roster"], observation, context.seat_position)
+            decision = lineup.choose(template["roster"], observation, context.seat_position, context.agent_id)
             decisions.append({"phase": "team_preview", "action": decision})
             print(f"[practice] leads: {', '.join(decision['leads'])}", flush=True)
             return decision
@@ -174,8 +175,12 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None):
             decision = draft_or_preview(state, context)
             if state.phase == "draft" and isinstance(decision, LegalAction):
                 reason = lineup.draft_reason or "Select a legal pick from the revealed pool."
-                decisions.append({"phase": "draft", "action": decision.action_id, "reason": reason})
-                print(f"[practice] draft {decision.label or decision.action_id}: {reason}", flush=True)
+                visibility = lineup.draft_visibility
+                decisions.append({"phase": "draft", "action": decision.action_id, "reason": reason,
+                                  "draft_visibility": visibility})
+                opponents = ", ".join(visibility.get("opponent_revealed", ())) or "none visible"
+                print(f"[practice] draft {decision.label or decision.action_id}: {reason} "
+                      f"Opposing picks: {opponents}.", flush=True)
             return decision
         lineup.record_opening(observation, opening_name)
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards,

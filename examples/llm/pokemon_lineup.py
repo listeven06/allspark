@@ -29,6 +29,37 @@ def species_id(value):
     return "".join(char for char in value.lower() if char.isalnum())
 
 
+def draft_rosters(observation, seat=None, agent_id=None):
+    """Return public own and opposing cards, resolving GameAPI agent-ID keys."""
+    if not isinstance(observation, dict):
+        return [], [], "unavailable"
+    own, opponent = observation.get("your_roster"), observation.get("opponent_roster")
+    if isinstance(opponent, list):
+        return own if isinstance(own, list) else [], opponent, "explicit_rosters"
+    rosters = observation.get("rosters")
+    current = observation.get("current_seat")
+    if isinstance(rosters, dict):
+        # During an actionable draft view, current_seat is our game agent ID.
+        for key in (agent_id, current):
+            if isinstance(key, str) and key in rosters:
+                ours = rosters[key]
+                theirs = [card for owner, cards in rosters.items() if owner != key and isinstance(cards, list)
+                          for card in cards]
+                return ours if isinstance(ours, list) else [], theirs, "agent_id_rosters"
+        if seat in (0, 1):
+            for our_key, their_key in ((f"p{seat + 1}", f"p{2 - seat}"), (str(seat), str(1 - seat))):
+                if their_key in rosters and isinstance(rosters[their_key], list):
+                    ours = rosters.get(our_key, [])
+                    return ours if isinstance(ours, list) else [], rosters[their_key], "seat_rosters"
+    picks = observation.get("picks")
+    identity = current if isinstance(current, str) else agent_id
+    if isinstance(identity, str) and isinstance(picks, list):
+        known = [pick for pick in picks if isinstance(pick, dict) and isinstance(pick.get("seat_id"), str)]
+        return ([pick for pick in known if pick["seat_id"] == identity],
+                [pick for pick in known if pick["seat_id"] != identity], "public_picks")
+    return own if isinstance(own, list) else [], [], "unavailable"
+
+
 def card_types(card):
     species = species_id(str(card.get("species") or ""))
     return card.get("types") or DRAFT_DATA["species"].get(species, [])
@@ -103,6 +134,7 @@ class PracticeLineup:
         self.recorded_threats = set()
         self.drafted = set()
         self.draft_reason = ""
+        self.draft_visibility = {}
         self.opposing_leads = []
         self.seen_opponent = set()
         self.results = {}
@@ -132,17 +164,16 @@ class PracticeLineup:
                     card_id = species_id(card["species"])
                     self.cards[card_id] = {**self.cards.get(card_id, {}), **card}
 
-    def _opponent_ids(self, observation, seat):
-        observation = observation if isinstance(observation, dict) else {}
-        opponent = observation.get("opponent_roster")
-        if not isinstance(opponent, list) and seat in (0, 1):
-            rosters = observation.get("rosters")
-            if isinstance(rosters, dict):
-                opponent = rosters.get(f"p{2 - seat}", rosters.get(str(1 - seat)))
+    def _opponent_ids(self, observation, seat, agent_id=None):
+        _, opponent, _ = draft_rosters(observation, seat, agent_id)
+        return self._roster_ids(opponent)
+
+    @staticmethod
+    def _roster_ids(roster):
         return {
             species_id(name)
-            for entry in opponent if isinstance((name := entry.get("species") if isinstance(entry, dict) else entry), str)
-        } if isinstance(opponent, list) else set()
+            for entry in roster if isinstance((name := entry.get("species") if isinstance(entry, dict) else entry), str)
+        }
 
     def _defense_threat(self, opponent_ids):
         return any(
@@ -170,8 +201,18 @@ class PracticeLineup:
             attacker and investment == "special"
         )
 
-    def choose_draft(self, actions, observation, seat):
-        self.seen_opponent.update(self._opponent_ids(observation, seat))
+    def choose_draft(self, actions, observation, seat, agent_id=None):
+        ours, theirs, source = draft_rosters(observation, seat, agent_id)
+        known_opponents = self._roster_ids(theirs)
+        self.seen_opponent.update(known_opponents)
+        for entry in ours + theirs:
+            if isinstance(entry, dict) and isinstance(entry.get("species"), str):
+                name = species_id(entry["species"])
+                self.cards[name] = {**self.cards.get(name, {}), **entry}
+        self.draft_visibility = {
+            "source": source,
+            "opponent_revealed": [self.cards.get(name, {}).get("species", name) for name in sorted(known_opponents)],
+        }
         if not isinstance(observation, dict):
             self.draft_reason = "The draft observation supplied only the legal pick list."
             return actions[0]
@@ -180,8 +221,10 @@ class PracticeLineup:
             if isinstance(card, dict) and "card_id" in card
         }
         threats = [self.cards[name] for name in self._likely_threats(self.seen_opponent) if name in self.cards]
+        self.draft_visibility["evaluated_threats"] = [entry["species"] for entry in threats]
         defense_threat = self._defense_threat(self.seen_opponent)
-        roster = [self.cards[name] for name in self.drafted if name in self.cards]
+        drafted = self._roster_ids(ours) if source != "unavailable" else self.drafted
+        roster = [self.cards[name] for name in drafted if name in self.cards]
 
         def evaluate(card):
             best, target_name, move, factor = 0, "", "", 0
@@ -203,6 +246,10 @@ class PracticeLineup:
             else:
                 reason = ("Adds an attacker to the roster." if attacker else
                           "Adds support or coverage from the remaining legal cards.")
+                if not known_opponents:
+                    reason += " No opposing picks are visible yet."
+                elif threats:
+                    reason += " No strong direct counter was identified for the evaluated threats."
             return score, reason
 
         scored = [(action, *evaluate(legal_cards.get(action.action_id, {}))) for action in actions]
@@ -212,8 +259,8 @@ class PracticeLineup:
             self.drafted.add(species_id(card["species"]))
         return action
 
-    def choose(self, roster, observation, seat=None):
-        opponent_ids = self._opponent_ids(observation, seat) or self.seen_opponent
+    def choose(self, roster, observation, seat=None, agent_id=None):
+        opponent_ids = self._opponent_ids(observation, seat, agent_id) or self.seen_opponent
         predicted = max(
             (pair for pair in self.openings if set(pair) <= opponent_ids),
             key=self.openings.get, default=None,

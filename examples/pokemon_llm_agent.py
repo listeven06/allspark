@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 
 from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
-from examples.llm.pokemon_lineup import card_role, card_types, draft_attacks
+from examples.llm.pokemon_lineup import card_role, card_types, draft_attacks, draft_rosters
 from examples.llm.pokemon_learning import train_battle_policy
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
@@ -72,13 +72,15 @@ def _species_id(name):
     return "".join(c for c in name.lower() if c.isalnum())
 
 
-def paired_draft_actions(state):
+def paired_draft_actions(state, agent_id=None):
     """Skip combo starters when the opponent can take the other half."""
     observation = state.raw.get("observation")
     cards = observation.get("available_cards") if isinstance(observation, dict) else None
     if not isinstance(cards, list):
         return state.legal_actions
-    roster = observation.get("your_roster")
+    roster, _, _ = draft_rosters(observation, agent_id=agent_id)
+    if isinstance(observation.get("your_roster"), list):
+        roster = observation["your_roster"]
     owned = set()
     for entry in roster if isinstance(roster, list) else ():
         species = entry.get("species") if isinstance(entry, dict) else entry

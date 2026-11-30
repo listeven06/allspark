@@ -259,6 +259,11 @@ class LLMAgent:
                     if key in observation
                 }
                 if state.phase == "draft":
+                    from examples.llm.pokemon_lineup import draft_rosters
+
+                    ours, theirs, _ = draft_rosters(observation, context.seat_position, context.agent_id)
+                    roster_fields.update(your_roster=ours, opponent_roster=theirs)
+                    roster_fields.pop("rosters", None)
                     model_state = roster_fields or None
                 elif roster_fields:
                     model_state = {**roster_fields, "remaining_observation": {
