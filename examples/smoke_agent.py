@@ -138,14 +138,15 @@ def _practice_reasons(choice, decision):
     return reasons
 
 
-def create_practice_agent():
+def create_practice_agent(*, memory_directory=None, evaluation_label=None):
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
     from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
     from examples.llm.pokemon_learning import chosen_features, train_battle_policy
     from examples.llm.pokemon_lineup import PracticeLineup, species_id
 
-    lineup = PracticeLineup(os.getenv("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces")
-    battle_policy = train_battle_policy(lineup.directory)
+    lineup = PracticeLineup(os.getenv("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces",
+                            memory_directory=memory_directory)
+    battle_policy = train_battle_policy(memory_directory if memory_directory is not None else lineup.directory)
 
     def guarded_draft(state, context):
         if state.legal_actions and all(action.action_id.startswith("draft_pick:") for action in state.legal_actions):
@@ -190,6 +191,9 @@ def create_practice_agent():
         return decision
 
     def on_match_end(outcome, context, termination_reason):
+        if evaluation_label is not None:
+            lineup.record_result(outcome, context, decisions, termination_reason, policy=evaluation_label)
+            return
         lineup.record_result(outcome, context, decisions, termination_reason)
         trained = train_battle_policy(lineup.directory)
         print(f"[learning] Refitted battle policy on {trained.sample_count} completed seat records.", flush=True)

@@ -2,6 +2,7 @@
 
 import os
 import json
+from pathlib import Path
 
 from examples.pokemon_llm_agent import create_agent as create_pokemon_agent
 from examples import smoke_agent
@@ -68,6 +69,43 @@ def create_practice_benchmark():
     def on_match_end(outcome, context, termination_reason):
         if context.seat_position == guarded_seat:
             guarded.on_match_end(outcome, context, termination_reason)
+
+    play.on_match_end = on_match_end
+    return play
+
+
+def create_learning_benchmark():
+    """Compare two frozen learning archives under identical practice rules."""
+    baseline_dir = Path(os.environ["ALLSPARK_BASELINE_MEMORY"]).resolve()
+    trained_dir = Path(os.environ["ALLSPARK_TRAINED_MEMORY"]).resolve()
+    results_dir = Path(os.environ["ALLSPARK_DECISION_LOG_DIR"]).resolve()
+    if not baseline_dir.is_dir() or not trained_dir.is_dir():
+        raise ValueError("Both evaluation memory snapshots must exist.")
+    if len({baseline_dir, trained_dir, results_dir}) != 3:
+        raise ValueError("Use separate directories for both snapshots and evaluation results.")
+    seat = os.getenv("ALLSPARK_MATCHUP_SEAT", "1")
+    if seat not in {"1", "2"}:
+        raise ValueError("ALLSPARK_MATCHUP_SEAT must be 1 or 2.")
+    trained_seat = int(seat) - 1
+    selected = {}
+
+    def play(state, context):
+        if context.tournament_id is not None or context.game_type != "pokemon_vgc_doubles_draft":
+            raise ValueError("The learning benchmark is for Pokémon Testing self-play.")
+        if context.seat_position not in (0, 1):
+            raise ValueError("The learning benchmark needs a known Pokémon seat.")
+        if not selected:
+            use_trained = context.seat_position == trained_seat
+            label = "evaluation-trained" if use_trained else "evaluation-baseline"
+            selected["agent"] = smoke_agent.create_practice_agent(
+                memory_directory=trained_dir if use_trained else baseline_dir, evaluation_label=label,
+            )
+            print(f"[learning benchmark] Player {context.seat_position + 1}: {label}", flush=True)
+        return selected["agent"](state, context)
+
+    def on_match_end(outcome, context, termination_reason):
+        if "agent" in selected:
+            selected["agent"].on_match_end(outcome, context, termination_reason)
 
     play.on_match_end = on_match_end
     return play

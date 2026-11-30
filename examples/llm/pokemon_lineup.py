@@ -55,18 +55,19 @@ def _load_observations(directory, prefix, size):
 
 
 class PracticeLineup:
-    def __init__(self, directory):
+    def __init__(self, directory, *, memory_directory=None):
         self.cards = {}
         self.directory = Path(directory) if directory else None
-        self.openings = _load_observations(self.directory, "openings", 2)
-        self.defense_threats = _load_observations(self.directory, "defense-threat", 1)
+        memory = Path(memory_directory) if memory_directory is not None else self.directory
+        self.openings = _load_observations(memory, "openings", 2)
+        self.defense_threats = _load_observations(memory, "defense-threat", 1)
         self.recorded = False
         self.recorded_threats = set()
         self.opposing_leads = []
         self.seen_opponent = set()
         self.results = {}
-        if self.directory is not None:
-            for path in sorted(self.directory.glob("practice-result-*.json")):
+        if memory is not None:
+            for path in sorted(memory.glob("practice-result-*.json")):
                 try:
                     row = json.loads(path.read_text(encoding="utf-8"))
                     outcome = OUTCOME_POINTS[row["outcome"]]
