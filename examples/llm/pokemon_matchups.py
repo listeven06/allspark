@@ -95,6 +95,29 @@ def type_multiplier(move_type, pokemon, *, gravity=False):
     return value
 
 
+def stab_multiplier(move_type, attacker):
+    """Return the same-type damage modifier supported by the revealed typing."""
+    if move_type not in TYPE_MATCHUPS:
+        return 1
+    tera = attacker.get("is_terastallized")
+    tera_type = str(attacker.get("tera_type") or "").lower() if tera else None
+    types = attacker.get("types")
+    if tera:
+        # A terastallized observation may show only its new defensive type.
+        types = attacker.get("original_types") or attacker.get("base_types")
+    matches_original = isinstance(types, (list, tuple)) and any(
+        isinstance(element, str) and element.lower() == move_type for element in types
+    )
+    adaptability = _id(str(attacker.get("ability") or "")) == "adaptability"
+    if move_type == tera_type:
+        if matches_original:
+            return 2.25 if adaptability else 2
+        return 2 if adaptability else 1.5
+    if matches_original:
+        return 2 if adaptability and not tera else 1.5
+    return 1
+
+
 def ally_hit_multiplier(move, move_type, ally, *, gravity=False, attacker=None):
     """Estimate a spread move's type matchup with its ally."""
     ability = _id(str(ally.get("ability") or ""))
@@ -157,6 +180,9 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
         move == "expandingforce" and terrain == "psychicterrain" and grounded(attacker or {}, gravity) is True
     )
     facts = {}
+    stab = stab_multiplier(move_type, attacker or {})
+    if stab != 1:
+        facts["stab_multiplier"] = stab
     if hits_ally:
         facts["hits_partner"] = True
         if partner and not partner.get("fainted"):
@@ -240,7 +266,7 @@ def _pressure(option):
         elif 1 < accuracy <= 100:
             hit_chance = accuracy / 100
     spread_factor = 0.75 if len(matchups) > 1 else 1
-    score = power * hit_chance * spread_factor * option.get("attack_stage_multiplier", 1) * sum(
+    score = power * hit_chance * spread_factor * option.get("stab_multiplier", 1) * option.get("attack_stage_multiplier", 1) * sum(
         target.get("type_multiplier", 0) * target.get("terrain_multiplier", 1)
         * target.get("borrowed_attack_multiplier", 1)
         * (0.85 if target.get("raises_foe_defense") and (target.get("hp_fraction") or 1) >= 0.4 else 1)
@@ -273,7 +299,7 @@ def friendly_fire_cost(option, ally_action, ally, attacker, gravity, terrain=Non
         if grounded(ally, gravity) is True:
             power *= 0.5
     # Unknown coverage is treated like a neutral hit, never like an immunity.
-    return power * (1 if multiplier is None else multiplier) * 1.5
+    return power * option.get("stab_multiplier", 1) * (1 if multiplier is None else multiplier) * 1.5
 
 
 def _support_value(option, ally, ally_score, threats):

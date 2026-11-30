@@ -419,7 +419,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "instructions": (
                 "Return one id from each slot's list. Each id already includes its target. " + (
                     "Compare the two choices as a turn. Use target HP, move power and type matchup "
-                    "to judge likely knockouts. Type multipliers exclude abilities and are not damage estimates. "
+                    "to judge likely knockouts. The pressure ranking includes known STAB, type effectiveness, "
+                    "accuracy, spread, terrain, and stat stages. It is not a damage calculation. "
                     "Rankings account for ally damage and Protect. Check the partner who will actually be on the field. "
                     "Check Wide Guard before choosing spread moves. "
                     "Start with ranked_attack_pairs when shown. Immune targets add zero pressure. "
