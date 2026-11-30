@@ -145,10 +145,12 @@ class LLMAgent:
         *,
         adapters: dict[str, AdapterFactory] | None = None,
         realtime_players: dict[str, Callable[..., Any]] | None = None,
+        pokemon_strategy: str = "",
         log: Callable[[str], None] = print,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._provider = provider
+        self._pokemon_strategy = pokemon_strategy.strip()
         self._provider_takes_timeout = _accepts_timeout(provider)
         self._adapters = STRUCTURED_ADAPTERS if adapters is None else adapters
         self._realtime_players = REALTIME_PLAYERS if realtime_players is None else realtime_players
@@ -240,8 +242,11 @@ class LLMAgent:
     # -- shared ---------------------------------------------------------------------
 
     def _ask(self, choice: Choice, state: GameState, context: DecisionContext, *, counter: str):
+        system_prompt = _SYSTEM_PROMPT
+        if self._pokemon_strategy and (context.game_type or "").startswith("pokemon"):
+            system_prompt += "\n\nPokémon strategy:\n" + self._pokemon_strategy
         messages = [
-            {"role": "system", "content": _SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {
                 "role": "user",
                 "content": json.dumps(
