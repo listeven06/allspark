@@ -1,6 +1,7 @@
 """Run the starter with the strategy in pokemon_strategy.md."""
 
 from dataclasses import replace
+from itertools import product
 import os
 from pathlib import Path
 
@@ -20,23 +21,37 @@ TARGET_POSITIONS = {
     -2: "Your slot 1",
     0: "No selected target",
 }
+ALLY_HEALING_ATTACKS = {"pollenpuff"}
 
 
 def numbered_doubles_choice(action, state):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
+    filtered = False
     for slot in choice.prompt["slots"]:
         key = f"slot_{slot['slot']}"
-        available = []
-        answers[key] = []
+        candidates = []
+        partner_target = -2 if slot["slot"] == 0 else -1
         for option in slot["options"]:
             details = {k: v for k, v in option.items() if k not in ("option", "targets")}
             for target in option.get("targets") or [None]:
                 target_id = target["target"] if isinstance(target, dict) else target
                 label = target["is"] if isinstance(target, dict) else TARGET_POSITIONS.get(target, target)
-                available.append({"id": len(available), **details, "target": label})
-                answers[key].append({"option": option["option"], "target": target_id})
+                hits_partner = (
+                    target_id == partner_target
+                    and option.get("category", "").lower() in {"physical", "special"}
+                    and option.get("move_id") not in ALLY_HEALING_ATTACKS
+                )
+                candidates.append((
+                    hits_partner,
+                    {**details, "target": label},
+                    {"option": option["option"], "target": target_id},
+                ))
+        retained = [item for item in candidates if not item[0]] or candidates
+        filtered |= len(retained) < len(candidates)
+        available = [{"id": index, **details} for index, (_, details, _) in enumerate(retained)]
+        answers[key] = [answer for _, _, answer in retained]
         slots.append({**slot, "options": available})
 
     def build(answer):
@@ -47,6 +62,16 @@ def numbered_doubles_choice(action, state):
                 raise InvalidChoice(f"{key} must be a listed id from 0 to {len(options) - 1}")
             selected[key] = options[index]
         return choice.build(selected)
+
+    def fallback():
+        if not filtered:
+            return choice.fallback()
+        for first, second in product(answers["slot_0"], answers["slot_1"]):
+            try:
+                return choice.build({"slot_0": first, "slot_1": second})
+            except InvalidChoice:
+                continue
+        return choice.fallback()
 
     return replace(
         choice,
@@ -63,6 +88,7 @@ def numbered_doubles_choice(action, state):
             for key, options in answers.items()
         }, reasoning=False),
         build=build,
+        fallback=fallback,
     )
 
 
