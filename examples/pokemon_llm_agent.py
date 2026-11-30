@@ -25,15 +25,50 @@ ALLY_HEALING_ATTACKS = {"pollenpuff"}
 FOE_STATUS_MOVES = {"leechseed"}
 
 
+def _species_id(name):
+    return "".join(c for c in name.lower() if c.isalnum())
+
+
+def _active_entry_turns(state):
+    observation = state.raw.get("observation")
+    if not isinstance(observation, dict) or not isinstance(observation.get("protocol_log"), list):
+        return None, {}
+    entries = {}
+    turn = None
+    for line in observation["protocol_log"]:
+        if not isinstance(line, str):
+            continue
+        event = line.split("|")
+        if event[1:2] == ["start"]:
+            turn = 0
+        if len(event) >= 3 and event[1] == "turn" and event[2].isdigit():
+            turn = int(event[2])
+        if len(event) >= 4 and event[1] in {"switch", "drag"}:
+            position = event[2].split(":", 1)[0]
+            species = _species_id(event[3].split(",", 1)[0])
+            entries[position] = (species, turn)
+    return (turn, entries) if turn == observation.get("turn") else (None, {})
+
+
 def numbered_doubles_choice(action, state):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
     filtered = False
+    turn, entries = _active_entry_turns(state)
     for slot in choice.prompt["slots"]:
         key = f"slot_{slot['slot']}"
         candidates = []
         partner_target = -2 if slot["slot"] == 0 else -1
+        species = _species_id((slot.get("active") or {}).get("species") or "")
+        position = "ab"[slot["slot"]]
+        matching_entries = [
+            entries.get(side + position) for side in ("p1", "p2")
+            if entries.get(side + position, (None, None))[0] == species
+        ] if species else []
+        fake_out_expired = turn is not None and bool(matching_entries) and all(
+            entered is not None and turn > entered + 1 for _, entered in matching_entries
+        )
         for option in slot["options"]:
             details = {k: v for k, v in option.items() if k not in ("option", "targets")}
             for target in option.get("targets") or [None]:
@@ -50,7 +85,7 @@ def numbered_doubles_choice(action, state):
                     )
                 )
                 candidates.append((
-                    hits_partner,
+                    hits_partner or (option.get("move_id") == "fakeout" and fake_out_expired),
                     {**details, "target": label},
                     {"option": option["option"], "target": target_id},
                 ))
