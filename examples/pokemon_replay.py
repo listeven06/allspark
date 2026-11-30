@@ -1,0 +1,99 @@
+"""Capture Pokémon decisions and replay one against the configured model."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+from time import monotonic
+from uuid import uuid4
+
+from altruagent import DecisionContext, GameState, LegalAction
+from examples.llm_agent import LLMAgent
+
+
+def _result(decision, elapsed, calls):
+    action = decision.action
+    summary = decision.reasoning_summary or ""
+    return {
+        "action": action.action_id if isinstance(action, LegalAction) else action,
+        "summary": summary,
+        "fallback": summary.startswith("Fallback:"),
+        "seconds": round(elapsed, 3),
+        "model_calls": calls,
+    }
+
+
+class RecordingPokemonAgent(LLMAgent):
+    def __init__(self, provider, directory: Path, **options):
+        super().__init__(provider, **options)
+        self._trace_path = directory / f"pokemon-{os.getpid()}-{uuid4().hex[:8]}.jsonl"
+        self._trace_model = getattr(provider, "model", None)
+        self._trace_enabled = True
+
+    def choose_action(self, state, context):
+        start = monotonic()
+        calls = self.decision_calls
+        decision = super().choose_action(state, context)
+        if self._trace_enabled and (context.game_type or "").startswith("pokemon"):
+            row = {
+                "phase": state.phase,
+                "game_type": context.game_type,
+                "seat": context.seat_position,
+                "model": self._trace_model,
+                "state": {key: value for key, value in state.raw.items() if key != "session_id"},
+                "legal_actions": [
+                    action.raw or {"action_id": action.action_id, "label": action.label, "input": action.input}
+                    for action in state.legal_actions
+                ],
+                "result": _result(decision, monotonic() - start, self.decision_calls - calls),
+            }
+            try:
+                self._trace_path.parent.mkdir(parents=True, exist_ok=True)
+                with self._trace_path.open("a", encoding="utf-8") as trace:
+                    trace.write(json.dumps(row, ensure_ascii=False) + "\n")
+            except (OSError, TypeError, ValueError) as error:
+                self._trace_enabled = False
+                self._log(f"[trace] Recording stopped: {type(error).__name__}")
+        return decision
+
+
+def replay_decision(path: Path, number: int, *, strategy_path: Path | None = None) -> dict:
+    from examples.pokemon_llm_agent import create_agent
+
+    if number < 1:
+        raise ValueError("Decision number must be at least 1.")
+    with path.open(encoding="utf-8") as source:
+        for index, line in enumerate(source, 1):
+            if index == number:
+                row = json.loads(line)
+                break
+        else:
+            raise ValueError(f"No decision {number} in {path}.")
+    state = GameState.from_mcp_state(row["state"], legal_actions={"actions": row["legal_actions"]})
+    context = DecisionContext("replay", None, row["game_type"], "replay", row["seat"])
+    agent = create_agent(strategy_path=strategy_path, record=False)
+    start = monotonic()
+    decision = agent.choose_action(state, context)
+    return {
+        "phase": row["phase"],
+        "recorded_model": row["model"],
+        "recorded": row["result"],
+        "replayed": _result(decision, monotonic() - start, agent.decision_calls),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("trace", type=Path)
+    parser.add_argument("decision", type=int, help="1-based line number in the trace")
+    parser.add_argument("--strategy", type=Path, help="Markdown to use for this replay")
+    args = parser.parse_args()
+    try:
+        result = replay_decision(args.trace, args.decision, strategy_path=args.strategy)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

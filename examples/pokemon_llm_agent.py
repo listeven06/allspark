@@ -1,6 +1,7 @@
 """Run the starter with the strategy in pokemon_strategy.md."""
 
 from dataclasses import replace
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -9,6 +10,7 @@ from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.providers import provider_from_env
 from examples.llm_agent import LLMAgent
+from examples.pokemon_replay import RecordingPokemonAgent
 
 
 TARGET_POSITIONS = {
@@ -64,8 +66,13 @@ def numbered_doubles_choice(action, state):
     )
 
 
-def create_agent() -> LLMAgent:
+def create_agent(*, strategy_path: Path | None = None, record: bool = True) -> LLMAgent:
     load_dotenv()
-    strategy = Path(__file__).with_name("pokemon_strategy.md").read_text(encoding="utf-8")
+    strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
+    strategy = strategy_path.read_text(encoding="utf-8")
     adapters = {**pokemon.ADAPTERS, "doubles_turn": numbered_doubles_choice}
-    return LLMAgent(provider_from_env(), adapters=adapters, pokemon_strategy=strategy)
+    options = {"adapters": adapters, "pokemon_strategy": strategy}
+    directory = os.environ.get("ALLSPARK_DECISION_LOG_DIR")
+    if record and directory:
+        return RecordingPokemonAgent(provider_from_env(), Path(directory), **options)
+    return LLMAgent(provider_from_env(), **options)
