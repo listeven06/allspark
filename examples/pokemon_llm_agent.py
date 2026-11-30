@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 
 from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
-from examples.llm.pokemon_matchups import move_facts
+from examples.llm.pokemon_matchups import move_facts, recent_immunities
 from examples.llm.providers import provider_from_env
 from examples.llm_agent import LLMAgent
 from examples.pokemon_replay import RecordingPokemonAgent
@@ -66,6 +66,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True):
     wide_guard = isinstance(conditions, (dict, list, tuple)) and any(
         _species_id(condition) == "wideguard" for condition in conditions if isinstance(condition, str)
     )
+    immunities = recent_immunities(observation.get("protocol_log"), observation.get("turn")) if matchup_facts else ()
     for slot in choice.prompt["slots"]:
         key = f"slot_{slot['slot']}"
         candidates = []
@@ -100,7 +101,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True):
                     {
                         **details,
                         "target": label,
-                        **(move_facts(option, target_id, partner, foes, wide_guard) if matchup_facts else {}),
+                        **(move_facts(option, target_id, partner, foes, wide_guard, immunities) if matchup_facts else {}),
                     },
                     {"option": option["option"], "target": target_id},
                 ))

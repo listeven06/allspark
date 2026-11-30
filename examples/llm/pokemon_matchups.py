@@ -29,6 +29,37 @@ FOE_SPREAD = {
 SPECIAL_TYPE_RULES = {"freezedry", "flyingpress", "thousandarrows"}
 
 
+def _id(name):
+    return "".join(char for char in name.lower() if char.isalnum())
+
+
+def recent_immunities(protocol_log, current_turn):
+    """Return move/species pairs explicitly marked immune on the last turn."""
+    if not isinstance(protocol_log, list) or type(current_turn) is not int or current_turn < 2:
+        return set()
+    move = None
+    turn = None
+    seen = set()
+    for line in protocol_log:
+        if not isinstance(line, str):
+            continue
+        parts = line.split("|")
+        event = parts[1] if len(parts) > 1 else ""
+        if event == "turn" and len(parts) > 2 and parts[2].isdigit():
+            turn = int(parts[2])
+            move = None
+        if event in {"switch", "drag", "-enditem", "-endability", "-ability", "-terastallize"} and len(parts) > 2:
+            species = _id(parts[2].partition(":")[2])
+            seen = {pair for pair in seen if pair[1] != species}
+        elif turn == current_turn - 1 and event == "move" and len(parts) > 3:
+            move = _id(parts[3])
+        elif turn == current_turn - 1 and event == "-immune" and move and len(parts) > 2:
+            species = _id(parts[2].partition(":")[2])
+            if species:
+                seen.add((move, species))
+    return seen if turn == current_turn else set()
+
+
 def _type_multiplier(move_type, pokemon):
     types = pokemon.get("types")
     if pokemon.get("is_terastallized") or not types or isinstance(types, str):
@@ -47,7 +78,7 @@ def _type_multiplier(move_type, pokemon):
     return value
 
 
-def move_facts(option, target_id, partner, foes, wide_guard):
+def move_facts(option, target_id, partner, foes, wide_guard, immunities=()):
     """Describe visible matchup facts without estimating unobserved stats."""
     move = option.get("move_id")
     move_type = str(option.get("move_type") or "").lower()
@@ -79,6 +110,9 @@ def move_facts(option, target_id, partner, foes, wide_guard):
             "hp_fraction": target.get("current_hp_fraction"),
             "type_multiplier": _type_multiplier(move_type, target),
         }
+        if (move, _id(target.get("species") or "")) in immunities:
+            matchup.pop("type_multiplier")
+            matchup["last_turn"] = "Immune to this move. Prefer another move or target."
         matchups.append({key: value for key, value in matchup.items() if value is not None})
     if matchups:
         facts["foe_matchups"] = matchups
