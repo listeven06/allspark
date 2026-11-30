@@ -6,6 +6,10 @@ import json
 from pathlib import Path
 
 
+BOOST_STAT = {"calmmind": "spa", "nastyplot": "spa", "swordsdance": "atk", "dragondance": "atk",
+              "quiverdance": "spa", "bulkup": "atk", "irondefense": "def"}
+
+
 TRAINING_OUTCOMES = {"won": 1, "lost": 0, "drew": 0.5}
 
 
@@ -63,6 +67,8 @@ def battle_feature(option, slot):
     if option.get("status_target") is not None:
         return "status_control"
     move = option.get("move_id")
+    if move in BOOST_STAT:
+        return "stat_setup"
     if move in {"reflect", "lightscreen", "auroraveil", "tailwind", "trickroom"}:
         return "field_setup"
     if move in {"protect", "detect", "followme", "ragepowder"}:

@@ -2,7 +2,7 @@
 
 from itertools import product
 
-from examples.llm.pokemon_learning import battle_feature, risky_move_plan
+from examples.llm.pokemon_learning import BOOST_STAT, battle_feature, risky_move_plan
 
 # Attack type -> super-effective, resisted, and immune defending types.
 TYPE_MATCHUPS = {
@@ -433,7 +433,7 @@ def friendly_fire_cost(option, ally_action, ally, attacker, gravity, terrain=Non
     return power * option.get("stab_multiplier", 1) * (1 if multiplier is None else multiplier) * 1.5
 
 
-def _support_value(option, ally, ally_score, threats):
+def _support_value(option, ally_score):
     if ally_score <= 0:
         return 0
     move = option.get("move_id")
@@ -447,11 +447,68 @@ def _support_value(option, ally, ally_score, threats):
         if option.get("fake_out_spread_threat"):
             bonus += 75
         return bonus
-    category = {"lightscreen": "special", "reflect": "physical"}.get(move)
-    if not category or not ally.get("primary_attacker"):
+    return 0
+
+
+def estimated_speed(active, card, base_speed, stages, tailwind):
+    if not active or active.get("fainted"):
+        return None
+    speed = _shown_speed(active)
+    if speed is None and base_speed:
+        level = card.get("level") or 50
+        iv = (card.get("ivs") or {}).get("spe", 31)
+        ev = (card.get("evs") or {}).get("spe", 0)
+        speed = ((2 * base_speed + iv + ev // 4) * level // 100) + 5
+        nature = str(card.get("nature") or "").lower()
+        if nature in {"jolly", "timid", "hasty", "naive"}:
+            speed = speed * 11 // 10
+        elif nature in {"brave", "quiet", "relaxed", "sassy"}:
+            speed = speed * 9 // 10
+    if speed is None:
+        return None
+    speed *= stage_multiplier(stages.get("spe", 0))
+    if active.get("status") in ("par", "paralyzed"):
+        speed *= 0.5
+    if _id(str(active.get("item", card.get("item")) or "")) == "choicescarf":
+        speed *= 1.5
+    return speed * (2 if tailwind else 1)
+
+
+def speed_control_value(allies, foes, trick_room, move):
+    """Compare estimated move order before and after changing the field."""
+    flips = 0
+    for own in allies:
+        for enemy in foes:
+            if own and enemy:
+                if move == "tailwind":
+                    flips += int(not trick_room and own <= enemy < 2 * own)
+                else:
+                    flips += (1 if own < enemy else -1 if own > enemy else 0) * (-1 if trick_room else 1)
+    return min(135, 65 * max(0, flips))
+
+
+def _setup_value(option, own, partner, threats):
+    move = option.get("move_id")
+    foes = own.get("visible_foes", 0)
+    if not foes:
         return 0
-    count = threats.count(category)
-    return count * 45 + (25 if count >= 2 else 0)
+    health = (own.get("active") or {}).get("current_hp_fraction")
+    category = {"lightscreen": "special", "reflect": "physical"}.get(move)
+    if category:
+        count = threats.count(category)
+        return (75 + 45 * (count - 1)) if count else 0
+    if move in {"tailwind", "trickroom"}:
+        return option.get("speed_control_value", 0)
+    stat = BOOST_STAT.get(move)
+    if not stat or not any(o.get("damage_stat") == stat and _pressure(o) > 0 for o in own["options"]):
+        return 0
+    if own.get("stat_stages", {}).get(stat, 0) >= 2 or (health is not None and health <= 0.4):
+        return 0
+    covered = risky_move_plan({"risk_after_move": True}, partner) == "risky_attack_with_cover"
+    pressure = own.get("incoming_type_pressure", 0)
+    if pressure > 2 and not covered:
+        return 0
+    return (120 if covered else 65) * (0.55 if foes == 1 else 1)
 
 
 def _priority_value(option, attack_score):
@@ -568,7 +625,7 @@ def risky_move_cost(option, partner, own):
     return cost
 
 
-def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learned=None):
+def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learned=None, all_pairs=False):
     """Shortlist immediate offensive pressure without constraining model choices."""
     scored_slots = [
         [(option, _pressure(option)) for option in slot["options"]]
@@ -580,25 +637,31 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
             continue
         if "status_target" in first and "status_target" in second and first["target_position"] == second["target_position"]:
             continue
+        if first.get("move_id") == second.get("move_id") and first.get("move_id") in {
+            "tailwind", "trickroom", "reflect", "lightscreen", "auroraveil"
+        }:
+            continue
         score = first_score + second_score
+        setup_scores = (_setup_value(first, slots[0], second, threats), _setup_value(second, slots[1], first, threats))
+        score += sum(setup_scores)
         score += _priority_value(first, first_score) + _priority_value(second, second_score)
         score += _status_value(first, second, second_score) + _status_value(second, first, first_score)
-        score += _support_value(first, slots[1], second_score, threats)
-        score += _support_value(second, slots[0], first_score, threats)
+        score += _support_value(first, second_score)
+        score += _support_value(second, first_score)
         score += _defensive_value(first, slots[0], slots[1], second_score)
         score += _defensive_value(second, slots[1], slots[0], first_score)
         score -= risky_move_cost(first, second, slots[0]) + risky_move_cost(second, first, slots[1])
         score -= friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity, terrain)
         score -= friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity, terrain)
-        if score > 0:
-            if learned:
+        if score > 0 or all_pairs:
+            if learned and score > 0:
                 score += sum(learned.get(feature, 0) for option, slot in zip((first, second), slots)
                              if (feature := battle_feature(option, slot)))
                 score += sum(learned.get(plan, 0) for option, partner in ((first, second), (second, first))
                              if (plan := risky_move_plan(option, partner)))
-            ranked.append((score, first["id"], second["id"]))
+            ranked.append((score, first["id"], second["id"], setup_scores))
     ranked.sort(key=lambda pair: -pair[0])
     return [
-        {"slot_0": first_id, "slot_1": second_id, "pressure": round(score, 1)}
-        for score, first_id, second_id in ranked[:4]
+        {"slot_0": first_id, "slot_1": second_id, "pressure": round(score, 1), "setup_points": setup_scores}
+        for score, first_id, second_id, setup_scores in (ranked if all_pairs else ranked[:4])
     ]

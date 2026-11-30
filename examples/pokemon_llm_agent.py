@@ -10,14 +10,15 @@ from dotenv import load_dotenv
 
 from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
-from examples.llm.pokemon_lineup import card_role, card_types, draft_attacks, draft_rosters
-from examples.llm.pokemon_learning import train_battle_policy
+from examples.llm.pokemon_lineup import DRAFT_DATA, card_role, card_types, draft_attacks, draft_rosters
+from examples.llm.pokemon_learning import BOOST_STAT, train_battle_policy
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
     STATUS_MOVES,
     EXPOSURE_MOVES,
     ally_hit_multiplier,
+    estimated_speed,
     friendly_fire_cost,
     incoming_type_pressure,
     move_facts,
@@ -26,6 +27,7 @@ from examples.llm.pokemon_matchups import (
     ranked_attack_pairs,
     recent_immunities,
     risky_move_cost,
+    speed_control_value,
     stage_multiplier,
     status_blocked,
     status_target_facts,
@@ -217,7 +219,7 @@ def _current_stages(pokemon, logged):
     }
 
 
-def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None):
+def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None, audit=None):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -242,11 +244,17 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     foes = observation.get("opponent_active_pokemon")
     foes = foes if isinstance(foes, list) else []
     cards = cards or {}
-    threats = tuple(
-        investment for foe in foes if isinstance(foe, dict) and not foe.get("fainted")
-        for attacker, _, _, investment in [card_role(cards.get(_species_id(foe.get("species") or ""), {}))]
-        if attacker and investment
-    )
+    threats = []
+    for foe in foes:
+        if not isinstance(foe, dict) or foe.get("fainted"):
+            continue
+        card = cards.get(_species_id(foe.get("species") or ""), {})
+        categories = {attack["category"] for _, attack in draft_attacks(card)}
+        investment = card_role(card)[3]
+        if investment in categories:
+            threats.append(investment)
+        else:
+            threats.extend(sorted(categories))
     opponent_side = {"p1": "p2", "p2": "p1"}.get(own_side)
     if opponent_side:
         foes = [
@@ -267,6 +275,21 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     if terrain_name is None:
         terrain = next(iter(sorted((field_conditions & TERRAINS) or (logged_fields & TERRAINS))), None)
     trick_room = "trickroom" in field_conditions
+    def speed_for(active, stages, tailwind):
+        species = _species_id((active or {}).get("species") or "")
+        return estimated_speed(active, cards.get(species, {}), DRAFT_DATA["base_speed"].get(species),
+                               stages, tailwind)
+
+    own_speeds = []
+    for slot in choice.prompt["slots"]:
+        active = slot.get("active") or {}
+        position = "ab"[slot["slot"]]
+        stages = _current_stages(active, logged_boosts.get((own_side or "") + position, {}))
+        own_speeds.append(speed_for(active, stages, "tailwind" in active_setup))
+    foe_wind = ("tailwind" in _condition_ids(observation.get("opponent_side_conditions"))
+                or logged_sides.get(opponent_side, {}).get("tailwind"))
+    foe_speeds = [speed_for(foe, foe.get("stat_stages", {}), foe_wind)
+                  for foe in foes if isinstance(foe, dict)]
     gravity = "gravity" in field_conditions
     immunities = recent_immunities(observation.get("protocol_log"), observation.get("turn")) if matchup_facts else ()
     known_types = {
@@ -320,6 +343,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             attack_stage = stages.get(attack_stat, 0)
             attack_mod = stage_multiplier(attack_stage)
             option = {**option, "attack_stage_multiplier": attack_mod, "damage_stat": attack_stat}
+            if move in {"tailwind", "trickroom"}:
+                option["speed_control_value"] = speed_control_value(own_speeds, foe_speeds, trick_room, move)
             details = {k: v for k, v in option.items() if k not in ("option", "targets")}
             for target in option.get("targets") or [None]:
                 target_id = target["target"] if isinstance(target, dict) else target
@@ -442,8 +467,42 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         return choice.fallback()
 
     learned = battle_policy.adjustments if matchup_facts and battle_policy else {}
-    ranked_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats,
-                                       learned=learned) if matchup_facts else []
+    scored_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats,
+                                       learned=learned, all_pairs=True) if matchup_facts else []
+    ranked_pairs = [pair for pair in scored_pairs if pair["pressure"] > 0][:4]
+
+    if audit is not None:
+        chosen = fallback()
+        alternatives = {}
+        selected_score = None
+        for pair in scored_pairs:
+            try:
+                action_pair = build(pair)
+            except InvalidChoice:
+                continue
+            score = pair["pressure"]
+            if action_pair == chosen:
+                selected_score = score
+            elif "runner_up" not in alternatives:
+                alternatives["runner_up"] = {"action": action_pair, "score": score, "setup_points": pair["setup_points"]}
+            for slot in slots:
+                action = action_pair[f"slot_{slot['slot']}"]
+                move = action.get("move_id")
+                if move in SETUP_CONDITIONS | BOOST_STAT.keys() | {"protect", "detect", "trickroom"}:
+                    category = move
+                elif action["type"] == "switch":
+                    category = "switch"
+                else:
+                    continue
+                if category not in alternatives:
+                    alternatives[category] = {"action": action_pair, "score": score, "setup_points": pair["setup_points"]}
+        for entry in alternatives.values():
+            if selected_score is not None:
+                entry["score_gap"] = round(selected_score - entry["score"], 1)
+        audit.update(chosen_score=selected_score, alternatives=alternatives,
+                     active_side_setup=sorted(active_setup), opposing_attack_categories=threats,
+                     estimated_ally_speeds=own_speeds, estimated_opponent_speeds=foe_speeds)
+
     return replace(
         choice,
         prompt={

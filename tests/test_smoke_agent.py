@@ -258,3 +258,47 @@ def test_malformed_doubles_turn_template_raises(template):
 
 def test_smoke_agent_error_is_a_value_error_so_the_runner_reports_it():
     assert issubclass(smoke_agent.SmokeAgentError, ValueError)
+
+
+
+@pytest.mark.parametrize("active_screen", [False, True])
+def test_screen_choice_and_recorded_alternatives(active_screen):
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    reflect = {**_move("reflect", []), "category": "status", "base_power": 0}
+    attack = {**_move("tackle", [1]), "base_power": 40}
+    template = _doubles([attack, reflect], [attack])
+    slots = template["input"]["action"]["slots"]
+    for slot, name in zip(slots, ["klefki", "sylveon"]):
+        slot["active"] = {"species": name, "types": ["fairy"]}
+    state = _state(template)
+    state.raw["observation"] = {
+        "opponent_active_pokemon": [{"species": "garchomp", "types": ["dragon", "ground"]}],
+        "your_side_conditions": ["reflect"] if active_screen else [],
+    }
+    audit = {}
+    choice = numbered_doubles_choice(state.legal_actions[0], state, cards={
+        "garchomp": {"moves": ["Earthquake"]},
+    }, audit=audit)
+    assert choice.fallback()["slot_0"]["move_id"] == ("tackle" if active_screen else "reflect")
+    if active_screen:
+        assert "reflect" not in audit["alternatives"]
+    else:
+        assert audit["alternatives"]["runner_up"]["score_gap"] > 0
+        assert audit["alternatives"]["reflect"]["score_gap"] == 0
+
+
+def test_setup_uses_speed_matchups_and_partner_cover():
+    from examples.llm.pokemon_matchups import _setup_value, speed_control_value
+
+    assert speed_control_value([100], [150], False, "tailwind") > 0
+    assert speed_control_value([100], [210], False, "tailwind") == 0
+    assert speed_control_value([100], [150], True, "tailwind") == 0
+    boost = {"move_id": "swordsdance"}
+    own = {"visible_foes": 2, "incoming_type_pressure": 4, "options": [
+        {"damage_stat": "atk", "base_power": 80, "foe_matchups": [{"type_multiplier": 1}]}
+    ]}
+    partner = {"move_id": "followme"}
+    assert _setup_value(boost, own, {}, []) == 0
+    assert _setup_value(boost, own, partner, []) > 0
+    assert _setup_value(boost, {**own, "stat_stages": {"atk": 2}}, partner, []) == 0

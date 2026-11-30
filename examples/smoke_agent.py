@@ -87,6 +87,8 @@ def _record_draft_choices(decide):
 
 
 def _practice_reasons(choice, decision):
+    from examples.llm.pokemon_learning import BOOST_STAT
+
     screens = {"reflect": "physical", "lightscreen": "special"}
     reasons = {}
     for slot in choice.prompt["slots"]:
@@ -105,6 +107,10 @@ def _practice_reasons(choice, decision):
                        and (option.get("target_position") or 0) == action.get("target", 0)), {})
         if move in screens:
             reasons[key] = f"Reduce likely {screens[move]} damage while the partner makes progress."
+        elif move in {"tailwind", "trickroom"}:
+            reasons[key] = f"Change move order (estimated speed-control score {option.get('speed_control_value', 0)})."
+        elif move in BOOST_STAT:
+            reasons[key] = f"Raise {BOOST_STAT[move]} to strengthen later attacks."
         elif move == "helpinghand":
             reasons[key] = "Boost the partner’s attack instead of attacking from this slot."
         elif move == "fakeout":
@@ -184,8 +190,9 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None):
                       f"Opposing picks: {opponents}.", flush=True)
             return decision
         lineup.record_opening(observation, opening_name)
+        audit = {}
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards,
-                                         battle_policy=battle_policy)
+                                         battle_policy=battle_policy, audit=audit)
         for slot in choice.prompt["slots"]:
             active = slot.get("active") or {}
             if active.get("species") and active.get("types") and not active.get("is_terastallized"):
@@ -195,7 +202,7 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None):
         reasons = _practice_reasons(choice, decision)
         turn = observation.get("turn") if isinstance(observation, dict) else None
         decisions.append({"phase": "moving", "turn": turn, "action": decision, "reasons": reasons,
-                          "features": chosen_features(choice.prompt["slots"], decision)})
+                          "comparison": audit, "features": chosen_features(choice.prompt["slots"], decision)})
         print(f"[practice] Player {context.seat_position + 1} turn {turn}: "
               f"{json.dumps({'action': decision, 'reasons': reasons}, ensure_ascii=False)}", flush=True)
         return decision
