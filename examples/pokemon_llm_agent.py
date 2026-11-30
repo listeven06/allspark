@@ -16,6 +16,7 @@ from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
     STATUS_MOVES,
+    EXPOSURE_MOVES,
     ally_hit_multiplier,
     friendly_fire_cost,
     incoming_type_pressure,
@@ -24,6 +25,7 @@ from examples.llm.pokemon_matchups import (
     priority_blocked,
     ranked_attack_pairs,
     recent_immunities,
+    risky_move_cost,
     stage_multiplier,
     status_blocked,
     status_target_facts,
@@ -130,12 +132,13 @@ def _switch_facts(option, active, foes, *, gravity=False):
 def _active_history(state):
     observation = state.raw.get("observation")
     if not isinstance(observation, dict) or not isinstance(observation.get("protocol_log"), list):
-        return None, {}, {}, set(), {}, {}
+        return None, {}, {}, set(), {}, {}, set()
     entries = {}
     protection = {}
     fields = set()
     side_conditions = {}
     boosts = {}
+    glaive_exposed = set()
     turn = None
     for line in observation["protocol_log"]:
         if not isinstance(line, str):
@@ -151,6 +154,11 @@ def _active_history(state):
             entries[position] = (species, turn)
             protection.pop(position, None)
             boosts.pop(position, None)
+            glaive_exposed.discard(position)
+        if len(event) >= 3 and event[1] in {"move", "faint"}:
+            glaive_exposed.discard(event[2].split(":", 1)[0])
+        if len(event) >= 4 and event[1] == "-singlemove" and _species_id(event[3]) == "glaiverush":
+            glaive_exposed.add(event[2].split(":", 1)[0])
         if len(event) >= 3 and event[1] == "faint":
             boosts.pop(event[2].split(":", 1)[0], None)
         if len(event) >= 3 and event[1] in {"-sidestart", "-sideend"}:
@@ -193,8 +201,8 @@ def _active_history(state):
                 previous, count = protection.get(position, (None, 0))
                 protection[position] = (turn, count + 1 if previous == turn - 1 else 1)
     if turn is None or observation.get("turn") not in (None, turn):
-        return None, {}, {}, set(), {}, {}
-    return turn, entries, protection, fields, side_conditions, boosts
+        return None, {}, {}, set(), {}, {}, set()
+    return turn, entries, protection, fields, side_conditions, boosts, glaive_exposed
 
 
 def _current_stages(pokemon, logged):
@@ -211,7 +219,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
-    turn, entries, protection, logged_fields, logged_sides, logged_boosts = _active_history(state)
+    turn, entries, protection, logged_fields, logged_sides, logged_boosts, glaive_exposed = _active_history(state)
     observation = state.raw.get("observation")
     observation = observation if isinstance(observation, dict) else {}
     current_turn = observation.get("turn", turn)
@@ -336,6 +344,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                         **details,
                         "target": label,
                         "target_position": target_id,
+                        **({"fresh_entry": fresh_entry} if move == "fakeout" else {}),
                         **({"status_target": status_target_facts(
                             foe, active, card_role(cards.get(_species_id(foe.get("species") or ""), {}))[3],
                         )} if status_move and not blocked else {}),
@@ -344,6 +353,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                         **({"attack_uses": "user Defense"} if move == "bodypress" else
                            {"attack_uses": "target Attack"} if move == "foulplay" else {}),
                         **({"usual_self_drops": SELF_DROPS[move]} if move in SELF_DROPS else {}),
+                        **({"risk_after_move": EXPOSURE_MOVES[move]} if move in EXPOSURE_MOVES else
+                           {"risk_after_move": "Drops one or both defenses after the attack."}
+                           if {"def", "spd"} & SELF_DROPS.get(move, {}).keys() else {}),
                         **({"effect": "Ends active Trick Room. Use only if reversing Speed order helps."}
                            if move == "trickroom" and trick_room else {}),
                         **({"consecutive_protection_success_at_most": round(1 / 3 ** min(protect_count, 6), 4)}
@@ -364,6 +376,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "incoming_type_pressure": incoming_type_pressure(active, foes, gravity),
             "main_attack_stat": main_stat,
             "visible_foes": sum(isinstance(foe, dict) and not foe.get("fainted") for foe in foes),
+            "glaive_rush_exposed": len(matching_positions) == 1 and matching_positions[0] in glaive_exposed,
             "drop_costs_ko": any(foe.get("drop_costs_ko") for option in available
                                  for foe in option.get("foe_matchups", ())),
         })
@@ -403,6 +416,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             return (
                 friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity, terrain)
                 + friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity, terrain)
+                + risky_move_cost(first, second, slots[0]) + risky_move_cost(second, first, slots[1])
             )
 
         for first, second in sorted(product(*ordered_ids), key=pair_risk):

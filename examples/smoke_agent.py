@@ -128,6 +128,12 @@ def _practice_reasons(choice, decision):
             if option.get("attack_stat_stage", 0) < 0:
                 facts.append(f"attack stat at {option['attack_stat_stage']} "
                              f"({option['attack_stage_multiplier']:.0%} of normal)")
+            if option.get("risk_after_move"):
+                partner = decision[f"slot_{1 - slot['slot']}"]
+                support = partner.get("move_id")
+                if support in {"fakeout", "followme", "spore", "sleeppowder", "hypnosis"}:
+                    facts.append(f"{support} may cover one reply")
+                facts.append(option["risk_after_move"].rstrip("."))
             reasons[key] = "Chosen for pressure" + (f" ({', '.join(facts)})." if facts else " in the selected pair.")
     return reasons
 

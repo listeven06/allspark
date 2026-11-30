@@ -76,10 +76,32 @@ def battle_feature(option, slot):
     return None
 
 
+def risky_move_plan(option, partner):
+    """Describe whether the partner can cover one immediate counterattack."""
+    if not option.get("risk_after_move"):
+        return None
+    move = partner.get("move_id")
+    if move == "fakeout" and partner.get("fresh_entry") and any(
+        target.get("can_flinch") and target.get("type_multiplier")
+        and target.get("position") != option.get("target_position")
+        for target in partner.get("foe_matchups", ())
+    ):
+        return "risky_attack_with_cover"
+    if move == "followme":
+        return "risky_attack_with_cover"
+    if move in {"spore", "sleeppowder", "hypnosis"} and partner.get("status_target") and (
+        partner.get("target_position") != option.get("target_position")
+        and not partner["status_target"].get("shown_faster")
+    ):
+        return "risky_attack_with_cover"
+    return "risky_attack_without_cover"
+
+
 def chosen_features(slots, decision):
     if not isinstance(decision, dict) or decision.get("type") != "doubles_turn":
         return []
     features = set()
+    selected = []
     for slot in slots:
         action = decision[f"slot_{slot['slot']}"]
         for option in slot["options"]:
@@ -95,5 +117,9 @@ def chosen_features(slots, decision):
             feature = battle_feature(option, slot)
             if feature:
                 features.add(feature)
+            selected.append(option)
             break
+    if len(selected) == 2:
+        features.update(plan for main, partner in (selected, selected[::-1])
+                        if (plan := risky_move_plan(main, partner)))
     return sorted(features)

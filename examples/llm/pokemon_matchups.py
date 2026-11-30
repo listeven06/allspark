@@ -2,7 +2,7 @@
 
 from itertools import product
 
-from examples.llm.pokemon_learning import battle_feature
+from examples.llm.pokemon_learning import battle_feature, risky_move_plan
 
 # Attack type -> super-effective, resisted, and immune defending types.
 TYPE_MATCHUPS = {
@@ -40,6 +40,12 @@ PHYSICAL_DEFENSE_SPECIAL_MOVES = {"psyshock", "psystrike", "secretsword"}
 POSITIVE_PRIORITY = {
     "fakeout", "extremespeed", "aquajet", "bulletpunch", "iceshard", "machpunch",
     "quickattack", "shadowsneak", "suckerpunch", "vacuumwave", "accelerock", "watershuriken",
+}
+EXPOSURE_MOVES = {
+    "glaiverush": "Incoming attacks cannot miss and deal double damage until the user acts again.",
+    "gigaimpact": "The user must recharge on its next turn.",
+    "hyperbeam": "The user must recharge on its next turn.",
+    "rockwrecker": "The user must recharge on its next turn.",
 }
 SLEEP_MOVES = {"spore", "sleeppowder", "hypnosis", "yawn"}
 STATUS_MOVES = SLEEP_MOVES | {"thunderwave", "willowisp", "toxic", "stunspore"}
@@ -506,7 +512,7 @@ def _defensive_value(option, own, ally, ally_score):
     own_pressure = own.get("incoming_type_pressure", 0)
     ally_pressure = ally.get("incoming_type_pressure", 0)
     if ally_score > 0 and move in {"protect", "detect"} and "consecutive_protection_success_at_most" not in option:
-        return 55 * max(0, own_pressure - 2)
+        return 55 * max(0, own_pressure - 2) + (65 if own.get("glaive_rush_exposed") else 0)
     if ally_score > 0 and move == "followme":
         # Prefer redirection if the support can take the likely hits better.
         return 45 * max(0, ally_pressure - max(2, own_pressure))
@@ -529,9 +535,32 @@ def _defensive_value(option, own, ally, ally_score):
             row.get("into_active") is not None and row["into_active"] > row["into_reserve"] for row in incoming
         )
         lost_ko = own.get("drop_costs_ko") and reset_value >= 1
-        if (reset_value >= 2 or lost_ko) and (ally_score > 0 or improves_matchup):
-            return 45 * reset_value + 20 * improves_matchup + (25 if lost_ko else 0)
+        exposed = own.get("glaive_rush_exposed")
+        if (reset_value >= 2 or lost_ko or exposed) and (ally_score > 0 or improves_matchup):
+            return 45 * max(0, reset_value) + 20 * improves_matchup + (25 if lost_ko else 0) + (55 if exposed else 0)
     return 0
+
+
+def risky_move_cost(option, partner, own):
+    plan = risky_move_plan(option, partner)
+    if plan is None:
+        return 0
+    visible = own.get("visible_foes", 0)
+    if not visible:
+        return 0
+    move = option.get("move_id")
+    pressure = own.get("incoming_type_pressure", 0)
+    cost = (45 if move in EXPOSURE_MOVES else 20) * max(1, min(2, pressure))
+    if any(
+        len(damage := target.get("rough_damage_hp_fraction", ())) == 2
+        and type(hp := target.get("hp_fraction")) in (float, int) and damage[0] >= hp
+        for target in option.get("foe_matchups", ())
+    ):
+        cost *= 0.7 if visible > 1 else 0.35
+    if plan == "risky_attack_with_cover":
+        # One denied action does not remove the other foe or next-turn risk.
+        cost *= 0.35 if move == "glaiverush" else 0.65
+    return cost
 
 
 def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learned=None):
@@ -553,12 +582,15 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
         score += _support_value(second, slots[0], first_score, threats)
         score += _defensive_value(first, slots[0], slots[1], second_score)
         score += _defensive_value(second, slots[1], slots[0], first_score)
+        score -= risky_move_cost(first, second, slots[0]) + risky_move_cost(second, first, slots[1])
         score -= friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity, terrain)
         score -= friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity, terrain)
         if score > 0:
             if learned:
                 score += sum(learned.get(feature, 0) for option, slot in zip((first, second), slots)
                              if (feature := battle_feature(option, slot)))
+                score += sum(learned.get(plan, 0) for option, partner in ((first, second), (second, first))
+                             if (plan := risky_move_plan(option, partner)))
             ranked.append((score, first["id"], second["id"]))
     ranked.sort(key=lambda pair: -pair[0])
     return [
