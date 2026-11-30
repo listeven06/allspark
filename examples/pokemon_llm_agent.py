@@ -1,6 +1,7 @@
 """Run the starter with the strategy in pokemon_strategy.md."""
 
 from dataclasses import replace
+from functools import partial
 from itertools import product
 import os
 from pathlib import Path
@@ -51,7 +52,7 @@ def _active_entry_turns(state):
     return (turn, entries) if turn == observation.get("turn") else (None, {})
 
 
-def numbered_doubles_choice(action, state):
+def numbered_doubles_choice(action, state, *, matchup_facts=True):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -96,7 +97,11 @@ def numbered_doubles_choice(action, state):
                 )
                 candidates.append((
                     hits_partner or (option.get("move_id") == "fakeout" and fake_out_expired),
-                    {**details, "target": label, **move_facts(option, target_id, partner, foes, wide_guard)},
+                    {
+                        **details,
+                        "target": label,
+                        **(move_facts(option, target_id, partner, foes, wide_guard) if matchup_facts else {}),
+                    },
                     {"option": option["option"], "target": target_id},
                 ))
         retained = [item for item in candidates if not item[0]] or candidates
@@ -129,11 +134,12 @@ def numbered_doubles_choice(action, state):
         prompt={
             "slots": slots,
             "instructions": (
-                "Return one id from each slot's list. Each id already includes its target. "
-                "Compare the two choices as a turn. Use target HP, move power and type matchup "
-                "to judge likely knockouts. Type multipliers exclude abilities and are not damage estimates. "
-                "Check friendly fire and Wide Guard before choosing spread moves. "
-                "Choose different reserves if both slots switch."
+                "Return one id from each slot's list. Each id already includes its target. " + (
+                    "Compare the two choices as a turn. Use target HP, move power and type matchup "
+                    "to judge likely knockouts. Type multipliers exclude abilities and are not damage estimates. "
+                    "Check friendly fire and Wide Guard before choosing spread moves. "
+                    if matchup_facts else "Use the active Pokémon, HP and field effects shown in the state. "
+                ) + "Choose different reserves if both slots switch."
             ),
         },
         schema=object_schema({
@@ -145,13 +151,17 @@ def numbered_doubles_choice(action, state):
     )
 
 
-def create_agent(*, strategy_path: Path | None = None, record: bool = True) -> LLMAgent:
+def create_agent(
+    *, strategy_path: Path | None = None, record: bool = True, matchup_facts: bool = True
+) -> LLMAgent:
     load_dotenv()
     strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
     strategy = strategy_path.read_text(encoding="utf-8")
-    adapters = {**pokemon.ADAPTERS, "doubles_turn": numbered_doubles_choice}
+    adapters = {**pokemon.ADAPTERS, "doubles_turn": partial(numbered_doubles_choice, matchup_facts=matchup_facts)}
     options = {"adapters": adapters, "pokemon_strategy": strategy}
     directory = os.environ.get("ALLSPARK_DECISION_LOG_DIR")
     if record and directory:
-        return RecordingPokemonAgent(provider_from_env(), Path(directory), **options)
+        return RecordingPokemonAgent(
+            provider_from_env(), Path(directory), matchup_facts=matchup_facts, **options
+        )
     return LLMAgent(provider_from_env(), **options)

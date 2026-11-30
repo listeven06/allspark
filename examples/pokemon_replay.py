@@ -24,10 +24,11 @@ def _result(decision, elapsed, calls):
 
 
 class RecordingPokemonAgent(LLMAgent):
-    def __init__(self, provider, directory: Path, **options):
+    def __init__(self, provider, directory: Path, *, matchup_facts=True, **options):
         super().__init__(provider, **options)
         self._trace_path = directory / f"pokemon-{os.getpid()}-{uuid4().hex[:8]}.jsonl"
         self._trace_model = getattr(provider, "model", None)
+        self._matchup_facts = matchup_facts
         self._trace_enabled = True
 
     def choose_action(self, state, context):
@@ -40,6 +41,7 @@ class RecordingPokemonAgent(LLMAgent):
                 "game_type": context.game_type,
                 "seat": context.seat_position,
                 "model": self._trace_model,
+                "matchup_facts": self._matchup_facts,
                 "state": {key: value for key, value in state.raw.items() if key != "session_id"},
                 "legal_actions": [
                     action.raw or {"action_id": action.action_id, "label": action.label, "input": action.input}
@@ -71,7 +73,9 @@ def replay_decision(path: Path, number: int, *, strategy_path: Path | None = Non
             raise ValueError(f"No decision {number} in {path}.")
     state = GameState.from_mcp_state(row["state"], legal_actions={"actions": row["legal_actions"]})
     context = DecisionContext("replay", None, row["game_type"], "replay", row["seat"])
-    agent = create_agent(strategy_path=strategy_path, record=False)
+    agent = create_agent(
+        strategy_path=strategy_path, record=False, matchup_facts=row.get("matchup_facts", True)
+    )
     start = monotonic()
     decision = agent.choose_action(state, context)
     return {
