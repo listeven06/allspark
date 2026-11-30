@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 
 from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
-from examples.llm.pokemon_matchups import move_facts, recent_immunities
+from examples.llm.pokemon_matchups import move_facts, ranked_attack_pairs, recent_immunities
 from examples.llm.providers import provider_from_env
 from examples.llm_agent import LLMAgent
 from examples.pokemon_replay import RecordingPokemonAgent
@@ -130,15 +130,20 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True):
                 continue
         return choice.fallback()
 
+    ranked_pairs = ranked_attack_pairs(slots) if matchup_facts else []
     return replace(
         choice,
         prompt={
             "slots": slots,
+            **({"ranked_attack_pairs": ranked_pairs} if ranked_pairs else {}),
             "instructions": (
                 "Return one id from each slot's list. Each id already includes its target. " + (
                     "Compare the two choices as a turn. Use target HP, move power and type matchup "
                     "to judge likely knockouts. Type multipliers exclude abilities and are not damage estimates. "
                     "Check friendly fire and Wide Guard before choosing spread moves. "
+                    "Start with ranked_attack_pairs when shown. Immune targets add zero pressure. "
+                    "The score measures likely offensive pressure, not damage or knockout odds. "
+                    "Choose unlisted pairs when a switch, support move, or knockout plan is better. "
                     if matchup_facts else "Use the active Pokémon, HP and field effects shown in the state. "
                 ) + "Choose different reserves if both slots switch."
             ),

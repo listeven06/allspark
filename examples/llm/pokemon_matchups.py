@@ -1,5 +1,7 @@
 """Small, deterministic battle facts for the Pokémon prompt."""
 
+from itertools import product
+
 # Attack type -> super-effective, resisted, and immune defending types.
 TYPE_MATCHUPS = {
     "normal": ("", "rock steel", "ghost"),
@@ -117,3 +119,38 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=()):
     if matchups:
         facts["foe_matchups"] = matchups
     return facts
+
+
+def _pressure(option):
+    power = option.get("base_power")
+    matchups = option.get("foe_matchups", ())
+    if not isinstance(power, (float, int)) or power <= 0 or not matchups:
+        return 0
+    if option.get("opponent_wide_guard"):
+        return 0
+    accuracy = option.get("accuracy")
+    hit_chance = accuracy / 100 if type(accuracy) in (float, int) and 0 < accuracy <= 100 else 1
+    spread_factor = 0.75 if len(matchups) > 1 else 1
+    return power * hit_chance * spread_factor * sum(
+        target.get("type_multiplier", 0) for target in matchups
+    )
+
+
+def ranked_attack_pairs(slots):
+    """Shortlist immediate offensive pressure without constraining model choices."""
+    scored_slots = [
+        [(option, _pressure(option)) for option in slot["options"]]
+        for slot in slots
+    ]
+    ranked = []
+    for (first, first_score), (second, second_score) in product(*scored_slots):
+        if first["type"] == second["type"] == "switch" and first["species"] == second["species"]:
+            continue
+        score = first_score + second_score
+        if score > 0:
+            ranked.append((score, first["id"], second["id"]))
+    ranked.sort(key=lambda pair: -pair[0])
+    return [
+        {"slot_0": first_id, "slot_1": second_id, "pressure": round(score, 1)}
+        for score, first_id, second_id in ranked[:4]
+    ]
