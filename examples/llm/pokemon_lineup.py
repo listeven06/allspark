@@ -1,6 +1,6 @@
 """Select practice leads from revealed sets and previous opponent openings."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import combinations
 import json
@@ -124,7 +124,7 @@ def _load_observations(directory, prefix, size):
 
 
 class PracticeLineup:
-    def __init__(self, directory, *, memory_directory=None):
+    def __init__(self, directory, *, memory_directory=None, learn_opening_pick=False):
         self.cards = {}
         self.directory = Path(directory) if directory else None
         memory = Path(memory_directory) if memory_directory is not None else self.directory
@@ -138,6 +138,9 @@ class PracticeLineup:
         self.opposing_leads = []
         self.seen_opponent = set()
         self.results = {}
+        self.learn_opening_pick = learn_opening_pick
+        self.drafted_results = defaultdict(list)
+        self.first_pick_results = defaultdict(list)
         if memory is not None:
             for path in sorted(memory.glob("practice-result-*.json")):
                 try:
@@ -148,8 +151,25 @@ class PracticeLineup:
                     if (row["policy"] == PRACTICE_POLICY and row.get("termination_reason") == "completed"
                             and len(theirs) == len(ours) == 2):
                         self.results.setdefault((theirs, ours), []).append(outcome)
+                    if self.learn_opening_pick and row["policy"] == PRACTICE_POLICY and row.get("termination_reason") == "completed":
+                        self._observe_draft_result(row.get("decisions", ()), outcome)
                 except (KeyError, OSError, TypeError, ValueError, AttributeError):
                     continue
+
+    def _observe_draft_result(self, decisions, outcome):
+        picks = [row for row in decisions if row["phase"] == "draft" and isinstance(row.get("action"), str)
+                 and row["action"].startswith("draft_pick:")]
+        for action in {row["action"] for row in picks}:
+            self.drafted_results[action].append(outcome)
+        if picks:
+            first = picks[0]
+            visibility = first.get("draft_visibility") or {}
+            if visibility.get("pick_number") == 1 or (
+                visibility.get("pick_number") is None
+                and visibility.get("source") in {"agent_id_rosters", "explicit_rosters", "public_picks", "seat_rosters"}
+                and visibility.get("opponent_revealed") == []
+            ):
+                self.first_pick_results[first["action"]].append(outcome)
 
     def observe(self, observation):
         if not isinstance(observation, dict):
@@ -201,6 +221,34 @@ class PracticeLineup:
             attacker and investment == "special"
         )
 
+    def _opening_pick(self, actions, cards):
+        pool = list(cards.values())
+
+        def score(action):
+            card = cards.get(action.action_id, {})
+            if not card:
+                return float("-inf"), 0, 0, 0
+            matchups = [draft_counter(card, other)[0] for other in pool if other is not card]
+            coverage = sum(min(value, 240) for value in matchups) / len(matchups) if matchups else 0
+            _, attacks, utility, _ = card_role(card)
+            # Most old samples were drafted later. Give known first picks more weight.
+            all_picks = self.drafted_results[action.action_id]
+            first_picks = self.first_pick_results[action.action_id]
+            baseline = (sum(all_picks) + 4) / (len(all_picks) + 8) if len(all_picks) >= 4 else 0.5
+            learned = (sum(first_picks) + 4 * baseline) / (len(first_picks) + 4) if len(first_picks) >= 2 else baseline
+            return coverage + 7 * attacks + 9 * utility + 65 * (learned - 0.5), len(all_picks), len(first_picks), learned
+
+        action, metrics = max(((action, score(action)) for action in actions), key=lambda entry: entry[1][0])
+        _, samples, first_samples, learned = metrics
+        self.draft_reason = "Best opening score for coverage and support across the available pool."
+        if samples >= 4 or first_samples >= 2:
+            self.draft_reason += (f" Adjusted result score {learned:.0%} from {samples} recorded drafts, "
+                                  f"including {first_samples} confirmed first picks.")
+        else:
+            self.draft_reason += " Limited outcome data for this card."
+        self.draft_visibility["opening_pick"] = True
+        return action
+
     def choose_draft(self, actions, observation, seat, agent_id=None):
         ours, theirs, source = draft_rosters(observation, seat, agent_id)
         known_opponents = self._roster_ids(theirs)
@@ -212,6 +260,7 @@ class PracticeLineup:
         self.draft_visibility = {
             "source": source,
             "opponent_revealed": [self.cards.get(name, {}).get("species", name) for name in sorted(known_opponents)],
+            "pick_number": observation.get("pick_number") if isinstance(observation, dict) else None,
         }
         if not isinstance(observation, dict):
             self.draft_reason = "The draft observation supplied only the legal pick list."
@@ -220,6 +269,15 @@ class PracticeLineup:
             f"draft_pick:{card['card_id']}": card for card in observation.get("available_cards") or ()
             if isinstance(card, dict) and "card_id" in card
         }
+        first_pick = observation.get("pick_number") == 1 or (
+            observation.get("pick_number") is None and source != "unavailable" and not ours and not known_opponents
+        )
+        if self.learn_opening_pick and first_pick and legal_cards:
+            action = self._opening_pick(actions, legal_cards)
+            card = legal_cards.get(action.action_id, {})
+            if isinstance(card.get("species"), str):
+                self.drafted.add(species_id(card["species"]))
+            return action
         threats = [self.cards[name] for name in self._likely_threats(self.seen_opponent) if name in self.cards]
         self.draft_visibility["evaluated_threats"] = [entry["species"] for entry in threats]
         defense_threat = self._defense_threat(self.seen_opponent)

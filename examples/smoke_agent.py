@@ -147,7 +147,8 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None):
     from examples.llm.pokemon_lineup import PracticeLineup, species_id
 
     lineup = PracticeLineup(os.getenv("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces",
-                            memory_directory=memory_directory)
+                            memory_directory=memory_directory,
+                            learn_opening_pick=os.getenv("ALLSPARK_LEARN_OPENING_PICK") == "1")
     battle_policy = train_battle_policy(memory_directory if memory_directory is not None else lineup.directory)
 
     def guarded_draft(state, context):
