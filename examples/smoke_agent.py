@@ -60,14 +60,18 @@ def choose_action(state: GameState, context: DecisionContext) -> LegalAction | d
 
 
 def create_agent():
+    return _record_draft_choices(choose_action)
+
+
+def _record_draft_choices(decide):
     directory = os.getenv("ALLSPARK_DECISION_LOG_DIR")
     if not directory:
-        return choose_action
+        return decide
 
     trace = Path(directory) / f"pokemon-{os.getpid()}-{uuid4().hex[:8]}.jsonl"
 
     def record_draft(state, context):
-        decision = choose_action(state, context)
+        decision = decide(state, context)
         observation = state.raw.get("observation")
         if state.phase == "draft" and isinstance(observation, dict) and observation.get("available_cards"):
             row = {"phase": "draft", "state": {"observation": {"available_cards": observation["available_cards"]}}}
@@ -84,10 +88,15 @@ def create_agent():
 
 def create_practice_agent():
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
-    from examples.pokemon_llm_agent import numbered_doubles_choice
+    from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
     from examples.llm.pokemon_lineup import PracticeLineup
 
-    draft_or_preview = create_agent()
+    def guarded_draft(state, context):
+        if state.legal_actions and all(action.action_id.startswith("draft_pick:") for action in state.legal_actions):
+            return paired_draft_actions(state)[0]
+        return choose_action(state, context)
+
+    draft_or_preview = _record_draft_choices(guarded_draft)
     lineup = PracticeLineup(os.getenv("ALLSPARK_DECISION_LOG_DIR"))
     opening_name = f"{time_ns()}-{uuid4().hex[:8]}"
 

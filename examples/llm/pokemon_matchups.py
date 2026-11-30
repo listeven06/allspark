@@ -273,6 +273,36 @@ def _support_value(option, ally, ally_score, threats):
     return 35 * threats.count(category)
 
 
+def incoming_type_pressure(active, foes, gravity=False):
+    """Approximate pressure from opposing STAB, excluding unknown coverage."""
+    pressure = 0
+    for foe in foes:
+        if not isinstance(foe, dict) or foe.get("fainted"):
+            continue
+        types = [foe.get("tera_type")] if foe.get("is_terastallized") else foe.get("types")
+        if not isinstance(types, (list, tuple)):
+            continue
+        pressure += max((
+            ally_hit_multiplier("", element.lower(), active, gravity=gravity, attacker=foe) or 0
+            for element in types if isinstance(element, str)
+        ), default=0)
+    return pressure
+
+
+def _defensive_value(option, own, ally, ally_score):
+    if ally_score <= 0:
+        return 0
+    move = option.get("move_id")
+    own_pressure = own.get("incoming_type_pressure", 0)
+    ally_pressure = ally.get("incoming_type_pressure", 0)
+    if move in {"protect", "detect"} and "consecutive_protection_success_at_most" not in option:
+        return 55 * max(0, own_pressure - 2)
+    if move == "followme":
+        # Prefer redirection if the support can take the likely hits better.
+        return 45 * max(0, ally_pressure - max(2, own_pressure))
+    return 0
+
+
 def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=()):
     """Shortlist immediate offensive pressure without constraining model choices."""
     scored_slots = [
@@ -286,6 +316,8 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=()):
         score = first_score + second_score
         score += _support_value(first, slots[1], second_score, threats)
         score += _support_value(second, slots[0], first_score, threats)
+        score += _defensive_value(first, slots[0], slots[1], second_score)
+        score += _defensive_value(second, slots[1], slots[0], first_score)
         score -= friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity, terrain)
         score -= friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity, terrain)
         if score > 0:

@@ -16,6 +16,7 @@ from examples.llm.pokemon_matchups import (
     TERRAINS,
     friendly_fire_cost,
     grounded,
+    incoming_type_pressure,
     move_facts,
     priority_blocked,
     ranked_attack_pairs,
@@ -328,6 +329,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         slots.append({
             **slot, "stat_stages": stages, "options": available,
             "primary_attacker": attacker, "support_tools": utility,
+            "incoming_type_pressure": incoming_type_pressure(active, foes, gravity),
         })
 
     def build(answer):
