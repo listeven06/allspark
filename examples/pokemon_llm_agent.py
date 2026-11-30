@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 
 from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
+from examples.llm.pokemon_matchups import move_facts
 from examples.llm.providers import provider_from_env
 from examples.llm_agent import LLMAgent
 from examples.pokemon_replay import RecordingPokemonAgent
@@ -56,12 +57,21 @@ def numbered_doubles_choice(action, state):
     answers = {}
     filtered = False
     turn, entries = _active_entry_turns(state)
+    observation = state.raw.get("observation")
+    observation = observation if isinstance(observation, dict) else {}
+    foes = observation.get("opponent_active_pokemon")
+    foes = foes if isinstance(foes, list) else []
+    conditions = observation.get("opponent_side_conditions") or ()
+    wide_guard = isinstance(conditions, (dict, list, tuple)) and any(
+        _species_id(condition) == "wideguard" for condition in conditions if isinstance(condition, str)
+    )
     for slot in choice.prompt["slots"]:
         key = f"slot_{slot['slot']}"
         candidates = []
         partner_target = -2 if slot["slot"] == 0 else -1
         species = _species_id((slot.get("active") or {}).get("species") or "")
         position = "ab"[slot["slot"]]
+        partner = choice.prompt["slots"][1 - slot["slot"]].get("active")
         matching_entries = [
             entries.get(side + position) for side in ("p1", "p2")
             if entries.get(side + position, (None, None))[0] == species
@@ -86,7 +96,7 @@ def numbered_doubles_choice(action, state):
                 )
                 candidates.append((
                     hits_partner or (option.get("move_id") == "fakeout" and fake_out_expired),
-                    {**details, "target": label},
+                    {**details, "target": label, **move_facts(option, target_id, partner, foes, wide_guard)},
                     {"option": option["option"], "target": target_id},
                 ))
         retained = [item for item in candidates if not item[0]] or candidates
@@ -120,7 +130,9 @@ def numbered_doubles_choice(action, state):
             "slots": slots,
             "instructions": (
                 "Return one id from each slot's list. Each id already includes its target. "
-                "Use the active Pokémon, HP and field effects shown in the state. "
+                "Compare the two choices as a turn. Use target HP, move power and type matchup "
+                "to judge likely knockouts. Type multipliers exclude abilities and are not damage estimates. "
+                "Check friendly fire and Wide Guard before choosing spread moves. "
                 "Choose different reserves if both slots switch."
             ),
         },
