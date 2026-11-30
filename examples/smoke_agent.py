@@ -131,6 +131,11 @@ def _practice_reasons(choice, decision):
                      for target in targets if target.get("type_multiplier") is not None]
             if option.get("stab_multiplier"):
                 facts.append(f"{option['stab_multiplier']:g}× STAB")
+            if option.get("estimated_recoil_hp_fraction"):
+                facts.append(f"estimated recoil {option['estimated_recoil_hp_fraction']:.0%} of maximum HP")
+            if move == "grassyglide" and any((t.get("rough_damage_hp_fraction") or [0])[0] >= t["hp_fraction"]
+                                             for t in targets if t.get("hp_fraction")):
+                facts.append("estimated KO without recoil")
             if option.get("has_priority"):
                 facts.append("priority can act before normal attacks")
             if option.get("attack_stat_stage", 0) < 0:
@@ -200,6 +205,9 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
         lineup.record_defense_threats(choice.prompt["opponent_active"], opening_name)
         decision = choice.fallback()
         reasons = _practice_reasons(choice, decision)
+        avoided = (audit.get("projection") or {}).get("sucker_punch_avoided_slots", {})
+        for index in {index for indices in avoided.values() for index in indices}:
+            reasons[f"slot_{index}"] += " This choice can make an opposing Sucker Punch on this slot fail."
         turn = observation.get("turn") if isinstance(observation, dict) else None
         decisions.append({"phase": "moving", "turn": turn, "action": decision, "reasons": reasons,
                           "comparison": audit, "features": chosen_features(choice.prompt["slots"], decision)})

@@ -25,6 +25,9 @@ TYPE_MATCHUPS = {
     "steel": ("ice rock fairy", "fire water electric steel", ""),
     "fairy": ("fighting dragon dark", "fire poison steel", ""),
 }
+RECOIL = {**dict.fromkeys(("woodhammer", "flareblitz", "wavecrash", "bravebird", "doubleedge", "volttackle"), 1 / 3),
+          "headsmash": 0.5, "wildcharge": 0.25, "takedown": 0.25}
+
 ALLY_SPREAD = {
     "earthquake", "discharge", "surf", "bulldoze", "sludgewave", "explosion",
     "selfdestruct", "petalblizzard", "boomburst", "lavaplume", "brutalswing",
@@ -331,6 +334,12 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
         if hp_range is not None:
             matchup["rough_damage_hp_fraction"] = hp_range
             hp = matchup.get("hp_fraction")
+            if move in RECOIL and _id(str((attacker or {}).get("ability") or "")) not in {"rockhead", "magicguard"}:
+                attacker_hp = attacker.get("max_hp") or (attacker.get("stats") or {}).get("hp")
+                target_hp = target.get("max_hp") or (target.get("stats") or {}).get("hp")
+                if attacker_hp and target_hp and hp is not None and hp_range[1] > 0:
+                    dealt = min(hp, sum(hp_range) / 2) * target_hp
+                    facts["estimated_recoil_hp_fraction"] = max(1, round(dealt * RECOIL[move])) / attacker_hp
             if option.get("attack_stage_multiplier", 1) < 1 and type(hp) in (int, float) and hp_range[1] < hp:
                 unlowered = estimated_damage_range({**damage_option, "attack_stage_multiplier": 1}, matchup,
                                                    attacker or {}, target, spread=spread_damage)
@@ -407,6 +416,37 @@ def _pressure(option):
     if any(target.get("drop_costs_ko") for target in matchups):
         score *= 0.75
     return score
+
+
+def _scored_options(slot):
+    scored = [(option, _pressure(option)) for option in slot["options"]]
+    reliable = {}
+    for option, score in scored:
+        hits = option.get("foe_matchups") or []
+        if len(hits) != 1 or option.get("opponent_wide_guard") or option.get("move_id") == "suckerpunch":
+            continue
+        hit = hits[0]
+        hp = hit.get("hp_fraction")
+        if hp and (hit.get("rough_damage_hp_fraction") or [0])[0] >= hp:
+            reliable[option["id"]] = hit["position"]
+    adjusted = []
+    for option, score in scored:
+        recoil = option.get("estimated_recoil_hp_fraction", 0)
+        if recoil:
+            if option["id"] in reliable:
+                # Extra power has no benefit when a reliable recoil-free move already finishes this target.
+                for other, other_score in scored:
+                    if (reliable.get(other["id"]) == reliable[option["id"]]
+                            and not other.get("estimated_recoil_hp_fraction")
+                            and other.get("accuracy") in (None, True, 1, 100)
+                            and not other.get("risk_after_move") and not other.get("usual_self_drops")
+                            and (not option.get("has_priority") or other.get("has_priority"))):
+                        score = min(score, other_score)
+            score -= 130 * recoil
+            if recoil >= ((slot.get("active") or {}).get("current_hp_fraction") or 1):
+                score -= 70
+        adjusted.append((option, score))
+    return adjusted
 
 
 def friendly_fire_cost(option, ally_action, ally, attacker, gravity, terrain=None):
@@ -627,10 +667,7 @@ def risky_move_cost(option, partner, own):
 
 def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learned=None, all_pairs=False, projection=None):
     """Shortlist immediate offensive pressure without constraining model choices."""
-    scored_slots = [
-        [(option, _pressure(option)) for option in slot["options"]]
-        for slot in slots
-    ]
+    scored_slots = [_scored_options(slot) for slot in slots]
     ranked = []
     for (first, first_score), (second, second_score) in product(*scored_slots):
         if first["type"] == second["type"] == "switch" and first["species"] == second["species"]:

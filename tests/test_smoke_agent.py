@@ -326,14 +326,14 @@ def test_screen_evidence_survives_sparse_roster_and_uses_observed_attacks():
     assert evidence["ironhands"]["source"] == "historical_preset"
     assert evidence["milotic"]["attacks"] == {"icebeam": "special"}
 
-def _projection_board(first, second, allies, foe, cards, turn=1, project=True):
+def _projection_board(first, second, allies, foe, cards, turn=1, project=True, terrain=None):
     from examples.pokemon_llm_agent import numbered_doubles_choice
 
     template = _doubles(first, second)
     for slot, mon in zip(template["input"]["action"]["slots"], allies):
         slot["active"] = mon
     state = _state(template)
-    state.raw["observation"] = {"turn": turn, "opponent_active_pokemon": [foe]}
+    state.raw["observation"] = {"turn": turn, "opponent_active_pokemon": [foe], "terrain": terrain}
     audit = {}
     choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0, cards=cards,
                                      audit=audit, project_replies=project)
@@ -410,3 +410,39 @@ def test_mixed_categories_and_fake_out_cover():
     assert covered["action"]["slot_0"]["move_id"] == "fakeout"
     assert covered["projection"]["score"] > immune["alternatives"]["calmmind"]["projection"]["score"]
     assert stale["alternatives"]["calmmind"]["action"]["slot_0"]["move_id"] != "fakeout"
+
+@pytest.mark.parametrize("hp,expected", [(0.2, "grassyglide"), (1, "woodhammer")])
+def test_rillaboom_uses_only_as_much_power_as_needed(hp, expected):
+    attacks = [_attack("woodhammer", 120, "physical", "grass"), _attack("grassyglide", 55, "physical", "grass")]
+    decision, audit = _projection_board(attacks, [PASS], [{"species": "rillaboom"}, None],
+                                        {"species": "milotic", "current_hp_fraction": hp},
+                                        {"milotic": {"moves": ["Ice Beam"]}}, terrain="Grassy Terrain")
+    assert decision["slot_0"]["move_id"] == expected
+    assert audit["alternatives"]["woodhammer"]["projection"]["estimated_recoil_hp_fraction"][0] > 0
+    assert audit["alternatives"]["grassyglide"]["projection"]["estimated_recoil_hp_fraction"][0] == 0
+
+
+@pytest.mark.parametrize("bait", [_status("nastyplot"), _switch("sylveon")])
+def test_sucker_punch_bait_keeps_other_replies_live(bait):
+    allies = [{"species": "gholdengo", "current_hp_fraction": 0.25}, None]
+    attack = _attack("shadowball", 80, "special", "ghost")
+    foe = {"species": "kingambit"}
+    key = bait.get("move_id", "switch")
+    options = [attack, bait]
+    chosen, audit = _projection_board(options, [PASS], allies, foe, {"kingambit": {"moves": ["Sucker Punch"]}})
+    assert chosen["slot_0"].get("move_id", "switch") == key
+    forecast = audit["alternatives"][key]["projection"]
+    assert forecast["sucker_punch_avoided_slots"][1] == [0]
+    _, mixed = _projection_board(options, [PASS], allies, foe, {"kingambit": {"moves": ["Sucker Punch", "Iron Head"]}})
+    assert mixed["alternatives"][key]["projection"]["opposing_replies"][1] == "ironhead"
+
+
+
+def test_sucker_punch_can_still_hit_the_attacking_partner():
+    allies = [{"species": "gholdengo"}, {"species": "fluttermane"}]
+    _, audit = _projection_board([_status("nastyplot")], [_attack("moonblast", 95, "special", "fairy")],
+                                 allies, {"species": "kingambit"}, {"kingambit": {"moves": ["Sucker Punch"]}})
+    forecast = audit["projection"]
+    assert forecast["sucker_punch_avoided_slots"][1] == [0]
+    first, second = forecast["estimated_remaining_hp"]
+    assert first == 1 and second < 1

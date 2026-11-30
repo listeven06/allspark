@@ -1,7 +1,7 @@
 """Estimate one opposing reply per active foe using revealed damaging moves."""
 from examples.llm.pokemon_learning import BOOST_STAT
 from examples.llm.pokemon_lineup import DRAFT_DATA, card_types, species_id
-from examples.llm.pokemon_matchups import POSITIVE_PRIORITY, move_facts, stage_multiplier
+from examples.llm.pokemon_matchups import _pressure, positive_priority, move_facts, stage_multiplier
 
 NATURE_STATS = {
     "atk": ({"adamant", "brave", "lonely", "naughty"}, {"bold", "calm", "modest", "timid"}),
@@ -82,9 +82,10 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
               for t in targets]
         threatened = [0., 0.]
         chosen = {}
+        sucker_punch_avoided = {}
         moves = [o.get("move_id") for o in pair]
         for pos, name, category, spread, damage in replies:
-            enemy_priority = 3 if name == "fakeout" else 2 if name == "extremespeed" else int(name in POSITIVE_PRIORITY)
+            enemy_priority = 3 if name == "fakeout" else 2 if name == "extremespeed" else int(positive_priority({"move_id": name}, foes[pos - 1], terrain, gravity))
             enemy_speed = foe_speeds[pos - 1]
             speed = list(own_speeds)
             for i, move in enumerate(moves):
@@ -96,7 +97,7 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
             screen = "reflect" if category == "physical" else "lightscreen"
             screened = screen in screens or "auroraveil" in screens
             for i, o in enumerate(pair):
-                priority = 3 if moves[i] == "fakeout" else int(bool(o.get("has_priority")))
+                priority = 3 if moves[i] == "fakeout" else 2 if moves[i] == "extremespeed" else int(bool(o.get("has_priority")))
                 if moves[i] == screen and species_id(str(targets[i].get("ability") or "")) == "prankster":
                     priority = 1
                 if not acts_first(speed[i], priority, enemy_speed, enemy_priority, room):
@@ -117,6 +118,13 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
             if not prevented:
                 for i, target in enumerate(targets):
                     value = damage.get((i, target.get("species")), 0)
+                    if name == "suckerpunch" and value:
+                        action = pair[i]
+                        attacking = action.get("category", "").lower() in {"physical", "special"}
+                        own_priority = 3 if moves[i] == "fakeout" else 2 if moves[i] == "extremespeed" else int(bool(action.get("has_priority")))
+                        if not attacking or acts_first(speed[i], own_priority, enemy_speed, enemy_priority, room):
+                            sucker_punch_avoided.setdefault(pos, []).append(i)
+                            value = 0
                     if spread and all(t.get("species") and not t.get("fainted") for t in targets):
                         value *= 0.75
                     if screened:
@@ -134,7 +142,7 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
         kos = {pos for pos, row in chosen.items() if row[3]}
         for _, _, hit, _ in chosen.values():
             threatened = [a + b for a, b in zip(threatened, hit)]
-        remaining = [round(max(0, h - v), 3) for h, v in zip(hp, threatened)]
+        remaining = [round(max(0, h - v - o.get("estimated_recoil_hp_fraction", 0)), 3) for h, v, o in zip(hp, threatened, pair)]
         score = 110 * len(kos)
         followup_kos = set()
         # A new screen can also reduce a surviving foe's next attack.
@@ -142,6 +150,14 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
             category = DRAFT_DATA["moves"][name]["category"]
             if ("reflect" if category == "physical" else "lightscreen") in moves and pos not in kos:
                 score += 65 * sum(min(h, v) for h, v in zip(remaining, hit))
+        for i, own in enumerate(pair):
+            pos = own.get("target_position")
+            if moves[i] == "suckerpunch" and pos in chosen:
+                reply = chosen[pos][1]
+                priority = 3 if reply == "fakeout" else 2 if reply == "extremespeed" else int(
+                    positive_priority({"move_id": reply}, foes[pos - 1], terrain, gravity))
+                if acts_first(foe_speeds[pos - 1], priority, own_speeds[i], 1, room):
+                    score -= _pressure(own)
         for i, incoming in enumerate(threatened):
             score -= 130 * min(hp[i], incoming) + 140 * int(0 < hp[i] <= incoming)
             if remaining[i] and moves[i] in BOOST_STAT and slots[i]["stat_stages"].get(BOOST_STAT[moves[i]], 0) < 2:
@@ -164,7 +180,8 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
                 drop = slots[i]["stat_stages"].get(slots[i]["main_attack_stat"], 0)
                 score += 22 * min(3, max(0, -drop)) * min(1, remaining[i])
         score += 50 * len(followup_kos)
-        return {"score": round(score, 1), "new_boosted_ko_targets": sorted(followup_kos), "estimated_remaining_hp": remaining, "early_ko_targets": sorted(kos),
+        return {"score": round(score, 1), "sucker_punch_avoided_slots": sucker_punch_avoided,
+                "estimated_recoil_hp_fraction": [round(o.get("estimated_recoil_hp_fraction", 0), 4) for o in pair], "new_boosted_ko_targets": sorted(followup_kos), "estimated_remaining_hp": remaining, "early_ko_targets": sorted(kos),
                 "opposing_replies": {p: name for p, (_, name, _, _) in chosen.items()}}
     idle = evaluate(({"type": "pass"}, {"type": "pass"}))["score"]
 

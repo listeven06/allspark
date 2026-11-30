@@ -533,7 +533,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             for slot in slots:
                 action = action_pair[f"slot_{slot['slot']}"]
                 move = action.get("move_id")
-                if move in SETUP_CONDITIONS | BOOST_STAT.keys() | {"protect", "detect", "trickroom"}:
+                if move in SETUP_CONDITIONS | BOOST_STAT.keys() | {"protect", "detect", "trickroom", "woodhammer", "grassyglide", "suckerpunch"}:
                     category = move
                 elif action["type"] == "switch":
                     category = "switch"
