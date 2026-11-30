@@ -62,16 +62,21 @@ def recent_immunities(protocol_log, current_turn):
     return seen if turn == current_turn else set()
 
 
-def _type_multiplier(move_type, pokemon):
+def type_multiplier(move_type, pokemon, *, gravity=False):
+    """Return the chart multiplier for known current types, excluding abilities."""
     types = pokemon.get("types")
-    if pokemon.get("is_terastallized") or not types or isinstance(types, str):
+    if pokemon.get("is_terastallized"):
+        types = [pokemon.get("tera_type")]
+    if move_type not in TYPE_MATCHUPS or not isinstance(types, (list, tuple)) or not types:
         return None
     strong, weak, immune = (group.split() for group in TYPE_MATCHUPS[move_type])
     value = 1
+    if any(not isinstance(element, str) for element in types):
+        return None
     for element in {element.lower() for element in types}:
         if element not in TYPE_MATCHUPS:
             return None
-        if element in immune:
+        if element in immune and not (gravity and move_type == "ground" and element == "flying"):
             value = 0
         elif element in strong:
             value *= 2
@@ -80,7 +85,7 @@ def _type_multiplier(move_type, pokemon):
     return value
 
 
-def move_facts(option, target_id, partner, foes, wide_guard, immunities=()):
+def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, gravity=False):
     """Describe visible matchup facts without estimating unobserved stats."""
     move = option.get("move_id")
     move_type = str(option.get("move_type") or "").lower()
@@ -92,7 +97,7 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=()):
         facts["friendly_fire"] = (
             "Can hit your partner if it stays in. Check its immunity or Protect."
         )
-        if move_type == "ground" and str(partner.get("ability") or "").lower() == "levitate":
+        if move_type == "ground" and not gravity and str(partner.get("ability") or "").lower() == "levitate":
             facts["friendly_fire"] += " Its revealed Levitate normally grants Ground immunity."
     if spread and wide_guard:
         facts["opponent_wide_guard"] = "Currently shown. Normally blocks this move against foes."
@@ -110,9 +115,9 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=()):
             "position": position,
             "species": target.get("species"),
             "hp_fraction": target.get("current_hp_fraction"),
-            "type_multiplier": _type_multiplier(move_type, target),
+            "type_multiplier": type_multiplier(move_type, target, gravity=gravity),
         }
-        if (move, _id(target.get("species") or "")) in immunities:
+        if not (gravity and move_type == "ground") and (move, _id(target.get("species") or "")) in immunities:
             matchup.pop("type_multiplier")
             matchup["last_turn"] = "Immune to this move. Prefer another move or target."
         matchups.append({key: value for key, value in matchup.items() if value is not None})
@@ -136,7 +141,7 @@ def _pressure(option):
         elif 1 < accuracy <= 100:
             hit_chance = accuracy / 100
     spread_factor = 0.75 if len(matchups) > 1 else 1
-    return power * hit_chance * spread_factor * sum(
+    return power * hit_chance * spread_factor * option.get("special_attack_multiplier", 1) * sum(
         target.get("type_multiplier", 0) for target in matchups
     )
 
@@ -152,6 +157,10 @@ def ranked_attack_pairs(slots):
         if first["type"] == second["type"] == "switch" and first["species"] == second["species"]:
             continue
         score = first_score + second_score
+        if first.get("move_id") == "makeitrain" and first.get("special_attack_stage", 0) < 0:
+            score -= first_score * 0.15
+        if second.get("move_id") == "makeitrain" and second.get("special_attack_stage", 0) < 0:
+            score -= second_score * 0.15
         if score > 0:
             ranked.append((score, first["id"], second["id"]))
     ranked.sort(key=lambda pair: -pair[0])

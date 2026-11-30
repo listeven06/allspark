@@ -28,6 +28,11 @@ Run it for your test matches (add --tournament for your tournament games):
     python -m agent --match --agent examples.smoke_agent
 """
 
+import json
+import os
+from pathlib import Path
+from uuid import uuid4
+
 from altruagent import DecisionContext, GameState, LegalAction
 
 _PASS = {"type": "pass"}
@@ -54,7 +59,45 @@ def choose_action(state: GameState, context: DecisionContext) -> LegalAction | d
 
 
 def create_agent():
-    return choose_action
+    directory = os.getenv("ALLSPARK_DECISION_LOG_DIR")
+    if not directory:
+        return choose_action
+
+    trace = Path(directory) / f"pokemon-{os.getpid()}-{uuid4().hex[:8]}.jsonl"
+
+    def record_draft(state, context):
+        decision = choose_action(state, context)
+        observation = state.raw.get("observation")
+        if state.phase == "draft" and isinstance(observation, dict) and observation.get("available_cards"):
+            row = {"phase": "draft", "state": {"observation": {"available_cards": observation["available_cards"]}}}
+            try:
+                trace.parent.mkdir(parents=True, exist_ok=True)
+                with trace.open("a", encoding="utf-8") as stream:
+                    stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+            except OSError as exc:
+                print(f"Could not record Pokémon draft cards: {type(exc).__name__}", flush=True)
+        return decision
+
+    return record_draft
+
+
+def create_practice_agent():
+    """Play Pokémon Testing with the guarded battle fallback and no model key."""
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    draft_or_preview = create_agent()
+
+    def play(state, context):
+        action = state.legal_actions[0] if state.legal_actions else None
+        if action is None or action.action_id != "doubles_turn":
+            return draft_or_preview(state, context)
+        choice = numbered_doubles_choice(action, state, seat_position=context.seat_position)
+        decision = choice.fallback()
+        print(f"[practice] turn {state.raw.get('observation', {}).get('turn', '?')}: {json.dumps(decision)}",
+              flush=True)
+        return decision
+
+    return play
 
 
 def _template(action: LegalAction, expected_type: str) -> dict:

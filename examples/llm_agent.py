@@ -185,6 +185,9 @@ class LLMAgent:
             raise InvalidChoice("choose_action was called with no legal actions.")
         templates = [action for action in state.legal_actions if _is_template(action)]
         if not templates:
+            draft_adapter = self._adapters.get("draft_pick")
+            if draft_adapter and all(action.action_id.startswith("draft_pick:") for action in state.legal_actions):
+                return _discrete_choice(draft_adapter(state))
             return _discrete_choice(state.legal_actions)
         template_type = templates[0].input["action"].get("type")
         factory = self._adapters.get(template_type)

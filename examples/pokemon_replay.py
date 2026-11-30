@@ -86,13 +86,41 @@ def replay_decision(path: Path, number: int, *, strategy_path: Path | None = Non
     }
 
 
+def observed_draft_cards(directory: Path) -> list[dict]:
+    """Collect distinct card records from saved draft observations."""
+    cards = {}
+    for path in sorted(directory.glob("pokemon-*.jsonl")):
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                row = json.loads(line)
+                if row.get("phase") != "draft":
+                    continue
+                observation = row.get("state", {}).get("observation")
+                if not isinstance(observation, dict):
+                    continue
+                for card in observation.get("available_cards") or []:
+                    if isinstance(card, dict):
+                        cards[json.dumps(card, sort_keys=True)] = card
+    return sorted(cards.values(), key=lambda card: str(card.get("species", "")).casefold())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trace", type=Path)
-    parser.add_argument("decision", type=int, help="1-based line number in the trace")
+    parser.add_argument("trace", type=Path, nargs="?")
+    parser.add_argument("decision", type=int, nargs="?", help="1-based line number in the trace")
     parser.add_argument("--strategy", type=Path, help="Markdown to use for this replay")
+    parser.add_argument("--catalog", type=Path, metavar="TRACE_DIR", help="List observed draft cards as JSON")
     args = parser.parse_args()
     try:
+        if args.catalog is not None:
+            if args.trace is not None or args.decision is not None or args.strategy is not None:
+                parser.error("--catalog is separate from decision replay")
+            if not args.catalog.is_dir():
+                parser.error(f"Trace directory does not exist: {args.catalog}")
+            print(json.dumps(observed_draft_cards(args.catalog), ensure_ascii=True, indent=2))
+            return
+        if args.trace is None or args.decision is None:
+            parser.error("supply TRACE DECISION or --catalog TRACE_DIR")
         result = replay_decision(args.trace, args.decision, strategy_path=args.strategy)
     except (OSError, ValueError) as error:
         parser.error(str(error))
