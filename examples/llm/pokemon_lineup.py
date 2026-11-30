@@ -6,6 +6,10 @@ from itertools import combinations
 import json
 from pathlib import Path
 
+from examples.llm.pokemon_matchups import type_multiplier
+
+
+DRAFT_DATA = json.loads(Path(__file__).with_name("pokemon_draft_data.json").read_text(encoding="utf-8"))
 
 SUPPORT_MOVES = {
     "fakeout", "followme", "ragepowder", "helpinghand", "tailwind", "trickroom",
@@ -23,6 +27,40 @@ OUTCOME_POINTS = {"won": 1, "lost": 0, "drew": 0.5}
 
 def species_id(value):
     return "".join(char for char in value.lower() if char.isalnum())
+
+
+def card_types(card):
+    species = species_id(str(card.get("species") or ""))
+    return card.get("types") or DRAFT_DATA["species"].get(species, [])
+
+
+def draft_attacks(card):
+    return [(move, info) for move in card.get("moves", ())
+            if isinstance(move, str) and (info := DRAFT_DATA["moves"].get(species_id(move)))
+            ]
+
+
+def draft_counter(card, threat):
+    target = {"types": card_types(threat)}
+    types = card_types(card)
+    ability = species_id(str(threat.get("ability") or ""))
+    best = (0, "", 0)
+    for move, attack in draft_attacks(card):
+        factor = type_multiplier(attack["type"], target)
+        if factor is None:
+            continue
+        score = attack["power"] * factor * (1.5 if attack["type"] in types else 1)
+        if ability == "stamina" and (
+            attack["category"] == "physical" or species_id(move) in {"psyshock", "psystrike", "secretsword"}
+        ):
+            score *= 0.65
+        if score > best[0]:
+            best = score, move, factor
+    incoming = max((
+        (type_multiplier(attack["type"], {"types": types}) or 0) * (1.2 if attack["spread"] else 1)
+        for _, attack in draft_attacks(threat)
+    ), default=1)
+    return best[0] / max(1, incoming), best[1], best[2]
 
 
 def card_role(card):
@@ -63,6 +101,8 @@ class PracticeLineup:
         self.defense_threats = _load_observations(memory, "defense-threat", 1)
         self.recorded = False
         self.recorded_threats = set()
+        self.drafted = set()
+        self.draft_reason = ""
         self.opposing_leads = []
         self.seen_opponent = set()
         self.results = {}
@@ -111,6 +151,18 @@ class PracticeLineup:
             for name in opponent_ids
         )
 
+    def _likely_threats(self, opponent_ids):
+        predicted = max(
+            (pair for pair in self.openings if set(pair) <= opponent_ids),
+            key=self.openings.get, default=(),
+        )
+        return sorted(opponent_ids, key=lambda name: (
+            -int(name in predicted),
+            -self.defense_threats.get((name,), 0),
+            -sum(move["spread"] for _, move in draft_attacks(self.cards.get(name, {}))),
+            name,
+        ))[:3]
+
     def _counter_value(self, card):
         moves = {species_id(move) for move in card.get("moves", ()) if isinstance(move, str)}
         attacker, _, _, investment = card_role(card)
@@ -120,13 +172,45 @@ class PracticeLineup:
 
     def choose_draft(self, actions, observation, seat):
         self.seen_opponent.update(self._opponent_ids(observation, seat))
-        if not isinstance(observation, dict) or not self._defense_threat(self.seen_opponent):
+        if not isinstance(observation, dict):
+            self.draft_reason = "The draft observation supplied only the legal pick list."
             return actions[0]
         legal_cards = {
             f"draft_pick:{card['card_id']}": card for card in observation.get("available_cards") or ()
             if isinstance(card, dict) and "card_id" in card
         }
-        return max(actions, key=lambda action: self._counter_value(legal_cards.get(action.action_id, {})))
+        threats = [self.cards[name] for name in self._likely_threats(self.seen_opponent) if name in self.cards]
+        defense_threat = self._defense_threat(self.seen_opponent)
+        roster = [self.cards[name] for name in self.drafted if name in self.cards]
+
+        def evaluate(card):
+            best, target_name, move, factor = 0, "", "", 0
+            for threat in threats:
+                value, attack, effectiveness = draft_counter(card, threat)
+                existing = max((draft_counter(owned, threat)[0] for owned in roster), default=0)
+                value = max(0, value - existing * 0.45)
+                if value > best:
+                    best, target_name, move, factor = value, threat["species"], attack, effectiveness
+            attacker, attacks, utility, role = card_role(card)
+            same_role = sum(card_role(owned)[3] == role for owned in roster) if role else 0
+            score = best + 6 * attacks + 4 * utility - 8 * same_role
+            if defense_threat:
+                score += 12 * self._counter_value(card)
+            if target_name:
+                reason = f"{move} has {factor:g}× type effectiveness into revealed {target_name}."
+            elif defense_threat and self._counter_value(card):
+                reason = "Adds special pressure or a way to handle opposing Defense boosts."
+            else:
+                reason = ("Adds an attacker to the roster." if attacker else
+                          "Adds support or coverage from the remaining legal cards.")
+            return score, reason
+
+        scored = [(action, *evaluate(legal_cards.get(action.action_id, {}))) for action in actions]
+        action, _, self.draft_reason = max(scored, key=lambda entry: entry[1])
+        card = legal_cards.get(action.action_id)
+        if card and isinstance(card.get("species"), str):
+            self.drafted.add(species_id(card["species"]))
+        return action
 
     def choose(self, roster, observation, seat=None):
         opponent_ids = self._opponent_ids(observation, seat) or self.seen_opponent

@@ -441,7 +441,12 @@ def _support_value(option, ally, ally_score, threats):
         return 0.5 * ally_score
     if move == "fakeout" and any(target.get("can_flinch") and target.get("type_multiplier")
                                 for target in option.get("foe_matchups", ())):
-        return 0.25 * ally_score + 20
+        bonus = 0.25 * ally_score + 20
+        if option.get("fresh_entry"):
+            bonus += 20
+        if option.get("fake_out_spread_threat"):
+            bonus += 75
+        return bonus
     category = {"lightscreen": "special", "reflect": "physical"}.get(move)
     if not category or not ally.get("primary_attacker"):
         return 0

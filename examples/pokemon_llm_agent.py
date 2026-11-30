@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 
 from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
-from examples.llm.pokemon_lineup import card_role
+from examples.llm.pokemon_lineup import card_role, card_types, draft_attacks
 from examples.llm.pokemon_learning import train_battle_policy
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
@@ -323,6 +323,18 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 target_id = target["target"] if isinstance(target, dict) else target
                 label = target["is"] if isinstance(target, dict) else TARGET_POSITIONS.get(target, target)
                 foe = foes[target_id - 1] if target_id in (1, 2) and len(foes) >= target_id else None
+                spread_threat = None
+                if move == "fakeout" and fresh_entry and isinstance(foe, dict):
+                    foe_card = cards.get(_species_id(foe.get("species") or ""), {})
+                    for name, attack in draft_attacks(foe_card):
+                        if attack["spread"] and any(
+                            (ally_hit_multiplier(name, attack["type"],
+                                                 {**ally, "types": card_types(ally)}, gravity=gravity,
+                                                 attacker=foe) or 0) > 1
+                            for ally in (active, partner) if isinstance(ally, dict)
+                        ):
+                            spread_threat = name
+                            break
                 status_move = move in STATUS_MOVES and isinstance(foe, dict)
                 status_fails = status_move and status_blocked(move, foe, foes, terrain, gravity, active)
                 blocked = isinstance(foe, dict) and (
@@ -345,6 +357,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                         "target": label,
                         "target_position": target_id,
                         **({"fresh_entry": fresh_entry} if move == "fakeout" else {}),
+                        **({"fake_out_spread_threat": spread_threat} if spread_threat else {}),
                         **({"status_target": status_target_facts(
                             foe, active, card_role(cards.get(_species_id(foe.get("species") or ""), {}))[3],
                         )} if status_move and not blocked else {}),

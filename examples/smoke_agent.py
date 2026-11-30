@@ -108,7 +108,9 @@ def _practice_reasons(choice, decision):
         elif move == "helpinghand":
             reasons[key] = "Boost the partner’s attack instead of attacking from this slot."
         elif move == "fakeout":
-            reasons[key] = "Use the entry-turn flinch opportunity to give the partner room to act."
+            threat = option.get("fake_out_spread_threat")
+            reasons[key] = (f"Try to stop {threat} from hitting the team before the partner can act." if threat else
+                            "Use the entry-turn flinch opportunity to give the partner room to act.")
         elif move in {"spore", "sleeppowder", "hypnosis", "yawn"}:
             reasons[key] = "Pressure this foe with sleep so the partner has more room to act."
         elif move in {"willowisp", "thunderwave", "stunspore"}:
@@ -171,7 +173,9 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None):
         if action is None or action.action_id != "doubles_turn":
             decision = draft_or_preview(state, context)
             if state.phase == "draft" and isinstance(decision, LegalAction):
-                decisions.append({"phase": "draft", "action": decision.action_id})
+                reason = lineup.draft_reason or "Select a legal pick from the revealed pool."
+                decisions.append({"phase": "draft", "action": decision.action_id, "reason": reason})
+                print(f"[practice] draft {decision.label or decision.action_id}: {reason}", flush=True)
             return decision
         lineup.record_opening(observation, opening_name)
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards,

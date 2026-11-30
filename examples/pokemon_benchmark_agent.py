@@ -3,6 +3,8 @@
 import os
 import json
 from pathlib import Path
+import sqlite3
+from contextlib import closing
 
 from examples.pokemon_llm_agent import create_agent as create_pokemon_agent
 from examples import smoke_agent
@@ -89,13 +91,25 @@ def create_learning_benchmark():
     trained_seat = int(seat) - 1
     selected = {}
 
+    def seat_for_match(session_id):
+        results_dir.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(results_dir / "seat-order.sqlite3", timeout=10)) as database, database:
+            database.execute(
+                "CREATE TABLE IF NOT EXISTS matches (position INTEGER PRIMARY KEY, session_id TEXT UNIQUE)"
+            )
+            database.execute("INSERT OR IGNORE INTO matches (session_id) VALUES (?)", (session_id,))
+            position = database.execute(
+                "SELECT position FROM matches WHERE session_id = ?", (session_id,)
+            ).fetchone()[0]
+        return (trained_seat + position - 1) % 2
+
     def play(state, context):
         if context.tournament_id is not None or context.game_type != "pokemon_vgc_doubles_draft":
             raise ValueError("The learning benchmark is for Pokémon Testing self-play.")
         if context.seat_position not in (0, 1):
             raise ValueError("The learning benchmark needs a known Pokémon seat.")
         if not selected:
-            use_trained = context.seat_position == trained_seat
+            use_trained = context.seat_position == seat_for_match(context.session_id)
             label = "evaluation-trained" if use_trained else "evaluation-baseline"
             selected["agent"] = smoke_agent.create_practice_agent(
                 memory_directory=trained_dir if use_trained else baseline_dir, evaluation_label=label,
