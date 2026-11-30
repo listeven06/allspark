@@ -61,4 +61,9 @@ def create_practice_benchmark():
                   f"{json.dumps(decision)}", flush=True)
         return decision
 
+    def on_match_end(outcome, context, termination_reason):
+        if context.seat_position == guarded_seat:
+            guarded.on_match_end(outcome, context, termination_reason)
+
+    play.on_match_end = on_match_end
     return play

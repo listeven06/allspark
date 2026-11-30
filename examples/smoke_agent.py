@@ -86,6 +86,44 @@ def _record_draft_choices(decide):
     return record_draft
 
 
+def _practice_reasons(choice, decision):
+    screens = {"reflect": "physical", "lightscreen": "special"}
+    reasons = {}
+    for slot in choice.prompt["slots"]:
+        key = f"slot_{slot['slot']}"
+        action = decision[key]
+        move = action.get("move_id")
+        if action["type"] == "pass":
+            reasons[key] = "This slot has no action in the selected turn."
+            continue
+        if action["type"] == "switch":
+            reasons[key] = ("Bring in the reserve and clear any stat drops on the outgoing Pokémon."
+                            if any(stage < 0 for stage in slot["stat_stages"].values())
+                            else "Bring in a reserve for this board position.")
+            continue
+        option = next((option for option in slot["options"] if option.get("move_id") == move
+                       and (option.get("target_position") or 0) == action.get("target", 0)), {})
+        if move in screens:
+            reasons[key] = f"Reduce likely {screens[move]} damage while the partner makes progress."
+        elif move == "helpinghand":
+            reasons[key] = "Boost the partner’s attack instead of attacking from this slot."
+        elif move == "fakeout":
+            reasons[key] = "Use the entry-turn flinch opportunity to give the partner room to act."
+        elif move in {"protect", "detect", "followme"}:
+            reasons[key] = ("Redirect likely single-target pressure away from the partner." if move == "followme"
+                            else "Cover incoming pressure or an ally’s spread move this turn.")
+        else:
+            targets = option.get("foe_matchups", ())
+            facts = [f"{target['type_multiplier']:g}× into {target.get('species') or 'the target'}"
+                     for target in targets if target.get("type_multiplier") is not None]
+            if option.get("stab_multiplier"):
+                facts.append(f"{option['stab_multiplier']:g}× STAB")
+            if option.get("has_priority"):
+                facts.append("priority can act before normal attacks")
+            reasons[key] = "Chosen for pressure" + (f" ({', '.join(facts)})." if facts else " in the selected pair.")
+    return reasons
+
+
 def create_practice_agent():
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
     from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
@@ -100,6 +138,7 @@ def create_practice_agent():
 
     draft_or_preview = _record_draft_choices(guarded_draft)
     opening_name = f"{time_ns()}-{uuid4().hex[:8]}"
+    decisions = []
 
     def play(state, context):
         action = state.legal_actions[0] if state.legal_actions else None
@@ -109,10 +148,14 @@ def create_practice_agent():
             template = _template(action, "select_lineup")
             _select_lineup(template)
             decision = lineup.choose(template["roster"], observation, context.seat_position)
+            decisions.append({"phase": "team_preview", "action": decision})
             print(f"[practice] leads: {', '.join(decision['leads'])}", flush=True)
             return decision
         if action is None or action.action_id != "doubles_turn":
-            return draft_or_preview(state, context)
+            decision = draft_or_preview(state, context)
+            if state.phase == "draft" and isinstance(decision, LegalAction):
+                decisions.append({"phase": "draft", "action": decision.action_id})
+            return decision
         lineup.record_opening(observation, opening_name)
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards)
         for slot in choice.prompt["slots"]:
@@ -121,10 +164,17 @@ def create_practice_agent():
                 lineup.cards.setdefault(species_id(active["species"]), {})["types"] = active["types"]
         lineup.record_defense_threats(choice.prompt["opponent_active"], opening_name)
         decision = choice.fallback()
-        print(f"[practice] turn {state.raw.get('observation', {}).get('turn', '?')}: {json.dumps(decision)}",
-              flush=True)
+        reasons = _practice_reasons(choice, decision)
+        turn = observation.get("turn") if isinstance(observation, dict) else None
+        decisions.append({"phase": "moving", "turn": turn, "action": decision, "reasons": reasons})
+        print(f"[practice] Player {context.seat_position + 1} turn {turn}: "
+              f"{json.dumps({'action': decision, 'reasons': reasons}, ensure_ascii=False)}", flush=True)
         return decision
 
+    def on_match_end(outcome, context, termination_reason):
+        lineup.record_result(outcome, context, decisions, termination_reason)
+
+    play.on_match_end = on_match_end
     return play
 
 

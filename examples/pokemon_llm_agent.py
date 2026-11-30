@@ -19,6 +19,7 @@ from examples.llm.pokemon_matchups import (
     grounded,
     incoming_type_pressure,
     move_facts,
+    positive_priority,
     priority_blocked,
     ranked_attack_pairs,
     recent_immunities,
@@ -312,7 +313,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 sleep_move = move in {"spore", "sleeppowder", "hypnosis", "yawn"}
                 status_move = sleep_move or move in {"thunderwave", "willowisp", "toxic"}
                 blocked = isinstance(foe, dict) and (
-                    priority_blocked(option, foe, foes, terrain, gravity)
+                    priority_blocked(option, foe, foes, terrain, gravity, active)
                     or (grounded(foe, gravity) is True and (
                         (terrain == "mistyterrain" and status_move)
                         or (terrain == "electricterrain" and sleep_move)
@@ -333,6 +334,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     {
                         **details,
                         "target": label,
+                        "target_position": target_id,
+                        **({"has_priority": True} if positive_priority(option, active, terrain, gravity) else {}),
                         **({"attack_stage_multiplier": stage_multiplier(attack_stage)}
                            if attack_stage else {}),
                         **({"attack_uses": "user Defense"} if move == "bodypress" else
@@ -411,6 +414,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "slots": slots,
             "opponent_active": foes,
             "terrain": terrain,
+            "threat_categories": threats,
             **({"type_chart": {
                 attack: {"2x": strong.split(), "0.5x": weak.split(), "0x": immune.split()}
                 for attack, (strong, weak, immune) in TYPE_MATCHUPS.items()
@@ -433,7 +437,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         schema=object_schema({
             key: {"type": "integer", "enum": list(range(len(options)))}
             for key, options in answers.items()
-        }, reasoning=False),
+        }),
         build=build,
         fallback=fallback,
     )

@@ -371,6 +371,13 @@ def run_tournament_worker(
             seat_position=grant.seat_position,
         )
         final_state = run_game_fn(game, context, contestant)
+        on_match_end = getattr(contestant, "on_match_end", None)
+        if callable(on_match_end):
+            try:
+                on_match_end(game_outcome(final_state, grant.agent_id), context,
+                             getattr(final_state, "termination_reason", None))
+            except Exception as exc:
+                print_line(f"{label} could not save the match outcome ({type(exc).__name__})")
         print_line(f"{label} {finished_line(final_state, grant.agent_id, grant.seat_position)}")
         return EXIT_SUCCESS
     except KeyboardInterrupt:

@@ -1,6 +1,7 @@
 """Select practice leads from revealed sets and previous opponent openings."""
 
 from collections import Counter
+from hashlib import sha256
 from itertools import combinations
 import json
 from pathlib import Path
@@ -16,6 +17,8 @@ DEFENSIVE_MOVES = {"protect", "detect", "recover", "rest", "substitute"}
 SUPPORT_ABILITIES = {"prankster", "intimidate", "psychicsurge", "friendguard", "telepathy"}
 DEFENSE_BYPASS = {"haze", "clearsmog", "sacredsword", "taunt"}
 STAMINA_COUNTERS = {"earthpower", "aurasphere", "focusblast"}
+PRACTICE_POLICY = "guarded-v2"
+OUTCOME_POINTS = {"won": 1, "lost": 0, "drew": 0.5}
 
 
 def species_id(value):
@@ -59,6 +62,21 @@ class PracticeLineup:
         self.defense_threats = _load_observations(self.directory, "defense-threat", 1)
         self.recorded = False
         self.recorded_threats = set()
+        self.opposing_leads = []
+        self.seen_opponent = set()
+        self.results = {}
+        if self.directory is not None:
+            for path in sorted(self.directory.glob("practice-result-*.json")):
+                try:
+                    row = json.loads(path.read_text(encoding="utf-8"))
+                    outcome = OUTCOME_POINTS[row["outcome"]]
+                    theirs = tuple(sorted(map(species_id, row["opponent_leads"])))
+                    ours = tuple(sorted(map(species_id, row["our_leads"])))
+                    if (row["policy"] == PRACTICE_POLICY and row.get("termination_reason") == "completed"
+                            and len(theirs) == len(ours) == 2):
+                        self.results.setdefault((theirs, ours), []).append(outcome)
+                except (KeyError, OSError, TypeError, ValueError, AttributeError):
+                    continue
 
     def observe(self, observation):
         if not isinstance(observation, dict):
@@ -100,7 +118,8 @@ class PracticeLineup:
         )
 
     def choose_draft(self, actions, observation, seat):
-        if not isinstance(observation, dict) or not self._defense_threat(self._opponent_ids(observation, seat)):
+        self.seen_opponent.update(self._opponent_ids(observation, seat))
+        if not isinstance(observation, dict) or not self._defense_threat(self.seen_opponent):
             return actions[0]
         legal_cards = {
             f"draft_pick:{card['card_id']}": card for card in observation.get("available_cards") or ()
@@ -109,7 +128,7 @@ class PracticeLineup:
         return max(actions, key=lambda action: self._counter_value(legal_cards.get(action.action_id, {})))
 
     def choose(self, roster, observation, seat=None):
-        opponent_ids = self._opponent_ids(observation, seat)
+        opponent_ids = self._opponent_ids(observation, seat) or self.seen_opponent
         predicted = max(
             (pair for pair in self.openings if set(pair) <= opponent_ids),
             key=self.openings.get, default=None,
@@ -127,8 +146,11 @@ class PracticeLineup:
 
         def score(pair):
             first, second = map(roles, pair)
+            record = self.results.get((predicted, tuple(sorted(map(species_id, pair)))), ())
+            # Require repeat evidence and shrink small samples toward an even matchup.
+            learned = (sum(record) + 2) / (len(record) + 4) if len(record) >= 2 else 0.5
             return max(
-                (main[0], bool(support[2]), main[3], main[1] + support[2], main[1])
+                (main[0], bool(support[2]), learned, main[3], main[1] + support[2], main[1])
                 for main, support in ((first, second), (second, first))
             )
 
@@ -164,9 +186,26 @@ class PracticeLineup:
         leads = [foe.get("species") for foe in foes if isinstance(foe, dict)]
         if len(leads) != 2 or not all(isinstance(lead, str) and lead for lead in leads):
             return
+        self.opposing_leads = leads
         try:
             self.directory.mkdir(parents=True, exist_ok=True)
             (self.directory / f"openings-{match_name}.json").write_text(json.dumps(leads), encoding="utf-8")
         except OSError:
             return
         self.recorded = True
+
+    def record_result(self, outcome, context, decisions, termination_reason):
+        if self.directory is None or outcome not in OUTCOME_POINTS:
+            return
+        lineup = next((row["action"] for row in decisions if row["phase"] == "team_preview"), {})
+        match = sha256(context.session_id.encode()).hexdigest()[:20]
+        row = {
+            "match": match, "seat": context.seat_position, "policy": PRACTICE_POLICY,
+            "outcome": outcome, "termination_reason": termination_reason, "our_leads": lineup.get("leads", []),
+            "opponent_leads": self.opposing_leads, "decisions": decisions,
+        }
+        self.directory.mkdir(parents=True, exist_ok=True)
+        path = self.directory / f"practice-result-{match}-{context.seat_position}.json"
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(row, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporary.replace(path)

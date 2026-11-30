@@ -155,18 +155,29 @@ def grounded(pokemon, gravity=False):
     return None
 
 
-def priority_blocked(option, target, foes, terrain, gravity):
+def positive_priority(option, attacker, terrain, gravity=False):
     priority = option.get("priority")
-    if type(priority) is not int:
-        move = option.get("move_id")
-        priority = int(move in POSITIVE_PRIORITY or (move == "grassyglide" and terrain == "grassyterrain"))
-    if priority <= 0:
+    if option.get("move_id") == "grassyglide":
+        return terrain == "grassyterrain" and grounded(attacker, gravity) is True
+    return priority > 0 if type(priority) is int else option.get("move_id") in POSITIVE_PRIORITY
+
+
+def priority_blocked(option, target, foes, terrain, gravity, attacker=None):
+    if not positive_priority(option, attacker or {}, terrain, gravity):
         return False
     abilities = {"armortail", "queenlymajesty", "dazzling"}
     return (terrain == "psychicterrain" and grounded(target, gravity) is True) or any(
         isinstance(foe, dict) and not foe.get("fainted")
         and _id(str(foe.get("ability") or "")) in abilities for foe in foes
     )
+
+
+def _shown_speed(pokemon):
+    stats = pokemon.get("stats")
+    speed = pokemon.get("speed")
+    if not isinstance(speed, (float, int)) and isinstance(stats, dict):
+        speed = stats.get("spe")
+    return speed if isinstance(speed, (float, int)) and speed > 0 else None
 
 
 def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, gravity=False, attacker=None, terrain=None):
@@ -224,9 +235,20 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
             terrain_multiplier *= 0.5
         if terrain_multiplier != 1:
             matchup["terrain_multiplier"] = terrain_multiplier
-        if priority_blocked(option, target, foes, terrain, gravity):
+        if positive_priority(option, attacker or {}, terrain, gravity):
+            own_speed = _shown_speed(attacker or {})
+            foe_speed = _shown_speed(target)
+            if own_speed is not None and foe_speed is not None and foe_speed != own_speed:
+                matchup["priority_bypasses_shown_speed"] = foe_speed > own_speed
+        if priority_blocked(option, target, foes, terrain, gravity, attacker):
             matchup["type_multiplier"] = 0
             matchup["blocked_priority"] = True
+        if move == "fakeout":
+            matchup["can_flinch"] = (
+                _id(str(target.get("ability") or "")) not in {"innerfocus", "shielddust"}
+                and _id(str(target.get("item") or "")) != "covertcloak"
+                and bool(matchup.get("type_multiplier"))
+            )
         defense_stat = "def" if option["category"].lower() == "physical" or move in PHYSICAL_DEFENSE_SPECIAL_MOVES else "spd"
         target_stages = target.get("stat_stages", {})
         stage = target_stages.get(defense_stat, 0)
@@ -308,10 +330,25 @@ def _support_value(option, ally, ally_score, threats):
     move = option.get("move_id")
     if move == "helpinghand":
         return 0.5 * ally_score
+    if move == "fakeout" and any(target.get("can_flinch") and target.get("type_multiplier")
+                                for target in option.get("foe_matchups", ())):
+        return 0.25 * ally_score + 20
     category = {"lightscreen": "special", "reflect": "physical"}.get(move)
     if not category or not ally.get("primary_attacker"):
         return 0
-    return 35 * threats.count(category)
+    count = threats.count(category)
+    return count * 45 + (25 if count >= 2 else 0)
+
+
+def _priority_value(option, attack_score):
+    if attack_score <= 0 or not option.get("has_priority"):
+        return 0
+    for target in option.get("foe_matchups", ()):
+        hp = target.get("hp_fraction")
+        if type(hp) in (float, int) and 0 < hp <= 0.25 and target.get("type_multiplier", 0) > 0:
+            if target.get("priority_bypasses_shown_speed") is not False:
+                return min(65, attack_score)
+    return 0
 
 
 def incoming_type_pressure(active, foes, gravity=False):
@@ -373,6 +410,7 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=()):
         if first["type"] == second["type"] == "switch" and first["species"] == second["species"]:
             continue
         score = first_score + second_score
+        score += _priority_value(first, first_score) + _priority_value(second, second_score)
         score += _support_value(first, slots[1], second_score, threats)
         score += _support_value(second, slots[0], first_score, threats)
         score += _defensive_value(first, slots[0], slots[1], second_score)
