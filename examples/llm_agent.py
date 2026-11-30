@@ -243,8 +243,18 @@ class LLMAgent:
 
     def _ask(self, choice: Choice, state: GameState, context: DecisionContext, *, counter: str):
         system_prompt = _SYSTEM_PROMPT
-        if self._pokemon_strategy and (context.game_type or "").startswith("pokemon"):
+        use_pokemon_strategy = self._pokemon_strategy and (context.game_type or "").startswith("pokemon")
+        if use_pokemon_strategy:
             system_prompt += "\n\nPokémon strategy:\n" + self._pokemon_strategy
+        model_state = None
+        if use_pokemon_strategy and state.phase == "draft":
+            observation = state.raw.get("observation")
+            if isinstance(observation, dict) and observation.get("available_cards"):
+                model_state = {
+                    key: observation[key]
+                    for key in ("available_cards", "rosters", "your_roster", "opponent_roster", "pick_number")
+                    if key in observation
+                }
         messages = [
             {"role": "system", "content": system_prompt},
             {
@@ -257,7 +267,7 @@ class LLMAgent:
                         "decision": choice.kind,
                         **choice.prompt,
                         "recent_messages": self._transcript[-TRANSCRIPT_LIMIT:],
-                        "state": _state_json(state),
+                        "state": model_state if model_state is not None else _state_json(state),
                     },
                     ensure_ascii=False,
                     default=str,

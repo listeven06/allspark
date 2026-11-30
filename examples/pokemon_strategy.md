@@ -5,8 +5,9 @@ Use the cards, rosters, field state, and legal options in this request. Standard
 ## Draft six from the shared pool
 
 - Start with a reliable attacker or support that pairs with several remaining cards. Then build a likely four around a damage source, a partner that creates an opening, and reserves that cover their weaknesses.
-- After each opposing pick, identify its main threat from its shown set: fast offense, Trick Room, physical pressure, or another supported plan. Pick a card that improves your four and answers the most dangerous uncovered threat. Against fast offense, look for speed control or safe priority. Against slow attackers with a Trick Room setter, look for disruption or a slow answer of your own.
+- Compare your roster with the opponent's revealed picks. Identify their strongest credible opening and the biggest weakness in your likely four. Pick a legal card that closes that gap while complementing a teammate. Against fast offense, look for speed control or safe priority. Against slow attackers with a Trick Room setter, look for disruption or a slow answer of your own.
 - Give each pick a job against the actual draft. Identify the specific threat it can outspeed, survive, or help knock out. If two cards fill the same job, favor the one that also improves a second lead pair or covers another threat.
+- In your draft explanation, cite a fact from the selected card and the matchup it helps. If the card does not show a move, ability, item, or stat, leave that detail out.
 
 ## Bring four and lead two
 
