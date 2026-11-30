@@ -104,7 +104,7 @@ def create_practice_agent():
         if action is None or action.action_id != "doubles_turn":
             return draft_or_preview(state, context)
         lineup.record_opening(observation, opening_name)
-        choice = numbered_doubles_choice(action, state, seat_position=context.seat_position)
+        choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards)
         decision = choice.fallback()
         print(f"[practice] turn {state.raw.get('observation', {}).get('turn', '?')}: {json.dumps(decision)}",
               flush=True)

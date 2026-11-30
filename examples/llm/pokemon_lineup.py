@@ -20,6 +20,20 @@ def species_id(value):
     return "".join(char for char in value.lower() if char.isalnum())
 
 
+def card_role(card):
+    """Classify the revealed set from its moves and offensive investment."""
+    moves = {species_id(move) for move in card.get("moves", ()) if isinstance(move, str)}
+    ability = species_id(str(card.get("ability", "")))
+    utility = len(moves & SUPPORT_MOVES) + int(ability in SUPPORT_ABILITIES)
+    attacks = len(moves - SUPPORT_MOVES - DEFENSIVE_MOVES)
+    evs = card.get("evs") or {}
+    atk = evs.get("atk", 0) if isinstance(evs, dict) else 0
+    spa = evs.get("spa", 0) if isinstance(evs, dict) else 0
+    attacker = attacks >= 2 or bool(attacks and max(atk, spa) >= 100)
+    investment = "physical" if atk > spa else "special" if spa > atk else None
+    return attacker, attacks, utility, investment
+
+
 def _load_openings(directory):
     openings = Counter()
     if directory is None:
@@ -77,15 +91,8 @@ class PracticeLineup:
 
         def roles(name):
             card = self.cards.get(species_id(name), {})
-            moves = {species_id(move) for move in card.get("moves", ()) if isinstance(move, str)}
-            ability = species_id(str(card.get("ability", "")))
-            utility = len(moves & SUPPORT_MOVES) + int(ability in SUPPORT_ABILITIES)
-            attacks = len(moves - SUPPORT_MOVES - DEFENSIVE_MOVES)
-            evs = card.get("evs") or {}
-            atk = evs.get("atk", 0) if isinstance(evs, dict) else 0
-            spa = evs.get("spa", 0) if isinstance(evs, dict) else 0
-            attacker = attacks >= 2 or bool(attacks and max(atk, spa) >= 100)
-            preference = (spa > atk) - (atk > spa) if expected_intimidate and attacker else 0
+            attacker, attacks, utility, investment = card_role(card)
+            preference = (investment == "special") - (investment == "physical") if expected_intimidate and attacker else 0
             return attacker, attacks, utility, preference
 
         def score(pair):

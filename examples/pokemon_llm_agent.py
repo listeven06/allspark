@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 
 from examples.llm import pokemon
 from examples.llm.base import InvalidChoice, object_schema
+from examples.llm.pokemon_lineup import card_role
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
@@ -200,7 +201,7 @@ def _current_stages(pokemon, logged):
     }
 
 
-def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None):
+def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -224,6 +225,12 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             own_side = matching_sides.pop()
     foes = observation.get("opponent_active_pokemon")
     foes = foes if isinstance(foes, list) else []
+    cards = cards or {}
+    threats = tuple(
+        investment for foe in foes if isinstance(foe, dict) and not foe.get("fainted")
+        for attacker, _, _, investment in [card_role(cards.get(_species_id(foe.get("species") or ""), {}))]
+        if attacker and investment
+    )
     opponent_side = {"p1": "p2", "p2": "p1"}.get(own_side)
     if opponent_side:
         foes = [
@@ -317,7 +324,11 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         retained = [item for item in candidates if not item[0]] or candidates
         available = [{"id": index, **details} for index, (_, details, _) in enumerate(retained)]
         answers[key] = [answer for _, _, answer in retained]
-        slots.append({**slot, "stat_stages": stages, "options": available})
+        attacker, _, utility, _ = card_role(cards.get(species, {}))
+        slots.append({
+            **slot, "stat_stages": stages, "options": available,
+            "primary_attacker": attacker, "support_tools": utility,
+        })
 
     def build(answer):
         selected = {}
@@ -363,7 +374,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 continue
         return choice.fallback()
 
-    ranked_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain) if matchup_facts else []
+    ranked_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats) if matchup_facts else []
     return replace(
         choice,
         prompt={

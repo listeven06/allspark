@@ -261,7 +261,19 @@ def friendly_fire_cost(option, ally_action, ally, attacker, gravity, terrain=Non
     return power * (1 if multiplier is None else multiplier) * 1.5
 
 
-def ranked_attack_pairs(slots, *, gravity=False, terrain=None):
+def _support_value(option, ally, ally_score, threats):
+    if ally_score <= 0:
+        return 0
+    move = option.get("move_id")
+    if move == "helpinghand":
+        return 0.5 * ally_score
+    category = {"lightscreen": "special", "reflect": "physical"}.get(move)
+    if not category or not ally.get("primary_attacker"):
+        return 0
+    return 35 * threats.count(category)
+
+
+def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=()):
     """Shortlist immediate offensive pressure without constraining model choices."""
     scored_slots = [
         [(option, _pressure(option)) for option in slot["options"]]
@@ -272,6 +284,8 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None):
         if first["type"] == second["type"] == "switch" and first["species"] == second["species"]:
             continue
         score = first_score + second_score
+        score += _support_value(first, slots[1], second_score, threats)
+        score += _support_value(second, slots[0], first_score, threats)
         score -= friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity, terrain)
         score -= friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity, terrain)
         if score > 0:
