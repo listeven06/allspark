@@ -22,6 +22,7 @@ TARGET_POSITIONS = {
     0: "No selected target",
 }
 ALLY_HEALING_ATTACKS = {"pollenpuff"}
+FOE_STATUS_MOVES = {"leechseed"}
 
 
 def numbered_doubles_choice(action, state):
@@ -40,8 +41,13 @@ def numbered_doubles_choice(action, state):
                 label = target["is"] if isinstance(target, dict) else TARGET_POSITIONS.get(target, target)
                 hits_partner = (
                     target_id == partner_target
-                    and option.get("category", "").lower() in {"physical", "special"}
-                    and option.get("move_id") not in ALLY_HEALING_ATTACKS
+                    and (
+                        option.get("move_id") in FOE_STATUS_MOVES
+                        or (
+                            option.get("category", "").lower() in {"physical", "special"}
+                            and option.get("move_id") not in ALLY_HEALING_ATTACKS
+                        )
+                    )
                 )
                 candidates.append((
                     hits_partner,
