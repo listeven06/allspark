@@ -117,6 +117,10 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
             "hp_fraction": target.get("current_hp_fraction"),
             "type_multiplier": type_multiplier(move_type, target, gravity=gravity),
         }
+        defense_stat = "def" if option["category"].lower() == "physical" else "spd"
+        stage = target.get("stat_stages", {}).get(defense_stat, 0)
+        if stage:
+            matchup["defense_stage_multiplier"] = (2 + max(0, stage)) / (2 - min(0, stage))
         if not (gravity and move_type == "ground") and (move, _id(target.get("species") or "")) in immunities:
             matchup.pop("type_multiplier")
             matchup["last_turn"] = "Immune to this move. Prefer another move or target."
@@ -141,9 +145,12 @@ def _pressure(option):
         elif 1 < accuracy <= 100:
             hit_chance = accuracy / 100
     spread_factor = 0.75 if len(matchups) > 1 else 1
-    return power * hit_chance * spread_factor * option.get("special_attack_multiplier", 1) * sum(
-        target.get("type_multiplier", 0) for target in matchups
+    score = power * hit_chance * spread_factor * option.get("attack_stage_multiplier", 1) * sum(
+        target.get("type_multiplier", 0) / target.get("defense_stage_multiplier", 1) for target in matchups
     )
+    if option.get("usual_self_drops") and option.get("attack_stage_multiplier", 1) < 1:
+        score *= 0.85
+    return score
 
 
 def ranked_attack_pairs(slots):
@@ -157,10 +164,6 @@ def ranked_attack_pairs(slots):
         if first["type"] == second["type"] == "switch" and first["species"] == second["species"]:
             continue
         score = first_score + second_score
-        if first.get("move_id") == "makeitrain" and first.get("special_attack_stage", 0) < 0:
-            score -= first_score * 0.15
-        if second.get("move_id") == "makeitrain" and second.get("special_attack_stage", 0) < 0:
-            score -= second_score * 0.15
         if score > 0:
             ranked.append((score, first["id"], second["id"]))
     ranked.sort(key=lambda pair: -pair[0])

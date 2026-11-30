@@ -250,14 +250,20 @@ class LLMAgent:
         if use_pokemon_strategy:
             system_prompt += "\n\nPokémon strategy:\n" + self._pokemon_strategy
         model_state = None
-        if use_pokemon_strategy and state.phase == "draft":
+        if use_pokemon_strategy and state.phase in {"draft", "team_preview"}:
             observation = state.raw.get("observation")
-            if isinstance(observation, dict) and observation.get("available_cards"):
-                model_state = {
+            if isinstance(observation, dict):
+                roster_fields = {
                     key: observation[key]
                     for key in ("available_cards", "rosters", "your_roster", "opponent_roster", "pick_number")
                     if key in observation
                 }
+                if state.phase == "draft":
+                    model_state = roster_fields or None
+                elif roster_fields:
+                    model_state = {**roster_fields, "remaining_observation": {
+                        key: value for key, value in observation.items() if key not in roster_fields
+                    }}
         messages = [
             {"role": "system", "content": system_prompt},
             {

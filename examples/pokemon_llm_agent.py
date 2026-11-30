@@ -37,6 +37,22 @@ PROTECTION_MOVES = {
     "protect", "detect", "endure", "banefulbunker", "burningbulwark",
     "kingsshield", "obstruct", "silktrap", "spikyshield",
 }
+COMBAT_STATS = {"atk", "def", "spa", "spd", "spe", "accuracy", "evasion"}
+SELF_DROPS = {
+    "makeitrain": {"spa": -1},
+    "overheat": {"spa": -2},
+    "dracometeor": {"spa": -2},
+    "leafstorm": {"spa": -2},
+    "psychoboost": {"spa": -2},
+    "fleurcannon": {"spa": -2},
+    "closecombat": {"def": -1, "spd": -1},
+    "superpower": {"atk": -1, "def": -1},
+    "headlongrush": {"def": -1, "spd": -1},
+    "vcreate": {"def": -1, "spd": -1, "spe": -1},
+    "hammerarm": {"spe": -1},
+    "icehammer": {"spe": -1},
+    "scaleshot": {"def": -1},
+}
 
 
 def _species_id(name):
@@ -108,7 +124,7 @@ def _active_history(state):
     protection = {}
     fields = set()
     side_conditions = {}
-    special_attack = {}
+    boosts = {}
     turn = None
     for line in observation["protocol_log"]:
         if not isinstance(line, str):
@@ -123,26 +139,34 @@ def _active_history(state):
             species = _species_id(event[3].split(",", 1)[0])
             entries[position] = (species, turn)
             protection.pop(position, None)
-            special_attack.pop(position, None)
+            boosts.pop(position, None)
+        if len(event) >= 3 and event[1] == "faint":
+            boosts.pop(event[2].split(":", 1)[0], None)
         if len(event) >= 3 and event[1] in {"-sidestart", "-sideend"}:
             side = event[2].split(":", 1)[0]
             effect = _species_id(event[3].removeprefix("move: ")) if len(event) >= 4 else ""
             side_conditions.setdefault(side, {})[effect] = event[1] == "-sidestart"
         if event[1:2] == ["-clearallboost"]:
-            special_attack.clear()
+            boosts.clear()
         if len(event) >= 3 and event[1] in {"-clearboost", "-clearnegativeboost", "-clearpositiveboost"}:
             position = event[2].split(":", 1)[0]
-            stage = special_attack.get(position, 0)
-            if event[1] == "-clearboost" or (event[1] == "-clearnegativeboost" and stage < 0) or (
-                event[1] == "-clearpositiveboost" and stage > 0
-            ):
-                special_attack.pop(position, None)
-        if len(event) >= 5 and event[1] in {"-boost", "-unboost", "-setboost"} and event[3] == "spa" and event[4].lstrip("-").isdigit():
+            retained = {
+                stat: stage for stat, stage in boosts.get(position, {}).items()
+                if (event[1] == "-clearnegativeboost" and stage > 0)
+                or (event[1] == "-clearpositiveboost" and stage < 0)
+            }
+            boosts[position] = retained
+        if len(event) >= 3 and event[1] == "-invertboost":
             position = event[2].split(":", 1)[0]
+            boosts[position] = {stat: -stage for stat, stage in boosts.get(position, {}).items()}
+        if len(event) >= 5 and event[1] in {"-boost", "-unboost", "-setboost"} and event[3] in COMBAT_STATS and event[4].lstrip("-").isdigit():
+            position = event[2].split(":", 1)[0]
+            stages = boosts.setdefault(position, {})
+            stat = event[3]
             amount = int(event[4])
-            previous = special_attack.get(position, 0)
+            previous = stages.get(stat, 0)
             stage = amount if event[1] == "-setboost" else previous + (amount if event[1] == "-boost" else -amount)
-            special_attack[position] = max(-6, min(6, stage))
+            stages[stat] = max(-6, min(6, stage))
         if len(event) >= 3 and event[1] in {"-fieldstart", "-fieldend"}:
             effect = _species_id(event[2].removeprefix("move: "))
             if event[1] == "-fieldstart":
@@ -157,14 +181,24 @@ def _active_history(state):
                 protection[position] = (turn, count + 1 if previous == turn - 1 else 1)
     if turn is None or observation.get("turn") not in (None, turn):
         return None, {}, {}, set(), {}, {}
-    return turn, entries, protection, fields, side_conditions, special_attack
+    return turn, entries, protection, fields, side_conditions, boosts
+
+
+def _current_stages(pokemon, logged):
+    observed = pokemon.get("boosts")
+    if not isinstance(observed, dict):
+        observed = logged
+    return {
+        stat: stage for stat, stage in observed.items()
+        if stat in COMBAT_STATS and type(stage) is int and -6 <= stage <= 6 and stage
+    }
 
 
 def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
-    turn, entries, protection, logged_fields, logged_sides, logged_spa = _active_history(state)
+    turn, entries, protection, logged_fields, logged_sides, logged_boosts = _active_history(state)
     observation = state.raw.get("observation")
     observation = observation if isinstance(observation, dict) else {}
     current_turn = observation.get("turn", turn)
@@ -184,6 +218,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             own_side = matching_sides.pop()
     foes = observation.get("opponent_active_pokemon")
     foes = foes if isinstance(foes, list) else []
+    opponent_side = {"p1": "p2", "p2": "p1"}.get(own_side)
+    if opponent_side:
+        foes = [
+            {**foe, "stat_stages": _current_stages(foe, logged_boosts.get(opponent_side + letter, {}))}
+            if isinstance(foe, dict) else foe
+            for letter, foe in zip("ab", foes)
+        ]
     wide_guard = "wideguard" in _condition_ids(observation.get("opponent_side_conditions"))
     active_setup = SETUP_CONDITIONS & _condition_ids(observation.get("side_conditions"))
     active_setup |= SETUP_CONDITIONS & _condition_ids(observation.get("your_side_conditions"))
@@ -211,14 +252,14 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             and all(entered is not None and 0 <= turn - entered <= 1 for _, entered in matching_entries)
         )
         active = slot.get("active") or {}
-        boosts = active.get("boosts")
-        stage = boosts.get("spa") if isinstance(boosts, dict) else None
-        if type(stage) is not int and len(matching_positions) == 1:
-            stage = logged_spa.get(matching_positions[0])
+        logged = logged_boosts.get(matching_positions[0], {}) if len(matching_positions) == 1 else {}
+        stages = _current_stages(active, logged)
         protect_turn, protect_count = protection.get(matching_positions[0], (None, 0)) if len(matching_positions) == 1 else (None, 0)
         protection_repeat = turn is not None and protect_turn == turn - 1
         for option in slot["options"]:
             move = option.get("move_id")
+            attack_stat = {"physical": "atk", "special": "spa"}.get(option.get("category", "").lower())
+            attack_stage = stages.get(attack_stat, 0)
             details = {k: v for k, v in option.items() if k not in ("option", "targets")}
             for target in option.get("targets") or [None]:
                 target_id = target["target"] if isinstance(target, dict) else target
@@ -238,11 +279,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     {
                         **details,
                         "target": label,
-                        **({"special_attack_stage": stage,
-                            "special_attack_multiplier": 2 / (2 - stage)}
-                           if option.get("category", "").lower() == "special" and type(stage) is int and stage < 0 else {}),
-                        **({"effect": "Normally lowers the user's Special Attack by one stage after hitting. "
-                                      "Switching out clears stat stages."} if move == "makeitrain" else {}),
+                        **({"attack_stage_multiplier": (2 + max(0, attack_stage)) / (2 - min(0, attack_stage))}
+                           if attack_stage else {}),
+                        **({"usual_self_drops": SELF_DROPS[move]} if move in SELF_DROPS else {}),
                         **({"effect": "Ends active Trick Room. Use only if reversing Speed order helps."}
                            if move == "trickroom" and trick_room else {}),
                         **({"consecutive_protection_success_at_most": round(1 / 3 ** min(protect_count, 6), 4)}
@@ -256,7 +295,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         retained = [item for item in candidates if not item[0]] or candidates
         available = [{"id": index, **details} for index, (_, details, _) in enumerate(retained)]
         answers[key] = [answer for _, _, answer in retained]
-        slots.append({**slot, "options": available})
+        slots.append({**slot, "stat_stages": stages, "options": available})
 
     def build(answer):
         selected = {}
@@ -282,8 +321,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         ordered_ids = [
             sorted(range(len(slot["options"])), key=lambda index: (
                 slot["options"][index].get("move_id") in SETUP_CONDITIONS,
-                slot["options"][index].get("move_id") == "makeitrain"
-                and slot["options"][index].get("special_attack_stage", 0) < 0,
+                bool(slot["options"][index].get("usual_self_drops"))
+                and slot["options"][index].get("attack_stage_multiplier", 1) < 1,
                 slot["options"][index]["type"] not in {"move", "switch"},
             ))
             for slot in slots
@@ -300,6 +339,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         choice,
         prompt={
             "slots": slots,
+            "opponent_active": foes,
             **({"type_chart": {
                 attack: {"2x": strong.split(), "0.5x": weak.split(), "0x": immune.split()}
                 for attack, (strong, weak, immune) in TYPE_MATCHUPS.items()
