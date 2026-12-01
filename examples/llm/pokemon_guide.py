@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 from collections import Counter
 
+from examples.llm.pokemon_presets import trick_room_setters
+
 
 def guide_id(name):
     return "".join(c for c in name.lower() if c.isalnum())
@@ -27,11 +29,15 @@ DENIAL_CORES = [
 ]
 
 
-def viable_comps(owned, remaining):
+TRICK_ROOM_COMPS = {"COMP-04", "COMP-08"}
+
+
+def viable_comps(owned, remaining, cards=None):
     support = Counter(comp for name in owned for comp in COMP_IDS.get(name, ()))
     available = Counter(comp for name in remaining for comp in COMP_IDS.get(name, ()))
     ranked = sorted(support, key=lambda comp: (-support[comp], -available[comp], comp))
-    return [comp for comp in ranked if available[comp]][:2]
+    room_available = trick_room_setters(owned | remaining, cards)
+    return [comp for comp in ranked if available[comp] and (comp not in TRICK_ROOM_COMPS or room_available)][:2]
 
 
 def guide_context(names, phase):
@@ -84,9 +90,11 @@ REQUIRED_MEMBERS = {
 }
 
 
-def execution_comp(team):
+def execution_comp(team, cards=None):
     """Prefer a core that the current roster can actually field."""
-    eligible = [key for key in COMPOSITIONS if len(team & CORES[key]) >= 2 and REQUIRED_MEMBERS.get(key, set()) <= team]
+    room_available = trick_room_setters(team, cards)
+    eligible = [key for key in COMPOSITIONS if len(team & CORES[key]) >= 2
+                and REQUIRED_MEMBERS.get(key, set()) <= team and (key not in TRICK_ROOM_COMPS or room_available)]
     return max(eligible, key=lambda key: (len(team & CORES[key]), len(team & FLEX[key])), default=None)
 
 

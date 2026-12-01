@@ -400,7 +400,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     reserve_names = set(opponent_roster) - visible_foe_names - defeated_opponents
     reserve_cards = [cards[name] for name in sorted(reserve_names) if cards.get(name, {}).get("species")]
     team_names = {_species_id(name) for name in team}
-    comp = execution_comp(team_names)
+    comp = execution_comp(team_names, cards)
     room_team = {"ursaluna", "torkoal", "ironhands", "hatterene", "porygon2", "amoonguss"}
     slow_reserves = [speed_for({"species": name}, {}, False) for name in sorted(team_names & room_team)]
     useful_room = not trick_room and any(speed and any(foe and foe > speed for foe in foe_speeds)
@@ -750,7 +750,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                          if isinstance(mon, str) or isinstance(mon, dict) and isinstance(mon.get("species"), str)}
     opponent_reserves -= foe_names
     visible_names = own_names | foe_names | own_bench_names | opponent_reserves
-    comp_ids = [comp] if comp else viable_comps(own_names, own_bench_names)
+    comp_ids = [comp] if comp else viable_comps(own_names, own_bench_names, cards)
     speed_rows = [{"species": (slot.get("active") or {}).get("species"), "side": "ally", "speed": speed}
                   for slot, speed in zip(slots, own_speeds) if speed is not None]
     speed_rows += [{"species": foe.get("species"), "side": "foe", "speed": speed}

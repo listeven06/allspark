@@ -630,6 +630,20 @@ def test_composition_plan_prefers_revealed_psyspam_leads():
     assert len(context) == 1
 
 
+def test_trick_room_composition_requires_a_setter_on_the_team_sheet():
+    from examples.llm.pokemon_guide import execution_comp, viable_comps
+    from examples.llm.pokemon_presets import TEAM_SHEET, trick_room_setters
+
+    roster = {"incineroar", "cresselia", "ursaluna", "torkoal", "ironhands", "indeedeef"}
+    assert len(TEAM_SHEET) == 48 and all(len(card["moves"]) == 4 for card in TEAM_SHEET.values())
+    assert set(trick_room_setters(TEAM_SHEET)) == {"farigiraf", "hatterene", "porygon2"}
+    assert execution_comp(roster) != "COMP-08"
+    assert "COMP-08" not in viable_comps(roster, {"amoonguss"})
+    assert execution_comp(roster | {"porygon2"}) == "COMP-08"
+    changed = {"porygon2": {"moves": ["Protect", "Tri Attack", "Ice Beam", "Recover"]}}
+    assert execution_comp(roster | {"porygon2"}, changed) != "COMP-08"
+
+
 def test_psyspam_lead_guard_preserves_core_in_back_against_a_counter():
     from examples.llm.pokemon_lineup import PracticeLineup
 

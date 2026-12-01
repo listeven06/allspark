@@ -135,7 +135,9 @@ _SYSTEM_PROMPT = (
 _FIXED_PRESET_PROMPT = (
     "This Pokémon tournament uses fixed open-roster presets. Each draft card supplies that "
     "Pokémon's form, level, nature, EVs, IVs, held item, ability, and four moves where revealed. "
-    "Use the server's cards and fixed_presets for those facts. Strategy guides, old matches, "
+    "Check the exact moves on the server's cards and fixed_presets before planning. "
+    "A Trick Room plan needs a verified setter in the drafted roster or current draft pool and then in the bring-four. "
+    "Strategy guides, old matches, "
     "standard competitive sets, and species learnsets are advice only and cannot supply extra "
     "moves, items, or abilities. Treat missing facts as unknown. During battle the current state "
     "and listed legal actions take precedence, including effects that change a Pokémon's item, "
@@ -202,6 +204,10 @@ class LLMAgent:
             summary = _pokemon_battle_summary(choice, value, summary)
         elif self._pokemon_lineup and (move := answer.get("preset_move")):
             summary = f"Preset move: {move}. {summary}".strip()
+        elif self._pokemon_lineup and choice.kind == "select_lineup":
+            setter = answer["trick_room_setter"]
+            plan = f"Trick Room setter: {setter}." if setter else "No Trick Room setup selected."
+            summary = f"{plan} {summary}".strip()
         summary = summary[:REASONING_CHAR_LIMIT]
         self._log(f"[llm] {choice.kind}: {summary or '(no summary)'}")
         return WithReasoning(value, summary)
@@ -222,17 +228,20 @@ class LLMAgent:
                 if lineup and context:
                     fallback = lineup.choose_draft(actions, observation, context.seat_position, context.agent_id)
                     from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
+                    from examples.llm.pokemon_lineup import draft_rosters, fixed_presets
 
                     choice = _with_draft_move_citation(choice, observation)
                     shortlist = {r["action_id"].removeprefix("draft_pick:vgc-") for r in lineup.draft_rankings}
                     shortlist |= {guide_id(n) for n in lineup.draft_visibility.get("opponent_revealed", [])}
+                    ours, theirs, _ = draft_rosters(observation, context.seat_position, context.agent_id)
                     return replace(choice, fallback=lambda: fallback, prompt={
                         **choice.prompt, "draft_scoring": lineup.draft_rankings,
                         "draft_evidence": lineup.draft_visibility,
+                        "fixed_presets": fixed_presets(lineup.cards, lineup._roster_ids(ours + theirs)),
                         "guide": guide_context(shortlist, "draft"),
                         "composition_playbook": composition_context(lineup.draft_visibility.get("viable_compositions", []),
                                                                     shortlist, "draft"),
-                        "instructions": "Select a legal pick. If a move matters to your pick, put its exact preset name in preset_move. Otherwise use an empty string. Cite named moves only in preset_move. Give the single most important reason for the pick in reasoning_summary.",
+                        "instructions": "Select a legal pick. Use draft_evidence.trick_room_setters to verify a Trick Room plan. If a move on your pick matters, put its exact preset name in preset_move. Otherwise use an empty string. Cite named moves only in preset_move. Give the single most important reason for the pick in reasoning_summary.",
                     })
                 return choice
             return _discrete_choice(state.legal_actions)
@@ -251,18 +260,32 @@ class LLMAgent:
         if lineup and context and template_type == "select_lineup":
             from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
             from examples.llm.pokemon_lineup import fixed_presets
+            from examples.llm.pokemon_presets import trick_room_setters
             roster = choice.prompt["roster"]
+            setters = trick_room_setters(roster, lineup.cards)
             recommended = lineup.choose(roster, observation, context.seat_position, context.agent_id)
             names = {guide_id(n) for n in roster} | lineup._opponent_ids(observation, context.seat_position, context.agent_id)
             lineup.drafted = {guide_id(name) for name in roster}
             lineup.seen_opponent.update(lineup._opponent_ids(observation, context.seat_position, context.agent_id))
             self._pokemon_bring = recommended["bring"]
-            return replace(choice, fallback=lambda: recommended, prompt={
+
+            def build_lineup(answer):
+                value = choice.build(answer)
+                setter = answer.get("trick_room_setter")
+                if setter != "" and (setter not in setters or setter not in value["bring"]):
+                    eligible = [name for name in setters if name in value["bring"]]
+                    raise InvalidChoice(f"trick_room_setter must be empty or a verified setter in your bring-four: {eligible}")
+                return value
+
+            schema = object_schema({**choice.schema["properties"],
+                                    "trick_room_setter": {"type": "string", "enum": ["", *setters]}}, reasoning=False)
+            return replace(choice, build=build_lineup, schema=schema, fallback=lambda: recommended, prompt={
                 **choice.prompt, "recommended_lineup": recommended, "lead_evidence": lineup.lead_reason,
                 "fixed_presets": fixed_presets(lineup.cards, names),
+                "trick_room_setters": setters,
                 "guide": guide_context(names, "preview"),
                 "composition_playbook": composition_context([lineup.lead_reason.get("composition")], names, "preview"),
-                "instructions": "Choose four to bring and two leads. Check lead_evidence for unsafe Psyspam openings and possible double targets when choosing your lead. In reasoning_summary explain the lead matchup and which reserve enables or closes the plan.",
+                "instructions": "Choose four to bring and two leads. If your plan uses your own Trick Room, name a verified setter from the bring-four in trick_room_setter. Otherwise use an empty string. Describe which Pokémon will set Trick Room only in that field. Check lead_evidence for unsafe Psyspam openings and possible double targets. In reasoning_summary explain the lead matchup and the reserve plan.",
             })
         return choice
 

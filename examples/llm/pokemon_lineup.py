@@ -6,7 +6,8 @@ from itertools import combinations
 import json
 from pathlib import Path
 
-from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, counter_situation, execution_comp, scripted_leads, viable_comps
+from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, TRICK_ROOM_COMPS, counter_situation, execution_comp, scripted_leads, viable_comps
+from examples.llm.pokemon_presets import preset_card, preset_move_names, species_id, trick_room_setters
 from examples.llm.pokemon_turn_outcomes import support_outcomes
 from examples.llm.pokemon_learning import completed_records, match_learning_report
 from examples.llm.pokemon_matchups import ally_hit_multiplier
@@ -31,24 +32,10 @@ PRACTICE_POLICY = "guarded-v2"
 OUTCOME_POINTS = {"won": 1, "lost": 0, "drew": 0.5}
 
 
-def species_id(value):
-    return "".join(char for char in value.lower() if char.isalnum())
-
-
-def preset_move_names(card):
-    moves = []
-    for move in card.get("moves") or ():
-        if isinstance(move, dict):
-            move = move.get("name") or move.get("move_id") or move.get("id")
-        if isinstance(move, str) and move:
-            moves.append(move)
-    return moves
-
-
 def fixed_presets(cards, species):
     fields = ("species", "level", "types", "nature", "evs", "ivs", "item", "ability", "moves", "tera_type")
     return [{key: card[key] for key in fields if key in card and card[key] is not None}
-            for name in sorted(species) if (card := cards.get(name))]
+            for name in sorted(species) if (card := preset_card(name, cards)).get("species")]
 
 
 def draft_rosters(observation, seat=None, agent_id=None):
@@ -286,9 +273,11 @@ class PracticeLineup:
 
     def _pool_value(self, candidate, drafted, remaining):
         plans = []
+        buildable = drafted | remaining
+        room_available = trick_room_setters(buildable, self.cards)
         for comp, core in CORES.items():
-            buildable = drafted | remaining
             if (candidate not in core or len(core & buildable) < 3
+                    or (comp in TRICK_ROOM_COMPS and not room_available)
                     or not REQUIRED_MEMBERS.get(comp, set()) <= buildable):
                 continue
             evidence = counter_situation(comp, self.draft_pool_names, drafted | {candidate}, self.seen_opponent)
@@ -357,6 +346,12 @@ class PracticeLineup:
             f"draft_pick:{card['card_id']}": card for card in observation.get("available_cards") or ()
             if isinstance(card, dict) and "card_id" in card
         }
+        drafted = self._roster_ids(ours) if source != "unavailable" else self.drafted
+        candidate_ids = self._roster_ids(list(legal_cards.values()))
+        self.draft_visibility["trick_room_setters"] = {
+            "drafted": trick_room_setters(sorted(drafted), self.cards),
+            "available": trick_room_setters(sorted(candidate_ids), self.cards),
+        }
         self.draft_rankings = []
         self.draft_pool_names.update(self._roster_ids(list(legal_cards.values()) + ours + theirs))
         urshifu = next((action for action in actions if
@@ -378,10 +373,8 @@ class PracticeLineup:
         threats = [self.cards[name] for name in self._likely_threats(self.seen_opponent) if name in self.cards]
         self.draft_visibility["evaluated_threats"] = [entry["species"] for entry in threats]
         defense_threat = self._defense_threat(self.seen_opponent)
-        drafted = self._roster_ids(ours) if source != "unavailable" else self.drafted
         roster = [self.cards[name] for name in drafted if name in self.cards]
-        candidate_ids = self._roster_ids(list(legal_cards.values()))
-        comps = viable_comps(drafted, candidate_ids)
+        comps = viable_comps(drafted, candidate_ids, self.cards)
         self.draft_visibility["viable_compositions"] = comps
         existing_counters = {t["species"]: max((draft_counter(owned, t)[0] for owned in roster), default=0)
                              for t in threats}
@@ -496,7 +489,7 @@ class PracticeLineup:
         )
         threats = predicted or opponent_ids
         team = {species_id(name) for name in roster}
-        comp = execution_comp(team)
+        comp = execution_comp(team, self.cards)
         scripts = list(scripted_leads(comp))
         required = REQUIRED_MEMBERS.get(comp, set())
         risk = self._psyspam_lead_risk(set(threats)) if self.guard_psyspam_leads and comp == "COMP-04" and threats else {}
@@ -591,10 +584,14 @@ class PracticeLineup:
             flex_value = 12 if species_id(name) in FLEX.get(comp, ()) else 0
             return counter + 8 * len(utility) + 15 * field_flip + 12 * defense + core_value + flex_value
 
-        reserves.sort(key=lambda name: (species_id(name) in required, reserve_score(name)), reverse=True)
+        setters = set(trick_room_setters(roster, self.cards)) if comp in TRICK_ROOM_COMPS else set()
+        needs_setter = bool(setters) and not setters.intersection(leads)
+        reserves.sort(key=lambda name: (species_id(name) in required, needs_setter and name in setters,
+                                        reserve_score(name)), reverse=True)
         bring = leads + reserves[:2]
-        comp = execution_comp({species_id(name) for name in bring})
+        comp = execution_comp({species_id(name) for name in bring}, self.cards)
         self.lead_reason["composition"] = comp
+        self.lead_reason["trick_room_setters"] = trick_room_setters(bring, self.cards)
         self.lead_reason["required_reserves"] = [name for name in reserves[:2] if species_id(name) in required]
         self.lead_reason["reason"] = (
             f"Use the {comp} scripted leads." if comp and self.lead_reason["scripted_leads"]
@@ -656,7 +653,7 @@ class PracticeLineup:
             return
         lineup = next((row["action"] for row in decisions if row["phase"] == "team_preview"), {})
         match = sha256(context.session_id.encode()).hexdigest()[:20]
-        comp = execution_comp({species_id(n) for n in lineup.get("bring", ())})
+        comp = execution_comp({species_id(n) for n in lineup.get("bring", ())}, self.cards)
         composition_pool = ({"composition": comp, **counter_situation(
             comp, self.draft_pool_names, self.drafted, self.seen_opponent)}
             if comp and self.draft_pool_names else {})

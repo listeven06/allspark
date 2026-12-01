@@ -995,8 +995,10 @@ def test_roster_model_uses_scored_draft_and_compact_turn_context():
     assert prompt["state"] == {"turn": 2}
     assert {r["species"]: r["speed"] for r in prompt["speed_order"]["normal_priority"]}["Rillaboom"] == 124
     assert set(prompt["strategy_guide"]) == {"Incineroar", "Rillaboom", "Kingambit"}
-    assert prompt["fixed_presets"] == [{"species": "Rillaboom", "evs": {"spe": 148}, "nature": "Adamant",
-                                        "moves": ["Grassy Glide"]}]
+    presets = {row["species"]: row for row in prompt["fixed_presets"]}
+    assert set(presets) == {"Incineroar", "Rillaboom", "Kingambit"}
+    assert presets["Rillaboom"]["evs"] == {"spe": 148} and presets["Rillaboom"]["nature"] == "Adamant"
+    assert "Grassy Glide" in presets["Rillaboom"]["moves"] and len(presets["Rillaboom"]["moves"]) == 4
 
 
 def test_roster_model_retries_a_draft_move_citation_outside_the_live_preset():
@@ -1028,6 +1030,27 @@ def test_roster_model_retries_a_draft_move_citation_outside_the_live_preset():
     assert lineup.cards["lucario"]["item"] == card["item"]
 
 
+@pytest.mark.parametrize("wrong_setter", ["Cresselia", "Porygon2"])
+def test_pokemon_preview_rejects_a_false_or_benched_trick_room_setter(wrong_setter):
+    from examples.llm.pokemon_lineup import PracticeLineup
+
+    roster = ["Incineroar", "Cresselia", "Ursaluna", "Torkoal", "Indeedee-F", "Porygon2"]
+    template = _lineup()
+    template["input"]["action"]["roster"] = roster
+    preview = _state(template, phase="team_preview")
+    provider = FakeProvider(_answer(bring=roster[:4], leads=roster[:2], trick_room_setter=wrong_setter),
+                            _answer(bring=[*roster[:3], "Porygon2"], leads=["Incineroar", "Porygon2"],
+                                    trick_room_setter="Porygon2"))
+    decision = _agent(provider, pokemon_lineup=PracticeLineup(None)).choose_action(preview, POKEMON)
+    prompt = provider.prompt()
+    assert prompt["trick_room_setters"] == ["Porygon2"]
+    cresselia = next(card for card in prompt["fixed_presets"] if card["species"] == "Cresselia")
+    assert cresselia["moves"] == ["Icy Wind", "Moonblast", "Helping Hand", "Protect"]
+    assert "verified setter in your bring-four" in provider.calls[1]["messages"][-1]["content"]
+    assert "Porygon2" in decision.action["bring"]
+    assert decision.reasoning_summary.startswith("Trick Room setter: Porygon2.")
+
+
 def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_path, monkeypatch):
     from examples import pokemon_llm_agent
 
@@ -1047,7 +1070,7 @@ def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_pat
     monkeypatch.setenv("ALLSPARK_DECISION_LOG_DIR", str(tmp_path))
     provider = FakeProvider(
         _answer(action_id="draft_pick:vgc-incineroar", preset_move="Fake Out"),
-        _answer(bring=ROSTER[:4], leads=ROSTER[:2]),
+        _answer(bring=ROSTER[:4], leads=ROSTER[:2], trick_room_setter=""),
         _answer(slot_0=0, slot_1=0),
     )
     monkeypatch.setattr(pokemon_llm_agent, "provider_from_env", lambda: provider)
@@ -1070,7 +1093,7 @@ def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_pat
     for i in range(3):
         assert provider.prompt(i)["shared_training_history"]["completed_seat_records"] == 2
         assert "fixed open-roster presets" in provider.calls[i]["messages"][0]["content"]
-    assert {row["species"] for row in provider.prompt(1)["fixed_presets"]} == {"Incineroar", "Rillaboom"}
+    assert {row["species"] for row in provider.prompt(1)["fixed_presets"]} >= {"Incineroar", "Rillaboom"}
     assert provider.prompt(0)["draft_scoring"][0]["confirmed_first_picks"] == 2
     history = provider.prompt(1)["lead_evidence"]["historical_lead_options"]
     assert history == [{"leads": ["Incineroar", "Rillaboom"], "samples": 2, "average_result": 1.0}]
