@@ -1,0 +1,5452 @@
+{
+  "composition_pool": {
+    "composition": "COMP-07",
+    "band": "one_available",
+    "opponent": [],
+    "available": [
+      "hatterene"
+    ],
+    "owned": []
+  },
+  "match": "2a521916df1a4098c438",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "support_outcomes": [
+    {
+      "turn": 1,
+      "move": "fakeout",
+      "target": "tornadus",
+      "actions_denied": 1
+    },
+    {
+      "turn": 4,
+      "move": "protect",
+      "target": null,
+      "attacks_blocked": 1
+    },
+    {
+      "turn": 8,
+      "move": "protect",
+      "target": null,
+      "attacks_blocked": 2
+    },
+    {
+      "turn": 14,
+      "move": "protect",
+      "target": null,
+      "attacks_blocked": 2
+    },
+    {
+      "turn": 16,
+      "move": "protect",
+      "target": null,
+      "attacks_blocked": 2
+    }
+  ],
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "grimmsnarl"
+  ],
+  "opponent_leads": [
+    "fluttermane",
+    "tornadus"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 1× type effectiveness into revealed Flutter Mane. Scored 0.4 points above incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Flutter Mane"
+        ],
+        "viable_compositions": [],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-rillaboom",
+          "score": 205.8,
+          "reason": "Wood Hammer has 1× type effectiveness into revealed Flutter Mane.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-incineroar",
+          "score": 205.4,
+          "reason": "Flare Blitz has 1× type effectiveness into revealed Flutter Mane. Comp-07 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "hatterene"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-garchomp",
+          "score": 188.5,
+          "reason": "Iron Head has 2× type effectiveness into revealed Flutter Mane.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 174.6,
+          "reason": "Wild Charge has 1× type effectiveness into revealed Flutter Mane.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-talonflame",
+          "score": 168.8,
+          "reason": "Brave Bird has 1× type effectiveness into revealed Flutter Mane.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-ting-lu",
+          "score": 156.2,
+          "reason": "Earthquake has 1× type effectiveness into revealed Flutter Mane.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Flare Blitz has 1× type effectiveness into revealed Flutter Mane. Comp-07 has few available counters. Scored 8.9 points above garchomp.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Flutter Mane"
+        ],
+        "viable_compositions": [
+          "COMP-09",
+          "COMP-05"
+        ],
+        "counter_availability": {
+          "composition": "COMP-07",
+          "band": "one_available",
+          "opponent": [],
+          "available": [
+            "hatterene"
+          ],
+          "owned": [],
+          "outcome_samples": 1
+        }
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-incineroar",
+          "score": 122.7,
+          "reason": "Flare Blitz has 1× type effectiveness into revealed Flutter Mane. Comp-07 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "hatterene"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-garchomp",
+          "score": 113.8,
+          "reason": "Iron Head has 2× type effectiveness into revealed Flutter Mane. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-ting-lu",
+          "score": 103.5,
+          "reason": "Earthquake has 1× type effectiveness into revealed Flutter Mane. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-gyarados",
+          "score": 91.0,
+          "reason": "Waterfall has 1× type effectiveness into revealed Flutter Mane. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-talonflame",
+          "score": 78.1,
+          "reason": "Brave Bird has 1× type effectiveness into revealed Flutter Mane.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-archaludon",
+          "score": 66.6,
+          "reason": "Flash Cannon has 2× type effectiveness into revealed Flutter Mane. Comp-07 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "hatterene"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-garchomp",
+      "reason": "Rock Slide has 4× type effectiveness into revealed Talonflame. Fits a viable composition. Scored 27.3 points above gyarados.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Iron Hands",
+          "Talonflame"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Flutter Mane",
+          "Iron Hands",
+          "Talonflame"
+        ],
+        "viable_compositions": [
+          "COMP-10",
+          "COMP-09"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-garchomp",
+          "score": 221.6,
+          "reason": "Rock Slide has 4× type effectiveness into revealed Talonflame. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-gyarados",
+          "score": 194.3,
+          "reason": "Waterfall has 2× type effectiveness into revealed Talonflame. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-milotic",
+          "score": 146.3,
+          "reason": "Scald has 2× type effectiveness into revealed Talonflame. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-archaludon",
+          "score": 143.8,
+          "reason": "Draco Meteor has 1× type effectiveness into revealed Talonflame. Comp-07 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "hatterene"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-ting-lu",
+          "score": 103.5,
+          "reason": "Earthquake has 1× type effectiveness into revealed Flutter Mane. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-tornadus",
+          "score": 98.5,
+          "reason": "Bleakwind Storm has 1× type effectiveness into revealed Talonflame.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gyarados",
+      "reason": "Waterfall has 2× type effectiveness into revealed Talonflame. Completes part of the composition core; fits a viable composition. Scored 19.2 points above ting-lu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Iron Hands",
+          "Talonflame"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Flutter Mane",
+          "Iron Hands",
+          "Talonflame"
+        ],
+        "viable_compositions": [
+          "COMP-09",
+          "COMP-10"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-gyarados",
+          "score": 114.7,
+          "reason": "Waterfall has 2× type effectiveness into revealed Talonflame. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-ting-lu",
+          "score": 95.5,
+          "reason": "Earthquake has 1× type effectiveness into revealed Flutter Mane. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-milotic",
+          "score": 74.8,
+          "reason": "Scald has 2× type effectiveness into revealed Talonflame. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-archaludon",
+          "score": 72.2,
+          "reason": "Draco Meteor has 1× type effectiveness into revealed Talonflame. Comp-07 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "hatterene"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-valiant",
+          "score": 62.6,
+          "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-grimmsnarl",
+          "score": 48.6,
+          "reason": "Spirit Break has 1× type effectiveness into revealed Flutter Mane. Comp-07 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "hatterene"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Tornadus. Comp-07 has few available counters. Scored 24.7 points above ting-lu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Iron Hands",
+          "Milotic",
+          "Talonflame",
+          "Tornadus"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Hands",
+          "Flutter Mane"
+        ],
+        "viable_compositions": [
+          "COMP-09",
+          "COMP-10"
+        ],
+        "counter_availability": {
+          "composition": "COMP-07",
+          "band": "one_available",
+          "opponent": [],
+          "available": [
+            "hatterene"
+          ],
+          "owned": [],
+          "outcome_samples": 1
+        }
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-archaludon",
+          "score": 112.2,
+          "reason": "Draco Meteor has 1× type effectiveness into revealed Tornadus. Comp-07 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "hatterene"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-ting-lu",
+          "score": 87.5,
+          "reason": "Earthquake has 1× type effectiveness into revealed Flutter Mane. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-valiant",
+          "score": 62.6,
+          "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-grimmsnarl",
+          "score": 40.6,
+          "reason": "Spirit Break has 1× type effectiveness into revealed Flutter Mane. Comp-07 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "hatterene"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-sableye",
+          "score": 33.0,
+          "reason": "Foul Play has 1× type effectiveness into revealed Tornadus.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-klefki",
+          "score": 18.9,
+          "reason": "Foul Play has 1× type effectiveness into revealed Tornadus.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-grimmsnarl",
+      "reason": "Spirit Break has 1× type effectiveness into revealed Flutter Mane. Completes part of the composition core; fits a viable composition; comp-07 has few available counters. Scored 29.0 points above iron-valiant.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Iron Hands",
+          "Milotic",
+          "Talonflame",
+          "Tornadus"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Hands",
+          "Flutter Mane"
+        ],
+        "viable_compositions": [
+          "COMP-09",
+          "COMP-07"
+        ],
+        "counter_availability": {
+          "composition": "COMP-07",
+          "band": "one_available",
+          "opponent": [],
+          "available": [
+            "hatterene"
+          ],
+          "owned": [],
+          "outcome_samples": 1
+        }
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-grimmsnarl",
+          "score": 83.6,
+          "reason": "Spirit Break has 1× type effectiveness into revealed Flutter Mane. Completes part of the composition core; fits a viable composition; comp-07 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "hatterene"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-valiant",
+          "score": 54.6,
+          "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-klefki",
+          "score": 25.1,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Iron Hands. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-sableye",
+          "score": 21.5,
+          "reason": "Foul Play has 1× type effectiveness into revealed Tornadus.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "grimmsnarl",
+          "archaludon",
+          "garchomp"
+        ],
+        "leads": [
+          "incineroar",
+          "grimmsnarl"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "ironhands",
+          "tornadus"
+        ],
+        "historical_score": 0.465,
+        "composition": "COMP-07",
+        "scripted_leads": true,
+        "exact_samples": 0,
+        "historical_lead_options": [
+          {
+            "leads": [
+              "rillaboom",
+              "incineroar"
+            ],
+            "samples": 3,
+            "average_result": 1.0
+          }
+        ],
+        "required_reserves": [],
+        "reason": "Use the COMP-07 scripted leads. Expected leads: ironhands and tornadus."
+      },
+      "training_seat_records": 286
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Use the entry-turn flinch opportunity to give the partner room to act. Similar support plays scored +13.0 points from 8 seat records.",
+        "slot_1": "Chosen for pressure (1× into fluttermane, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Flutter Mane|Flutter Mane, L50|100/100",
+          "|switch|p1b: Tornadus|Tornadus, L50, M|100/100",
+          "|switch|p2a: Incineroar|Incineroar, L50, F|201/201",
+          "|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|202/202",
+          "|-activate|p1a: Flutter Mane|ability: Protosynthesis|[fromitem]",
+          "|turn|1"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "opening",
+        "projection": {
+          "score": 60.9,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 292.3,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 292.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 60.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 260.0,
+            "setup_points": [
+              0,
+              60.9
+            ],
+            "projection": {
+              "score": 40.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.688,
+                0.836
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 32.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "archaludon"
+              }
+            },
+            "score": 164.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 5.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.614,
+                0.797
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 128.1
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 158.5,
+            "setup_points": [
+              0,
+              0.0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.614,
+                0.753
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 133.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "historical_preset",
+            "categories": [
+              "special"
+            ],
+            "attacks": {}
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          232,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "incineroar",
+          "move": "fakeout",
+          "foe": "tornadus",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "fluttermane",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.14,
+          "recoil": 0.0,
+          "ko": false
+        },
+        "slot_1": {
+          "damage": 0.73,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tornadus, 1.5× STAB, +0.5 points from observed turn effects in 3 seat records, -3.8 points from 6 prior seat outcomes, estimated recoil 14% of maximum HP).",
+        "slot_1": "Chosen for pressure (1× into fluttermane, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 0.21782178217821782
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.27
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.86
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Incineroar|Fake Out|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|86/100",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Grimmsnarl",
+          "|-damage|p2b: Grimmsnarl|44/202",
+          "|cant|p1b: Tornadus|flinch",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Flutter Mane",
+          "|-damage|p1a: Flutter Mane|27/100",
+          "|turn|2"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.1443,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.634,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 270.4,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 270.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1443,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.634,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "archaludon"
+              }
+            },
+            "score": 251.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 93.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1443,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.634,
+                0.425
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 19.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 237.9,
+            "setup_points": [
+              0,
+              60.9
+            ],
+            "projection": {
+              "score": 19.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1443,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.708,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 32.5
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 157.7,
+            "setup_points": [
+              0,
+              0.0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1443,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.634,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 112.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "moonblast": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          232,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "incineroar",
+          "move": "flareblitz",
+          "foe": "tornadus",
+          "target": 2,
+          "target_hp": 0.86,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "fluttermane",
+          "target": 1,
+          "target_hp": 0.27,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.58,
+          "recoil": 0.17910447761194026,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "archaludon"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.3880597014925373
+            },
+            null
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.27
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Incineroar|Fake Out|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|86/100",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Grimmsnarl",
+          "|-damage|p2b: Grimmsnarl|44/202",
+          "|cant|p1b: Tornadus|flinch",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Flutter Mane",
+          "|-damage|p1a: Flutter Mane|27/100",
+          "|turn|2",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Grimmsnarl",
+          "|-damage|p2b: Grimmsnarl|0 fnt",
+          "|faint|p2b: Grimmsnarl",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|114/201",
+          "|move|p2a: Incineroar|Flare Blitz|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|28/100",
+          "|-damage|p2a: Incineroar|78/201|[from] Recoil"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 86.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.166,
+            0.425
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 86.7,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "archaludon"
+              }
+            },
+            "score": 86.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 86.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.166,
+                0.425
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": -108.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -108.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.166,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 195.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "moonblast": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          53,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          232,
+          179
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "knockoff",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "flashcannon",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into fluttermane, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into fluttermane, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.3880597014925373
+            },
+            {
+              "species": "archaludon",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.27
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Grimmsnarl",
+          "|-damage|p2b: Grimmsnarl|0 fnt",
+          "|faint|p2b: Grimmsnarl",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|114/201",
+          "|move|p2a: Incineroar|Flare Blitz|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|28/100",
+          "|-damage|p2a: Incineroar|78/201|[from] Recoil",
+          "|switch|p2b: Archaludon|Archaludon, L50, F|197/197",
+          "|turn|3"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.166,
+            0.425
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 337.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "flashcannon",
+                "target": 1
+              }
+            },
+            "score": 337.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.166,
+                0.425
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "garchomp"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "flashcannon",
+                "target": 1
+              }
+            },
+            "score": 47.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -192.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.797
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 290.4
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 10.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -86.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 327.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "moonblast": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          53,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          232,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "incineroar",
+          "move": "knockoff",
+          "foe": "fluttermane",
+          "target": 1,
+          "target_hp": 0.27,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "archaludon",
+          "move": "flashcannon",
+          "foe": "fluttermane",
+          "target": 1,
+          "target_hp": 0.27,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.27,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "garchomp"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.8629441624365483
+            }
+          ],
+          [
+            null,
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Grimmsnarl",
+          "|-damage|p2b: Grimmsnarl|0 fnt",
+          "|faint|p2b: Grimmsnarl",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|114/201",
+          "|move|p2a: Incineroar|Flare Blitz|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|28/100",
+          "|-damage|p2a: Incineroar|78/201|[from] Recoil",
+          "|switch|p2b: Archaludon|Archaludon, L50, F|197/197",
+          "|turn|3",
+          "|move|p1a: Flutter Mane|Moonblast|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|32/201",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2a: Incineroar|[spread] p2a,p2b",
+          "|-damage|p2a: Incineroar|0 fnt",
+          "|-damage|p2b: Archaludon|158/197",
+          "|faint|p2a: Incineroar",
+          "|move|p2b: Archaludon|Flash Cannon|p1a: Flutter Mane",
+          "|-damage|p1a: Flutter Mane|0 fnt",
+          "|faint|p1a: Flutter Mane",
+          "|-heal|p2b: Archaludon|170/197|[from] item: Leftovers"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": -37.4,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.645,
+            0.66
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": -37.4,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "garchomp"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -37.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -37.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.645,
+                0.66
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          179
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironhands, 0× into tornadus, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn. Similar support plays scored +14.0 points from 8 seat records."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "garchomp",
+              "hp": 1.0
+            },
+            {
+              "species": "archaludon",
+              "hp": 0.8629441624365483
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1a: Flutter Mane|Moonblast|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|32/201",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2a: Incineroar|[spread] p2a,p2b",
+          "|-damage|p2a: Incineroar|0 fnt",
+          "|-damage|p2b: Archaludon|158/197",
+          "|faint|p2a: Incineroar",
+          "|move|p2b: Archaludon|Flash Cannon|p1a: Flutter Mane",
+          "|-damage|p1a: Flutter Mane|0 fnt",
+          "|faint|p1a: Flutter Mane",
+          "|-heal|p2b: Archaludon|170/197|[from] item: Leftovers",
+          "|switch|p1a: Iron Hands|Iron Hands, L50|100/100",
+          "|switch|p2a: Garchomp|Garchomp, L50, M|184/184",
+          "|turn|4"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 229.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.473,
+            0.863
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "fakeout",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 496.1,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 496.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 229.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.473,
+                0.863
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "fakeout",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 325.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 298.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.863
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 170.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          169,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          73,
+          179
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into ironhands, 2× into tornadus).",
+        "slot_1": "Chosen for pressure (1× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "garchomp",
+              "hp": 1.0
+            },
+            {
+              "species": "archaludon",
+              "hp": 0.9238578680203046
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.51
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p2b: Archaludon|Protect|p2b: Archaludon",
+          "|move|p1b: Tornadus|Tailwind|p1b: Tornadus",
+          "|-sidestart|p1: able-p0-2667cc 1|move: Tailwind",
+          "|move|p2a: Garchomp|Earthquake|p1a: Iron Hands|[spread] p1a",
+          "|-activate|p2b: Archaludon|move: Protect",
+          "|-immune|p1b: Tornadus",
+          "|-damage|p1a: Iron Hands|51/100",
+          "|move|p1a: Iron Hands|Close Combat|p2b: Archaludon",
+          "|-activate|p2b: Archaludon|move: Protect",
+          "|-heal|p2b: Archaludon|182/197|[from] item: Leftovers",
+          "|turn|5"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.645,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 302.1,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 302.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.645,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              }
+            },
+            "score": 294.2,
+            "projection": {
+              "score": 343.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.645,
+                0.721
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 7.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              }
+            },
+            "score": 235.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 46.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 66.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          169,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          146,
+          358
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "dracometeor",
+          "foe": "ironhands",
+          "target": 1,
+          "target_hp": 0.51,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.0,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bodypress",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into ironhands, 2× into tornadus).",
+        "slot_1": "Chosen for pressure (1× into ironhands)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "garchomp",
+              "hp": 0.6847826086956522
+            },
+            {
+              "species": "archaludon",
+              "hp": 0.38071065989847713
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.42
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Archaludon|[spread] p2a,p2b",
+          "|-damage|p2a: Garchomp|126/184",
+          "|-damage|p2b: Archaludon|143/197",
+          "|move|p1a: Iron Hands|Close Combat|p2b: Archaludon",
+          "|-damage|p2b: Archaludon|63/197",
+          "|move|p2a: Garchomp|Rock Slide|p1b: Tornadus|[spread] p1a",
+          "|-miss|p2a: Garchomp|p1b: Tornadus",
+          "|-damage|p1a: Iron Hands|42/100",
+          "|move|p2b: Archaludon|Draco Meteor|p1a: Iron Hands|[miss]",
+          "|-miss|p2b: Archaludon|p1a: Iron Hands",
+          "|-heal|p2b: Archaludon|75/197|[from] item: Leftovers",
+          "|turn|6"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.177
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 439.2,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 405.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 26.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.381
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 34.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 405.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 26.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.381
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 34.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          112,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          146,
+          358
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "bodypress",
+          "foe": "ironhands",
+          "target": 1,
+          "target_hp": 0.42,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.29,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn. Similar support plays scored +14.0 points from 8 seat records."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.233502538071066
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|6",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Archaludon|[spread] p2b",
+          "|-miss|p1b: Tornadus|p2a: Garchomp",
+          "|-damage|p2b: Archaludon|34/197",
+          "|move|p1a: Iron Hands|Close Combat|p2a: Garchomp",
+          "|-damage|p2a: Garchomp|0 fnt",
+          "|-damage|p1a: Iron Hands|29/100|[from] ability: Rough Skin|[of] p2a: Garchomp",
+          "|faint|p2a: Garchomp",
+          "|move|p2b: Archaludon|Body Press|p1a: Iron Hands",
+          "|-damage|p1a: Iron Hands|0 fnt",
+          "|faint|p1a: Iron Hands",
+          "|-heal|p2b: Archaludon|46/197|[from] item: Leftovers",
+          "|switch|p1a: Talonflame|Talonflame, L50, F|100/100",
+          "|turn|7"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 170.4,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.234
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 184.2,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 184.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 170.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.234
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              }
+            },
+            "score": 175.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 8.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          390,
+          358
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 8,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn. Similar support plays scored +14.0 points from 8 seat records."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.29441624365482233
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|7",
+          "|move|p1b: Tornadus|Protect|p1b: Tornadus",
+          "|move|p1a: Talonflame|Protect|p1a: Talonflame",
+          "|move|p2b: Archaludon|Protect||[still]",
+          "|-fail|p2b: Archaludon",
+          "|-heal|p2b: Archaludon|58/197|[from] item: Leftovers",
+          "|turn|8"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 178.3,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.294
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 192.1,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 192.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 178.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.294
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              }
+            },
+            "score": 175.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 16.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 9,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into talonflame, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.3553299492385787
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|8",
+          "|move|p2b: Archaludon|Protect|p2b: Archaludon",
+          "|move|p1a: Talonflame|Brave Bird|p2b: Archaludon",
+          "|-activate|p2b: Archaludon|move: Protect",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Archaludon",
+          "|-activate|p2b: Archaludon|move: Protect",
+          "|-heal|p2b: Archaludon|70/197|[from] item: Leftovers",
+          "|turn|9"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 175.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 175.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 153.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 153.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.107
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 21.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical",
+              "bravebird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "dracometeor",
+          "foe": "talonflame",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 10,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into talonflame, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.41624365482233505
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|9",
+          "|move|p1b: Tornadus|Protect|p1b: Tornadus",
+          "|move|p1a: Talonflame|Protect|p1a: Talonflame",
+          "|move|p2b: Archaludon|Draco Meteor|p1a: Talonflame",
+          "|-activate|p1a: Talonflame|move: Protect",
+          "|-heal|p2b: Archaludon|82/197|[from] item: Leftovers",
+          "|turn|10"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.043
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 175.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 175.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.043
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 62.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 48.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.416
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 113.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical",
+              "bravebird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "dracometeor",
+          "foe": "talonflame",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.0,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 11,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into talonflame, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.4416243654822335
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 0.99
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|10",
+          "|move|p1a: Talonflame|Brave Bird|p2b: Archaludon",
+          "|-damage|p2b: Archaludon|75/197",
+          "|-damage|p1a: Talonflame|99/100|[from] Recoil",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Archaludon|[miss]",
+          "|-miss|p1b: Tornadus|p2b: Archaludon",
+          "|move|p2b: Archaludon|Draco Meteor|p1a: Talonflame|[miss]",
+          "|-miss|p2b: Archaludon|p1a: Talonflame",
+          "|-heal|p2b: Archaludon|87/197|[from] item: Leftovers",
+          "|turn|11"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.069
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 175.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 175.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.069
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 62.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 48.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.442
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 113.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical",
+              "bravebird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "dracometeor",
+          "foe": "talonflame",
+          "target": 1,
+          "target_hp": 0.99,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 12,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into talonflame, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.5025380710659898
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 0.99
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|11",
+          "|move|p1b: Tornadus|Protect|p1b: Tornadus",
+          "|move|p1a: Talonflame|Protect|p1a: Talonflame",
+          "|move|p2b: Archaludon|Draco Meteor|p1a: Talonflame",
+          "|-activate|p1a: Talonflame|move: Protect",
+          "|-heal|p2b: Archaludon|99/197|[from] item: Leftovers",
+          "|turn|12"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.13
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 175.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 175.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.13
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 62.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 48.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.503
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 113.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical",
+              "bravebird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "dracometeor",
+          "foe": "talonflame",
+          "target": 1,
+          "target_hp": 0.99,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.7,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 13,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn. Similar support plays scored +14.0 points from 8 seat records."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.09137055837563451
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 0.28
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|12",
+          "|move|p1a: Talonflame|Brave Bird|p2b: Archaludon",
+          "|-damage|p2b: Archaludon|92/197",
+          "|-damage|p1a: Talonflame|98/100|[from] Recoil",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Archaludon",
+          "|-damage|p2b: Archaludon|6/197",
+          "|move|p2b: Archaludon|Draco Meteor|p1a: Talonflame",
+          "|-damage|p1a: Talonflame|28/100",
+          "|-heal|p2b: Archaludon|18/197|[from] item: Leftovers",
+          "|turn|13"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 151.9,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.091
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 165.7,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 165.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 151.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.091
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 1
+              }
+            },
+            "score": 160.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 5.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical",
+              "bravebird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 14,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn. Similar support plays scored +14.0 points from 8 seat records."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.15228426395939088
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 0.28
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|13",
+          "|move|p1b: Tornadus|Protect|p1b: Tornadus",
+          "|move|p1a: Talonflame|Protect|p1a: Talonflame",
+          "|move|p2b: Archaludon|Protect||[still]",
+          "|-fail|p2b: Archaludon",
+          "|-heal|p2b: Archaludon|30/197|[from] item: Leftovers",
+          "|turn|14"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 159.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.152
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 173.6,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 173.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 159.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.152
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 1
+              }
+            },
+            "score": 160.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 13.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical",
+              "bravebird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 15,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bodypress",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (0.5× into talonflame)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.2131979695431472
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 0.28
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|14",
+          "|move|p2b: Archaludon|Protect|p2b: Archaludon",
+          "|move|p1a: Talonflame|Brave Bird|p2b: Archaludon",
+          "|-activate|p2b: Archaludon|move: Protect",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Archaludon",
+          "|-activate|p2b: Archaludon|move: Protect",
+          "|-heal|p2b: Archaludon|42/197|[from] item: Leftovers",
+          "|turn|15"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 160.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              }
+            },
+            "score": 160.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 160.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical",
+              "bravebird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "bodypress",
+          "foe": "talonflame",
+          "target": 1,
+          "target_hp": 0.28,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 16,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn. Similar support plays scored +14.0 points from 8 seat records."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.27411167512690354
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 0.28
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|15",
+          "|move|p1b: Tornadus|Protect|p1b: Tornadus",
+          "|move|p1a: Talonflame|Protect|p1a: Talonflame",
+          "|move|p2b: Archaludon|Body Press|p1a: Talonflame",
+          "|-activate|p1a: Talonflame|move: Protect",
+          "|-heal|p2b: Archaludon|54/197|[from] item: Leftovers",
+          "|turn|16"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 175.6,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.274
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 189.4,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 189.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 175.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.274
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 1
+              }
+            },
+            "score": 160.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 29.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical",
+              "bravebird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 17,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bodypress",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (0.5× into talonflame)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.3350253807106599
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 0.28
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|16",
+          "|move|p2b: Archaludon|Protect|p2b: Archaludon",
+          "|move|p1a: Talonflame|Brave Bird|p2b: Archaludon",
+          "|-activate|p2b: Archaludon|move: Protect",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Archaludon",
+          "|-activate|p2b: Archaludon|move: Protect",
+          "|-heal|p2b: Archaludon|66/197|[from] item: Leftovers",
+          "|turn|17"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 160.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              }
+            },
+            "score": 160.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 151.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 151.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.086
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 8.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical",
+              "bravebird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "bodypress",
+          "foe": "talonflame",
+          "target": 1,
+          "target_hp": 0.28,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 18,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bodypress",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (0.5× into talonflame)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.39593908629441626
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 0.28
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|17",
+          "|move|p1b: Tornadus|Protect|p1b: Tornadus",
+          "|move|p1a: Talonflame|Protect|p1a: Talonflame",
+          "|move|p2b: Archaludon|Body Press|p1a: Talonflame",
+          "|-activate|p1a: Talonflame|move: Protect",
+          "|-heal|p2b: Archaludon|78/197|[from] item: Leftovers",
+          "|turn|18"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.023
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 160.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              }
+            },
+            "score": 160.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.023
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 62.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 48.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.396
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 97.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical",
+              "bravebird": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "bodypress",
+          "foe": "talonflame",
+          "target": 1,
+          "target_hp": 0.28,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.27,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 19,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bodypress",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (0.5× into tornadus)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.4263959390862944
+            }
+          ],
+          [
+            null,
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|18",
+          "|move|p1a: Talonflame|Brave Bird|p2b: Archaludon",
+          "|-damage|p2b: Archaludon|72/197",
+          "|-damage|p1a: Talonflame|27/100|[from] Recoil",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Archaludon|[miss]",
+          "|-miss|p1b: Tornadus|p2b: Archaludon",
+          "|move|p2b: Archaludon|Body Press|p1a: Talonflame",
+          "|-damage|p1a: Talonflame|0 fnt",
+          "|faint|p1a: Talonflame",
+          "|-heal|p2b: Archaludon|84/197|[from] item: Leftovers",
+          "|turn|19"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.155
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 160.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 72.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.155
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 87.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 49.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 35.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.426
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 111.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "bodypress",
+          "foe": "tornadus",
+          "target": 2,
+          "target_hp": 0.28,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 20,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bodypress",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (0.5× into tornadus)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.4873096446700508
+            }
+          ],
+          [
+            null,
+            {
+              "species": "tornadus",
+              "hp": 0.28
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|19",
+          "|move|p1b: Tornadus|Protect|p1b: Tornadus",
+          "|move|p2b: Archaludon|Body Press|p1b: Tornadus",
+          "|-activate|p1b: Tornadus|move: Protect",
+          "|-heal|p2b: Archaludon|96/197|[from] item: Leftovers",
+          "|turn|20"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.216
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 160.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 72.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.216
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 87.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 49.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 35.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.487
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 111.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "archaludon",
+          "move": "bodypress",
+          "foe": "tornadus",
+          "target": 2,
+          "target_hp": 0.28,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ],
+  "learning_summary": {
+    "evidence": {
+      "attacks_with_outcomes": 9,
+      "knockouts": 3,
+      "recoil_events": 1,
+      "opposing_actions_denied": 1,
+      "attacks_blocked": 7,
+      "review_flags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    "score_changes": [
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "flareblitz",
+          "tornadus"
+        ],
+        "before": -3.77,
+        "after": -2.69
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "fakeout",
+          "tornadus"
+        ],
+        "before": -3.36,
+        "after": -2.42
+      },
+      {
+        "type": "support_adjustments",
+        "decision": [
+          "fakeout",
+          "tornadus"
+        ],
+        "before": 13.0,
+        "after": 13.76
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "defensive_support"
+        ],
+        "before": -0.56,
+        "after": -0.19
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "priority_attack"
+        ],
+        "before": 0.97,
+        "after": 1.13
+      },
+      {
+        "type": "turn_adjustments",
+        "decision": [
+          "incineroar",
+          "flareblitz",
+          "tornadus",
+          "high"
+        ],
+        "before": 0.45,
+        "after": 0.57
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "attack_through_drop"
+        ],
+        "before": -2.36,
+        "after": -2.46
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "risky_attack_without_cover"
+        ],
+        "before": -0.1,
+        "after": -0.2
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "switch_to_reset_offense"
+        ],
+        "before": -0.09,
+        "after": -0.19
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "field_setup"
+        ],
+        "before": -0.99,
+        "after": -1.08
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "risky_attack_with_cover"
+        ],
+        "before": -8.23,
+        "after": -8.28
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "ironhands",
+          "closecombat",
+          "incineroar"
+        ],
+        "before": 3.35,
+        "after": 3.32
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "rillaboom",
+          "woodhammer",
+          "ironhands"
+        ],
+        "before": 4.54,
+        "after": 4.51
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "flareblitz",
+          "ironhands"
+        ],
+        "before": 1.63,
+        "after": 1.6
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "fluttermane",
+          "moonblast",
+          "tornadus"
+        ],
+        "before": 2.13,
+        "after": 2.11
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "greattusk",
+          "headlongrush",
+          "ironhands"
+        ],
+        "before": 2.13,
+        "after": 2.11
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "knockoff",
+          "basculegion"
+        ],
+        "before": 2.13,
+        "after": 2.11
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "indeedeef",
+          "psychic",
+          "ironhands"
+        ],
+        "before": 0.76,
+        "after": 0.74
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "ironhands",
+          "closecombat",
+          "rillaboom"
+        ],
+        "before": 1.86,
+        "after": 1.84
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "thundurus",
+          "thunderbolt",
+          "basculegion"
+        ],
+        "before": -1.89,
+        "after": -1.91
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "whimsicott",
+          "moonblast",
+          "ironhands"
+        ],
+        "before": 3.92,
+        "after": 3.9
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "arcanine",
+          "flareblitz",
+          "indeedeef"
+        ],
+        "before": -2.16,
+        "after": -2.17
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "arcanine",
+          "flareblitz",
+          "rillaboom"
+        ],
+        "before": 2.98,
+        "after": 2.97
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "fluttermane",
+          "moonblast",
+          "archaludon"
+        ],
+        "before": 4.27,
+        "after": 4.26
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "flareblitz",
+          "amoonguss"
+        ],
+        "before": 2.98,
+        "after": 2.97
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "flareblitz",
+          "greattusk"
+        ],
+        "before": -2.16,
+        "after": -2.17
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "rillaboom",
+          "fakeout",
+          "tornadus"
+        ],
+        "before": -2.16,
+        "after": -2.17
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "whimsicott",
+          "moonblast",
+          "ironvaliant"
+        ],
+        "before": 4.27,
+        "after": 4.26
+      }
+    ],
+    "support_highlights": [
+      {
+        "turn": 1,
+        "move": "fakeout",
+        "target": "tornadus",
+        "actions_denied": 1,
+        "attacks_blocked": 0
+      },
+      {
+        "turn": 4,
+        "move": "protect",
+        "target": null,
+        "actions_denied": 0,
+        "attacks_blocked": 1
+      },
+      {
+        "turn": 8,
+        "move": "protect",
+        "target": null,
+        "actions_denied": 0,
+        "attacks_blocked": 2
+      },
+      {
+        "turn": 14,
+        "move": "protect",
+        "target": null,
+        "actions_denied": 0,
+        "attacks_blocked": 2
+      },
+      {
+        "turn": 16,
+        "move": "protect",
+        "target": null,
+        "actions_denied": 0,
+        "attacks_blocked": 2
+      }
+    ],
+    "training_status": "eligible",
+    "training_seats_before": 287,
+    "training_seats_after": 288,
+    "composition_evidence": {
+      "composition": "COMP-07",
+      "counter_situation": "one_available",
+      "previous_seats": 1,
+      "seats_after": 2
+    },
+    "summary": "Observed 9 attack outcomes, 3 KOs, 1 recoil event, 1 opposing action denied, and 7 attacks blocked. Fake Out denied Tornadus an action on turn 1. Updated 28 battle scores. Biggest change: incineroar / flareblitz / tornadus from -3.77 to -2.69. COMP-07 now has 2 seat records for one available. Review attack blocked by protect."
+  }
+}
