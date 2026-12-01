@@ -11,6 +11,8 @@ from altruagent import DecisionContext, GameState, LegalAction
 from examples.llm.pokemon_learning import chosen_features, train_battle_policy
 from examples.llm.pokemon_lineup import PracticeLineup
 from examples.llm_agent import LLMAgent
+from examples.smoke_agent import _move_predictions
+from examples.llm.pokemon_turn_outcomes import attach_turn_outcomes
 
 
 def _result(decision, elapsed, calls):
@@ -35,9 +37,12 @@ class RecordingPokemonAgent(LLMAgent):
         self._learning = PracticeLineup(directory)
         self._decisions = []
         self._battle_slots = []
+        self._terminal_events = []
+        self._turn_audit = {}
 
-    def _action_choice(self, state):
-        choice = super()._action_choice(state)
+    def _action_choice(self, state, context=None):
+        self._turn_audit = {}
+        choice = super()._action_choice(state, context)
         self._battle_slots = choice.prompt.get("slots", []) if choice.kind == "doubles_turn" else []
         return choice
 
@@ -49,9 +54,13 @@ class RecordingPokemonAgent(LLMAgent):
             observation = state.raw.get("observation")
             self._learning.record_opening(observation, self._trace_path.stem)
             recorded = _result(decision, monotonic() - start, self.decision_calls - calls)
+            action = recorded["action"]
             self._decisions.append({
                 "phase": state.phase, "action": recorded["action"], "reasons": recorded["summary"],
-                "features": chosen_features(self._battle_slots, recorded["action"]),
+                "features": chosen_features(self._battle_slots, action),
+                **({"turn": (observation or {}).get("turn"), "comparison": self._turn_audit,
+                    "move_predictions": _move_predictions(self._battle_slots, action)}
+                   if self._battle_slots and isinstance(action, dict) and action.get("type") == "doubles_turn" else {}),
             })
         if self._trace_enabled and (context.game_type or "").startswith("pokemon"):
             row = {
@@ -76,7 +85,12 @@ class RecordingPokemonAgent(LLMAgent):
                 self._log(f"[trace] Recording stopped: {type(error).__name__}")
         return decision
 
+    def observe_final_state(self, state):
+        observation = (getattr(state, "raw", {}) or {}).get("observation") or {}
+        self._terminal_events = observation.get("protocol_log") or []
+
     def on_match_end(self, outcome, context, termination_reason):
+        attach_turn_outcomes(self._decisions, context.seat_position, self._terminal_events)
         self._learning.record_result(outcome, context, self._decisions, termination_reason,
                                      policy="llm-matchup" if self._matchup_facts else "llm-baseline")
         trained = train_battle_policy(self._learning.directory)

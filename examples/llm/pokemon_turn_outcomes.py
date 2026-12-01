@@ -27,10 +27,12 @@ def attach_turn_outcomes(decisions, seat, terminal_events=()):
     events = {}
     turns = {}
     for decision in decisions:
-        if decision.get("phase") != "moving" or not decision.get("move_predictions"):
+        if decision.get("phase") != "moving":
             continue
         turn = decision.get("turn")
-        turns[turn] = decision
+        if turn not in turns or any(a.get("type") == "move"
+                                    for a in decision.get("action", {}).values() if isinstance(a, dict)):
+            turns[turn] = decision
     # Replacement requests can repeat a turn. Keep the longest observed event sequence.
     streams = [d.get("comparison", {}).get("recent_events", ()) for d in decisions]
     for stream in [*streams, terminal_events]:
@@ -61,7 +63,9 @@ def attach_turn_outcomes(decisions, seat, terminal_events=()):
                     hp[side + letter] = mon["hp"]
         changed = set()
         outcomes = {}
+        errors = set()
         active = None
+        own_move = None
         for e in events.get(turn, ()):
             kind, pos = e[1], _position(e[2])
             if kind in {"switch", "drag", "replace"}:
@@ -70,6 +74,7 @@ def attach_turn_outcomes(decisions, seat, terminal_events=()):
                 hp.pop(pos, None)
             elif kind == "move":
                 active = None
+                own_move = pos if pos.startswith(own) else None
                 if len(e) < 5 or pos not in (own+"a", own+"b") or pos in changed:
                     continue
                 slot = "slot_" + str("ab".index(pos[-1]))
@@ -81,6 +86,14 @@ def attach_turn_outcomes(decisions, seat, terminal_events=()):
                         "".join(c for c in e[3].lower() if c.isalnum()) != expected["move"]):
                     continue
                 active = (pos, target, slot)
+            elif kind in {"-activate", "-block"} and own_move and len(e) >= 4 and pos.startswith(foe):
+                effect = e[3].lower()
+                if effect == "move: protect":
+                    errors.add("attack_blocked_by_protect")
+                elif effect == "move: wide guard":
+                    errors.add("attacked_into_wide_guard")
+                elif effect in {"ability: armor tail", "move: psychic terrain", "ability: dazzling", "ability: queenly majesty"}:
+                    errors.add("bad_priority_into_block")
             elif kind in {"-damage", "-heal", "-sethp"} and len(e) >= 4:
                 before, after = hp.get(pos), _hp(e[3])
                 if after is not None:
@@ -104,3 +117,8 @@ def attach_turn_outcomes(decisions, seat, terminal_events=()):
                 active = None
         if outcomes:
             decision["turn_outcomes"] = outcomes
+            if any(o["recoil"] > 0 and decision["move_predictions"][slot]["safer_ko_moves"]
+                   for slot, o in outcomes.items()):
+                errors.add("recoil_with_estimated_recoil_free_ko")
+        if errors:
+            decision["error_tags"] = sorted(errors)

@@ -274,6 +274,13 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
     item = _id(str(attacker.get("item") or ""))
     item_multiplier = offensive_item_multiplier(item, move_type, option.get("damage_stat"))
     facts = {"item_damage_multiplier": item_multiplier} if item_multiplier != 1 else {}
+    if move in {"eruption", "waterspout"} and isinstance(attacker.get("current_hp_fraction"), (int, float)):
+        power = max(1, int(150 * attacker["current_hp_fraction"]))
+        option = {**option, "base_power": power}
+        facts["base_power"] = power
+    if move == "surgingstrikes":
+        option = {**option, "base_power": 112.5, "attack_stage_multiplier": max(1, option.get("attack_stage_multiplier", 1))}
+        facts["base_power"] = 112.5
     stab = stab_multiplier(move_type, attacker or {})
     if stab != 1:
         facts["stab_multiplier"] = stab
@@ -336,6 +343,8 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
         defense_stat = "def" if option["category"].lower() == "physical" or move in PHYSICAL_DEFENSE_SPECIAL_MOVES else "spd"
         target_stages = target.get("stat_stages", {})
         stage = target_stages.get(defense_stat, 0)
+        if move == "surgingstrikes":
+            stage = min(0, stage)
         if stage:
             matchup["defense_stage_multiplier"] = stage_multiplier(stage)
         if move == "foulplay":
@@ -353,6 +362,15 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
         hp_range = estimated_damage_range(damage_option, matchup, attacker or {}, target, spread=spread_damage)
         if hp_range is not None:
             matchup["rough_damage_hp_fraction"] = hp_range
+            health = matchup.get("hp_fraction")
+            if health and hp_range[0] >= health:
+                matchup["ko_estimate"] = "KO on every modeled damage roll if the move hits"
+            elif health and hp_range[1] >= health:
+                matchup["ko_estimate"] = "KO on some modeled damage rolls if the move hits"
+            elif health and 2 * hp_range[0] >= health:
+                matchup["ko_estimate"] = "Two hits reach current HP before recovery"
+            if health and hp_range[1] < health:
+                matchup["survives_with_at_least_hp_fraction"] = round(health - hp_range[1], 3)
             hp = matchup.get("hp_fraction")
             if move in RECOIL and _id(str((attacker or {}).get("ability") or "")) not in {"rockhead", "magicguard"}:
                 attacker_hp = attacker.get("max_hp") or (attacker.get("stats") or {}).get("hp")
@@ -368,6 +386,8 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
         matchups.append({key: value for key, value in matchup.items() if value is not None})
     if matchups:
         facts["foe_matchups"] = matchups
+        if move == "grassyglide" and any(t.get("ko_estimate", "").startswith("KO on every") for t in matchups):
+            facts["finisher"] = "Estimated KO without recoil"
     return facts
 
 
@@ -518,7 +538,7 @@ def _support_value(option, ally_score):
     return 0
 
 
-def estimated_speed(active, card, base_speed, stages, tailwind):
+def estimated_speed(active, card, base_speed, stages, tailwind, weather=None):
     if not active or active.get("fainted"):
         return None
     speed = _shown_speed(active)
@@ -534,11 +554,17 @@ def estimated_speed(active, card, base_speed, stages, tailwind):
             speed = speed * 9 // 10
     if speed is None:
         return None
-    speed *= stage_multiplier(stages.get("spe", 0))
+    speed = int(speed * stage_multiplier(stages.get("spe", 0)))
+    ability = _id(str(active.get("ability", card.get("ability")) or ""))
+    if (ability, weather) in {("swiftswim", "rain"), ("chlorophyll", "sun"), ("sandrush", "sandstorm"),
+                              ("slushrush", "snow")}:
+        speed *= 2
+    if active.get("speed_boosted_by_paradox"):
+        speed = int(speed * 1.5)
     if active.get("status") in ("par", "paralyzed"):
-        speed *= 0.5
+        speed //= 2
     if _id(str(active.get("item", card.get("item")) or "")) == "choicescarf":
-        speed *= 1.5
+        speed = int(speed * 1.5)
     return speed * (2 if tailwind else 1)
 
 
@@ -710,6 +736,7 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
         }:
             continue
         score = first_score + second_score
+        score -= sum(option.get("contact_risk", 0) for option in (first, second))
         setup_scores = (_setup_value(first, slots[0], second, threats), _setup_value(second, slots[1], first, threats))
         reply = projection((first, second)) if projection else None
         if reply:

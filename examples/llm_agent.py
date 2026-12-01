@@ -62,6 +62,7 @@ Configuration (environment or the starter's gitignored ``.env``):
 from __future__ import annotations
 
 import inspect
+from dataclasses import replace
 import json
 import time
 from typing import Any, Callable
@@ -146,11 +147,13 @@ class LLMAgent:
         adapters: dict[str, AdapterFactory] | None = None,
         realtime_players: dict[str, Callable[..., Any]] | None = None,
         pokemon_strategy: str = "",
+        pokemon_lineup=None,
         log: Callable[[str], None] = print,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._provider = provider
         self._pokemon_strategy = pokemon_strategy.strip()
+        self._pokemon_lineup = pokemon_lineup
         self._provider_takes_timeout = _accepts_timeout(provider)
         self._adapters = STRUCTURED_ADAPTERS if adapters is None else adapters
         self._realtime_players = REALTIME_PLAYERS if realtime_players is None else realtime_players
@@ -171,7 +174,7 @@ class LLMAgent:
         if _is_realtime(state) or (context.game_type or "") in TEAM_GAMES:
             return self._realtime_player(context).choose_action(state, context)
         self._remember(state)
-        choice = self._action_choice(state)
+        choice = self._action_choice(state, context)
         value, answer = self._ask(choice, state, context, counter="decision_calls")
         if value is None:
             self._log(f"[llm] {choice.kind}: FALLBACK to a default legal action (no valid model answer in time)")
@@ -180,14 +183,31 @@ class LLMAgent:
         self._log(f"[llm] {choice.kind}: {summary or '(no summary)'}")
         return WithReasoning(value, summary)
 
-    def _action_choice(self, state: GameState) -> Choice:
+    def _action_choice(self, state: GameState, context=None) -> Choice:
         if not state.legal_actions:
             raise InvalidChoice("choose_action was called with no legal actions.")
+        lineup = self._pokemon_lineup
+        observation = state.raw.get("observation")
+        if lineup:
+            lineup.observe(observation)
         templates = [action for action in state.legal_actions if _is_template(action)]
         if not templates:
             draft_adapter = self._adapters.get("draft_pick")
             if draft_adapter and all(action.action_id.startswith("draft_pick:") for action in state.legal_actions):
-                return _discrete_choice(draft_adapter(state))
+                actions = draft_adapter(state, context.agent_id) if lineup and context else draft_adapter(state)
+                choice = _discrete_choice(actions)
+                if lineup and context:
+                    fallback = lineup.choose_draft(actions, observation, context.seat_position, context.agent_id)
+                    from examples.llm.pokemon_guide import guide_context, guide_id
+                    shortlist = {r["action_id"].removeprefix("draft_pick:vgc-") for r in lineup.draft_rankings}
+                    shortlist |= {guide_id(n) for n in lineup.draft_visibility.get("opponent_revealed", [])}
+                    return replace(choice, fallback=lambda: fallback, prompt={
+                        **choice.prompt, "draft_scoring": lineup.draft_rankings,
+                        "draft_evidence": lineup.draft_visibility,
+                        "guide": guide_context(shortlist, "draft"),
+                        "instructions": "Select a legal pick. Give one sentence on coverage, denial, or composition fit.",
+                    })
+                return choice
             return _discrete_choice(state.legal_actions)
         template_type = templates[0].input["action"].get("type")
         factory = self._adapters.get(template_type)
@@ -197,7 +217,21 @@ class LLMAgent:
                 "agent has no adapter for; it won't guess a payload. Add an adapter to "
                 "examples/llm_agent.py's STRUCTURED_ADAPTERS (see examples/llm/pokemon.py)."
             )
-        return factory(templates[0], state)
+        if lineup and context and template_type == "doubles_turn":
+            return factory(templates[0], state, seat_position=context.seat_position, cards=lineup.cards,
+                           audit=getattr(self, "_turn_audit", None))
+        choice = factory(templates[0], state)
+        if lineup and context and template_type == "select_lineup":
+            from examples.llm.pokemon_guide import guide_context, guide_id
+            roster = choice.prompt["roster"]
+            recommended = lineup.choose(roster, observation, context.seat_position, context.agent_id)
+            names = {guide_id(n) for n in roster} | lineup._opponent_ids(observation, context.seat_position, context.agent_id)
+            return replace(choice, fallback=lambda: recommended, prompt={
+                **choice.prompt, "recommended_lineup": recommended, "lead_evidence": lineup.lead_reason,
+                "guide": guide_context(names, "preview"),
+                "instructions": "Choose four to bring and two leads. Use the two reserves as closers, pivots, or field-control replacements.",
+            })
+        return choice
 
     def on_action_result(self, result: dict, context: DecisionContext) -> None:
         """The runner's report of each play_action answer; only a real-time
@@ -250,6 +284,8 @@ class LLMAgent:
         if use_pokemon_strategy:
             system_prompt += "\n\nPokémon strategy:\n" + self._pokemon_strategy
         model_state = None
+        if self._pokemon_lineup and choice.kind == "doubles_turn":
+            model_state = {"turn": (state.raw.get("observation") or {}).get("turn")}
         if use_pokemon_strategy and state.phase in {"draft", "team_preview"}:
             observation = state.raw.get("observation")
             if isinstance(observation, dict):

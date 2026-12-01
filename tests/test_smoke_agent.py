@@ -549,3 +549,14 @@ def test_prankster_taunt_and_encore_lock():
     }
     choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0)
     assert choice.fallback()["slot_0"] == _switch("milotic")
+
+
+def test_observed_protect_and_wide_guard_get_turn_error_tags():
+    from examples.llm.pokemon_turn_outcomes import attach_turn_outcomes
+
+    decision = {"phase": "moving", "turn": 1, "comparison": {"observed_board": [[], []]}}
+    attach_turn_outcomes([decision], 0, ["|turn|1", "|move|p1a: A|Tackle|p2a: B",
+                                        "|-activate|p2a: B|move: Protect",
+                                        "|move|p1b: C|Rock Slide|p2b: D",
+                                        "|-activate|p2b: D|move: Wide Guard"])
+    assert decision["error_tags"] == ["attack_blocked_by_protect", "attacked_into_wide_guard"]

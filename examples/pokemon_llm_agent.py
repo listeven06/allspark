@@ -12,7 +12,8 @@ from examples.llm import pokemon
 from examples.llm.pokemon_turn_outcomes import hp_band
 from examples.llm.pokemon_projection import acts_first, combatant, prepare_projection
 from examples.llm.base import InvalidChoice, object_schema
-from examples.llm.pokemon_lineup import DRAFT_DATA, card_role, card_types, draft_attacks, draft_rosters
+from examples.llm.pokemon_lineup import DRAFT_DATA, PracticeLineup, card_role, card_types, draft_attacks, draft_rosters
+from examples.llm.pokemon_guide import composition_context, guide_context, viable_comps
 from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, matchup_key, train_battle_policy
 from examples.llm.pokemon_matchups import (
@@ -254,6 +255,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     last_moves = {}
     volatiles = {}
     item_overrides = {}
+    paradox_speed = set()
     for line in observation.get("protocol_log") or ():
         event = line.split("|") if isinstance(line, str) else []
         if len(event) < 4:
@@ -263,10 +265,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             occupants[position] = _species_id(event[3].split(",", 1)[0])
             last_moves.pop(position, None)
             volatiles.pop(position, None)
+            paradox_speed.discard(position)
         elif event[1] in {"-item", "-enditem"} and position in occupants:
             item_overrides[(position[:2], occupants[position])] = event[3] if event[1] == "-item" else ""
         elif event[1] in {"-start", "-end"}:
             effect = _species_id(event[3].removeprefix("move: "))
+            if effect in {"protosynthesisspe", "quarkdrivespe"}:
+                (paradox_speed.add if event[1] == "-start" else paradox_speed.discard)(position)
             if effect in DISRUPTION:
                 if event[1] == "-start":
                     volatiles.setdefault(position, {})[effect] = last_moves.get(position)
@@ -303,13 +308,15 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             for letter, foe in zip("ab", foes)
         ]
     if project_replies and matchup_facts:
-        def revealed_combatant(mon, side):
+        def revealed_combatant(mon, side, position):
             species = _species_id(mon.get("species") or "")
             if (side, species) in item_overrides:
                 mon = {**mon, "item": item_overrides[side, species]}
-            return combatant(mon, cards)
+            return combatant({**mon, "speed_boosted_by_paradox": position in paradox_speed
+                              or mon.get("speed_boosted_by_paradox")}, cards)
 
-        foes = [revealed_combatant(foe, opponent_side) if foe else foe for foe in foes]
+        foes = [revealed_combatant(foe, opponent_side, (opponent_side or "") + "ab"[i]) if foe else foe
+                for i, foe in enumerate(foes)]
         for letter, foe in zip("ab", foes):
             if foe:
                 entered = entries.get((opponent_side or "") + letter, (None, None))[1]
@@ -318,7 +325,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 )
         for slot in choice.prompt["slots"]:
             if slot.get("active"):
-                slot["active"] = revealed_combatant(slot["active"], own_side)
+                slot["active"] = revealed_combatant(slot["active"], own_side, (own_side or "") + "ab"[slot["slot"]])
     wide_guard = "wideguard" in _condition_ids(observation.get("opponent_side_conditions"))
     active_setup = SETUP_CONDITIONS & _condition_ids(observation.get("side_conditions"))
     active_setup |= SETUP_CONDITIONS & _condition_ids(observation.get("your_side_conditions"))
@@ -332,10 +339,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     if terrain_name is None:
         terrain = next(iter(sorted((field_conditions & TERRAINS) or (logged_fields & TERRAINS))), None)
     trick_room = "trickroom" in field_conditions
+    weather_id = _species_id(str(observation.get("weather") or ""))
+    weather = {"raindance": "rain", "sunnyday": "sun", "snowscape": "snow"}.get(weather_id, weather_id)
+
     def speed_for(active, stages, tailwind):
         species = _species_id((active or {}).get("species") or "")
         return estimated_speed(active, cards.get(species, {}), DRAFT_DATA["base_speed"].get(species),
-                               stages, tailwind)
+                               stages, tailwind, weather)
 
     own_speeds = []
     for slot in choice.prompt["slots"]:
@@ -458,6 +468,11 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                         )
                     )
                 )
+                contact_risk = 0
+                if move in DRAFT_DATA["contact_moves"] and isinstance(foe, dict):
+                    contact_risk = (1 / 6 if _species_id(str(foe.get("item") or "")) == "rockyhelmet" else 0)
+                    contact_risk += (1 / 8 if _species_id(str(foe.get("ability") or "")) in {"roughskin", "ironbarbs"} else 0)
+                    contact_risk *= 3 if move == "surgingstrikes" else 1
                 candidates.append((
                     hits_partner or blocked or (move in DISRUPTION and not disruption)
                     or (move and "taunt" in effects and option.get("category", "").lower() == "status")
@@ -466,6 +481,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     {
                         **details,
                         "target": label,
+                        **({"contact_risk": 130 * contact_risk, "contact_hp_cost_fraction": round(contact_risk, 3)}
+                           if contact_risk else {}),
                         **({"bypasses_protect": True} if move in DRAFT_DATA["contact_moves"]
                            and _species_id(str(active.get("ability") or "")) == "unseenfist" else {}),
                         **({"disruption_value": disruption} if disruption else {}),
@@ -623,7 +640,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             starts = [i for i, line in enumerate(events) if isinstance(line, str) and line.startswith("|turn|")]
             start = starts[-2] if len(starts) >= 2 else 0
             audit["recent_events"] = [line for line in events[start:] if isinstance(line, str)
-                                      and line.startswith(("|turn|", "|move|", "|faint|", "|switch|", "|drag|", "|replace|", "|-sidestart|",
+                                      and line.startswith(("|turn|", "|move|", "|faint|", "|-activate|", "|-block|", "|switch|", "|drag|", "|replace|", "|-sidestart|",
                                                            "|-damage|", "|-heal|", "|-sethp|", "|-immune|", "|-miss|",
                                                            "|-fail|", "|cant|", "|upkeep|", "|-weather|", "|-status|"))]
         audit.update(projection=selected_projection, chosen_score=selected_score, alternatives=alternatives,
@@ -631,12 +648,40 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                      opposing_attack_evidence=threat_evidence,
                      estimated_ally_speeds=own_speeds, estimated_opponent_speeds=foe_speeds)
 
+    own_names = {_species_id((slot.get("active") or {}).get("species") or "") for slot in slots}
+    bench = {o["species"]: o for slot in slots for o in slot["options"] if o["type"] == "switch"}
+    foe_names = {_species_id(foe.get("species") or "") for foe in foes if foe}
+    own_bench_names = {_species_id(name) for name in bench}
+    _, revealed_opponent, _ = draft_rosters(observation, seat_position)
+    opponent_reserves = {_species_id(mon["species"] if isinstance(mon, dict) else mon)
+                         for mon in revealed_opponent
+                         if isinstance(mon, str) or isinstance(mon, dict) and isinstance(mon.get("species"), str)}
+    opponent_reserves -= foe_names
+    visible_names = own_names | foe_names | own_bench_names | opponent_reserves
+    comp_ids = viable_comps(own_names, own_bench_names)
+    speed_rows = [{"species": (slot.get("active") or {}).get("species"), "side": "ally", "speed": speed}
+                  for slot, speed in zip(slots, own_speeds) if speed is not None]
+    speed_rows += [{"species": foe.get("species"), "side": "foe", "speed": speed}
+                   for foe, speed in zip([f for f in foes if isinstance(f, dict)], foe_speeds) if speed is not None]
+    speed_rows.sort(key=lambda row: row["speed"], reverse=not trick_room)
+    bench_speeds = {name: speed_for(option, {}, "tailwind" in active_setup) for name, option in bench.items()}
+
     return replace(
         choice,
         prompt={
             "slots": slots,
             "opponent_active": foes,
             "terrain": terrain,
+            "weather": observation.get("weather"),
+            "active_side_setup": sorted(active_setup),
+            "opponent_wide_guard": wide_guard,
+            "guardrails": ["Check priority immunity and redirection before committing.",
+                           "Check post-switch ally damage, contact chip and Glaive Rush exposure."] if matchup_facts else [],
+            "speed_order": {"trick_room": trick_room, "normal_priority": speed_rows, "reserve_on_entry": bench_speeds},
+            "strategy_guide": guide_context(visible_names, "battle") if matchup_facts else {},
+            "relevant_compositions": composition_context(comp_ids, visible_names) if matchup_facts else [],
+            "revealed_opponent_roster_candidates": sorted(opponent_reserves),
+
             "threat_categories": threats,
             "held_item_effects": {item: ITEM_EFFECTS[item] for mon in [*foes, *(s.get("active") for s in slots)]
                                   if mon and (item := _species_id(str(mon.get("item") or ""))) in ITEM_EFFECTS},
@@ -648,17 +693,12 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             **({"ranked_attack_pairs": ranked_pairs} if ranked_pairs else {}),
             "instructions": (
                 "Return one id from each slot's list. Each id already includes its target. " + (
-                    "Compare the two choices as a turn. Use target HP, move power and type matchup "
-                    "to judge likely knockouts. An Attack drop of one stage reduces ordinary physical damage "
-                    "to roughly two-thirds. A rough damage range omits unrevealed effects. "
-                    "The pressure ranking includes known STAB, type effectiveness, "
-                    "accuracy, spread, terrain, and stat stages. It is not a damage calculation. "
-                    "Rankings account for ally damage and Protect. Check the partner who will actually be on the field. "
-                    "Check Wide Guard before choosing spread moves. "
-                    "Start with ranked_attack_pairs when shown. Immune targets add zero pressure. "
-                    "The score measures likely offensive pressure, not damage or knockout odds. "
-                    "Check opposing Protect access and Unseen Fist contact attacks. "
-                    "Choose unlisted pairs when a switch, support move, or knockout plan is better. "
+                    "Use speed_order for same-priority actions. Equal speeds are ties. "
+                    "Check the damage labels, Protect, redirection, priority blockers and the strongest opposing reply. "
+                    "Use reasoning_summary to state the speed advantage, biggest threat and turn goal in 2 or 3 short lines. "
+                    "Choose the pair that best advances the next turn. Treat unrevealed targets, moves and reserve selections as uncertain. "
+                    "Check friendly fire after switches. "
+                    "Guide notes describe typical play. The live fields and listed legal moves decide this turn. "
                     if matchup_facts else "Use the active Pokémon, HP and field effects shown in the state. "
                 ) + "Choose different reserves if both slots switch."
             ),
@@ -679,13 +719,14 @@ def create_agent(
     strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
     strategy = strategy_path.read_text(encoding="utf-8")
     directory = os.environ.get("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces"
-    battle_policy = train_battle_policy(directory) if record and matchup_facts else None
+    battle_policy = train_battle_policy(directory) if matchup_facts else None
     adapters = {**pokemon.ADAPTERS, "doubles_turn": partial(
         numbered_doubles_choice, matchup_facts=matchup_facts, battle_policy=battle_policy,
     )}
     if matchup_facts:
         adapters["draft_pick"] = paired_draft_actions
-    options = {"adapters": adapters, "pokemon_strategy": strategy}
+    options = {"adapters": adapters, "pokemon_strategy": strategy,
+               "pokemon_lineup": PracticeLineup(None, memory_directory=directory, learn_opening_pick=True) if matchup_facts else None}
     if record:
         return RecordingPokemonAgent(
             provider_from_env(), Path(directory), matchup_facts=matchup_facts, **options

@@ -961,3 +961,29 @@ def test_the_real_openai_provider_is_given_the_pokemon_timeout():
 
     assert seen[0] <= llm_agent.POKEMON_REQUEST_SECONDS
     assert seen[1] == providers.REQUEST_TIMEOUT_SECONDS
+
+
+def test_roster_model_uses_scored_draft_and_compact_turn_context():
+    from examples.llm import pokemon
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
+
+    provider = FakeProvider(_answer(action_id="draft_pick:vgc-rillaboom"), _answer(slot_0=0, slot_1=0))
+    agent = _agent(provider, pokemon_strategy="Use the live preset.", pokemon_lineup=PracticeLineup(None),
+                   adapters={**pokemon.ADAPTERS, "draft_pick": paired_draft_actions,
+                             "doubles_turn": numbered_doubles_choice})
+    cards = [{"species": "Rillaboom", "card_id": "vgc-rillaboom", "evs": {"spe": 148}, "nature": "Adamant",
+              "moves": ["Grassy Glide"]}]
+    context = DecisionContext(session_id="s", tournament_id=None, game_type="pokemon_vgc_doubles_draft",
+                              agent_id="a1", seat_position=0)
+    draft = _state(*_draft("vgc-rillaboom"), phase="draft", observation={"available_cards": cards, "pick_number": 1})
+    agent.choose_action(draft, context)
+    assert provider.prompt()["draft_scoring"][0]["action_id"] == "draft_pick:vgc-rillaboom"
+    turn = _state(_doubles([_move("tackle", [1])], [_move("tackle", [1])]),
+                  observation={"turn": 2, "opponent_active_pokemon": [{"species": "Kingambit"}],
+                               "protocol_log": ["|turn|2", "UNRELATED LOG CONTENT"]})
+    agent.choose_action(turn, context)
+    prompt = provider.prompt(1)
+    assert prompt["state"] == {"turn": 2}
+    assert {r["species"]: r["speed"] for r in prompt["speed_order"]["normal_priority"]}["Rillaboom"] == 124
+    assert set(prompt["strategy_guide"]) == {"Incineroar", "Rillaboom", "Kingambit"}

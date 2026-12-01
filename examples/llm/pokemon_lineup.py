@@ -6,6 +6,7 @@ from itertools import combinations
 import json
 from pathlib import Path
 
+from examples.llm.pokemon_guide import COMP_IDS, DENIAL_CORES, viable_comps
 from examples.llm.pokemon_learning import completed_records
 from examples.llm.pokemon_matchups import ally_hit_multiplier
 from examples.llm.pokemon_items import offensive_item_multiplier
@@ -156,6 +157,7 @@ class PracticeLineup:
         self.drafted = set()
         self.draft_reason = ""
         self.draft_visibility = {}
+        self.draft_rankings = []
         self.opposing_leads = []
         self.seen_opponent = set()
         self.results = {}
@@ -276,7 +278,11 @@ class PracticeLineup:
             learned = (sum(first_picks) + 4 * baseline) / (len(first_picks) + 4) if len(first_picks) >= 2 else baseline
             return coverage + 7 * attacks + 9 * utility + 65 * (learned - 0.5), len(all_picks), len(first_picks), learned
 
-        action, metrics = max(((action, score(action)) for action in actions), key=lambda entry: entry[1][0])
+        ranked = sorted(((action, score(action)) for action in actions), key=lambda entry: -entry[1][0])
+        self.draft_rankings = [{"action_id": pick.action_id, "score": round(metrics[0], 1),
+                                "prior_drafts": metrics[1], "confirmed_first_picks": metrics[2]}
+                               for pick, metrics in ranked[:6] if pick.action_id in cards]
+        action, metrics = ranked[0]
         _, samples, first_samples, learned = metrics
         self.draft_reason = "Best opening score for coverage and support across the available pool."
         if samples >= 4 or first_samples >= 2:
@@ -305,11 +311,13 @@ class PracticeLineup:
             f"draft_pick:{card['card_id']}": card for card in observation.get("available_cards") or ()
             if isinstance(card, dict) and "card_id" in card
         }
+        self.draft_rankings = []
         urshifu = next((action for action in actions if
                         species_id(str(legal_cards.get(action.action_id, {}).get("ability") or "")) == "unseenfist"), None)
         if urshifu is not None:
             self.drafted.add(species_id(legal_cards[urshifu.action_id]["species"]))
             self.draft_reason = "Prioritize Urshifu for strong contact attacks that bypass Protect."
+            self.draft_rankings = [{"action_id": urshifu.action_id, "reason": self.draft_reason}]
             return urshifu
         first_pick = observation.get("pick_number") == 1 or (
             observation.get("pick_number") is None and source != "unavailable" and not ours and not known_opponents
@@ -325,18 +333,43 @@ class PracticeLineup:
         defense_threat = self._defense_threat(self.seen_opponent)
         drafted = self._roster_ids(ours) if source != "unavailable" else self.drafted
         roster = [self.cards[name] for name in drafted if name in self.cards]
+        candidate_ids = self._roster_ids(list(legal_cards.values()))
+        comps = viable_comps(drafted, candidate_ids)
+        self.draft_visibility["viable_compositions"] = comps
+        existing_counters = {t["species"]: max((draft_counter(owned, t)[0] for owned in roster), default=0)
+                             for t in threats}
 
         def evaluate(card):
             best, target_name, move, factor = 0, "", "", 0
             for threat in threats:
                 value, attack, effectiveness = draft_counter(card, threat)
-                existing = max((draft_counter(owned, threat)[0] for owned in roster), default=0)
+                existing = existing_counters[threat["species"]]
                 value = max(0, value - existing * 0.45)
                 if value > best:
                     best, target_name, move, factor = value, threat["species"], attack, effectiveness
             attacker, attacks, utility, role = card_role(card)
             same_role = sum(card_role(owned)[3] == role for owned in roster) if role else 0
             score = best + 6 * attacks + 4 * utility - 8 * same_role
+            name = species_id(card.get("species", ""))
+            synergy = []
+            if set(comps) & COMP_IDS.get(name, set()):
+                score += 16
+                synergy.append("fits a viable composition")
+            for core, answers in DENIAL_CORES:
+                if core & known_opponents:
+                    if name in core - known_opponents:
+                        score += 22
+                        synergy.append("denies a revealed opposing core")
+                    if name in answers:
+                        score += 12
+                        synergy.append("answers an opposing core")
+            for own in roster:
+                own_name = species_id(own["species"])
+                own_role = card_role(own)[3]
+                if (name == "tinglu" and own_role == "special" or own_name == "tinglu" and role == "special"
+                        or name == "wochien" and own_role == "physical" or own_name == "wochien" and role == "physical"):
+                    score -= 20
+                    synergy.append("Ruin ability weakens allied offense")
             if defense_threat:
                 score += 12 * self._counter_value(card)
             if target_name:
@@ -350,10 +383,15 @@ class PracticeLineup:
                     reason += " No opposing picks are visible yet."
                 elif threats:
                     reason += " No strong direct counter was identified for the evaluated threats."
+            if synergy:
+                reason += " " + "; ".join(dict.fromkeys(synergy)).capitalize() + "."
             return score, reason
 
         scored = [(action, *evaluate(legal_cards.get(action.action_id, {}))) for action in actions]
-        action, _, self.draft_reason = max(scored, key=lambda entry: entry[1])
+        scored.sort(key=lambda entry: -entry[1])
+        self.draft_rankings = [{"action_id": pick.action_id, "score": round(score, 1), "reason": reason}
+                               for pick, score, reason in scored[:6]]
+        action, _, self.draft_reason = scored[0]
         card = legal_cards.get(action.action_id)
         if card and isinstance(card.get("species"), str):
             self.drafted.add(species_id(card["species"]))
@@ -394,8 +432,18 @@ class PracticeLineup:
                             "historical_score": round(score(leads)[2], 3),
                             "exact_samples": len(self.results.get((predicted, tuple(sorted(map(species_id, leads)))), ()))}
         reserves = [name for name in roster if name not in leads]
-        if self._defense_threat(opponent_ids):
-            reserves.sort(key=lambda name: -self._counter_value(self.cards.get(species_id(name), {})))
+        def reserve_score(name):
+            card = self.cards.get(species_id(name), {})
+            counter = max((draft_counter(card, self.cards[n])[0] for n in threats if n in self.cards), default=0)
+            utility = {species_id(move) for move in card.get("moves", ())} & {
+                "protect", "partingshot", "uturn", "tailwind", "trickroom",
+            }
+            ability = species_id(str(card.get("ability", "")))
+            field_flip = ability in {"grassysurge", "psychicsurge", "drizzle", "drought", "sandstream"}
+            defense = self._counter_value(card) if self._defense_threat(opponent_ids) else 0
+            return counter + 8 * len(utility) + 15 * field_flip + 12 * defense
+
+        reserves.sort(key=reserve_score, reverse=True)
         return {"type": "select_lineup", "bring": leads + reserves[:2], "leads": leads}
 
     def record_defense_threats(self, foes, match_name):

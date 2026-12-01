@@ -54,8 +54,6 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
             category = info["category"]
             stat = "def" if name == "bodypress" else "atk" if category == "physical" else "spa"
             power = info["power"]
-            if name == "surgingstrikes":
-                power *= 4.5  # Three critical hits, before defensive abilities.
             if name in {"eruption", "waterspout"}:
                 power = max(1, int(power * (foe.get("current_hp_fraction") or 1)))
             attack = {"type": "move", "move_id": name, "move_type": info["type"], "category": category, "base_power": power,
