@@ -77,16 +77,20 @@ def create_practice_benchmark():
 
 
 def create_learning_benchmark():
-    """Compare two frozen learning archives under identical practice rules."""
+    """Compare frozen practice policies with alternating seats."""
     baseline_dir = Path(os.environ["ALLSPARK_BASELINE_MEMORY"]).resolve()
     trained_dir = Path(os.environ["ALLSPARK_TRAINED_MEMORY"]).resolve()
     results_dir = Path(os.environ["ALLSPARK_DECISION_LOG_DIR"]).resolve()
     if not baseline_dir.is_dir() or not trained_dir.is_dir():
         raise ValueError("Both evaluation memory snapshots must exist.")
     compare_tactics = os.getenv("ALLSPARK_COMPARE_REPLY_POLICY") == "1"
-    if compare_tactics and baseline_dir != trained_dir:
+    compare_psyspam = os.getenv("ALLSPARK_COMPARE_PSYSPAM_LEADS") == "1"
+    if compare_tactics and compare_psyspam:
+        raise ValueError("Choose one policy change to evaluate at a time.")
+    compare_policy = compare_tactics or compare_psyspam
+    if compare_policy and baseline_dir != trained_dir:
         raise ValueError("Use the same frozen memory for both tactical policies.")
-    if results_dir in {baseline_dir, trained_dir} or (baseline_dir == trained_dir and not compare_tactics):
+    if results_dir in {baseline_dir, trained_dir} or (baseline_dir == trained_dir and not compare_policy):
         raise ValueError("Use separate directories for both snapshots and evaluation results.")
     seat = os.getenv("ALLSPARK_MATCHUP_SEAT", "1")
     if seat not in {"1", "2"}:
@@ -114,9 +118,12 @@ def create_learning_benchmark():
         if not selected:
             use_trained = context.seat_position == seat_for_match(context.session_id)
             label = "evaluation-trained" if use_trained else "evaluation-baseline"
+            if compare_psyspam:
+                label = "psyspam-lead-guard" if use_trained else "psyspam-lead-baseline"
             selected["agent"] = smoke_agent.create_practice_agent(
                 memory_directory=trained_dir if use_trained else baseline_dir, evaluation_label=label,
-                project_replies=compare_tactics and use_trained,
+                project_replies=compare_psyspam or (compare_tactics and use_trained),
+                guard_psyspam_leads=use_trained if compare_psyspam else True,
             )
             print(f"[learning benchmark] Player {context.seat_position + 1}: {label}", flush=True)
         return selected["agent"](state, context)
@@ -125,7 +132,12 @@ def create_learning_benchmark():
         if "agent" in selected:
             selected["agent"].on_match_end(outcome, context, termination_reason)
 
+    def observe_final_state(state):
+        if "agent" in selected:
+            selected["agent"].observe_final_state(state)
+
     play.on_match_end = on_match_end
+    play.observe_final_state = observe_final_state
     return play
 
 

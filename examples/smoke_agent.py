@@ -197,7 +197,8 @@ def _move_predictions(slots, decision):
     return predictions
 
 
-def create_practice_agent(*, memory_directory=None, evaluation_label=None, project_replies=True):
+def create_practice_agent(*, memory_directory=None, evaluation_label=None, project_replies=True,
+                          guard_psyspam_leads=True):
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
     from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
     from examples.llm.pokemon_learning import chosen_features, completed_records, train_battle_policy
@@ -207,7 +208,8 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
     live = evaluation_label is None and memory_directory is None
     records = list(completed_records(memory_directory or directory, include_experiments=live))
     lineup = PracticeLineup(directory, memory_directory=memory_directory, records=records,
-                            learn_opening_pick=os.getenv("ALLSPARK_LEARN_OPENING_PICK", "1" if live else "0") == "1")
+                            learn_opening_pick=os.getenv("ALLSPARK_LEARN_OPENING_PICK", "1" if live else "0") == "1",
+                            guard_psyspam_leads=guard_psyspam_leads)
     battle_policy = train_battle_policy(None, records=records)
 
     def guarded_draft(state, context):

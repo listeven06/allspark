@@ -630,6 +630,65 @@ def test_composition_plan_prefers_revealed_psyspam_leads():
     assert len(context) == 1
 
 
+def test_psyspam_lead_guard_preserves_core_in_back_against_a_counter():
+    from examples.llm.pokemon_lineup import PracticeLineup
+
+    roster = ["Hatterene", "Indeedee-F", "Ursaluna", "Milotic", "Gyarados", "Archaludon"]
+    observation = {"opponent_roster": ["Incineroar", "Basculegion"]}
+    baseline = PracticeLineup(None, guard_psyspam_leads=False)
+    candidate = PracticeLineup(None)
+    assert baseline.choose(roster, observation)["leads"] == roster[:2]
+    decision = candidate.choose(roster, observation)
+    assert decision["leads"] != roster[:2]
+    assert set(roster[:2]) <= set(decision["bring"])
+    assert candidate.lead_reason["psyspam_lead_risk"]["counters"] == ["incineroar"]
+
+
+def test_psyspam_lead_guard_checks_damage_from_revealed_sets():
+    from examples.llm.pokemon_lineup import PracticeLineup
+
+    roster = ["Hatterene", "Indeedee-F", "Ursaluna", "Milotic", "Gyarados", "Archaludon"]
+    observation = {"your_roster": [{"species": "Hatterene", "moves": ["Trick Room"]},
+                                   {"species": "Indeedee-F", "moves": ["Follow Me"]}],
+                   "opponent_roster": [{"species": "Chi-Yu", "moves": ["Overheat"],
+                                        "evs": {"spa": 252}, "nature": "Modest"},
+                                       {"species": "Archaludon", "moves": ["Flash Cannon"],
+                                        "evs": {"spa": 252}, "nature": "Modest"}]}
+    candidate = PracticeLineup(None)
+    candidate.observe(observation)
+    decision = candidate.choose(roster, observation)
+    risk = candidate.lead_reason["psyspam_lead_risk"]
+    assert not risk["counters"] and risk["unsafe_setup"]
+    assert set(decision["leads"]) != set(roster[:2])
+
+
+def test_psyspam_benchmark_uses_same_snapshot_and_swaps_seats(tmp_path, monkeypatch):
+    from examples import pokemon_benchmark_agent
+
+    checkpoint = tmp_path / "checkpoint"
+    checkpoint.mkdir()
+    monkeypatch.setenv("ALLSPARK_BASELINE_MEMORY", str(checkpoint))
+    monkeypatch.setenv("ALLSPARK_TRAINED_MEMORY", str(checkpoint))
+    monkeypatch.setenv("ALLSPARK_DECISION_LOG_DIR", str(tmp_path / "results"))
+    monkeypatch.setenv("ALLSPARK_COMPARE_PSYSPAM_LEADS", "1")
+    monkeypatch.setenv("ALLSPARK_MATCHUP_SEAT", "1")
+    monkeypatch.delenv("ALLSPARK_COMPARE_REPLY_POLICY", raising=False)
+    created = []
+
+    def create_practice(**options):
+        created.append(options)
+        return lambda state, context: None
+
+    monkeypatch.setattr(pokemon_benchmark_agent.smoke_agent, "create_practice_agent", create_practice)
+    for session_id in ("first", "second"):
+        for seat in (0, 1):
+            agent = pokemon_benchmark_agent.create_learning_benchmark()
+            agent(None, DecisionContext(session_id, None, "pokemon_vgc_doubles_draft", "agent", seat))
+
+    assert [entry["guard_psyspam_leads"] for entry in created] == [True, False, False, True]
+    assert all(entry["memory_directory"] == checkpoint and entry["project_replies"] for entry in created)
+
+
 def test_earthquake_filters_all_immune_but_keeps_a_forced_choice():
     from examples.pokemon_llm_agent import numbered_doubles_choice
 

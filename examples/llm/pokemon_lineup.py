@@ -25,6 +25,8 @@ DEFENSIVE_MOVES = {"protect", "detect", "recover", "rest", "substitute"}
 SUPPORT_ABILITIES = {"prankster", "intimidate", "psychicsurge", "friendguard", "telepathy"}
 DEFENSE_BYPASS = {"haze", "clearsmog", "sacredsword", "taunt"}
 STAMINA_COUNTERS = {"earthpower", "aurasphere", "focusblast"}
+PSYSPAM_PAIR = {"hatterene", "indeedeef"}
+PSYSPAM_LEAD_COUNTERS = {"incineroar", "kingambit", "gholdengo", "tyranitar", "tinglu", "rillaboom"}
 PRACTICE_POLICY = "guarded-v2"
 OUTCOME_POINTS = {"won": 1, "lost": 0, "drew": 0.5}
 
@@ -163,7 +165,8 @@ def _load_observations(directory, prefix, size):
 
 
 class PracticeLineup:
-    def __init__(self, directory, *, memory_directory=None, learn_opening_pick=False, records=None):
+    def __init__(self, directory, *, memory_directory=None, learn_opening_pick=False, records=None,
+                 guard_psyspam_leads=True):
         self.cards = {}
         self.directory = Path(directory) if directory else None
         memory = Path(memory_directory) if memory_directory is not None else self.directory
@@ -181,6 +184,7 @@ class PracticeLineup:
         self.seen_opponent = set()
         self.results = {}
         self.learn_opening_pick = learn_opening_pick
+        self.guard_psyspam_leads = guard_psyspam_leads
         self.drafted_results = defaultdict(list)
         self.first_pick_results = defaultdict(list)
         self.lead_matchups = defaultdict(list)
@@ -447,6 +451,39 @@ class PracticeLineup:
             self.drafted.add(species_id(card["species"]))
         return action
 
+    def _psyspam_lead_risk(self, threats):
+        from examples.llm.pokemon_matchups import move_facts
+        from examples.llm.pokemon_projection import combatant
+
+        allies = [combatant({**self.cards.get(name, {}), "species": name, "current_hp_fraction": 1}, self.cards)
+                  for name in ("hatterene", "indeedeef")]
+        pressure = [[], [], []]  # Hatterene, Indeedee, and damage Follow Me cannot redirect.
+        for name in sorted(threats):
+            card = self.cards.get(name, {})
+            foe = combatant(card, self.cards)
+            strongest = [0., 0., 0.]
+            for move, info in draft_attacks(card):
+                move_id = species_id(move)
+                category = info["category"]
+                stat = "def" if move_id == "bodypress" else "atk" if category == "physical" else "spa"
+                attack = {"type": "move", "move_id": move_id, "move_type": info["type"], "category": category,
+                          "base_power": info["power"], "damage_stat": stat}
+                for pos in (1, 2):
+                    hits = move_facts(attack, pos, None, allies, False, attacker=foe,
+                                     terrain="psychicterrain").get("foe_matchups", ())
+                    hit = next((hit for hit in hits if hit["position"] == pos), {})
+                    damage = hit.get("rough_damage_hp_fraction", (0, 0))[1]
+                    strongest[pos - 1] = max(strongest[pos - 1], damage)
+                    if pos == 1 and info["spread"]:
+                        strongest[2] = max(strongest[2], damage)
+            for group, damage in zip(pressure, strongest):
+                group.append(damage)
+        setter, redirector, spread = [sum(sorted(group, reverse=True)[:2]) for group in pressure]
+        follow_me = any(species_id(move) == "followme" for move in allies[1].get("moves", ()))
+        unsafe_setup = spread >= 1 or setter >= 1 and (redirector >= 1 or not follow_me)
+        return {"counters": sorted(threats & PSYSPAM_LEAD_COUNTERS), "unsafe_setup": unsafe_setup,
+                "hatterene_damage_upper": round(setter, 2), "indeedee_damage_upper": round(redirector, 2)}
+
     def choose(self, roster, observation, seat=None, agent_id=None):
         opponent_ids = self._opponent_ids(observation, seat, agent_id) or self.seen_opponent
         predicted = max(
@@ -458,6 +495,8 @@ class PracticeLineup:
         comp = execution_comp(team)
         scripts = list(scripted_leads(comp))
         required = REQUIRED_MEMBERS.get(comp, set())
+        risk = self._psyspam_lead_risk(set(threats)) if self.guard_psyspam_leads and comp == "COMP-04" and threats else {}
+        avoid_psyspam = risk and (risk["counters"] or risk["unsafe_setup"])
         expected_intimidate = any(
             species_id(str(self.cards.get(name, {}).get("ability", ""))) == "intimidate" for name in threats
         )
@@ -469,7 +508,8 @@ class PracticeLineup:
             return attacker, attacks, utility, preference
 
         def score(pair):
-            if len(required - {species_id(name) for name in pair}) > 2:
+            names = {species_id(name) for name in pair}
+            if len(required - names) > 2 or (avoid_psyspam and names == PSYSPAM_PAIR):
                 return (False, False, False, 0, 0, 0, 0)
             first, second = map(roles, pair)
             record = self.results.get((predicted, tuple(sorted(map(species_id, pair)))), ())
@@ -478,7 +518,6 @@ class PracticeLineup:
             estimates = [(sum(v) + 5) / (len(v) + 10) for v in partial if len(v) >= 4]
             prior = sum(estimates) / len(estimates) if estimates else 0.5
             learned = (sum(record) + 4 * prior) / (len(record) + 4) if len(record) >= 2 else prior
-            names = {species_id(name) for name in pair}
             danger = sum(max((draft_counter(self.cards[foe], self.cards[ally])[0]
                               for foe in threats if foe in self.cards), default=0)
                          for ally in names if ally in self.cards)
@@ -523,6 +562,13 @@ class PracticeLineup:
             f"Use the {comp} scripted leads." if comp and self.lead_reason["scripted_leads"]
             else "Lead with the best available pressure and support pair."
         )
+        if risk:
+            self.lead_reason["psyspam_lead_risk"] = {**risk, "avoid_default_pair": bool(avoid_psyspam)}
+        if avoid_psyspam:
+            if risk["counters"]:
+                self.lead_reason["reason"] += f" Avoid the default Psyspam lead into {', '.join(risk['counters'])}."
+            else:
+                self.lead_reason["reason"] += " Avoid the default Psyspam lead because incoming damage can stop Trick Room."
         if predicted:
             self.lead_reason["reason"] += f" Expected leads: {' and '.join(predicted)}."
         if self.lead_reason["required_reserves"]:
