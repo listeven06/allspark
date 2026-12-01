@@ -6,7 +6,7 @@ from itertools import combinations
 import json
 from pathlib import Path
 
-from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, DENIAL_CORES, counter_situation, execution_comp, scripted_leads, viable_comps
+from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, counter_situation, execution_comp, scripted_leads, viable_comps
 from examples.llm.pokemon_learning import completed_records
 from examples.llm.pokemon_matchups import ally_hit_multiplier
 from examples.llm.pokemon_items import offensive_item_multiplier
@@ -269,7 +269,9 @@ class PracticeLineup:
     def _pool_value(self, candidate, drafted, remaining):
         plans = []
         for comp, core in CORES.items():
-            if candidate not in core or len(core & (drafted | remaining)) < 3:
+            buildable = drafted | remaining
+            if (candidate not in core or len(core & buildable) < 3
+                    or not REQUIRED_MEMBERS.get(comp, set()) <= buildable):
                 continue
             evidence = counter_situation(comp, self.draft_pool_names, drafted | {candidate}, self.seen_opponent)
             band = evidence["band"]
@@ -442,6 +444,7 @@ class PracticeLineup:
         team = {species_id(name) for name in roster}
         comp = execution_comp(team)
         scripts = list(scripted_leads(comp))
+        required = REQUIRED_MEMBERS.get(comp, set())
         expected_intimidate = any(
             species_id(str(self.cards.get(name, {}).get("ability", ""))) == "intimidate" for name in threats
         )
@@ -453,6 +456,8 @@ class PracticeLineup:
             return attacker, attacks, utility, preference
 
         def score(pair):
+            if len(required - {species_id(name) for name in pair}) > 2:
+                return (False, False, False, 0, 0, 0, 0)
             first, second = map(roles, pair)
             record = self.results.get((predicted, tuple(sorted(map(species_id, pair)))), ())
             # Require repeat evidence and shrink small samples toward an even matchup.
@@ -473,7 +478,7 @@ class PracticeLineup:
         leads = list(max(combinations(roster, 2), key=score))
         self.lead_reason = {"predicted_opposing_leads": list(predicted or ()),
                             "historical_score": round(score(leads)[3], 3),
-                            "composition": comp, "scripted_leads": {species_id(n) for n in leads} in scripts,
+                            "composition": comp, "scripted_leads": score(leads)[1],
                             "exact_samples": len(self.results.get((predicted, tuple(sorted(map(species_id, leads)))), ()))}
         reserves = [name for name in roster if name not in leads]
         def reserve_score(name):
@@ -489,8 +494,20 @@ class PracticeLineup:
             flex_value = 12 if species_id(name) in FLEX.get(comp, ()) else 0
             return counter + 8 * len(utility) + 15 * field_flip + 12 * defense + core_value + flex_value
 
-        reserves.sort(key=reserve_score, reverse=True)
-        return {"type": "select_lineup", "bring": leads + reserves[:2], "leads": leads}
+        reserves.sort(key=lambda name: (species_id(name) in required, reserve_score(name)), reverse=True)
+        bring = leads + reserves[:2]
+        comp = execution_comp({species_id(name) for name in bring})
+        self.lead_reason["composition"] = comp
+        self.lead_reason["required_reserves"] = [name for name in reserves[:2] if species_id(name) in required]
+        self.lead_reason["reason"] = (
+            f"Use the {comp} scripted leads." if comp and self.lead_reason["scripted_leads"]
+            else "Lead with the best available pressure and support pair."
+        )
+        if predicted:
+            self.lead_reason["reason"] += f" Expected leads: {' and '.join(predicted)}."
+        if self.lead_reason["required_reserves"]:
+            self.lead_reason["reason"] += f" Keep {' and '.join(self.lead_reason['required_reserves'])} in back to enable the plan."
+        return {"type": "select_lineup", "bring": bring, "leads": leads}
 
     def record_defense_threats(self, foes, match_name):
         if self.directory is None:

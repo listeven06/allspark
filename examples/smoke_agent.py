@@ -34,7 +34,7 @@ from pathlib import Path
 from time import time_ns
 from uuid import uuid4
 
-from altruagent import DecisionContext, GameState, LegalAction
+from altruagent import WithReasoning, DecisionContext, GameState, LegalAction
 
 _PASS = {"type": "pass"}
 
@@ -226,17 +226,25 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
             decisions.append({"phase": "team_preview", "action": decision, "lead_evidence": lineup.lead_reason,
                               "training_seat_records": battle_policy.sample_count})
             print(f"[practice] leads: {', '.join(decision['leads'])}", flush=True)
-            return decision
+            return WithReasoning(decision, lineup.lead_reason["reason"]) if live else decision
         if action is None or action.action_id != "doubles_turn":
             decision = draft_or_preview(state, context)
             if state.phase == "draft" and isinstance(decision, LegalAction):
                 reason = lineup.draft_reason or "Select a legal pick from the revealed pool."
                 visibility = lineup.draft_visibility
+                ranks = lineup.draft_rankings
+                if len(ranks) >= 2 and "score" in ranks[0] and "score" in ranks[1]:
+                    gap = ranks[0]["score"] - ranks[1]["score"]
+                    runner_up = ranks[1]["action_id"].removeprefix("draft_pick:vgc-")
+                    reason += f" Scored {gap:.1f} points above {runner_up}."
+
                 decisions.append({"phase": "draft", "action": decision.action_id, "reason": reason,
-                                  "draft_visibility": visibility})
+                                  "draft_visibility": visibility, "draft_rankings": lineup.draft_rankings})
                 opponents = ", ".join(visibility.get("opponent_revealed", ())) or "none visible"
                 print(f"[practice] draft {decision.label or decision.action_id}: {reason} "
                       f"Opposing picks: {opponents}.", flush=True)
+                if live:
+                    return WithReasoning(decision, reason)
             return decision
         lineup.record_opening(observation, opening_name)
         audit = {}
@@ -259,7 +267,15 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
                           "features": chosen_features(choice.prompt["slots"], decision)})
         print(f"[practice] Player {context.seat_position + 1} turn {turn}: "
               f"{json.dumps({'action': decision, 'reasons': reasons}, ensure_ascii=False)}", flush=True)
-        return decision
+        summary = " ".join(reasons.values())
+        if audit.get("composition"):
+            summary = f"{audit['composition']} plan. {summary}"
+        setup_alternatives = [(name, choice) for name, choice in audit.get("alternatives", {}).items()
+                              if name in {"trickroom", "tailwind", "reflect", "lightscreen"} and choice.get("score_gap", 0) > 0]
+        if setup_alternatives:
+            name, alternative = min(setup_alternatives, key=lambda entry: entry[1]["score_gap"])
+            summary += f" The chosen pair scored {alternative['score_gap']:.1f} points above {name}."
+        return WithReasoning(decision, summary[:500]) if live else decision
 
     def observe_final_state(state):
         observation = (getattr(state, "raw", {}) or {}).get("observation") or {}

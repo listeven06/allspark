@@ -70,9 +70,22 @@ def counter_situation(comp, pool, owned, opponent):
             "owned": sorted(visible & owned)}
 
 
+REQUIRED_MEMBERS = {
+    "COMP-02": {"tornadus"},
+    "COMP-03": {"pelipper", "archaludon"},
+    "COMP-04": {"indeedeef", "hatterene"},
+    "COMP-06": {"torkoal"},
+    "COMP-07": {"grimmsnarl"},
+    "COMP-08": {"ursaluna"},
+    "COMP-09": {"tinglu"},
+    "COMP-10": {"wochien"},
+    "COMP-12": {"tyranitar"},
+}
+
+
 def execution_comp(team):
     """Prefer a core that the current roster can actually field."""
-    eligible = [key for key in COMPOSITIONS if len(team & CORES[key]) >= 2]
+    eligible = [key for key in COMPOSITIONS if len(team & CORES[key]) >= 2 and REQUIRED_MEMBERS.get(key, set()) <= team]
     return max(eligible, key=lambda key: (len(team & CORES[key]), len(team & FLEX[key])), default=None)
 
 

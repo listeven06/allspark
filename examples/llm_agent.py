@@ -209,7 +209,7 @@ class LLMAgent:
                         "guide": guide_context(shortlist, "draft"),
                         "composition_playbook": composition_context(lineup.draft_visibility.get("viable_compositions", []),
                                                                     shortlist, "draft"),
-                        "instructions": "Select a legal pick. Give one sentence on coverage, denial, or composition fit.",
+                        "instructions": "Select a legal pick. In reasoning_summary name the intended composition or matchup, relevant counter availability, and one tradeoff versus another legal pick.",
                     })
                 return choice
             return _discrete_choice(state.legal_actions)
@@ -237,7 +237,7 @@ class LLMAgent:
                 **choice.prompt, "recommended_lineup": recommended, "lead_evidence": lineup.lead_reason,
                 "guide": guide_context(names, "preview"),
                 "composition_playbook": composition_context([lineup.lead_reason.get("composition")], names, "preview"),
-                "instructions": "Choose four to bring and two leads. Use the two reserves as closers, pivots, or field-control replacements.",
+                "instructions": "Choose four to bring and two leads. In reasoning_summary explain the lead matchup and which reserve enables or closes the plan.",
             })
         return choice
 

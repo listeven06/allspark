@@ -617,3 +617,16 @@ def test_composition_scores_counter_availability_and_learns_from_it():
     planner.seen_opponent.add(counter)
     contested, info = planner._pool_value("indeedeef", core - {"indeedeef"}, set(core))
     assert info["band"] == "opponent_has_counter" and contested < clear
+
+
+def test_rain_preview_requires_and_brings_pelipper():
+    from examples.llm.pokemon_guide import execution_comp
+    from examples.llm.pokemon_lineup import PracticeLineup
+
+    rain_without_setter = {"archaludon", "basculegion", "tornadus", "whimsicott"}
+    assert execution_comp(rain_without_setter) is None
+    assert execution_comp(rain_without_setter | {"pelipper"}) == "COMP-03"
+    planner = PracticeLineup(None)
+    result = planner.choose(["Archaludon", "Basculegion", "Tornadus", "Whimsicott", "Pelipper", "Incineroar"], {})
+    assert "Pelipper" in result["bring"]
+    assert planner.lead_reason["composition"] == "COMP-03"
