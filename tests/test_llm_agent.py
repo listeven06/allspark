@@ -1103,6 +1103,50 @@ def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_pat
     assert provider.prompt(2)["battle_lookahead"]
 
 
+def test_gemini_pokechamp_benchmark_alternates_and_only_changes_the_integration(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from examples import pokemon_benchmark_agent
+
+    memory = tmp_path / "checkpoint"
+    memory.mkdir()
+    monkeypatch.setenv("ALLSPARK_BASELINE_MEMORY", str(memory))
+    monkeypatch.setenv("ALLSPARK_DECISION_LOG_DIR", str(tmp_path / "results"))
+    monkeypatch.setenv("ALLSPARK_MATCHUP_SEAT", "1")
+    created = []
+
+    def create_pokemon_agent(**options):
+        created.append(options)
+        return SimpleNamespace(choose_action=lambda state, context: "legal")
+
+    monkeypatch.setattr(pokemon_benchmark_agent, "create_pokemon_agent", create_pokemon_agent)
+    for match in ("first", "second"):
+        for seat in (0, 1):
+            benchmark = pokemon_benchmark_agent.create_gemini_pokechamp_benchmark()
+            context = DecisionContext(match, None, "pokemon_vgc_doubles_draft", "agent", seat)
+            assert benchmark.choose_action(None, context) == "legal"
+
+    assert [options["battle_lookahead"] for options in created] == [True, False, False, True]
+    assert [options["use_replay_priors"] for options in created] == [True, False, False, True]
+    assert all(options["memory_directory"] == memory for options in created)
+    assert [options["evaluation_label"] for options in created] == [
+        "gemini-pokechamp", "gemini-pre-pokechamp", "gemini-pre-pokechamp", "gemini-pokechamp",
+    ]
+
+
+def test_gemini_benchmark_result_is_frozen(tmp_path):
+    from pathlib import Path
+
+    from examples.pokemon_replay import RecordingPokemonAgent
+
+    agent = RecordingPokemonAgent(FakeProvider(), Path(tmp_path), evaluation_label="gemini-pokechamp",
+                                  log=lambda message: None)
+    agent.on_match_end("won", POKEMON, "completed")
+    result = json.loads(next(tmp_path.glob("practice-result-*.json")).read_text(encoding="utf-8"))
+    assert result["policy"] == "gemini-pokechamp"
+    assert result["learning_summary"]["training_status"] == "frozen"
+
+
 def test_battle_summary_reports_actual_switch_and_preserves_model_choice():
     from examples.llm.pokemon_lineup import PracticeLineup
     from examples.pokemon_llm_agent import numbered_doubles_choice

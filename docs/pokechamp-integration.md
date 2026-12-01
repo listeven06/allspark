@@ -39,6 +39,14 @@ python -m agent --match --agent examples.pokemon_benchmark_agent:create_learning
 
 Use `ALLSPARK_COMPARE_REPLAY_PRIORS=1` in place of `ALLSPARK_COMPARE_BATTLE_SEARCH=1` to compare the same battle search with and without the external data.
 
+## Evaluate both versions with Gemini
+
+Set `OPENAI_MODEL` to the Gemini model for both seats. Point `ALLSPARK_BASELINE_MEMORY` to one frozen checkpoint and `ALLSPARK_DECISION_LOG_DIR` to a separate directory. Use the Gemini benchmark listener below with both Testing seats set to **Mine (self-hosted)**. It alternates which seat gets the PokéChamp search and replay data. Both seats use the same model and checkpoint and save labeled, frozen results. Compare decision timeouts and fallbacks along with wins.
+
+```sh
+python -m agent --match --agent examples.pokemon_benchmark_agent:create_gemini_pokechamp_benchmark
+```
+
 ## Play against the agent yourself
 
 From the repository, start the following Testing listener in one terminal. Start the controller in a second terminal from the same directory. Select **Mine (self-hosted)** for both seats. You play seat 1 by default. Set `ALLSPARK_HUMAN_SEAT=2` in the listener terminal to play seat 2. Use one match at a time when entering moves by hand.

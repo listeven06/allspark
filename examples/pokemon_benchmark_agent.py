@@ -10,6 +10,15 @@ from examples.pokemon_llm_agent import create_agent as create_pokemon_agent
 from examples import smoke_agent
 
 
+def _candidate_seat(results_dir, first_seat, session_id):
+    results_dir.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(results_dir / "seat-order.sqlite3", timeout=10)) as database, database:
+        database.execute("CREATE TABLE IF NOT EXISTS matches (position INTEGER PRIMARY KEY, session_id TEXT UNIQUE)")
+        database.execute("INSERT OR IGNORE INTO matches (session_id) VALUES (?)", (session_id,))
+        position = database.execute("SELECT position FROM matches WHERE session_id = ?", (session_id,)).fetchone()[0]
+    return (first_seat + position - 1) % 2
+
+
 class SeatBenchmarkAgent:
     def __init__(self, matchup_seat: int):
         self._matchup_seat = matchup_seat
@@ -101,25 +110,13 @@ def create_learning_benchmark():
     trained_seat = int(seat) - 1
     selected = {}
 
-    def seat_for_match(session_id):
-        results_dir.mkdir(parents=True, exist_ok=True)
-        with closing(sqlite3.connect(results_dir / "seat-order.sqlite3", timeout=10)) as database, database:
-            database.execute(
-                "CREATE TABLE IF NOT EXISTS matches (position INTEGER PRIMARY KEY, session_id TEXT UNIQUE)"
-            )
-            database.execute("INSERT OR IGNORE INTO matches (session_id) VALUES (?)", (session_id,))
-            position = database.execute(
-                "SELECT position FROM matches WHERE session_id = ?", (session_id,)
-            ).fetchone()[0]
-        return (trained_seat + position - 1) % 2
-
     def play(state, context):
         if context.tournament_id is not None or context.game_type != "pokemon_vgc_doubles_draft":
             raise ValueError("The learning benchmark is for Pokémon Testing self-play.")
         if context.seat_position not in (0, 1):
             raise ValueError("The learning benchmark needs a known Pokémon seat.")
         if not selected:
-            use_trained = context.seat_position == seat_for_match(context.session_id)
+            use_trained = context.seat_position == _candidate_seat(results_dir, trained_seat, context.session_id)
             label = "evaluation-trained" if use_trained else "evaluation-baseline"
             if compare_psyspam:
                 label = "psyspam-lead-guard" if use_trained else "psyspam-lead-baseline"
@@ -152,6 +149,45 @@ def create_learning_benchmark():
     play.observe_final_state = observe_final_state
     return play
 
+
+class GeminiPokeChampBenchmark:
+    def __init__(self, memory, results_dir, first_seat):
+        self._memory = memory
+        self._results_dir = results_dir
+        self._first_seat = first_seat
+        self._agent = None
+
+    def choose_action(self, state, context):
+        if (context.tournament_id is not None or context.game_type != "pokemon_vgc_doubles_draft"
+                or context.seat_position not in (0, 1)):
+            raise ValueError("The Gemini benchmark is for Pokémon Testing self-play.")
+        if self._agent is None:
+            enabled = context.seat_position == _candidate_seat(self._results_dir, self._first_seat, context.session_id)
+            label = "gemini-pokechamp" if enabled else "gemini-pre-pokechamp"
+            self._agent = create_pokemon_agent(memory_directory=self._memory, evaluation_label=label,
+                                               battle_lookahead=enabled, use_replay_priors=enabled)
+            print(f"[gemini benchmark] Player {context.seat_position + 1}: {label}", flush=True)
+        return self._agent.choose_action(state, context)
+
+    def observe_final_state(self, state):
+        if self._agent is not None:
+            self._agent.observe_final_state(state)
+
+    def on_match_end(self, outcome, context, reason):
+        if self._agent is not None:
+            self._agent.on_match_end(outcome, context, reason)
+
+
+def create_gemini_pokechamp_benchmark():
+    """Compare the same Gemini model with and without PokéChamp on frozen memory."""
+    memory = Path(os.environ["ALLSPARK_BASELINE_MEMORY"]).resolve()
+    results = Path(os.environ["ALLSPARK_DECISION_LOG_DIR"]).resolve()
+    if not memory.is_dir() or memory == results:
+        raise ValueError("Use a frozen memory directory separate from the Gemini benchmark results directory.")
+    seat = os.getenv("ALLSPARK_MATCHUP_SEAT", "1")
+    if seat not in {"1", "2"}:
+        raise ValueError("ALLSPARK_MATCHUP_SEAT must be 1 or 2.")
+    return GeminiPokeChampBenchmark(memory, results, int(seat) - 1)
 
 
 def create_projection_diagnostic():

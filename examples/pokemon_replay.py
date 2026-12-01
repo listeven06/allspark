@@ -29,11 +29,12 @@ def _result(decision, elapsed, calls):
 
 
 class RecordingPokemonAgent(LLMAgent):
-    def __init__(self, provider, directory: Path, *, matchup_facts=True, **options):
+    def __init__(self, provider, directory: Path, *, matchup_facts=True, evaluation_label=None, **options):
         super().__init__(provider, **options)
         self._trace_path = directory / f"pokemon-{os.getpid()}-{uuid4().hex[:8]}.jsonl"
         self._trace_model = getattr(provider, "model", None)
         self._matchup_facts = matchup_facts
+        self._evaluation_label = evaluation_label
         self._trace_enabled = True
         self._learning = self._pokemon_lineup or PracticeLineup(directory)
         self._learning.directory = directory
@@ -85,6 +86,7 @@ class RecordingPokemonAgent(LLMAgent):
                 "seat": context.seat_position,
                 "model": self._trace_model,
                 "matchup_facts": self._matchup_facts,
+                **({"evaluation_policy": self._evaluation_label} if self._evaluation_label else {}),
                 "state": {key: value for key, value in state.raw.items() if key != "session_id"},
                 "legal_actions": [
                     action.raw or {"action_id": action.action_id, "label": action.label, "input": action.input}
@@ -107,9 +109,10 @@ class RecordingPokemonAgent(LLMAgent):
 
     def on_match_end(self, outcome, context, termination_reason):
         attach_turn_outcomes(self._decisions, context.seat_position, self._terminal_events)
+        policy = self._evaluation_label or ("llm-matchup" if self._matchup_facts else "llm-baseline")
         report = self._learning.record_result(outcome, context, self._decisions, termination_reason,
-                                     policy="llm-matchup" if self._matchup_facts else "llm-baseline",
-                                     terminal_events=self._terminal_events, frozen=not self._matchup_facts)
+                                             policy=policy, terminal_events=self._terminal_events,
+                                             frozen=bool(self._evaluation_label) or not self._matchup_facts)
         if report:
             self._log(f"[learning] Player {context.seat_position + 1}: {report['summary']}")
 

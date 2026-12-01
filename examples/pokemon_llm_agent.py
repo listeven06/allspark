@@ -868,16 +868,18 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
 
 def create_agent(
     *, strategy_path: Path | None = None, record: bool = True, matchup_facts: bool = True,
-    battle_lookahead: bool = True, use_replay_priors: bool = True
+    battle_lookahead: bool = True, use_replay_priors: bool = True,
+    memory_directory: Path | None = None, evaluation_label: str | None = None,
 ) -> LLMAgent:
     load_dotenv()
     strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
     strategy = strategy_path.read_text(encoding="utf-8")
     directory = os.environ.get("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces"
-    records = list(completed_records(directory, include_experiments=True)) if matchup_facts else []
+    memory = memory_directory if memory_directory is not None else directory
+    records = list(completed_records(memory, include_experiments=memory_directory is None)) if matchup_facts else []
     battle_policy = train_battle_policy(None, records=records) if matchup_facts else None
     replay_priors = load_replay_priors() if matchup_facts and use_replay_priors else {}
-    lineup = PracticeLineup(None, memory_directory=directory, records=records, learn_opening_pick=True,
+    lineup = PracticeLineup(None, memory_directory=memory, records=records, learn_opening_pick=True,
                             replay_priors=replay_priors) if matchup_facts else None
     history = {
         "completed_matches": len({row["match"] for row in records}),
@@ -897,6 +899,6 @@ def create_agent(
                "pokemon_lineup": lineup, "pokemon_history": history}
     if record:
         return RecordingPokemonAgent(
-            provider_from_env(), Path(directory), matchup_facts=matchup_facts, **options
+            provider_from_env(), Path(directory), matchup_facts=matchup_facts, evaluation_label=evaluation_label, **options
         )
     return LLMAgent(provider_from_env(), **options)
