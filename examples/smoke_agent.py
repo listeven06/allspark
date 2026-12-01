@@ -131,6 +131,8 @@ def _practice_reasons(choice, decision):
                      for target in targets if target.get("type_multiplier") is not None]
             if option.get("stab_multiplier"):
                 facts.append(f"{option['stab_multiplier']:g}× STAB")
+            if option.get("turn_samples"):
+                facts.append(f"{option['turn_adjustment']:+.1f} points from observed turn effects in {option['turn_samples']} seat records")
             if option.get("matchup_samples"):
                 facts.append(f"{option['matchup_adjustment']:+.1f} points from {option['matchup_samples']} prior seat outcomes")
             if option.get("estimated_recoil_hp_fraction"):
@@ -151,6 +153,31 @@ def _practice_reasons(choice, decision):
                 facts.append(option["risk_after_move"].rstrip("."))
             reasons[key] = "Chosen for pressure" + (f" ({', '.join(facts)})." if facts else " in the selected pair.")
     return reasons
+
+
+def _move_predictions(slots, decision):
+    predictions = {}
+    for slot in slots:
+        key = f"slot_{slot['slot']}"
+        action = decision[key]
+        target = action.get("target")
+        if target not in (1, 2):
+            continue
+        candidates = [o for o in slot["options"] if o.get("target_position") == target
+                      and len(o.get("foe_matchups", ())) == 1]
+        option = next((o for o in candidates if o.get("move_id") == action.get("move_id")), None)
+        if not option:
+            continue
+        hit = option["foe_matchups"][0]
+        if not isinstance(hit.get("hp_fraction"), (int, float)) or not hit.get("species"):
+            continue
+        safer = sorted({o["move_id"] for o in candidates if not o.get("estimated_recoil_hp_fraction") and not o.get("opponent_wide_guard")
+                        and o.get("accuracy") in (None, True, 1, 100) and o.get("move_id") != "suckerpunch"
+                        and (o["foe_matchups"][0].get("rough_damage_hp_fraction") or [0])[0] >= hit["hp_fraction"]
+                        and o["move_id"] != action["move_id"]}) if option.get("estimated_recoil_hp_fraction") else []
+        predictions[key] = {"user": slot["active"]["species"], "move": action["move_id"], "foe": hit["species"],
+                            "target": target, "target_hp": hit["hp_fraction"], "safer_ko_moves": safer}
+    return predictions
 
 
 def create_practice_agent(*, memory_directory=None, evaluation_label=None, project_replies=True):
@@ -175,6 +202,7 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
     draft_or_preview = _record_draft_choices(guarded_draft)
     opening_name = f"{time_ns()}-{uuid4().hex[:8]}"
     decisions = []
+    terminal_events = []
 
     def play(state, context):
         action = state.legal_actions[0] if state.legal_actions else None
@@ -215,18 +243,26 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
             reasons[f"slot_{index}"] += " This choice can make an opposing Sucker Punch on this slot fail."
         turn = observation.get("turn") if isinstance(observation, dict) else None
         decisions.append({"phase": "moving", "turn": turn, "action": decision, "reasons": reasons,
-                          "comparison": audit, "features": chosen_features(choice.prompt["slots"], decision)})
+                          "comparison": audit, "move_predictions": _move_predictions(choice.prompt["slots"], decision),
+                          "features": chosen_features(choice.prompt["slots"], decision)})
         print(f"[practice] Player {context.seat_position + 1} turn {turn}: "
               f"{json.dumps({'action': decision, 'reasons': reasons}, ensure_ascii=False)}", flush=True)
         return decision
 
+    def observe_final_state(state):
+        observation = (getattr(state, "raw", {}) or {}).get("observation") or {}
+        terminal_events.extend(observation.get("protocol_log") or ())
+
     def on_match_end(outcome, context, termination_reason):
+        from examples.llm.pokemon_turn_outcomes import attach_turn_outcomes
+        attach_turn_outcomes(decisions, context.seat_position, terminal_events)
         if evaluation_label is not None:
             lineup.record_result(outcome, context, decisions, termination_reason, policy=evaluation_label)
             return
         lineup.record_result(outcome, context, decisions, termination_reason)
         print("[learning] Saved result for the next match to learn from.", flush=True)
 
+    play.observe_final_state = observe_final_state
     play.on_match_end = on_match_end
     return play
 

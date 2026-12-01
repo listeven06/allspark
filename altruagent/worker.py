@@ -371,6 +371,12 @@ def run_tournament_worker(
             seat_position=grant.seat_position,
         )
         final_state = run_game_fn(game, context, contestant)
+        observe_final = getattr(contestant, "observe_final_state", None)
+        if callable(observe_final):
+            try:
+                observe_final(final_state)
+            except Exception as exc:
+                print_line(f"{label} could not read final observation ({type(exc).__name__})")
         on_match_end = getattr(contestant, "on_match_end", None)
         if callable(on_match_end):
             try:

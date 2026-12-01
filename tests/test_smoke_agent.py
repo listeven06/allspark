@@ -476,3 +476,38 @@ def test_recurring_memory_counts_each_completed_seat_once(tmp_path):
     assert samples == 4 and points > 0
     lineup = PracticeLineup(None, records=rows)
     assert len(lineup.results[(("incineroar", "klefki"), ("ironhands", "sylveon"))]) == 5
+
+
+
+def test_immediate_credit_uses_actual_move_damage_and_tagged_recoil():
+    from examples.llm.pokemon_turn_outcomes import attach_turn_outcomes
+    from examples.llm.pokemon_learning import train_battle_policy
+
+    choice = {"phase": "moving", "turn": 3, "features": ["direct_attack"],
+              "comparison": {"observed_board": [[{"species": "Rillaboom", "hp": 1}],
+                                                [{"species": "Iron Hands", "hp": .25}]]},
+              "move_predictions": {"slot_0": {"user": "Rillaboom", "move": "woodhammer", "target": 1,
+                                              "foe": "Iron Hands", "target_hp": .25, "safer_ko_moves": ["grassyglide"]}}}
+    events = ["|turn|3", "|move|p2a: Hands|Drain Punch|p1a: Boom",
+              "|-damage|p1a: Boom|70/100", "|move|p1a: Boom|Wood Hammer|p2a: Hands",
+              "|-damage|p2a: Hands|0 fnt", "|faint|p2a: Hands", "|-damage|p1a: Boom|60/100|[from] Recoil",
+              "|-damage|p1a: Boom|50/100|[from] psn"]
+    attach_turn_outcomes([choice], 0, events)
+    result = choice["turn_outcomes"]["slot_0"]
+    assert result["ko"] and result["damage"] == .25 and result["recoil"] == pytest.approx(.1)
+    record = {"outcome": "won", "decisions": [choice]}
+    learned = train_battle_policy(None, records=[record, record]).turn_adjustments
+    points, samples = learned["rillaboom", "woodhammer", "ironhands", "low"]
+    assert points < 0 and samples == 2
+    assert len(learned) == 1
+
+
+def test_switched_target_and_missing_final_turn_get_no_outcome_label():
+    from examples.llm.pokemon_turn_outcomes import attach_turn_outcomes
+
+    decision = {"phase": "moving", "turn": 2, "move_predictions": {"slot_0": {"target": 1, "move": "grassyglide"}},
+                "comparison": {"observed_board": [[{"hp": 1}], [{"hp": .2}]]}}
+    for log in ([], ["|turn|2", "|switch|p2a: Fire|Arcanine|100/100",
+                     "|move|p1a: Boom|Grassy Glide|p2a: Fire", "|-damage|p2a: Fire|78/100"]):
+        attach_turn_outcomes([decision], 0, log)
+        assert "turn_outcomes" not in decision

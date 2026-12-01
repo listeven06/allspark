@@ -5,6 +5,8 @@ from dataclasses import dataclass, field
 import json
 from pathlib import Path
 
+from examples.llm.pokemon_turn_outcomes import hp_band
+
 
 BOOST_STAT = {"calmmind": "spa", "nastyplot": "spa", "swordsdance": "atk", "dragondance": "atk",
               "quiverdance": "spa", "bulkup": "atk", "irondefense": "def"}
@@ -18,6 +20,7 @@ class BattlePolicy:
     adjustments: dict[str, float]
     sample_count: int
     matchup_adjustments: dict[tuple[str, str, str], tuple[float, int]] = field(default_factory=dict)
+    turn_adjustments: dict = field(default_factory=dict)
 
 
 def completed_records(directory, *, include_experiments=False):
@@ -69,20 +72,38 @@ def train_battle_policy(directory, *, records=None):
     observations = defaultdict(list)
     matchups = defaultdict(list)
     outcomes = []
+    turn_samples = defaultdict(list)
     for row in completed_records(directory) if records is None else records:
         outcome = TRAINING_OUTCOMES[row["outcome"]]
         features = {feature for decision in row["decisions"] for feature in decision.get("features", ())
                     if isinstance(feature, str)}
         for key in {key for d in row["decisions"] if d.get("phase") == "moving" for key in observed_matchups(d)}:
             matchups[key].append(outcome)
+        per_seat = defaultdict(list)
+        for decision in row["decisions"]:
+            for slot, observed in decision.get("turn_outcomes", {}).items():
+                pick = decision["move_predictions"][slot]
+                key = (*matchup_key(pick["user"], pick["move"], pick["foe"]), hp_band(pick["target_hp"]))
+                utility = observed["damage"] + 0.35 * observed["ko"] - observed["recoil"]
+                if pick["safer_ko_moves"] and observed["recoil"] > 0:
+                    # The alternative is a forecast, so give it no positive outcome label.
+                    utility = min(utility, .35 - observed["recoil"])
+                per_seat[key].append(utility)
+        for key, values in per_seat.items():
+            turn_samples[key].append(sum(values) / len(values))
         if not features:
             continue
         outcomes.append(outcome)
         # One vote per feature per seat, even when that seat repeats a move.
         for feature in features:
             observations[feature].append(outcome)
+    # Shrink toward zero until evidence repeats in independent seat records.
+    turn_adjustments = {
+        key: (round(max(-10, min(10, 32 * (sum(v) - .35 * len(v)) / (len(v) + 6))), 2), len(v))
+        for key, v in turn_samples.items() if len(v) >= 2
+    }
     if not outcomes or min(outcomes) == max(outcomes):
-        return BattlePolicy({}, len(outcomes))
+        return BattlePolicy({}, len(outcomes), turn_adjustments=turn_adjustments)
     baseline = sum(outcomes) / len(outcomes)
     adjustments = {
         feature: round(max(-25, min(25, 60 * (sum(results) - baseline * len(results)) / (len(results) + 6))), 2)
@@ -92,7 +113,7 @@ def train_battle_policy(directory, *, records=None):
         key: (round(30 * (sum(results) - baseline * len(results)) / (len(results) + 10), 2), len(results))
         for key, results in matchups.items() if len(results) >= 4
     }
-    return BattlePolicy(adjustments, len(outcomes), matchup_adjustments)
+    return BattlePolicy(adjustments, len(outcomes), matchup_adjustments, turn_adjustments)
 
 
 def battle_feature(option, slot):

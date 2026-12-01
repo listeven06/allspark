@@ -9,6 +9,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from examples.llm import pokemon
+from examples.llm.pokemon_turn_outcomes import hp_band
 from examples.llm.pokemon_projection import combatant, prepare_projection
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_lineup import DRAFT_DATA, card_role, card_types, draft_attacks, draft_rosters
@@ -501,7 +502,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         return choice.fallback()
 
     learned = battle_policy.adjustments if matchup_facts and battle_policy else {}
-    if matchup_facts and battle_policy and battle_policy.matchup_adjustments:
+    if matchup_facts and battle_policy and (battle_policy.matchup_adjustments or battle_policy.turn_adjustments):
         for slot in slots:
             user = (slot.get("active") or {}).get("species")
             for option in slot["options"]:
@@ -509,6 +510,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 if pos not in (1, 2) or pos > len(foes) or not foes[pos - 1]:
                     continue
                 key = matchup_key(user, option.get("move_id"), foes[pos - 1].get("species"))
+                hp = foes[pos - 1].get("current_hp_fraction")
+                immediate = battle_policy.turn_adjustments.get((*key, hp_band(hp))) if key and isinstance(hp, (float, int)) else None
+                if immediate:
+                    option["turn_adjustment"], option["turn_samples"] = immediate
                 if key in battle_policy.matchup_adjustments:
                     points, samples = battle_policy.matchup_adjustments[key]
                     option["matchup_adjustment"] = points
@@ -566,7 +571,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             starts = [i for i, line in enumerate(events) if isinstance(line, str) and line.startswith("|turn|")]
             start = starts[-2] if len(starts) >= 2 else 0
             audit["recent_events"] = [line for line in events[start:] if isinstance(line, str)
-                                      and line.startswith(("|turn|", "|move|", "|faint|", "|switch|", "|-sidestart|"))]
+                                      and line.startswith(("|turn|", "|move|", "|faint|", "|switch|", "|drag|", "|replace|", "|-sidestart|",
+                                                           "|-damage|", "|-heal|", "|-sethp|", "|-immune|", "|-miss|",
+                                                           "|-fail|", "|cant|", "|upkeep|", "|-weather|", "|-status|"))]
         audit.update(projection=selected_projection, chosen_score=selected_score, alternatives=alternatives,
                      active_side_setup=sorted(active_setup), opposing_attack_categories=threats,
                      opposing_attack_evidence=threat_evidence,
