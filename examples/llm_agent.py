@@ -170,6 +170,7 @@ class LLMAgent:
         self._pokemon_lineup = pokemon_lineup
         self._pokemon_history = pokemon_history or {}
         self._pokemon_model_explanation = None
+        self._pokemon_team_plan = {}
         self._provider_takes_timeout = _accepts_timeout(provider)
         self._adapters = STRUCTURED_ADAPTERS if adapters is None else adapters
         self._realtime_players = REALTIME_PLAYERS if realtime_players is None else realtime_players
@@ -198,6 +199,8 @@ class LLMAgent:
             return WithReasoning(choice.fallback(), "Fallback: the model gave no valid answer, so a default legal action was played.")
         if choice.kind == "select_lineup" and self._pokemon_lineup:
             self._pokemon_bring = value["bring"]
+            self._pokemon_team_plan = {"leads": value["leads"], "bring": value["bring"],
+                                       "trick_room_setter": answer["trick_room_setter"] or None}
         summary = str(answer.get("reasoning_summary") or "").strip()
         if self._pokemon_lineup and choice.kind == "doubles_turn":
             self._pokemon_model_explanation = summary[:REASONING_CHAR_LIMIT]
@@ -387,6 +390,7 @@ class LLMAgent:
                         "phase": state.phase,
                         "decision": choice.kind,
                         **choice.prompt,
+                        **({"team_plan": self._pokemon_team_plan} if choice.kind == "doubles_turn" and self._pokemon_team_plan else {}),
                         **({"shared_training_history": history} if history else {}),
                         "recent_messages": self._transcript[-TRANSCRIPT_LIMIT:],
                         "state": model_state if model_state is not None else _state_json(state),

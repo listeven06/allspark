@@ -198,7 +198,7 @@ def _move_predictions(slots, decision):
 
 
 def create_practice_agent(*, memory_directory=None, evaluation_label=None, project_replies=True,
-                          guard_psyspam_leads=True, guard_opening_pressure=True):
+                          guard_psyspam_leads=True, guard_opening_pressure=True, battle_lookahead=False):
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
     from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
     from examples.llm.pokemon_learning import chosen_features, completed_records, train_battle_policy
@@ -259,7 +259,8 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
         lineup.record_opening(observation, opening_name)
         audit = {}
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards,
-                                         battle_policy=battle_policy, audit=audit, project_replies=project_replies, team=selected_team,
+                                         battle_policy=battle_policy, audit=audit, project_replies=project_replies,
+                                         battle_lookahead=battle_lookahead, team=selected_team,
                                          opponent_roster=lineup.seen_opponent)
         for slot in choice.prompt["slots"]:
             active = slot.get("active") or {}

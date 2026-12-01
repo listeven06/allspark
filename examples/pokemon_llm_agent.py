@@ -16,6 +16,8 @@ from examples.llm.pokemon_lineup import DRAFT_DATA, PracticeLineup, card_role, c
 from examples.llm.pokemon_guide import composition_context, execution_comp, guide_context, viable_comps
 from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, completed_records, matchup_key, train_battle_policy
+from examples.llm.pokemon_presets import preset_card
+from examples.llm.pokemon_search import battle_search
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
@@ -235,7 +237,8 @@ def _leftovers_recovery(mon, item):
     return min(1 - hp, heal)
 
 
-def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None, audit=None, project_replies=True, team=(), opponent_roster=()):
+def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None,
+                            audit=None, project_replies=True, battle_lookahead=False, team=(), opponent_roster=()):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -260,10 +263,16 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     foes = observation.get("opponent_active_pokemon")
     foes = foes if isinstance(foes, list) else []
     cards = cards or {}
+    if battle_lookahead:
+        active_names = {_species_id(mon["species"]) for mon in [*foes, *(slot.get("active") for slot in choice.prompt["slots"])]
+                        if mon and isinstance(mon.get("species"), str)}
+        visible = active_names | set(opponent_roster) | {_species_id(name) for name in team}
+        cards = {**cards, **{name: card for name in visible if (card := preset_card(name, cards)).get("species")}}
     opponent_side = {"p1": "p2", "p2": "p1"}.get(own_side)
     shown_moves = {}
     occupants = {}
     last_moves = {}
+    observed_moves = []
     volatiles = {}
     item_overrides = {}
     paradox_speed = set()
@@ -299,6 +308,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             last_moves[position] = _species_id(event[3])
             if position[:2] == opponent_side and position in occupants:
                 shown_moves.setdefault(occupants[position], set()).add(last_moves[position])
+                observed_moves.append((occupants[position], last_moves[position]))
     threats = []
     threat_evidence = {}
     for foe in foes:
@@ -616,7 +626,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         return choice.build(selected)
 
     def fallback():
-        for pair in ranked_pairs:
+        for pair in (*search_results, *ranked_pairs):
             try:
                 return build({key: pair[key] for key in answers})
             except InvalidChoice:
@@ -682,8 +692,24 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                                        learned=learned, all_pairs=True, projection=projection,
                                        recovery_gap=recovery_gap) if matchup_facts else []
     ranked_pairs = [pair for pair in scored_pairs if projection or pair["pressure"] > 0][:4]
+    search_results = []
+    if matchup_facts and project_replies and battle_lookahead:
+        foe_positions = [(opponent_side or "") + letter for letter in "ab"]
+        protect_chance = {i: 1 / 3 ** min(count, 6) for i, position in enumerate(foe_positions)
+                          if (protect_turn := protection.get(position)) and turn is not None and protect_turn[0] == turn - 1
+                          for count in (protect_turn[1],)}
+        hypothetical_reserves = [combatant(card, cards) for name in sorted(reserve_names)
+                                 if (card := preset_card(name, cards)).get("species")]
+        search_results = battle_search(
+            slots, foes, scored_pairs, cards, [*own_speeds, *projected_speeds, None, None][:4],
+            terrain=terrain, gravity=gravity, room=trick_room, screens=active_setup, wide_guard=wide_guard,
+            foe_moves=shown_moves, foe_last={i: last_moves.get(p) for i, p in enumerate(foe_positions)},
+            foe_protection=protect_chance, reserves=hypothetical_reserves,
+        )
 
     if audit is not None:
+        if search_results:
+            audit["battle_lookahead"] = search_results[:6]
         if any(recovery.values()):
             audit["end_of_turn_leftovers"] = recovery
         chosen = fallback()
@@ -786,9 +812,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 for attack, (strong, weak, immune) in TYPE_MATCHUPS.items()
             }} if matchup_facts else {}),
             **({"ranked_attack_pairs": ranked_pairs} if ranked_pairs else {}),
+            **({"battle_lookahead": search_results[:6], "recent_opponent_moves": observed_moves[-8:]}
+               if search_results else {}),
             "instructions": (
                 "Return one id from each slot's list. Each id already includes its target. " + (
                     "Use speed_order for same-priority actions. Equal speeds are ties. "
+                    "When battle_lookahead is available, compare the worst replies and the resulting ally/foe HP. "
+                    "Opponent replies and switches are hypotheses. Pick the legal pair that best advances your plan. "
                     "Check KO and survival estimates, priority blockers, and the strongest opposing reply. "
                     "A support_adjustment comes from confirmed flinches, sleep turns, or blocked attacks. "
                     "Use it when denying that action advances this board. "
@@ -814,7 +844,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
 
 
 def create_agent(
-    *, strategy_path: Path | None = None, record: bool = True, matchup_facts: bool = True
+    *, strategy_path: Path | None = None, record: bool = True, matchup_facts: bool = True, battle_lookahead: bool = True
 ) -> LLMAgent:
     load_dotenv()
     strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
@@ -832,7 +862,7 @@ def create_agent(
         "support_adjustments": len(battle_policy.support_adjustments),
     } if battle_policy else {}
     adapters = {**pokemon.ADAPTERS, "doubles_turn": partial(
-        numbered_doubles_choice, matchup_facts=matchup_facts, battle_policy=battle_policy,
+        numbered_doubles_choice, matchup_facts=matchup_facts, battle_policy=battle_policy, battle_lookahead=battle_lookahead,
     )}
     if matchup_facts:
         adapters["draft_pick"] = paired_draft_actions

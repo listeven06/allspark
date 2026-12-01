@@ -1,6 +1,7 @@
 """Capture Pokémon decisions and replay one against the configured model."""
 
 import argparse
+from itertools import islice
 import json
 import os
 from pathlib import Path
@@ -48,7 +49,7 @@ class RecordingPokemonAgent(LLMAgent):
         self._battle_slots = choice.prompt.get("slots", []) if choice.kind == "doubles_turn" else []
         self._decision_evidence = {
             field: choice.prompt[field] for field in
-            ("draft_evidence", "draft_scoring", "lead_evidence", "recommended_lineup", "ranked_attack_pairs")
+            ("draft_evidence", "draft_scoring", "lead_evidence", "recommended_lineup", "ranked_attack_pairs", "battle_lookahead")
             if field in choice.prompt
         }
         return choice
@@ -139,6 +140,39 @@ def replay_decision(path: Path, number: int, *, strategy_path: Path | None = Non
     }
 
 
+def replay_lookahead(path: Path, number: int) -> dict:
+    """Compare deterministic action rankings on a saved turn without calling Gemini."""
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    if number < 1:
+        raise ValueError("Decision number must be at least 1.")
+    lineup = PracticeLineup(None)
+    team = []
+    with path.open(encoding="utf-8") as source:
+        rows = list(islice(source, number))
+    if len(rows) < number:
+        raise ValueError(f"No decision {number} in {path}.")
+    for raw in rows:
+        row = json.loads(raw)
+        observation = row["state"].get("observation")
+        lineup.observe(observation)
+        lineup.seen_opponent.update(lineup._opponent_ids(observation, row.get("seat")))
+        if row["phase"] == "team_preview":
+            team = row["result"]["action"]["bring"]
+    if row["phase"] != "moving" or not row.get("legal_actions"):
+        raise ValueError("Choose a battle decision from a full Pokémon trace.")
+    state = GameState.from_mcp_state(row["state"], legal_actions={"actions": row["legal_actions"]})
+    action = state.legal_actions[0]
+    options = {"seat_position": row.get("seat"), "cards": lineup.cards, "team": team,
+               "opponent_roster": lineup.seen_opponent}
+    baseline = numbered_doubles_choice(action, state, **options)
+    start = monotonic()
+    candidate = numbered_doubles_choice(action, state, battle_lookahead=True, **options)
+    return {"recorded": row["result"]["action"], "baseline": baseline.fallback(),
+            "lookahead": candidate.fallback(), "seconds": round(monotonic() - start, 4),
+            "forecasts": candidate.prompt.get("battle_lookahead", [])}
+
+
 def observed_draft_cards(directory: Path) -> list[dict]:
     """Collect distinct card records from saved draft observations."""
     cards = {}
@@ -162,11 +196,12 @@ def main():
     parser.add_argument("trace", type=Path, nargs="?")
     parser.add_argument("decision", type=int, nargs="?", help="1-based line number in the trace")
     parser.add_argument("--strategy", type=Path, help="Markdown to use for this replay")
+    parser.add_argument("--lookahead", action="store_true", help="Compare deterministic forecasts without a model key")
     parser.add_argument("--catalog", type=Path, metavar="TRACE_DIR", help="List observed draft cards as JSON")
     args = parser.parse_args()
     try:
         if args.catalog is not None:
-            if args.trace is not None or args.decision is not None or args.strategy is not None:
+            if args.trace is not None or args.decision is not None or args.strategy is not None or args.lookahead:
                 parser.error("--catalog is separate from decision replay")
             if not args.catalog.is_dir():
                 parser.error(f"Trace directory does not exist: {args.catalog}")
@@ -174,7 +209,12 @@ def main():
             return
         if args.trace is None or args.decision is None:
             parser.error("supply TRACE DECISION or --catalog TRACE_DIR")
-        result = replay_decision(args.trace, args.decision, strategy_path=args.strategy)
+        if args.lookahead:
+            if args.strategy is not None:
+                parser.error("--lookahead uses deterministic scoring and does not read --strategy")
+            result = replay_lookahead(args.trace, args.decision)
+        else:
+            result = replay_decision(args.trace, args.decision, strategy_path=args.strategy)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False, indent=2))

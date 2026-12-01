@@ -1,0 +1,385 @@
+"""Bounded adversarial lookahead for AltruAgent doubles.
+
+The candidate/reply/value decomposition follows PokéChamp (Karten et al.,
+ICML 2025). Transitions use Allspark's damage model and observable battle state.
+"""
+
+from itertools import product
+
+from examples.llm.pokemon_learning import BOOST_STAT
+from examples.llm.pokemon_lineup import DRAFT_DATA
+from examples.llm.pokemon_matchups import (ALLY_SPREAD, FOE_SPREAD, estimated_speed, move_facts,
+                                          positive_priority, priority_blocked, stage_multiplier, status_blocked)
+from examples.llm.pokemon_presets import preset_card, preset_move_names, species_id
+from examples.llm.pokemon_projection import combatant
+
+
+PROTECT = {"protect", "detect"}
+REDIRECT = {"followme", "ragepowder"}
+PRIORITY = {"helpinghand": 5, "protect": 4, "detect": 4, "fakeout": 3, "wideguard": 3,
+            "followme": 2, "ragepowder": 2, "extremespeed": 2, "suckerpunch": 1, "trickroom": -7}
+DISABLE = {"spore", "sleeppowder", "hypnosis", "thunderwave", "willowisp"}
+PASS = {"type": "pass"}
+MAX_CANDIDATES = 10
+
+
+def _identity(mon, field):
+    return species_id(str(mon.get(field) or ""))
+
+
+def _health(mon):
+    hp = mon.get("current_hp_fraction")
+    if not mon.get("species") or mon.get("fainted"):
+        return 0.
+    return hp if isinstance(hp, (int, float)) else 1.
+
+
+def _priority(action, mon, terrain, gravity):
+    move = action.get("move_id")
+    if type(action.get("priority")) is int and action["priority"] != 0:
+        return action["priority"]
+    if move in PRIORITY:
+        return PRIORITY[move]
+    return int(positive_priority(action, mon, terrain, gravity) or (
+        action.get("category") == "status" and _identity(mon, "ability") == "prankster"
+    ))
+
+
+def _chance(action):
+    accuracy = action.get("accuracy")
+    if type(accuracy) not in (float, int) or accuracy <= 0:
+        return 1.
+    return min(1., accuracy / 100 if accuracy > 1 else accuracy)
+
+
+def _move(name, mon):
+    info = DRAFT_DATA["moves"].get(name)
+    if not info:
+        return {"type": "move", "move_id": name, "category": "status"}
+    category = info["category"]
+    stat = "def" if name == "bodypress" else "atk" if category == "physical" else "spa"
+    stage = mon.get("stat_stages", {}).get(stat, 0) if name != "foulplay" else 0
+    return {"type": "move", "move_id": name, "category": category, "move_type": info["type"],
+            "base_power": info["power"], "damage_stat": stat, "attack_stage_multiplier": stage_multiplier(stage)}
+
+
+def _spread(action):
+    return action.get("move_id") in ALLY_SPREAD | FOE_SPREAD or action.get("target_type") in {
+        "allAdjacent", "allAdjacentFoes",
+    }
+
+
+def _damage(action, mon, targets, target, terrain, gravity, wide_guard=False):
+    facts = move_facts(action, target, None, targets, wide_guard, attacker=mon, terrain=terrain, gravity=gravity)
+    if facts.get("opponent_wide_guard"):
+        return ()
+    hits = []
+    for entry in facts.get("foe_matchups", ()):
+        lo, hi = entry.get("rough_damage_hp_fraction", (0., 0.))
+        hits.append((entry["position"] - 1, (lo + hi) * .5 * _chance(action), entry.get("can_flinch")))
+    return hits
+
+
+def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_success, last_move):
+    if not _health(foe):
+        return [PASS]
+    by_target = {}
+    spread = []
+    status = []
+    for move in sorted(moves):
+        action = _move(move, foe)
+        if move == "fakeout" and not foe.get("fresh_entry"):
+            continue
+        if action["category"] in {"physical", "special"}:
+            targets = [0] if _spread(action) else [i for i, ally in enumerate(allies, 1) if _health(ally)]
+            for target in targets:
+                damage = sum(hit for _, hit, _ in _damage(action, foe, allies, target, terrain, gravity))
+                # Retain tied targeted alternatives so coordinated double-targets remain possible.
+                weight = damage + .12 * (move == "fakeout") + .02 * (move == last_move)
+                candidate = (weight, {**action, "target_position": target})
+                if not target:
+                    spread.append(candidate)
+                elif target not in by_target or weight > by_target[target][0]:
+                    by_target[target] = candidate
+        elif move in DISABLE:
+            for i, ally in enumerate(allies, 1):
+                if _health(ally) and not status_blocked(move, ally, allies, terrain, gravity, foe):
+                    status.append({**action, "target_position": i})
+        elif move in REDIRECT or move in {"wideguard", "tailwind", "trickroom"}:
+            status.append(action)
+    options = [row[1] for row in by_target.values()]
+    if spread:
+        options.append(max(spread, key=lambda row: row[0])[1])
+    protection = sorted(moves & PROTECT)
+    if protection:
+        options.append({**_move(protection[0], foe), "consecutive_protection_success_at_most": protect_success})
+    options.extend(status[:2])
+    if reserves:
+        # A drafted reserve may not have been brought. Compare one switch hypothesis per slot.
+        incoming = [(_move(name, ally), ally) for ally in allies if _health(ally)
+                    for name in map(species_id, preset_move_names(ally)) if name in DRAFT_DATA["moves"]]
+
+        def danger(reserve):
+            return max((sum(dmg for _, dmg, _ in _damage(attack, ally, [reserve], 1, terrain, gravity))
+                        for attack, ally in incoming), default=0.)
+
+        reserve = min(reserves, key=danger)
+        options.append({"type": "switch", "species": reserve["species"], "combatant": reserve})
+    return options or [PASS]
+
+
+def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gravity, screens, foe_wide_guard):
+    actions = (*our_actions, *foe_actions)
+    board = [*ours, *theirs]
+    for i, action in enumerate(actions):
+        if action["type"] == "switch":
+            board[i] = action["combatant"]
+    board = [{**mon, "stat_stages": dict(mon.get("stat_stages", {}))} for mon in board]
+    hp = [_health(mon) for mon in board]
+    starting_hp = hp.copy()
+    blocked = set()
+    protected = {}
+    redirect = {}
+    helping = set()
+    guarding = {1} if foe_wide_guard else set()
+    field_speed = [False, False]
+    side_screens = [set(screens), set()]
+    field_room = room
+    turns = [i for i, action in enumerate(actions) if action["type"] == "move" and hp[i] > 0]
+    disabled = set()
+    tempo = 0.
+    while turns:
+        def order(i):
+            speed = (speeds[i] or 0) * (2 if field_speed[i // 2] else 1)
+            return _priority(actions[i], board[i], terrain, gravity), -speed if field_room else speed, i
+
+        i = max(turns, key=order)
+        turns.remove(i)
+        if i in blocked or hp[i] <= 0:
+            continue
+        action, mon = actions[i], board[i]
+        move = action.get("move_id")
+        side = i // 2
+        offset = 2 * (1 - side)
+        sign = 1 if side == 0 else -1
+        target = action.get("target_position")
+        foe_indices = range(offset, offset + 2)
+        targets = [{**board[j], "current_hp_fraction": hp[j], "fainted": hp[j] <= 0} for j in foe_indices]
+        if move in PROTECT:
+            protected[i] = action.get("consecutive_protection_success_at_most", 1.)
+            continue
+        if move in REDIRECT:
+            redirect[side] = i
+            continue
+        if move == "wideguard":
+            guarding.add(side)
+            continue
+        if move == "helpinghand":
+            helping.add(i ^ 1)
+            continue
+        if move in {"reflect", "lightscreen", "auroraveil"}:
+            if move not in side_screens[side]:
+                side_screens[side].add(move)
+                tempo += sign * .08
+            continue
+        if move in BOOST_STAT:
+            stat = BOOST_STAT[move]
+            stages = mon["stat_stages"]
+            gain = 2 if move in {"swordsdance", "nastyplot", "irondefense"} else 1
+            if stages.get(stat, 0) < 6:
+                stages[stat] = min(6, stages.get(stat, 0) + gain)
+                tempo += sign * .06
+            continue
+        if move in {"tailwind", "trickroom"}:
+            if move == "tailwind":
+                field_speed[side] = True
+                tempo += sign * .10
+            else:
+                # Trick Room acts at the end of a turn. Evaluate whether the inversion looks useful.
+                field_room = not field_room
+                ours_speed = [speeds[j] for j in range(side * 2, side * 2 + 2) if hp[j] > 0 and speeds[j]]
+                foe_speed = [speeds[j] for j in foe_indices if hp[j] > 0 and speeds[j]]
+                advantage = sum((own < foe) == field_room for own in ours_speed for foe in foe_speed)
+                tempo += sign * .08 * (advantage - len(ours_speed) * len(foe_speed) / 2)
+            continue
+        target_index = offset + target - 1 if target in (1, 2) else None
+        if target_index is not None and not _spread(action):
+            redirected = redirect.get(1 - side)
+            ignores_powder = ("grass" in (mon.get("types") or ()) or _identity(mon, "ability") == "overcoat"
+                              or _identity(mon, "item") == "safetygoggles")
+            if redirected is not None and hp[redirected] > 0 and not (
+                    actions[redirected].get("move_id") == "ragepowder" and ignores_powder
+            ) and _identity(mon, "ability") not in {"stalwart", "propellertail"}:
+                target_index = redirected
+            elif hp[target_index] <= 0:
+                target_index = next((j for j in foe_indices if hp[j] > 0), target_index)
+            target = target_index - offset + 1
+        if move in DISABLE:
+            if (target_index is not None and hp[target_index] > 0 and protected.get(target_index, 0) < 1
+                    and target_index not in disabled and not status_blocked(move, board[target_index], targets, terrain, gravity, mon)
+                    and not priority_blocked({**action, "priority": _priority(action, mon, terrain, gravity)},
+                                             board[target_index], targets, terrain, gravity, mon)):
+                disabled.add(target_index)
+                sleep = move in {"spore", "sleeppowder", "hypnosis"}
+                if sleep and _chance(action) == 1 and target_index not in protected:
+                    blocked.add(target_index)
+                tempo += sign * (.22 if sleep else .12) * _chance(action)
+            continue
+        if move == "suckerpunch" and (target_index not in turns or actions[target_index].get("category") not in {"physical", "special"}):
+            continue
+        if action.get("category") not in {"physical", "special"}:
+            continue
+        if target in (-1, -2):
+            if move == "pollenpuff" and hp[i ^ 1] > 0:
+                hp[i ^ 1] = min(1., hp[i ^ 1] + .5 * (1 - protected.get(i ^ 1, 0)))
+            continue
+        if (stat := action.get("damage_stat")) and move != "foulplay":
+            # Re-evaluate the relevant stage after any preceding action, including Stamina and Body Press.
+            action = {**action, "attack_stage_multiplier": stage_multiplier(mon["stat_stages"].get(stat, 0))}
+        unshielded = move in DRAFT_DATA["contact_moves"] and _identity(mon, "ability") == "unseenfist"
+        screen = "reflect" if action["category"] == "physical" else "lightscreen"
+        dealt_damage = False
+        for position, damage, flinch in _damage(action, mon, targets, target, terrain, gravity, 1 - side in guarding):
+            j = offset + position
+            if screen in side_screens[1 - side] or "auroraveil" in side_screens[1 - side]:
+                damage *= 2 / 3
+            damage *= (1 if unshielded else 1 - protected.get(j, 0)) * (1.5 if i in helping else 1)
+            hp[j] = max(0., hp[j] - damage)
+            dealt_damage |= damage > 0
+            if damage > 0 and hp[j] > 0 and _identity(board[j], "ability") == "stamina":
+                stages = board[j]["stat_stages"]
+                stages["def"] = min(6, stages.get("def", 0) + (3 if move == "surgingstrikes" else 1))
+            if flinch and damage > 0 and move == "fakeout":
+                blocked.add(j)
+        if (move in ALLY_SPREAD or action.get("target_type") == "allAdjacent") and hp[i ^ 1] > 0:
+            j = i ^ 1
+            ally = {**board[j], "current_hp_fraction": hp[j]}
+            hits = _damage(action, mon, [ally, targets[0]], 1, terrain, gravity)
+            damage = next((amount for pos, amount, _ in hits if pos == 0), 0.)
+            hp[j] = max(0., hp[j] - damage * (1 - protected.get(j, 0)))
+        if dealt_damage:
+            hp[i] = max(0., hp[i] - action.get("estimated_recoil_hp_fraction", 0))
+            for stat, drop in action.get("usual_self_drops", {}).items():
+                stages = mon["stat_stages"]
+                stages[stat] = max(-6, stages.get(stat, 0) + drop)
+
+    for i, mon in enumerate(board):
+        if hp[i] > 0:
+            status = _identity(mon, "status") or _identity(mon, "status_condition")
+            if status in {"brn", "burn"}:
+                hp[i] = max(0., hp[i] - 1 / 16)
+            elif status in {"psn", "poison", "tox", "toxic"}:
+                hp[i] = max(0., hp[i] - (1 / 8 if status in {"psn", "poison"} else 1 / 16))
+            if _identity(mon, "item") == "leftovers" and hp[i] > 0:
+                hp[i] = min(1., hp[i] + 1 / 16)
+    losses = [sum(starting_hp[i] - hp[i] + 1.25 * (starting_hp[i] > 0 and hp[i] <= 0) for i in slots)
+              for slots in (range(2), range(2, 4))]
+    if any(o.get("move_id") in PROTECT for o in our_actions) and all(
+        o.get("move_id") in PROTECT or o["type"] == "pass" for o in our_actions
+    ):
+        # Blocking damage has limited value when the turn creates no attack, switch, or setup.
+        tempo -= .22
+    return losses[1] - losses[0] + tempo, hp, board, field_room, field_speed
+
+
+def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, screens):
+    _, hp, board, room, winds = forecast
+    if (not any(hp[:2]) or not any(hp[2:]) or any(_health(mon) > 0 and after <= 0 for mon, after in zip(board, hp))
+            or any(a.get("move_id") in DISABLE | {"reflect", "lightscreen", "auroraveil"} for a in first_actions)):
+        # Forced replacements and newly inflicted status require a fresh server observation.
+        return None
+    mons = [{**mon, "current_hp_fraction": hp[i], "fresh_entry": first_actions[i]["type"] == "switch"}
+            for i, mon in enumerate(board)]
+    future_speeds = [
+        estimated_speed(mon, preset_card(mon["species"], cards), DRAFT_DATA["base_speed"].get(_identity(mon, "species")), {}, False)
+        if first_actions[i]["type"] == "switch" else speeds[i]
+        for i, mon in enumerate(mons)
+    ]
+    future_speeds = [(s or 0) * (2 if winds[i // 2] else 1) for i, s in enumerate(future_speeds)]
+
+    def options(side):
+        offset = 2 * side
+        foes = mons[2 - offset:4 - offset]
+        choices = []
+        for i in range(offset, offset + 2):
+            if hp[i] <= 0:
+                choices.append([PASS])
+                continue
+            mon, previous = mons[i], first_actions[i]
+            known = set(map(species_id, preset_card(mon["species"], cards)["moves"]))
+            if previous["type"] == "move" and _identity(mon, "item") in {"choiceband", "choicespecs", "choicescarf"}:
+                known &= {previous.get("move_id")}
+            protect_chance = 1. if previous.get("move_id") not in PROTECT else min(
+                1 / 3, previous.get("consecutive_protection_success_at_most", 1.) / 3
+            )
+            options = _opponent_options(mon, foes, known, (), terrain, gravity, protect_chance, previous.get("move_id"))
+            pressure = [(sum(min(amount, _health(foes[j])) for j, amount, _ in
+                             _damage(action, mon, foes, action.get("target_position"), terrain, gravity)), action)
+                        for action in options]
+            pressure.sort(key=lambda row: row[0], reverse=True)
+            candidate = [row[1] for row in pressure[:2]]
+            if hp[i] < .45:
+                cover = next((a for a in options if a.get("move_id") in PROTECT), None)
+                if cover is not None and cover not in candidate:
+                    candidate[-1] = cover
+            choices.append(candidate)
+        return list(product(*choices))
+
+    own, enemy = options(0), options(1)
+    return max(min(_forecast(mons[:2], mons[2:], ours, theirs, future_speeds, room, terrain, gravity,
+                             screens, False)[0] for theirs in enemy) for ours in own)
+
+
+def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=False, room=False,
+                  screens=(), wide_guard=False, foe_moves=None, foe_last=None, foe_protection=None, reserves=()):
+    """Compare a bounded set of legal pairs against coordinated foe replies."""
+    if any(slot.get("force_switch") for slot in slots) or not ranked or not any(foes):
+        return []
+    allies = [(slot.get("active") or {}) for slot in slots]
+    enemies = [(foes[i] or {}) if i < len(foes) else {} for i in range(2)]
+    if not any(_health(mon) for mon in allies) or not any(_health(mon) for mon in enemies):
+        return []
+    lines = []
+    for i, mon in enumerate(enemies):
+        name = _identity(mon, "species")
+        known = set(map(species_id, preset_card(name, cards)["moves"])) | (foe_moves or {}).get(name, set())
+        lines.append(_opponent_options(mon, allies, known, reserves, terrain, gravity,
+                                       (foe_protection or {}).get(i, 1.), (foe_last or {}).get(i)))
+    branches = [pair for pair in product(*lines) if not (pair[0]["type"] == pair[1]["type"] == "switch"
+                and pair[0]["species"] == pair[1]["species"])]
+    if not branches or all(a["type"] == "pass" for pair in branches for a in pair):
+        return []
+    beam = list(ranked[:MAX_CANDIDATES - 3])
+    for category in ("attack", "switch", "setup"):
+        for row in ranked:
+            actions = [slots[i]["options"][row[f"slot_{i}"]] for i in range(2)]
+            kinds = {"switch" if a["type"] == "switch" else "attack" if a.get("category") in {"physical", "special"}
+                     else "setup" if a.get("move_id") not in PROTECT and a["type"] == "move" else "wait" for a in actions}
+            if category in kinds:
+                if row not in beam:
+                    beam.append(row)
+                break
+    table = []
+    for row in beam:
+        options = [slots[i]["options"][row[f"slot_{i}"]] for i in range(2)]
+        our_actions = [{**action, "combatant": combatant(action, cards)} if action["type"] == "switch" else action
+                       for action in options]
+        forecasts = [(_forecast(allies, enemies, our_actions, branch, speeds, room, terrain, gravity, screens, wide_guard), branch)
+                     for branch in branches]
+        worst_paths = sorted(forecasts, key=lambda item: item[0][0])[:2]
+        continuations = []
+        for forecast, branch in worst_paths:
+            future = _next_turn_value(forecast, (*our_actions, *branch), cards, speeds, terrain, gravity, screens)
+            # Discount uncertainty on the second turn and keep it below the value of an immediate KO.
+            continuation = max(-.65, min(.65, .4 * future)) if future is not None else 0.
+            continuations.append((forecast[0] + continuation, forecast, branch, future))
+        worst, forecast, reply, future = min(continuations, key=lambda item: item[0])
+        average = sum(branch[0][0] for branch in forecasts) / len(forecasts)
+        table.append({"slot_0": row["slot_0"], "slot_1": row["slot_1"], "worst": round(worst, 3), "average": round(average, 3),
+                      **({"next_turn_value": round(future, 3)} if future is not None else {}),
+                      "reply_count": len(forecasts), "worst_reply": [
+                          {"switch": a["species"]} if a["type"] == "switch" else
+                          {"move": a["move_id"], "target": a.get("target_position")} if a["type"] == "move" else {"pass": True}
+                          for a in reply], "hp_after_worst_reply": [round(h, 2) for h in forecast[1]]})
+    table.sort(key=lambda row: (row["worst"], row["average"]), reverse=True)
+    return table

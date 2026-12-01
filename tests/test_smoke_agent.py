@@ -417,6 +417,30 @@ def test_eruption_screen_value_and_early_ko():
     assert decision["slot_0"]["move_id"] == "waterpulse"
 
 
+def test_battle_search_compares_coordinated_replies_and_keeps_partner_pressure():
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    template = _doubles([_attack("thunderbolt", 90, "special", "electric"), _status("protect")],
+                        [_attack("closecombat", 120, "physical", "fighting"), _status("protect")])
+    slots = template["input"]["action"]["slots"]
+    slots[0]["active"] = {"species": "thundurus", "current_hp_fraction": .18}
+    slots[1]["active"] = {"species": "ironhands", "current_hp_fraction": 1}
+    state = _state(template)
+    state.raw["observation"] = {"turn": 3, "opponent_active_pokemon": [
+        {"species": "incineroar", "current_hp_fraction": .6}, {"species": "gholdengo", "current_hp_fraction": .8},
+    ]}
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0, battle_lookahead=True)
+    search = choice.prompt["battle_lookahead"]
+    fallback = choice.fallback()
+    assert fallback["slot_0"]["move_id"] == "protect"
+    assert fallback["slot_1"]["move_id"] == "closecombat"
+    assert search[0]["reply_count"] > 1
+    risky = next(row for row in search if row["slot_0"] == 0 and row["slot_1"] == 1)
+    assert [move["target"] for move in risky["worst_reply"]] == [1, 1]
+    assert risky["hp_after_worst_reply"][0] == 0
+    assert any("next_turn_value" in row for row in search)
+
+
 @pytest.mark.parametrize("enemy_speed,early", [(150, True), (90, True), (210, False)])
 def test_tailwind_ko_window(enemy_speed, early):
     allies = [{"species": "tornadus", "ability": "Prankster"}, {"species": "gholdengo", "speed": 100}]
@@ -708,7 +732,7 @@ def test_opening_pressure_changes_the_replacement_for_an_unsafe_psyspam_lead():
     assert evidence["opening_pressure"]["chosen_ko_risk_openers"] == 1
 
 
-@pytest.mark.parametrize("mode", ["PSYSPAM_LEADS", "OPENING_PRESSURE"])
+@pytest.mark.parametrize("mode", ["PSYSPAM_LEADS", "OPENING_PRESSURE", "BATTLE_SEARCH"])
 def test_lead_benchmarks_use_same_snapshot_and_swap_seats(tmp_path, monkeypatch, mode):
     from examples import pokemon_benchmark_agent
 
@@ -719,6 +743,7 @@ def test_lead_benchmarks_use_same_snapshot_and_swap_seats(tmp_path, monkeypatch,
     monkeypatch.setenv("ALLSPARK_DECISION_LOG_DIR", str(tmp_path / "results"))
     monkeypatch.delenv("ALLSPARK_COMPARE_PSYSPAM_LEADS", raising=False)
     monkeypatch.delenv("ALLSPARK_COMPARE_OPENING_PRESSURE", raising=False)
+    monkeypatch.delenv("ALLSPARK_COMPARE_BATTLE_SEARCH", raising=False)
     monkeypatch.setenv(f"ALLSPARK_COMPARE_{mode}", "1")
     monkeypatch.setenv("ALLSPARK_MATCHUP_SEAT", "1")
     monkeypatch.delenv("ALLSPARK_COMPARE_REPLY_POLICY", raising=False)
@@ -736,7 +761,9 @@ def test_lead_benchmarks_use_same_snapshot_and_swap_seats(tmp_path, monkeypatch,
 
     alternating = [True, False, False, True]
     assert [entry["guard_psyspam_leads"] for entry in created] == (alternating if mode == "PSYSPAM_LEADS" else [True] * 4)
-    assert [entry["guard_opening_pressure"] for entry in created] == (alternating if mode == "OPENING_PRESSURE" else [False] * 4)
+    assert [entry["guard_opening_pressure"] for entry in created] == (
+        alternating if mode == "OPENING_PRESSURE" else [mode == "BATTLE_SEARCH"] * 4)
+    assert [entry["battle_lookahead"] for entry in created] == (alternating if mode == "BATTLE_SEARCH" else [False] * 4)
     assert all(entry["memory_directory"] == checkpoint and entry["project_replies"] for entry in created)
 
 

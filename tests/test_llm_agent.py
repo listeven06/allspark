@@ -1099,6 +1099,8 @@ def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_pat
     assert history == [{"leads": ["Incineroar", "Rillaboom"], "samples": 2, "average_result": 1.0}]
     option = provider.prompt(2)["slots"][0]["options"][0]
     assert option["support_adjustment"] > 0 and option["support_samples"] == 2
+    assert provider.prompt(2)["team_plan"]["leads"] == ROSTER[:2]
+    assert provider.prompt(2)["battle_lookahead"]
 
 
 def test_battle_summary_reports_actual_switch_and_preserves_model_choice():
