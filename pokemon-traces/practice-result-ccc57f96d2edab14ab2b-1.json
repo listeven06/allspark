@@ -1,0 +1,3625 @@
+{
+  "composition_pool": {
+    "composition": "COMP-07",
+    "band": "opponent_has_counter",
+    "opponent": [
+      "urshifurapidstrike"
+    ],
+    "available": [],
+    "owned": []
+  },
+  "match": "ccc57f96d2edab14ab2b",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "grimmsnarl"
+  ],
+  "opponent_leads": [
+    "chienpao",
+    "dragonite"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-thundurus",
+      "reason": "Thunderbolt has 2× type effectiveness into revealed Urshifu-Rapid-Strike. Scored 26.0 points above flutter-mane.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Urshifu-Rapid-Strike"
+        ],
+        "viable_compositions": [],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-thundurus",
+          "score": 267.6,
+          "reason": "Thunderbolt has 2× type effectiveness into revealed Urshifu-Rapid-Strike.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-flutter-mane",
+          "score": 241.6,
+          "reason": "Moonblast has 2× type effectiveness into revealed Urshifu-Rapid-Strike. Comp-01 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-01",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "dragonite"
+            ],
+            "owned": [],
+            "outcome_samples": 0
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-valiant",
+          "score": 215.1,
+          "reason": "Moonblast has 2× type effectiveness into revealed Urshifu-Rapid-Strike.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-rillaboom",
+          "score": 202.6,
+          "reason": "Wood Hammer has 2× type effectiveness into revealed Urshifu-Rapid-Strike. Comp-01 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-01",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "dragonite"
+            ],
+            "owned": [],
+            "outcome_samples": 0
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 165.8,
+          "reason": "Wild Charge has 2× type effectiveness into revealed Urshifu-Rapid-Strike.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-whimsicott",
+          "score": 160.2,
+          "reason": "Moonblast has 2× type effectiveness into revealed Urshifu-Rapid-Strike.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-valiant",
+      "reason": "Moonblast has 2× type effectiveness into revealed Urshifu-Rapid-Strike. Completes part of the composition core; fits a viable composition. Scored 11.5 points above flutter-mane.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Urshifu-Rapid-Strike"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-09"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-iron-valiant",
+          "score": 131.9,
+          "reason": "Moonblast has 2× type effectiveness into revealed Urshifu-Rapid-Strike. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-flutter-mane",
+          "score": 120.4,
+          "reason": "Moonblast has 2× type effectiveness into revealed Urshifu-Rapid-Strike. Comp-01 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-01",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "dragonite"
+            ],
+            "owned": [],
+            "outcome_samples": 0
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-rillaboom",
+          "score": 105.4,
+          "reason": "Wood Hammer has 2× type effectiveness into revealed Urshifu-Rapid-Strike. Fits a viable composition; comp-01 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-01",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "dragonite"
+            ],
+            "owned": [],
+            "outcome_samples": 0
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-dragonite",
+          "score": 62,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition; comp-05 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-05",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "dondozo"
+            ],
+            "owned": [],
+            "outcome_samples": 0
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-arcanine",
+          "score": 58,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 52.6,
+          "reason": "Wild Charge has 2× type effectiveness into revealed Urshifu-Rapid-Strike.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Flare Blitz has 1× type effectiveness into revealed Flutter Mane. Answers an opposing core. Scored 8.3 points above arcanine.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chien-Pao",
+          "Flutter Mane",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Flutter Mane",
+          "Chien-Pao",
+          "Urshifu-Rapid-Strike"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-05"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-incineroar",
+          "score": 192.6,
+          "reason": "Flare Blitz has 1× type effectiveness into revealed Flutter Mane. Answers an opposing core.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-arcanine",
+          "score": 184.3,
+          "reason": "Flare Blitz has 1× type effectiveness into revealed Flutter Mane. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-chi-yu",
+          "score": 162.0,
+          "reason": "Overheat has 1× type effectiveness into revealed Flutter Mane. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 117.7,
+          "reason": "Close Combat has 4× type effectiveness into revealed Chien-Pao. Answers an opposing core.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-rillaboom",
+          "score": 97.8,
+          "reason": "Wood Hammer has 1× type effectiveness into revealed Flutter Mane. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-grimmsnarl",
+          "score": 96.3,
+          "reason": "Spirit Break has 2× type effectiveness into revealed Chien-Pao.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 4× type effectiveness into revealed Chien-Pao. Answers an opposing core. Scored 16.0 points above chi-yu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chien-Pao",
+          "Flutter Mane",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Flutter Mane",
+          "Chien-Pao",
+          "Urshifu-Rapid-Strike"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-05"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 117.7,
+          "reason": "Close Combat has 4× type effectiveness into revealed Chien-Pao. Answers an opposing core.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-chi-yu",
+          "score": 101.7,
+          "reason": "Overheat has 1× type effectiveness into revealed Flutter Mane. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-rillaboom",
+          "score": 97.4,
+          "reason": "Wood Hammer has 2× type effectiveness into revealed Urshifu-Rapid-Strike. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-grimmsnarl",
+          "score": 96.3,
+          "reason": "Spirit Break has 2× type effectiveness into revealed Chien-Pao.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-klefki",
+          "score": 84.1,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Chien-Pao.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-dragonite",
+          "score": 76,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition; denies a revealed opposing core.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-grimmsnarl",
+      "reason": "Spirit Break has 2× type effectiveness into revealed Chien-Pao. Scored 12.2 points above klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chien-Pao",
+          "Chi-Yu",
+          "Dragonite",
+          "Flutter Mane",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Chi-Yu",
+          "Flutter Mane",
+          "Chien-Pao"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-01"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-grimmsnarl",
+          "score": 88.3,
+          "reason": "Spirit Break has 2× type effectiveness into revealed Chien-Pao.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-klefki",
+          "score": 76.1,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Chien-Pao.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-baxcalibur",
+          "score": 55.8,
+          "reason": "Glaive Rush has 1× type effectiveness into revealed Chi-Yu. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-whimsicott",
+          "score": 11.2,
+          "reason": "Moonblast has 2× type effectiveness into revealed Chien-Pao.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-porygon2",
+          "score": 0,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-baxcalibur",
+      "reason": "Glaive Rush has 1× type effectiveness into revealed Chi-Yu. Fits a viable composition. Scored 36.6 points above whimsicott.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chien-Pao",
+          "Chi-Yu",
+          "Dragonite",
+          "Flutter Mane",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Chi-Yu",
+          "Flutter Mane",
+          "Chien-Pao"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-07"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-baxcalibur",
+          "score": 47.8,
+          "reason": "Glaive Rush has 1× type effectiveness into revealed Chi-Yu. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-whimsicott",
+          "score": 11.2,
+          "reason": "Moonblast has 2× type effectiveness into revealed Chien-Pao.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-porygon2",
+          "score": 0,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "grimmsnarl",
+          "thundurus",
+          "ironhands"
+        ],
+        "leads": [
+          "incineroar",
+          "grimmsnarl"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "basculegion",
+          "fluttermane"
+        ],
+        "historical_score": 0.562,
+        "composition": "COMP-07",
+        "scripted_leads": true,
+        "exact_samples": 0,
+        "required_reserves": [],
+        "reason": "Use the COMP-07 scripted leads. Expected leads: basculegion and fluttermane."
+      },
+      "training_seat_records": 272
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into chienpao, 1.5× STAB, estimated recoil 16% of maximum HP).",
+        "slot_1": "Chosen for pressure (2× into chienpao, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 1.0
+            },
+            {
+              "species": "dragonite",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Chien-Pao|Chien-Pao, L50|100/100",
+          "|switch|p1b: Dragonite|Dragonite, L50, F|100/100",
+          "|switch|p2a: Incineroar|Incineroar, L50, F|201/201",
+          "|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|202/202",
+          "|turn|1"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "opening",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.1642,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.444,
+            0.733
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "sacredsword",
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": 563.7,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 563.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.444,
+                0.733
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sacredsword",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 450.9,
+            "setup_points": [
+              0,
+              60.9
+            ],
+            "projection": {
+              "score": 51.3,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.575,
+                0.733
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sacredsword",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 112.8
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 346.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 7.9,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.238,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sacredsword",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 217.3
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 338.7,
+            "setup_points": [
+              0,
+              0.0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.444,
+                0.733
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sacredsword",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 225.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical"
+            }
+          },
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          205,
+          101
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "incineroar",
+          "move": "flareblitz",
+          "foe": "chienpao",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "chienpao",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into chienpao, 1.5× STAB, estimated recoil 16% of maximum HP).",
+        "slot_1": "Chosen for pressure (2× into chienpao, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.7412935323383084
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 1.0
+            },
+            {
+              "species": "dragonite",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1a: Chien-Pao|Protect|p1a: Chien-Pao",
+          "|move|p1b: Dragonite|Extreme Speed|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|149/201",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Chien-Pao",
+          "|-activate|p1a: Chien-Pao|move: Protect",
+          "|move|p2a: Incineroar|Flare Blitz|p1a: Chien-Pao",
+          "|-activate|p1a: Chien-Pao|move: Protect",
+          "|turn|2"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.1642,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.186,
+            0.733
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "sacredsword",
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": 563.7,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 563.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.186,
+                0.733
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sacredsword",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 450.9,
+            "setup_points": [
+              0,
+              60.9
+            ],
+            "projection": {
+              "score": 51.3,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.316,
+                0.733
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sacredsword",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 112.8
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 346.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 7.9,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sacredsword",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 217.3
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 338.7,
+            "setup_points": [
+              0,
+              0.0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.186,
+                0.733
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sacredsword",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 225.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical"
+            }
+          },
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical",
+              "extremespeed": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          205,
+          101
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "incineroar",
+          "move": "flareblitz",
+          "foe": "chienpao",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "chienpao",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.85,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "ironhands"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position. This choice can make an opposing Sucker Punch on this slot fail.",
+        "slot_1": "This slot has no action in the selected turn. This choice can make an opposing Sucker Punch on this slot fail."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 0.15
+            },
+            {
+              "species": "dragonite",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1a: Chien-Pao|Protect|p1a: Chien-Pao",
+          "|move|p1b: Dragonite|Extreme Speed|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|149/201",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Chien-Pao",
+          "|-activate|p1a: Chien-Pao|move: Protect",
+          "|move|p2a: Incineroar|Flare Blitz|p1a: Chien-Pao",
+          "|-activate|p1a: Chien-Pao|move: Protect",
+          "|turn|2",
+          "|move|p1b: Dragonite|Extreme Speed|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|100/201",
+          "|move|p1a: Chien-Pao|Sacred Sword|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|0 fnt",
+          "|faint|p2a: Incineroar",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Chien-Pao",
+          "|-damage|p1a: Chien-Pao|15/100"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {
+            "1": [
+              0,
+              1
+            ]
+          },
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.372
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "iciclecrash",
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": 0.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  0,
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.372
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "thundurus"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -188.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -188.4,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  0,
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 188.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical",
+              "sacredsword": "physical"
+            }
+          },
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical",
+              "extremespeed": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          205,
+          101
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (4× into chienpao, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (2× into chienpao, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 0.15
+            },
+            {
+              "species": "dragonite",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1b: Dragonite|Extreme Speed|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|100/201",
+          "|move|p1a: Chien-Pao|Sacred Sword|p2a: Incineroar",
+          "|-damage|p2a: Incineroar|0 fnt",
+          "|faint|p2a: Incineroar",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Chien-Pao",
+          "|-damage|p1a: Chien-Pao|15/100",
+          "|switch|p2a: Iron Hands|Iron Hands, L50|259/259",
+          "|turn|3"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.372
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "iciclecrash",
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": 916.1,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 916.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.372
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 800.6,
+            "setup_points": [
+              0,
+              60.9
+            ],
+            "projection": {
+              "score": 48.6,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.493
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 115.5
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 691.1,
+            "setup_points": [
+              0,
+              0.0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.372
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 225.0
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 560.5,
+            "projection": {
+              "score": 156.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.733
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 355.6
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "thundurus"
+              }
+            },
+            "score": 502.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -188.4,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 413.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical",
+              "sacredsword": "physical"
+            }
+          },
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical",
+              "extremespeed": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          205,
+          101
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironhands",
+          "move": "closecombat",
+          "foe": "chienpao",
+          "target": 1,
+          "target_hp": 0.15,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "chienpao",
+          "target": 1,
+          "target_hp": 0.15,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (4× into chienpao, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (2× into chienpao, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.8108108108108109
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 0.15
+            },
+            {
+              "species": "dragonite",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1a: Chien-Pao|Protect|p1a: Chien-Pao",
+          "|move|p1b: Dragonite|Extreme Speed|p2a: Iron Hands",
+          "|-damage|p2a: Iron Hands|210/259",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Chien-Pao",
+          "|-activate|p1a: Chien-Pao|move: Protect",
+          "|move|p2a: Iron Hands|Close Combat|p1a: Chien-Pao",
+          "|-activate|p1a: Chien-Pao|move: Protect",
+          "|turn|4"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.811,
+            0.372
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "iciclecrash",
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": 916.1,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 916.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.811,
+                0.372
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 800.6,
+            "setup_points": [
+              0,
+              60.9
+            ],
+            "projection": {
+              "score": 48.6,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.811,
+                0.493
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 115.5
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 691.1,
+            "setup_points": [
+              0,
+              0.0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.811,
+                0.372
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 225.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "thundurus"
+              }
+            },
+            "score": 502.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -188.4,
+              "sucker_punch_avoided_slots": {
+                "1": [
+                  1
+                ]
+              },
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.811,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 413.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical",
+              "sacredsword": "physical"
+            }
+          },
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical",
+              "extremespeed": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          205,
+          101
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironhands",
+          "move": "closecombat",
+          "foe": "chienpao",
+          "target": 1,
+          "target_hp": 0.15,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "chienpao",
+          "target": 1,
+          "target_hp": 0.15,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.15,
+          "recoil": 0.0,
+          "ko": true
+        }
+      },
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into urshifurapidstrike, 1.5× STAB, estimated recoil 10% of maximum HP).",
+        "slot_1": "Chosen for pressure (2× into urshifurapidstrike, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.5675675675675675
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "urshifurapidstrike",
+              "hp": 1.0
+            },
+            {
+              "species": "dragonite",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p1b: Dragonite|Protect|p1b: Dragonite",
+          "|move|p1a: Chien-Pao|Icicle Crash|p2a: Iron Hands",
+          "|-damage|p2a: Iron Hands|147/259",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Chien-Pao",
+          "|-damage|p1a: Chien-Pao|0 fnt",
+          "|faint|p1a: Chien-Pao",
+          "|move|p2a: Iron Hands|Close Combat|p1b: Dragonite",
+          "|-activate|p1b: Dragonite|move: Protect",
+          "|switch|p1a: Urshifu|Urshifu-Rapid-Strike, L50, F|100/100",
+          "|turn|5"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.0965,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.471,
+            0.733
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": 482.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 482.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0965,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.471,
+                0.733
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 335.7,
+            "setup_points": [
+              0,
+              60.9
+            ],
+            "projection": {
+              "score": 17.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0965,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.471,
+                0.733
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 146.8
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 257.5,
+            "setup_points": [
+              0,
+              0.0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0965,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.471,
+                0.733
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 225.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "thundurus"
+              }
+            },
+            "score": 248.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -8.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0965,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.471,
+                0.668
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 233.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "urshifurapidstrike": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical",
+              "extremespeed": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          117,
+          101
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironhands",
+          "move": "wildcharge",
+          "foe": "urshifurapidstrike",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": [
+            "closecombat"
+          ]
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "urshifurapidstrike",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.65,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "thundurus"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "urshifurapidstrike",
+              "hp": 0.35
+            },
+            {
+              "species": "dragonite",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p1b: Dragonite|Protect|p1b: Dragonite",
+          "|move|p1a: Chien-Pao|Icicle Crash|p2a: Iron Hands",
+          "|-damage|p2a: Iron Hands|147/259",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Chien-Pao",
+          "|-damage|p1a: Chien-Pao|0 fnt",
+          "|faint|p1a: Chien-Pao",
+          "|move|p2a: Iron Hands|Close Combat|p1b: Dragonite",
+          "|-activate|p1b: Dragonite|move: Protect",
+          "|switch|p1a: Urshifu|Urshifu-Rapid-Strike, L50, F|100/100",
+          "|turn|5",
+          "|move|p1b: Dragonite|Extreme Speed|p2a: Iron Hands",
+          "|-damage|p2a: Iron Hands|110/259",
+          "|move|p1a: Urshifu|Surging Strikes|p2a: Iron Hands",
+          "|-damage|p2a: Iron Hands|62/259",
+          "|-damage|p2a: Iron Hands|14/259",
+          "|-damage|p2a: Iron Hands|0 fnt",
+          "|faint|p2a: Iron Hands",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Urshifu",
+          "|-damage|p1a: Urshifu|35/100"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": -155.5,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "surgingstrikes",
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": -155.5,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "thundurus"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -155.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -155.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "surgingstrikes",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "urshifurapidstrike": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "surgingstrikes": "physical"
+            }
+          },
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical",
+              "extremespeed": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          117,
+          101
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "thunderbolt",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into urshifurapidstrike, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into urshifurapidstrike, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "thundurus",
+              "hp": 1.0
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "urshifurapidstrike",
+              "hp": 0.35
+            },
+            {
+              "species": "dragonite",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p1b: Dragonite|Extreme Speed|p2a: Iron Hands",
+          "|-damage|p2a: Iron Hands|110/259",
+          "|move|p1a: Urshifu|Surging Strikes|p2a: Iron Hands",
+          "|-damage|p2a: Iron Hands|62/259",
+          "|-damage|p2a: Iron Hands|14/259",
+          "|-damage|p2a: Iron Hands|0 fnt",
+          "|faint|p2a: Iron Hands",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Urshifu",
+          "|-damage|p1a: Urshifu|35/100",
+          "|switch|p2a: Thundurus|Thundurus, L50, M|154/154",
+          "|turn|6"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 336.9,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.668,
+            1.0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "surgingstrikes",
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": 912.9,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 912.9,
+            "projection": {
+              "score": 336.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.668,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "surgingstrikes",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 912.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 336.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.668,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "surgingstrikes",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 770.4,
+            "setup_points": [
+              0,
+              60.9
+            ],
+            "projection": {
+              "score": 358.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.668,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "surgingstrikes",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 142.5
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 687.9,
+            "setup_points": [
+              0,
+              0.0
+            ],
+            "projection": {
+              "score": 336.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.668,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "surgingstrikes",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 225.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 362.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 136.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.239,
+                0.733
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "surgingstrikes",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 550.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "urshifurapidstrike": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "surgingstrikes": "physical"
+            }
+          },
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical",
+              "extremespeed": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          179,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          117,
+          101
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "thundurus",
+          "move": "thunderbolt",
+          "foe": "urshifurapidstrike",
+          "target": 1,
+          "target_hp": 0.35,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "urshifurapidstrike",
+          "target": 1,
+          "target_hp": 0.35,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.35,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "thunderbolt",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into fluttermane, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into dragonite, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "thundurus",
+              "hp": 0.9025974025974026
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 1.0
+            },
+            {
+              "species": "dragonite",
+              "hp": 0.71
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|6",
+          "|move|p2a: Thundurus|Thunderbolt|p1a: Urshifu",
+          "|-damage|p1a: Urshifu|0 fnt",
+          "|faint|p1a: Urshifu",
+          "|-damage|p2a: Thundurus|139/154|[from] item: Life Orb",
+          "|move|p1b: Dragonite|Tailwind|p1b: Dragonite",
+          "|-sidestart|p1: able-p0-a63362 1|move: Tailwind",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1b: Dragonite",
+          "|-damage|p1b: Dragonite|71/100",
+          "|switch|p1a: Flutter Mane|Flutter Mane, L50|100/100",
+          "|-activate|p1a: Flutter Mane|ability: Protosynthesis|[fromitem]",
+          "|turn|7"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.571,
+            0.2
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": 400.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 400.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.571,
+                0.2
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 282.5,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 65.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.571,
+                0.467
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 118.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 239.1,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 21.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.571,
+                0.2
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 161.4
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 103.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -122.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.903,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 297.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Shadow Ball": "special",
+              "Icy Wind": "special"
+            }
+          },
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical",
+              "extremespeed": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          179,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          614,
+          202
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "thundurus",
+          "move": "thunderbolt",
+          "foe": "fluttermane",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "dragonite",
+          "target": 2,
+          "target_hp": 0.71,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.63,
+          "recoil": 0.0,
+          "ko": false
+        }
+      },
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 8,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "thunderbolt",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into fluttermane, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into dragonite, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "thundurus",
+              "hp": 0.8051948051948052
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 0.27722772277227725
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.37
+            },
+            {
+              "species": "dragonite",
+              "hp": 0.71
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|7",
+          "|move|p1b: Dragonite|Protect|p1b: Dragonite",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Grimmsnarl",
+          "|-damage|p2b: Grimmsnarl|56/202",
+          "|move|p2a: Thundurus|Thunderbolt|p1a: Flutter Mane",
+          "|-damage|p1a: Flutter Mane|37/100",
+          "|-status|p1a: Flutter Mane|par",
+          "|-damage|p2a: Thundurus|124/154|[from] item: Life Orb",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1b: Dragonite",
+          "|-activate|p1b: Dragonite|move: Protect",
+          "|turn|8"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.474,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": 400.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 400.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.474,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 269.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 43.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.805,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 131.4
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 239.0,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 21.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.474,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 161.5
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 217.5,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.474,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 183.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Shadow Ball": "special",
+              "Icy Wind": "special",
+              "moonblast": "special"
+            }
+          },
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical",
+              "extremespeed": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          179,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          614,
+          202
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "thundurus",
+          "move": "thunderbolt",
+          "foe": "fluttermane",
+          "target": 1,
+          "target_hp": 0.37,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "dragonite",
+          "target": 2,
+          "target_hp": 0.71,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.37,
+          "recoil": 0.0,
+          "ko": true
+        },
+        "slot_1": {
+          "damage": 0.58,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 9,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "thunderbolt",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into dragonite, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into dragonite, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "thundurus",
+              "hp": 0.05844155844155844
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 0.0049504950495049506
+            }
+          ],
+          [
+            null,
+            {
+              "species": "dragonite",
+              "hp": 0.13
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|8",
+          "|move|p1b: Dragonite|Extreme Speed|p2b: Grimmsnarl",
+          "|-damage|p2b: Grimmsnarl|1/202",
+          "|move|p1a: Flutter Mane|Moonblast|p2a: Thundurus",
+          "|-damage|p2a: Thundurus|24/154",
+          "|move|p2a: Thundurus|Thunderbolt|p1a: Flutter Mane",
+          "|-damage|p1a: Flutter Mane|0 fnt",
+          "|faint|p1a: Flutter Mane",
+          "|-damage|p2a: Thundurus|9/154|[from] item: Life Orb",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1b: Dragonite",
+          "|-damage|p1b: Dragonite|13/100",
+          "|turn|9"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.005
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "extremespeed"
+          }
+        },
+        "chosen_score": 400.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 342.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.005
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 58.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 233.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 7.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.058,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 167.5
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 217.5,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.005
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 183.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 175.5,
+            "setup_points": [
+              0,
+              0.0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.005
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "extremespeed"
+              }
+            },
+            "score_gap": 225.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "dragonite": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Extreme Speed": "physical",
+              "Scale Shot": "physical",
+              "extremespeed": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          179,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          202
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "thundurus",
+          "move": "thunderbolt",
+          "foe": "dragonite",
+          "target": 2,
+          "target_hp": 0.13,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "dragonite",
+          "target": 2,
+          "target_hp": 0.13,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}
