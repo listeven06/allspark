@@ -575,3 +575,45 @@ def test_composition_plan_prefers_revealed_psyspam_leads():
     context = composition_context(["COMP-04"], {"hatterene", "indeedeef"}, "battle")
     assert "Trick Room" in context[0]["Turn1_Execution_Protocol"]
     assert len(context) == 1
+
+
+def test_earthquake_filters_all_immune_but_keeps_a_forced_choice():
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    quake = {**_attack("earthquake", 100, "physical", "ground"), "targets": []}
+    rock = _attack("rockslide", 75, "physical", "rock")
+    for options in ([quake, rock], [quake]):
+        template = _doubles(options, [_status("protect")])
+        for slot, species in zip(template["input"]["action"]["slots"], ["landorustherian", "ironvaliant"]):
+            slot["active"] = {"species": species}
+        state = _state(template)
+        state.raw["observation"] = {"turn": 7, "opponent_active_pokemon": [{"species": "thundurus"}]}
+        audit = {}
+        choice = numbered_doubles_choice(state.legal_actions[0], state, audit=audit)
+        if len(options) > 1:
+            assert choice.fallback()["slot_0"]["move_id"] == "rockslide"
+            assert quake["move_id"] not in {o.get("move_id") for o in choice.prompt["slots"][0]["options"]}
+        else:
+            assert choice.fallback()["slot_0"]["move_id"] == "earthquake"
+            assert audit["forced_ineffective_slots"] == [0]
+
+
+def test_composition_scores_counter_availability_and_learns_from_it():
+    from examples.llm.pokemon_guide import COUNTERS, CORES
+    from examples.llm.pokemon_lineup import PracticeLineup
+
+    comp = "COMP-04"
+    core = CORES[comp]
+    counter = next(iter(COUNTERS[comp] - core))
+    records = [
+        {"outcome": "won", "composition_pool": {"composition": comp, "band": "absent_from_pool"}}
+        for _ in range(2)
+    ]
+    planner = PracticeLineup(None, records=records)
+    planner.draft_pool_names = set(core)
+    clear, info = planner._pool_value("indeedeef", core - {"indeedeef"}, set(core))
+    assert info["band"] == "absent_from_pool" and info["outcome_samples"] == 2
+    planner.draft_pool_names.add(counter)
+    planner.seen_opponent.add(counter)
+    contested, info = planner._pool_value("indeedeef", core - {"indeedeef"}, set(core))
+    assert info["band"] == "opponent_has_counter" and contested < clear

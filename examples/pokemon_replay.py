@@ -34,7 +34,8 @@ class RecordingPokemonAgent(LLMAgent):
         self._trace_model = getattr(provider, "model", None)
         self._matchup_facts = matchup_facts
         self._trace_enabled = True
-        self._learning = PracticeLineup(directory)
+        self._learning = self._pokemon_lineup or PracticeLineup(directory)
+        self._learning.directory = directory
         self._decisions = []
         self._battle_slots = []
         self._terminal_events = []

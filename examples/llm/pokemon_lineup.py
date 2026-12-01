@@ -6,7 +6,7 @@ from itertools import combinations
 import json
 from pathlib import Path
 
-from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, DENIAL_CORES, execution_comp, scripted_leads, viable_comps
+from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, DENIAL_CORES, counter_situation, execution_comp, scripted_leads, viable_comps
 from examples.llm.pokemon_learning import completed_records
 from examples.llm.pokemon_matchups import ally_hit_multiplier
 from examples.llm.pokemon_items import offensive_item_multiplier
@@ -158,6 +158,8 @@ class PracticeLineup:
         self.draft_reason = ""
         self.draft_visibility = {}
         self.draft_rankings = []
+        self.draft_pool_names = set()
+        self.pool_results = defaultdict(list)
         self.opposing_leads = []
         self.seen_opponent = set()
         self.results = {}
@@ -177,6 +179,9 @@ class PracticeLineup:
                 for ally in set(ours):
                     for foe in set(theirs):
                         self.lead_matchups[ally, foe].append(outcome)
+            evidence = row.get("composition_pool") or {}
+            if evidence.get("composition") and evidence.get("band"):
+                self.pool_results[evidence["composition"], evidence["band"]].append(outcome)
             if self.learn_opening_pick:
                 self._observe_draft_result(row["decisions"], outcome)
         # Each completed result may also have a standalone opening trace.
@@ -261,13 +266,30 @@ class PracticeLineup:
             attacker and investment == "special"
         )
 
+    def _pool_value(self, candidate, drafted, remaining):
+        plans = []
+        for comp, core in CORES.items():
+            if candidate not in core or len(core & (drafted | remaining)) < 3:
+                continue
+            evidence = counter_situation(comp, self.draft_pool_names, drafted | {candidate}, self.seen_opponent)
+            band = evidence["band"]
+            samples = self.pool_results[comp, band]
+            adjustment = 36 * (sum(samples) - .5 * len(samples)) / (len(samples) + 6) if len(samples) >= 2 else 0
+            bonus = {"absent_from_pool": 22, "all_denied": 18, "one_available": 8,
+                     "contested": 0, "opponent_has_counter": -14}[band]
+            fit = len(core & (drafted | {candidate}))
+            plans.append((bonus + adjustment + 5 * (fit - 1), {"composition": comp, **evidence,
+                                                               "outcome_samples": len(samples)}))
+        return max(plans, key=lambda plan: plan[0], default=(0, {}))
+
     def _opening_pick(self, actions, cards):
         pool = list(cards.values())
+        remaining = self._roster_ids(pool)
 
         def score(action):
             card = cards.get(action.action_id, {})
             if not card:
-                return float("-inf"), 0, 0, 0
+                return float("-inf"), 0, 0, 0, {}
             matchups = [draft_counter(card, other)[0] for other in pool if other is not card]
             coverage = sum(min(value, 240) for value in matchups) / len(matchups) if matchups else 0
             _, attacks, utility, _ = card_role(card)
@@ -276,20 +298,24 @@ class PracticeLineup:
             first_picks = self.first_pick_results[action.action_id]
             baseline = (sum(all_picks) + 4) / (len(all_picks) + 8) if len(all_picks) >= 4 else 0.5
             learned = (sum(first_picks) + 4 * baseline) / (len(first_picks) + 4) if len(first_picks) >= 2 else baseline
-            return coverage + 7 * attacks + 9 * utility + 65 * (learned - 0.5), len(all_picks), len(first_picks), learned
+            bonus, opportunity = self._pool_value(species_id(card["species"]), set(), remaining)
+            return coverage + 7 * attacks + 9 * utility + 65 * (learned - 0.5) + bonus, len(all_picks), len(first_picks), learned, opportunity
 
         ranked = sorted(((action, score(action)) for action in actions), key=lambda entry: -entry[1][0])
         self.draft_rankings = [{"action_id": pick.action_id, "score": round(metrics[0], 1),
-                                "prior_drafts": metrics[1], "confirmed_first_picks": metrics[2]}
+                                "prior_drafts": metrics[1], "confirmed_first_picks": metrics[2], "counter_availability": metrics[4]}
                                for pick, metrics in ranked[:6] if pick.action_id in cards]
         action, metrics = ranked[0]
-        _, samples, first_samples, learned = metrics
+        _, samples, first_samples, learned, opportunity = metrics
+        self.draft_visibility["counter_availability"] = opportunity
         self.draft_reason = "Best opening score for coverage and support across the available pool."
         if samples >= 4 or first_samples >= 2:
             self.draft_reason += (f" Adjusted result score {learned:.0%} from {samples} recorded drafts, "
                                   f"including {first_samples} confirmed first picks.")
         else:
             self.draft_reason += " Limited outcome data for this card."
+        if opportunity.get("band") in {"absent_from_pool", "all_denied", "one_available"}:
+            self.draft_reason += f" {opportunity['composition']} has few available counters."
         self.draft_visibility["opening_pick"] = True
         return action
 
@@ -312,6 +338,7 @@ class PracticeLineup:
             if isinstance(card, dict) and "card_id" in card
         }
         self.draft_rankings = []
+        self.draft_pool_names.update(self._roster_ids(list(legal_cards.values()) + ours + theirs))
         urshifu = next((action for action in actions if
                         species_id(str(legal_cards.get(action.action_id, {}).get("ability") or "")) == "unseenfist"), None)
         if urshifu is not None:
@@ -351,6 +378,8 @@ class PracticeLineup:
             same_role = sum(card_role(owned)[3] == role for owned in roster) if role else 0
             score = best + 6 * attacks + 4 * utility - 8 * same_role
             name = species_id(card.get("species", ""))
+            bonus, opportunity = self._pool_value(name, drafted, candidate_ids)
+            score += bonus
             synergy = []
             if any(name in CORES.get(comp, ()) for comp in comps):
                 score += 22
@@ -386,15 +415,18 @@ class PracticeLineup:
                     reason += " No opposing picks are visible yet."
                 elif threats:
                     reason += " No strong direct counter was identified for the evaluated threats."
+            if opportunity.get("band") in {"absent_from_pool", "all_denied", "one_available"}:
+                synergy.append(f"{opportunity['composition']} has few available counters")
             if synergy:
                 reason += " " + "; ".join(dict.fromkeys(synergy)).capitalize() + "."
-            return score, reason
+            return score, reason, opportunity
 
         scored = [(action, *evaluate(legal_cards.get(action.action_id, {}))) for action in actions]
         scored.sort(key=lambda entry: -entry[1])
-        self.draft_rankings = [{"action_id": pick.action_id, "score": round(score, 1), "reason": reason}
-                               for pick, score, reason in scored[:6]]
-        action, _, self.draft_reason = scored[0]
+        self.draft_rankings = [{"action_id": pick.action_id, "score": round(score, 1), "reason": reason, "counter_availability": opportunity}
+                               for pick, score, reason, opportunity in scored[:6]]
+        action, _, self.draft_reason, opportunity = scored[0]
+        self.draft_visibility["counter_availability"] = opportunity
         card = legal_cards.get(action.action_id)
         if card and isinstance(card.get("species"), str):
             self.drafted.add(species_id(card["species"]))
@@ -499,8 +531,12 @@ class PracticeLineup:
             return
         lineup = next((row["action"] for row in decisions if row["phase"] == "team_preview"), {})
         match = sha256(context.session_id.encode()).hexdigest()[:20]
+        comp = execution_comp({species_id(n) for n in lineup.get("bring", ())})
+        composition_pool = ({"composition": comp, **counter_situation(
+            comp, self.draft_pool_names, self.drafted, self.seen_opponent)}
+            if comp and self.draft_pool_names else {})
         row = {
-            "match": match, "seat": context.seat_position, "policy": policy,
+            "composition_pool": composition_pool, "match": match, "seat": context.seat_position, "policy": policy,
             "outcome": outcome, "termination_reason": termination_reason, "our_leads": lineup.get("leads", []),
             "opponent_leads": self.opposing_leads, "decisions": decisions,
         }

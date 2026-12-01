@@ -224,7 +224,7 @@ def _current_stages(pokemon, logged):
     }
 
 
-def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None, audit=None, project_replies=True, team=()):
+def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None, audit=None, project_replies=True, team=(), opponent_roster=()):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -256,11 +256,16 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     volatiles = {}
     item_overrides = {}
     paradox_speed = set()
+    defeated_opponents = set()
     for line in observation.get("protocol_log") or ():
         event = line.split("|") if isinstance(line, str) else []
-        if len(event) < 4:
+        if len(event) < 3:
             continue
         position = event[2].split(":", 1)[0]
+        if event[1] == "faint" and position[:2] == opponent_side and position in occupants:
+            defeated_opponents.add(occupants[position])
+        if len(event) < 4:
+            continue
         if event[1] in {"switch", "drag", "replace"}:
             occupants[position] = _species_id(event[3].split(",", 1)[0])
             last_moves.pop(position, None)
@@ -364,6 +369,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         for slot in choice.prompt["slots"] if isinstance((active := slot.get("active")), dict)
         and isinstance(active.get("species"), str) and active.get("types") and not active.get("is_terastallized")
     }
+    visible_foe_names = {_species_id(foe.get("species") or "") for foe in foes if foe}
+    reserve_names = set(opponent_roster) - visible_foe_names - defeated_opponents
+    reserve_cards = [cards[name] for name in sorted(reserve_names) if cards.get(name, {}).get("species")]
     team_names = {_species_id(name) for name in team}
     comp = execution_comp(team_names)
     room_team = {"ursaluna", "torkoal", "ironhands", "hatterene", "porygon2", "amoonguss"}
@@ -535,6 +543,23 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     },
                     {"option": option["option"], "target": target_id},
                 ))
+        for i, (blocked, details, answer) in enumerate(candidates):
+            matchups = details.get("foe_matchups") or ()
+            no_hit = (details.get("category", "").lower() in {"physical", "special"}
+                      and details.get("move_id") not in ALLY_HEALING_ATTACKS and matchups
+                      and all(hit.get("type_multiplier") == 0 or "last_turn" in hit for hit in matchups))
+            if no_hit:
+                details["no_damage_to_visible_foes"] = True
+                candidates[i] = (True, details, answer)
+            if (matchups and _species_id(str(active.get("item") or "")) in {"choicescarf", "choicespecs", "choiceband"}
+                    and details.get("move_type") and details.get("category", "").lower() in {"physical", "special"}):
+                element = details["move_type"].lower()
+                immune_reserves = [mon["species"] for mon in reserve_cards
+                                   if ally_hit_multiplier(details["move_id"], element,
+                                                          {**mon, "types": card_types(mon)}, attacker=active) == 0]
+                if immune_reserves:
+                    details["choice_lock_risk"] = 22
+                    details["immune_opponent_reserves"] = immune_reserves
         retained = [item for item in candidates if not item[0]] or candidates
         available = [{"id": index, **details} for index, (_, details, _) in enumerate(retained)]
         answers[key] = [answer for _, _, answer in retained]
@@ -667,6 +692,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                                       and line.startswith(("|turn|", "|move|", "|faint|", "|-activate|", "|-block|", "|switch|", "|drag|", "|replace|", "|-sidestart|",
                                                            "|-damage|", "|-heal|", "|-sethp|", "|-immune|", "|-miss|",
                                                            "|-fail|", "|cant|", "|upkeep|", "|-weather|", "|-status|"))]
+        audit["forced_ineffective_slots"] = [slot["slot"] for slot in slots if slot["options"] and
+                                              all(o.get("no_damage_to_visible_foes") for o in slot["options"])]
         audit.update(composition=comp, composition_phase="opening" if current_turn == 1 else "midgame_or_endgame",
                      projection=selected_projection, chosen_score=selected_score, alternatives=alternatives,
                      active_side_setup=sorted(active_setup), opposing_attack_categories=threats,

@@ -742,7 +742,7 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
         }:
             continue
         score = first_score + second_score
-        score -= sum(option.get("contact_risk", 0) for option in (first, second))
+        score -= sum(option.get("contact_risk", 0) + option.get("choice_lock_risk", 0) for option in (first, second))
         setup_scores = (_setup_value(first, slots[0], second, threats), _setup_value(second, slots[1], first, threats))
         reply = projection((first, second)) if projection else None
         if reply:

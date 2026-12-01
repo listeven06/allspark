@@ -51,6 +51,25 @@ CORES = {key: members(row["Core_4_Must_Draft"]) for key, row in COMPOSITIONS.ite
 FLEX = {key: members(row["Flex_2_Options"]) for key, row in COMPOSITIONS.items()}
 
 
+COUNTERS = {key: members(row["Top_Counter_Pokemon_Against_This"]) for key, row in COMPOSITIONS.items()}
+
+
+def counter_situation(comp, pool, owned, opponent):
+    """Distinguish scarce counters from counters already secured by either side."""
+    counters = COUNTERS.get(comp, set())
+    visible = counters & pool
+    enemy = visible & opponent
+    contestable = visible - owned - opponent
+    if enemy:
+        band = "opponent_has_counter"
+    elif contestable:
+        band = "contested" if len(contestable) > 1 else "one_available"
+    else:
+        band = "all_denied" if visible else "absent_from_pool"
+    return {"band": band, "opponent": sorted(enemy), "available": sorted(contestable),
+            "owned": sorted(visible & owned)}
+
+
 def execution_comp(team):
     """Prefer a core that the current roster can actually field."""
     eligible = [key for key in COMPOSITIONS if len(team & CORES[key]) >= 2]

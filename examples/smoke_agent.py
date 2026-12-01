@@ -108,7 +108,9 @@ def _practice_reasons(choice, decision):
             continue
         option = next((option for option in slot["options"] if option.get("move_id") == move
                        and (option.get("target_position") or 0) == action.get("target", 0)), {})
-        if move in screens:
+        if option.get("no_damage_to_visible_foes"):
+            reasons[key] = "The available attack does zero damage to the visible opponents."
+        elif move in screens:
             reasons[key] = f"Reduce likely {screens[move]} damage while the partner makes progress."
         elif move in {"tailwind", "trickroom"}:
             reasons[key] = f"Change move order (estimated speed-control score {option.get('speed_control_value', 0)})."
@@ -239,7 +241,8 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
         lineup.record_opening(observation, opening_name)
         audit = {}
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards,
-                                         battle_policy=battle_policy, audit=audit, project_replies=project_replies, team=selected_team)
+                                         battle_policy=battle_policy, audit=audit, project_replies=project_replies, team=selected_team,
+                                         opponent_roster=lineup.seen_opponent)
         for slot in choice.prompt["slots"]:
             active = slot.get("active") or {}
             if active.get("species") and active.get("types") and not active.get("is_terastallized"):

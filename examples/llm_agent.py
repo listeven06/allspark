@@ -223,13 +223,15 @@ class LLMAgent:
             )
         if lineup and context and template_type == "doubles_turn":
             return factory(templates[0], state, seat_position=context.seat_position, cards=lineup.cards,
-                           audit=getattr(self, "_turn_audit", None), team=getattr(self, "_pokemon_bring", ()))
+                           audit=getattr(self, "_turn_audit", None), team=getattr(self, "_pokemon_bring", ()), opponent_roster=lineup.seen_opponent)
         choice = factory(templates[0], state)
         if lineup and context and template_type == "select_lineup":
             from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
             roster = choice.prompt["roster"]
             recommended = lineup.choose(roster, observation, context.seat_position, context.agent_id)
             names = {guide_id(n) for n in roster} | lineup._opponent_ids(observation, context.seat_position, context.agent_id)
+            lineup.drafted = {guide_id(name) for name in roster}
+            lineup.seen_opponent.update(lineup._opponent_ids(observation, context.seat_position, context.agent_id))
             self._pokemon_bring = recommended["bring"]
             return replace(choice, fallback=lambda: recommended, prompt={
                 **choice.prompt, "recommended_lineup": recommended, "lead_evidence": lineup.lead_reason,
