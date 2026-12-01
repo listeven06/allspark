@@ -1,0 +1,285 @@
+{
+  "match": "99926b7aac61d63cb9bc",
+  "seat": 1,
+  "policy": "evaluation-baseline",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "landorustherian",
+    "irontreads"
+  ],
+  "opponent_leads": [
+    "klefki",
+    "porygon2"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 2× type effectiveness into revealed Klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Klefki"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Klefki"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-treads",
+      "reason": "Earthquake has 2× type effectiveness into revealed Klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Klefki"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Klefki"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Basculegion.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Klefki",
+          "Porygon2"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Basculegion",
+          "Klefki",
+          "Porygon2"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sneasler",
+      "reason": "Close Combat has 2× type effectiveness into revealed Porygon2.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Klefki",
+          "Porygon2"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Basculegion",
+          "Klefki",
+          "Porygon2"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-garchomp",
+      "reason": "Earthquake has 2× type effectiveness into revealed Klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Basculegion",
+          "Klefki",
+          "Porygon2",
+          "Salamence"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Basculegion",
+          "Klefki"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Amoonguss.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Basculegion",
+          "Klefki",
+          "Porygon2",
+          "Salamence"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Basculegion",
+          "Klefki"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "landorustherian",
+          "irontreads",
+          "rillaboom",
+          "sneasler"
+        ],
+        "leads": [
+          "landorustherian",
+          "irontreads"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into klefki, 1× into porygon2).",
+        "slot_1": "Chosen for pressure (2× into klefki, 1× into porygon2, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into klefki, 1× into porygon2).",
+        "slot_1": "Chosen for pressure (2× into klefki, 1× into porygon2, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "highhorsepower",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into salamence, 1× into porygon2, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (1× into porygon2, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "features": [
+        "attack_through_drop"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "highhorsepower",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into salamence, 1× into basculegion, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (1× into basculegion, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "features": [
+        "attack_through_drop"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "rillaboom"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "highhorsepower",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into basculegion, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into basculegion, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    }
+  ]
+}

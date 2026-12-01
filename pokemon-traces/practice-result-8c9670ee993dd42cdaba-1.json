@@ -1,0 +1,2064 @@
+{
+  "match": "8c9670ee993dd42cdaba",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "rillaboom",
+    "salamence"
+  ],
+  "opponent_leads": [
+    "fluttermane",
+    "amoonguss"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 1× type effectiveness into revealed Flutter Mane.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-salamence",
+      "reason": "Hurricane has 1× type effectiveness into revealed Flutter Mane.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-urshifu-rapid-strike",
+      "reason": "Close Combat has 4× type effectiveness into revealed Chien-Pao.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Chien-Pao",
+          "Flutter Mane"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Chien-Pao",
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-valiant",
+      "reason": "Close Combat has 4× type effectiveness into revealed Chien-Pao.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Chien-Pao",
+          "Flutter Mane"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Chien-Pao",
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 1× type effectiveness into revealed Scream Tail.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Chien-Pao",
+          "Flutter Mane",
+          "Milotic",
+          "Scream Tail"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Scream Tail",
+          "Amoonguss",
+          "Chien-Pao"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gyarados",
+      "reason": "Waterfall has 1× type effectiveness into revealed Scream Tail.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Chien-Pao",
+          "Flutter Mane",
+          "Milotic",
+          "Scream Tail"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Scream Tail",
+          "Amoonguss",
+          "Chien-Pao"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "rillaboom",
+          "salamence",
+          "urshifurapidstrike",
+          "ironvaliant"
+        ],
+        "leads": [
+          "rillaboom",
+          "salamence"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "amoonguss",
+          "ironhands"
+        ],
+        "historical_score": 0.684,
+        "exact_samples": 0
+      },
+      "training_seat_records": 238
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "hurricane",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Use the entry-turn flinch opportunity to give the partner room to act.",
+        "slot_1": "Chosen for pressure (2× into amoonguss, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            {
+              "species": "salamence",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 1.0
+            },
+            {
+              "species": "amoonguss",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Flutter Mane|Flutter Mane, L50|100/100",
+          "|switch|p1b: Amoonguss|Amoonguss, L50, F|100/100",
+          "|switch|p2a: Rillaboom|Rillaboom, L50, M|205/205",
+          "|switch|p2b: Salamence|Salamence, L50, M|171/171",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 83.9,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "pollenpuff"
+          }
+        },
+        "chosen_score": 455.9,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hurricane",
+                "target": 2
+              }
+            },
+            "score": 444.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.194,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 11.8
+          },
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hurricane",
+                "target": 2
+              }
+            },
+            "score": 444.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.194,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 11.8
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hurricane",
+                "target": 2
+              }
+            },
+            "score": 341.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.355,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 114.4
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 276.6,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.194,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 179.3
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 269.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.194,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 186.1
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "urshifurapidstrike"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hurricane",
+                "target": 2
+              }
+            },
+            "score": 259.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 28.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.575,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 196.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "historical_preset",
+            "categories": [
+              "special"
+            ],
+            "attacks": {}
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          167.0
+        ],
+        "estimated_opponent_speeds": [
+          155.0,
+          50.0
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "fakeout",
+          "foe": "amoonguss",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "salamence",
+          "move": "hurricane",
+          "foe": "amoonguss",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.09999999999999998,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "ironvaliant"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.8926829268292683
+            },
+            null
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 1.0
+            },
+            {
+              "species": "amoonguss",
+              "hp": 0.96
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Flutter Mane|Flutter Mane, L50|100/100",
+          "|switch|p1b: Amoonguss|Amoonguss, L50, F|100/100",
+          "|switch|p2a: Rillaboom|Rillaboom, L50, M|205/205",
+          "|switch|p2b: Salamence|Salamence, L50, M|171/171",
+          "|turn|1",
+          "|move|p2a: Rillaboom|Fake Out|p1b: Amoonguss",
+          "|-damage|p1b: Amoonguss|90/100",
+          "|-damage|p2a: Rillaboom|171/205|[from] item: Rocky Helmet|[of] p1b: Amoonguss",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Salamence",
+          "|-damage|p2b: Salamence|0 fnt",
+          "|faint|p2b: Salamence",
+          "|cant|p1b: Amoonguss|flinch",
+          "|-heal|p2a: Rillaboom|183/205|[from] Grassy Terrain",
+          "|-heal|p1b: Amoonguss|96/100|[from] Grassy Terrain"
+        ],
+        "projection": {
+          "score": -14.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.893,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "sludgebomb"
+          }
+        },
+        "chosen_score": -14.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironvaliant"
+              }
+            },
+            "score": -14.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -14.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.893,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "urshifurapidstrike"
+              }
+            },
+            "score": -97.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -97.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.247,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 83.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "moonblast": "special"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          155.0,
+          50.0
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "grassyglide",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into fluttermane, 1.5× STAB, priority can act before normal attacks).",
+        "slot_1": "Chosen for pressure (1× into fluttermane, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.8926829268292683
+            },
+            {
+              "species": "ironvaliant",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 1.0
+            },
+            {
+              "species": "amoonguss",
+              "hp": 0.96
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Rillaboom|Fake Out|p1b: Amoonguss",
+          "|-damage|p1b: Amoonguss|90/100",
+          "|-damage|p2a: Rillaboom|171/205|[from] item: Rocky Helmet|[of] p1b: Amoonguss",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Salamence",
+          "|-damage|p2b: Salamence|0 fnt",
+          "|faint|p2b: Salamence",
+          "|cant|p1b: Amoonguss|flinch",
+          "|-heal|p2a: Rillaboom|183/205|[from] Grassy Terrain",
+          "|-heal|p1b: Amoonguss|96/100|[from] Grassy Terrain",
+          "|switch|p2b: Iron Valiant|Iron Valiant, L50|149/149",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 250.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.893,
+            0.006
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "sludgebomb"
+          }
+        },
+        "chosen_score": 503.8,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 503.8,
+            "projection": {
+              "score": 250.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.893,
+                0.006
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 503.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 250.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.893,
+                0.006
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              }
+            },
+            "score": 451.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 250.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.893,
+                0.006
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 52.5
+          },
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 355.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.732,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 148.2
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 338.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 14.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 165.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "urshifurapidstrike"
+              }
+            },
+            "score": 129.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -83.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.086,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 374.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "moonblast": "special"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          184.0
+        ],
+        "estimated_opponent_speeds": [
+          155.0,
+          50.0
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "grassyglide",
+          "foe": "fluttermane",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "ironvaliant",
+          "move": "moonblast",
+          "foe": "fluttermane",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.83,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "urshifurapidstrike"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.5414634146341464
+            },
+            null
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.24
+            },
+            {
+              "species": "amoonguss",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Rillaboom|Fake Out|p1b: Amoonguss",
+          "|-damage|p1b: Amoonguss|90/100",
+          "|-damage|p2a: Rillaboom|171/205|[from] item: Rocky Helmet|[of] p1b: Amoonguss",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Salamence",
+          "|-damage|p2b: Salamence|0 fnt",
+          "|faint|p2b: Salamence",
+          "|cant|p1b: Amoonguss|flinch",
+          "|-heal|p2a: Rillaboom|183/205|[from] Grassy Terrain",
+          "|-heal|p1b: Amoonguss|96/100|[from] Grassy Terrain",
+          "|switch|p2b: Iron Valiant|Iron Valiant, L50|149/149",
+          "|turn|2",
+          "|move|p2a: Rillaboom|Grassy Glide|p1a: Flutter Mane",
+          "|-damage|p1a: Flutter Mane|17/100",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Iron Valiant",
+          "|-damage|p2b: Iron Valiant|0 fnt",
+          "|faint|p2b: Iron Valiant",
+          "|move|p1b: Amoonguss|Sludge Bomb|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|99/205",
+          "|-heal|p1a: Flutter Mane|24/100|[from] Grassy Terrain",
+          "|-heal|p2a: Rillaboom|111/205|[from] Grassy Terrain",
+          "|-heal|p1b: Amoonguss|100/100|[from] Grassy Terrain"
+        ],
+        "projection": {
+          "score": -270.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "sludgebomb"
+          }
+        },
+        "chosen_score": -270.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "urshifurapidstrike"
+              }
+            },
+            "score": -270.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -270.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "moonblast": "special"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          155.0,
+          50.0
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "grassyglide",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "aquajet",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into fluttermane, 1.5× STAB, estimated KO without recoil, priority can act before normal attacks).",
+        "slot_1": "Chosen for pressure (1× into fluttermane, 1.5× STAB, priority can act before normal attacks)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.5414634146341464
+            },
+            {
+              "species": "urshifurapidstrike",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.24
+            },
+            {
+              "species": "amoonguss",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2a: Rillaboom|Grassy Glide|p1a: Flutter Mane",
+          "|-damage|p1a: Flutter Mane|17/100",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Iron Valiant",
+          "|-damage|p2b: Iron Valiant|0 fnt",
+          "|faint|p2b: Iron Valiant",
+          "|move|p1b: Amoonguss|Sludge Bomb|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|99/205",
+          "|-heal|p1a: Flutter Mane|24/100|[from] Grassy Terrain",
+          "|-heal|p2a: Rillaboom|111/205|[from] Grassy Terrain",
+          "|-heal|p1b: Amoonguss|100/100|[from] Grassy Terrain",
+          "|switch|p2b: Urshifu|Urshifu-Rapid-Strike, L50, M|176/176",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 380.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "sludgebomb"
+          }
+        },
+        "chosen_score": 678.8,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "aquajet",
+                "target": 1
+              }
+            },
+            "score": 678.8,
+            "projection": {
+              "score": 380.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "aquajet",
+                "target": 1
+              }
+            },
+            "score": 678.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 667.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 11.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 667.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 11.5
+          },
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "aquajet",
+                "target": 1
+              }
+            },
+            "score": 605.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.039,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 73.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "moonblast": "special"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          149.0
+        ],
+        "estimated_opponent_speeds": [
+          155.0,
+          50.0
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "grassyglide",
+          "foe": "fluttermane",
+          "target": 1,
+          "target_hp": 0.24,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "urshifurapidstrike",
+          "move": "aquajet",
+          "foe": "fluttermane",
+          "target": 1,
+          "target_hp": 0.24,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "priority_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.24,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into milotic, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "urshifurapidstrike",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "milotic",
+              "hp": 1.0
+            },
+            {
+              "species": "amoonguss",
+              "hp": 0.99
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2b: Urshifu|Aqua Jet|p1a: Flutter Mane",
+          "|-damage|p1a: Flutter Mane|0 fnt",
+          "|faint|p1a: Flutter Mane",
+          "|move|p2a: Rillaboom|Grassy Glide|p1b: Amoonguss",
+          "|-damage|p1b: Amoonguss|93/100",
+          "|-damage|p2a: Rillaboom|77/205|[from] item: Rocky Helmet|[of] p1b: Amoonguss",
+          "|move|p1b: Amoonguss|Sludge Bomb|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|0 fnt",
+          "|faint|p2a: Rillaboom",
+          "|-heal|p1b: Amoonguss|99/100|[from] Grassy Terrain",
+          "|switch|p1a: Milotic|Milotic, L50, M|100/100",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 138.1,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.575
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "icebeam",
+            "2": "sludgebomb"
+          }
+        },
+        "chosen_score": 288.6,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 288.6,
+            "projection": {
+              "score": 138.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.575
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 85.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 83.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 203.4
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 85.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 83.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 203.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "milotic": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Scald": "special",
+              "Ice Beam": "special"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          149.0
+        ],
+        "estimated_opponent_speeds": [
+          101.0,
+          50.0
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "urshifurapidstrike",
+          "move": "closecombat",
+          "foe": "milotic",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.74,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into milotic, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "urshifurapidstrike",
+              "hp": 0.06818181818181818
+            }
+          ],
+          [
+            {
+              "species": "milotic",
+              "hp": 0.32
+            },
+            {
+              "species": "amoonguss",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p2b: Urshifu|Close Combat|p1a: Milotic",
+          "|-damage|p1a: Milotic|26/100",
+          "|move|p1a: Milotic|Scald|p2b: Urshifu",
+          "|-damage|p2b: Urshifu|119/176",
+          "|move|p1b: Amoonguss|Sludge Bomb|p2b: Urshifu",
+          "|-damage|p2b: Urshifu|1/176",
+          "|-heal|p2b: Urshifu|12/176|[from] Grassy Terrain",
+          "|-heal|p1a: Milotic|32/100|[from] Grassy Terrain",
+          "|-heal|p1b: Amoonguss|100/100|[from] Grassy Terrain",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 110.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "icebeam",
+            "2": "pollenpuff"
+          }
+        },
+        "chosen_score": 260.5,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 260.5,
+            "projection": {
+              "score": 110.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 150.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 148.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.068
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 109.8
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 150.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 148.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.068
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 109.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "milotic": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Scald": "special",
+              "Ice Beam": "special",
+              "scald": "special"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          149.0
+        ],
+        "estimated_opponent_speeds": [
+          101.0,
+          50.0
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "urshifurapidstrike",
+          "move": "closecombat",
+          "foe": "milotic",
+          "target": 1,
+          "target_hp": 0.32,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    }
+  ]
+}

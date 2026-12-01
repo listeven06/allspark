@@ -1,0 +1,1718 @@
+{
+  "match": "2a56f251266956f50f46",
+  "seat": 0,
+  "policy": "evaluation-baseline",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "landorustherian",
+    "whimsicott"
+  ],
+  "opponent_leads": [
+    "ironhands",
+    "tornadus"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-treads",
+      "reason": "Earthquake has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Ting-Lu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Iron Hands",
+          "Ting-Lu"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Garchomp",
+          "Ting-Lu",
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-whimsicott",
+      "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Iron Hands",
+          "Ting-Lu"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Garchomp",
+          "Ting-Lu",
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tyranitar",
+      "reason": "Rock Slide has 2× type effectiveness into revealed Tornadus.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Gholdengo",
+          "Iron Hands",
+          "Ting-Lu",
+          "Tornadus"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Hands",
+          "Garchomp"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-hatterene",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Gholdengo",
+          "Iron Hands",
+          "Ting-Lu",
+          "Tornadus"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Hands",
+          "Garchomp"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "landorustherian",
+          "whimsicott",
+          "irontreads",
+          "rillaboom"
+        ],
+        "leads": [
+          "landorustherian",
+          "whimsicott"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into ironhands, 2× into tornadus).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 411.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 397.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 14.1
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 289.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 122.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "irontreads"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 285.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 126.6
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 201.6,
+            "setup_points": [
+              0,
+              75
+            ],
+            "projection": null,
+            "score_gap": 210.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 126.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 285.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          184.0
+        ],
+        "estimated_opponent_speeds": [
+          70.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into ironhands, 2× into tornadus).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 411.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 397.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 14.1
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 289.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 122.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "irontreads"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 285.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 126.6
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 201.6,
+            "setup_points": [
+              0,
+              75
+            ],
+            "projection": null,
+            "score_gap": 210.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 191.6,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": null,
+            "score_gap": 220.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "fakeout": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          122.66666666666666
+        ],
+        "estimated_opponent_speeds": [
+          70.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into tinglu, 2× into tornadus).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 411.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "irontreads"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 285.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 126.6
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "irontreads"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 285.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 126.6
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 201.6,
+            "setup_points": [
+              0,
+              75
+            ],
+            "projection": null,
+            "score_gap": 210.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 191.6,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": null,
+            "score_gap": 220.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          122.66666666666666
+        ],
+        "estimated_opponent_speeds": [
+          65.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into tinglu, 0.5× into garchomp).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 335.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 335.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "irontreads"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 285.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 50.6
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 115.6,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": null,
+            "score_gap": 220.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 50.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 285.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          122.66666666666666
+        ],
+        "estimated_opponent_speeds": [
+          65.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "irontreads"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "irontreads"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          65.0,
+          169.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into tinglu, 0.5× into garchomp).",
+        "slot_1": "Chosen for pressure (1× into tinglu, 1× into garchomp, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 275.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "highhorsepower",
+                "target": 1
+              }
+            },
+            "score": 186.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 89.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 164.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 110.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "highhorsepower",
+                "target": 1
+              }
+            },
+            "score": 135.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 140.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          173.0
+        ],
+        "estimated_opponent_speeds": [
+          65.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into tinglu, 0.5× into garchomp).",
+        "slot_1": "Chosen for pressure (1× into tinglu, 1× into garchomp, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 275.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "highhorsepower",
+                "target": 1
+              }
+            },
+            "score": 186.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 89.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 164.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 110.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "highhorsepower",
+                "target": 1
+              }
+            },
+            "score": 135.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 140.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          173.0
+        ],
+        "estimated_opponent_speeds": [
+          65.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into tinglu, 0.5× into garchomp).",
+        "slot_1": "Chosen for pressure (1× into tinglu, 1× into garchomp, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 275.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "highhorsepower",
+                "target": 1
+              }
+            },
+            "score": 186.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 89.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 164.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 110.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "highhorsepower",
+                "target": 1
+              }
+            },
+            "score": 135.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 140.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          173.0
+        ],
+        "estimated_opponent_speeds": [
+          65.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "rillaboom"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          65.0,
+          169.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 8,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into tinglu, 0.5× into garchomp).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 518.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              }
+            },
+            "score": 284.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 234.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          65.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 9,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 468.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              }
+            },
+            "score": 234.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 234.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          65.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 10,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 234.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              }
+            },
+            "score": 234.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "fakeout": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          70.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 11,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 234.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              }
+            },
+            "score": 234.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "fakeout": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          70.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

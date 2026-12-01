@@ -1,0 +1,1483 @@
+{
+  "match": "84b231e9c6c9d9d685f8",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "urshifurapidstrike",
+    "sableye"
+  ],
+  "opponent_leads": [
+    "tornadus",
+    "rillaboom"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-urshifu-rapid-strike",
+      "reason": "Prioritize Urshifu for strong contact attacks that bypass Protect.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Wild Charge has 4× type effectiveness into revealed Pelipper. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Pelipper",
+          "Tornadus"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Tornadus",
+          "Pelipper"
+        ],
+        "viable_compositions": [
+          "COMP-01",
+          "COMP-05"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-bundle",
+      "reason": "Freeze-Dry has 2× type effectiveness into revealed Tornadus. Answers an opposing core.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Pelipper",
+          "Tornadus"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Tornadus",
+          "Pelipper"
+        ],
+        "viable_compositions": [
+          "COMP-01",
+          "COMP-03"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-amoonguss",
+      "reason": "Sludge Bomb has 2× type effectiveness into revealed Iron Valiant. Completes part of the composition core; fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Valiant",
+          "Pelipper",
+          "Rillaboom",
+          "Tornadus"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Valiant",
+          "Pelipper"
+        ],
+        "viable_compositions": [
+          "COMP-01",
+          "COMP-03"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 1× type effectiveness into revealed Iron Valiant.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Valiant",
+          "Pelipper",
+          "Rillaboom",
+          "Tornadus"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Valiant",
+          "Pelipper"
+        ],
+        "viable_compositions": [
+          "COMP-06",
+          "COMP-04"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sableye",
+      "reason": "Adds support or coverage from the remaining legal cards. No strong direct counter was identified for the evaluated threats. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Gyarados",
+          "Iron Valiant",
+          "Pelipper",
+          "Rillaboom",
+          "Tornadus"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Valiant",
+          "Garchomp"
+        ],
+        "viable_compositions": [
+          "COMP-06",
+          "COMP-04"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "urshifurapidstrike",
+          "sableye",
+          "ironhands",
+          "amoonguss"
+        ],
+        "leads": [
+          "urshifurapidstrike",
+          "sableye"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "ironvaliant",
+          "tornadus"
+        ],
+        "historical_score": 0.5,
+        "composition": null,
+        "scripted_leads": false,
+        "exact_samples": 0
+      },
+      "training_seat_records": 256
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into rillaboom, 1.5× STAB, fakeout may cover one reply, Drops one or both defenses after the attack).",
+        "slot_1": "Try to stop Bleakwind Storm from hitting the team before the partner can act."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "urshifurapidstrike",
+              "hp": 1.0
+            },
+            {
+              "species": "sableye",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Urshifu|Urshifu-Rapid-Strike, L50, F|176/176",
+          "|switch|p1b: Sableye|Sableye, L50, M|157/157",
+          "|switch|p2a: Tornadus|Tornadus, L50, M|100/100",
+          "|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100",
+          "|turn|1"
+        ],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": 214.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.232,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bleakwindstorm",
+            "2": "grassyglide"
+          }
+        },
+        "chosen_score": 572.8,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "surgingstrikes",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 1
+              }
+            },
+            "score": 455.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 44.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 117.8
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              }
+            },
+            "score": 424.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 270.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.657
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 148.4
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              }
+            },
+            "score": 273.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 231.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.704,
+                0.657
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 299.1
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          149,
+          70
+        ],
+        "estimated_opponent_speeds": [
+          179,
+          124
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "urshifurapidstrike",
+          "move": "closecombat",
+          "foe": "rillaboom",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "sableye",
+          "move": "fakeout",
+          "foe": "tornadus",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack",
+        "risky_attack_with_cover"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.09999999999999998,
+          "recoil": 0.0,
+          "ko": false
+        },
+        "slot_0": {
+          "damage": 0.63,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "ironhands"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "urshifurapidstrike",
+              "hp": 1.0
+            },
+            null
+          ],
+          [
+            {
+              "species": "tornadus",
+              "hp": 0.9
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.18
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Urshifu|Urshifu-Rapid-Strike, L50, F|176/176",
+          "|switch|p1b: Sableye|Sableye, L50, M|157/157",
+          "|switch|p2a: Tornadus|Tornadus, L50, M|100/100",
+          "|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100",
+          "|turn|1",
+          "|move|p1b: Sableye|Fake Out|p2a: Tornadus",
+          "|-damage|p2a: Tornadus|90/100",
+          "|cant|p2a: Tornadus|flinch",
+          "|move|p1a: Urshifu|Close Combat|p2b: Rillaboom",
+          "|-damage|p2b: Rillaboom|37/100",
+          "|move|p2b: Rillaboom|Wood Hammer|p1b: Sableye",
+          "|-damage|p1b: Sableye|0 fnt",
+          "|faint|p1b: Sableye",
+          "|-damage|p2b: Rillaboom|12/100|[from] Recoil",
+          "|-heal|p2b: Rillaboom|18/100|[from] Grassy Terrain"
+        ],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": -26.3,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.797
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bleakwindstorm",
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": -26.3,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": -26.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -26.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.797
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "amoonguss"
+              }
+            },
+            "score": -72.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -72.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.442
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 46.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          149,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          179,
+          124
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "aquajet",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into rillaboom, 1.5× STAB, priority can act before normal attacks).",
+        "slot_1": "Try to stop Bleakwind Storm from hitting the team before the partner can act."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "urshifurapidstrike",
+              "hp": 1.0
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "tornadus",
+              "hp": 0.9
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.18
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1b: Sableye|Fake Out|p2a: Tornadus",
+          "|-damage|p2a: Tornadus|90/100",
+          "|cant|p2a: Tornadus|flinch",
+          "|move|p1a: Urshifu|Close Combat|p2b: Rillaboom",
+          "|-damage|p2b: Rillaboom|37/100",
+          "|move|p2b: Rillaboom|Wood Hammer|p1b: Sableye",
+          "|-damage|p1b: Sableye|0 fnt",
+          "|faint|p1b: Sableye",
+          "|-damage|p2b: Rillaboom|12/100|[from] Recoil",
+          "|-heal|p2b: Rillaboom|18/100|[from] Grassy Terrain",
+          "|switch|p1b: Iron Hands|Iron Hands, L50|259/259",
+          "|turn|2"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 406.3,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            1.0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "bleakwindstorm",
+            "2": "grassyglide"
+          }
+        },
+        "chosen_score": 646.7,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "aquajet",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 1
+              }
+            },
+            "score": 646.7,
+            "projection": {
+              "score": 406.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "surgingstrikes",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              }
+            },
+            "score": 629.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 254.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.034,
+                0.797
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 17.1
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              }
+            },
+            "score": 574.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.797
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 72.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "amoonguss"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              }
+            },
+            "score": 389.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 307.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.442,
+                0.797
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 257.1
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          149,
+          73
+        ],
+        "estimated_opponent_speeds": [
+          179,
+          124
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "urshifurapidstrike",
+          "move": "aquajet",
+          "foe": "rillaboom",
+          "target": 2,
+          "target_hp": 0.18,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "ironhands",
+          "move": "fakeout",
+          "foe": "tornadus",
+          "target": 1,
+          "target_hp": 0.9,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "priority_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.21999999999999997,
+          "recoil": 0.0,
+          "ko": false
+        },
+        "slot_0": {
+          "damage": 0.13999999999999999,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "amoonguss"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "tornadus",
+              "hp": 0.68
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.1
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1b: Sableye|Fake Out|p2a: Tornadus",
+          "|-damage|p2a: Tornadus|90/100",
+          "|cant|p2a: Tornadus|flinch",
+          "|move|p1a: Urshifu|Close Combat|p2b: Rillaboom",
+          "|-damage|p2b: Rillaboom|37/100",
+          "|move|p2b: Rillaboom|Wood Hammer|p1b: Sableye",
+          "|-damage|p1b: Sableye|0 fnt",
+          "|faint|p1b: Sableye",
+          "|-damage|p2b: Rillaboom|12/100|[from] Recoil",
+          "|-heal|p2b: Rillaboom|18/100|[from] Grassy Terrain",
+          "|switch|p1b: Iron Hands|Iron Hands, L50|259/259",
+          "|turn|2",
+          "|move|p1b: Iron Hands|Fake Out|p2a: Tornadus",
+          "|-damage|p2a: Tornadus|68/100",
+          "|move|p1a: Urshifu|Aqua Jet|p2b: Rillaboom",
+          "|-damage|p2b: Rillaboom|4/100",
+          "|move|p2b: Rillaboom|Grassy Glide|p1a: Urshifu",
+          "|-damage|p1a: Urshifu|0 fnt",
+          "|faint|p1a: Urshifu",
+          "|cant|p2a: Tornadus|flinch",
+          "|-heal|p2b: Rillaboom|10/100|[from] Grassy Terrain"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": -63.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.442,
+            0.278
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bleakwindstorm",
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": -63.8,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "amoonguss"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -63.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -63.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.442,
+                0.278
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "grassyglide": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          73
+        ],
+        "estimated_opponent_speeds": [
+          179,
+          124
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "sludgebomb",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into rillaboom, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into tornadus, 1.5× STAB, estimated recoil 7% of maximum HP)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "amoonguss",
+              "hp": 1.0
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "tornadus",
+              "hp": 0.68
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.1
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1b: Iron Hands|Fake Out|p2a: Tornadus",
+          "|-damage|p2a: Tornadus|68/100",
+          "|move|p1a: Urshifu|Aqua Jet|p2b: Rillaboom",
+          "|-damage|p2b: Rillaboom|4/100",
+          "|move|p2b: Rillaboom|Grassy Glide|p1a: Urshifu",
+          "|-damage|p1a: Urshifu|0 fnt",
+          "|faint|p1a: Urshifu",
+          "|cant|p2a: Tornadus|flinch",
+          "|-heal|p2b: Rillaboom|10/100|[from] Grassy Terrain",
+          "|switch|p1a: Amoonguss|Amoonguss, L50, M|220/220",
+          "|turn|3"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0.0656
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.442,
+            0.212
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bleakwindstorm",
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": 531.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "pollenpuff",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              }
+            },
+            "score": 441.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0.0656
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.442,
+                0.212
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bleakwindstorm",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 90.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "grassyglide": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          50,
+          73
+        ],
+        "estimated_opponent_speeds": [
+          179,
+          124
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "amoonguss",
+          "move": "sludgebomb",
+          "foe": "rillaboom",
+          "target": 2,
+          "target_hp": 0.1,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "ironhands",
+          "move": "wildcharge",
+          "foe": "tornadus",
+          "target": 1,
+          "target_hp": 0.68,
+          "safer_ko_moves": [
+            "closecombat"
+          ]
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.68,
+          "recoil": 0.12355212355212353,
+          "ko": true
+        }
+      },
+      "error_tags": [
+        "recoil_with_estimated_recoil_free_ko"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "sludgebomb",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironvaliant, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (4× into pelipper, 1.5× STAB, estimated recoil 10% of maximum HP)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "amoonguss",
+              "hp": 0.5136363636363637
+            },
+            {
+              "species": "ironhands",
+              "hp": 0.2277992277992278
+            }
+          ],
+          [
+            {
+              "species": "pelipper",
+              "hp": 1.0
+            },
+            {
+              "species": "ironvaliant",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2a: Tornadus|Bleakwind Storm|p1b: Iron Hands|[spread] p1a,p1b",
+          "|-damage|p1a: Amoonguss|100/220",
+          "|-damage|p1b: Iron Hands|213/259",
+          "|move|p2b: Rillaboom|Wood Hammer|p1b: Iron Hands",
+          "|-damage|p1b: Iron Hands|75/259",
+          "|-damage|p2b: Rillaboom|0 fnt|[from] Recoil",
+          "|faint|p2b: Rillaboom",
+          "|move|p1b: Iron Hands|Wild Charge|p2a: Tornadus",
+          "|-damage|p2a: Tornadus|0 fnt",
+          "|faint|p2a: Tornadus",
+          "|-damage|p1b: Iron Hands|43/259|[from] Recoil",
+          "|move|p1a: Amoonguss|Sludge Bomb|p2: Tornadus|[notarget]",
+          "|-fail|p1a: Amoonguss",
+          "|-heal|p1b: Iron Hands|59/259|[from] Grassy Terrain",
+          "|-heal|p1a: Amoonguss|113/220|[from] Grassy Terrain",
+          "|switch|p2a: Pelipper|Pelipper, L50, F|100/100",
+          "|switch|p2b: Iron Valiant|Iron Valiant, L50|100/100",
+          "|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper",
+          "|-activate|p2b: Iron Valiant|ability: Quark Drive|[fromitem]",
+          "|turn|4"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0.0965
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "hurricane",
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 797.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              }
+            },
+            "score": 662.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0.0965
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 135.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "pelipper": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hurricane": "special",
+              "Weather Ball": "special"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          33,
+          73
+        ],
+        "estimated_opponent_speeds": [
+          85,
+          276
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "amoonguss",
+          "move": "sludgebomb",
+          "foe": "ironvaliant",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "ironhands",
+          "move": "wildcharge",
+          "foe": "pelipper",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

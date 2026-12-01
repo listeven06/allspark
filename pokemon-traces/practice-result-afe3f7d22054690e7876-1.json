@@ -1,0 +1,2246 @@
+{
+  "match": "afe3f7d22054690e7876",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "thundurus",
+    "greattusk"
+  ],
+  "opponent_leads": [
+    "talonflame",
+    "garchomp"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-thundurus",
+      "reason": "Thunderbolt has 2× type effectiveness into revealed Iron Bundle.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Bundle"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Iron Bundle"
+        ],
+        "viable_compositions": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-great-tusk",
+      "reason": "Close Combat has 2× type effectiveness into revealed Iron Bundle. Completes part of the composition core; fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Bundle"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Iron Bundle"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-09"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Iron Bundle. Fits a viable composition; answers an opposing core.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Hatterene",
+          "Iron Bundle",
+          "Landorus-Therian"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Landorus-Therian",
+          "Iron Bundle",
+          "Hatterene"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-09"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-arcanine",
+      "reason": "Flare Blitz has 1× type effectiveness into revealed Hatterene. Completes part of the composition core; fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Hatterene",
+          "Iron Bundle",
+          "Landorus-Therian"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Landorus-Therian",
+          "Iron Bundle",
+          "Hatterene"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-09"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-salamence",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Iron Bundle.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Hatterene",
+          "Iron Bundle",
+          "Landorus-Therian",
+          "Talonflame",
+          "Ursaluna"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Landorus-Therian",
+          "Iron Bundle",
+          "Hatterene"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-09"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-cresselia",
+      "reason": "Icy Wind has 4× type effectiveness into revealed Landorus-Therian.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Hatterene",
+          "Iron Bundle",
+          "Landorus-Therian",
+          "Talonflame",
+          "Ursaluna"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Landorus-Therian",
+          "Iron Bundle",
+          "Hatterene"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-09"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "thundurus",
+          "greattusk",
+          "rillaboom",
+          "salamence"
+        ],
+        "leads": [
+          "thundurus",
+          "greattusk"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "ironbundle",
+          "landorustherian"
+        ],
+        "historical_score": 0.5,
+        "composition": "COMP-11",
+        "scripted_leads": true,
+        "exact_samples": 0
+      },
+      "training_seat_records": 252
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "thunderbolt",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into talonflame, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (4× into talonflame, 0.5× into garchomp)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "thundurus",
+              "hp": 1.0
+            },
+            {
+              "species": "greattusk",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "talonflame",
+              "hp": 1.0
+            },
+            {
+              "species": "garchomp",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Talonflame|Talonflame, L50, F|100/100",
+          "|switch|p1b: Garchomp|Garchomp, L50, F|100/100",
+          "|switch|p2a: Thundurus|Thundurus, L50, M|154/154",
+          "|switch|p2b: Great Tusk|Great Tusk, L50|222/222",
+          "|-activate|p2b: Great Tusk|ability: Protosynthesis|[fromitem]",
+          "|turn|1"
+        ],
+        "composition": "COMP-11",
+        "composition_phase": "opening",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.38,
+            0.496
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bravebird",
+            "2": "rockslide"
+          }
+        },
+        "chosen_score": 578.8,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "headlongrush",
+                "target": 2
+              }
+            },
+            "score": 502.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.38,
+                0.496
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 76.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 436.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 29.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.102,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 142.4
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": 302.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -48.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.38,
+                0.126
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bravebird",
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 276.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "talonflame": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Brave Bird": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          179,
+          118
+        ],
+        "estimated_opponent_speeds": [
+          195,
+          169
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "thundurus",
+          "move": "thunderbolt",
+          "foe": "talonflame",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.79,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "thunderbolt",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironbundle, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironbundle, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "thundurus",
+              "hp": 0.2792207792207792
+            },
+            {
+              "species": "greattusk",
+              "hp": 0.42342342342342343
+            }
+          ],
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.82
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1a: Talonflame|Brave Bird|p2b: Great Tusk",
+          "|-damage|p2b: Great Tusk|100/222",
+          "|-damage|p1a: Talonflame|79/100|[from] Recoil",
+          "|move|p2a: Thundurus|Thunderbolt|p1a: Talonflame",
+          "|-damage|p1a: Talonflame|0 fnt",
+          "|faint|p1a: Talonflame",
+          "|-damage|p2a: Thundurus|139/154|[from] item: Life Orb",
+          "|move|p1b: Garchomp|Rock Slide|p2a: Thundurus|[spread] p2a,p2b",
+          "|-damage|p2a: Thundurus|43/154",
+          "|-damage|p2b: Great Tusk|94/222",
+          "|move|p2b: Great Tusk|Rock Slide|p1b: Garchomp",
+          "|-damage|p1b: Garchomp|82/100",
+          "|switch|p1a: Iron Bundle|Iron Bundle, L50|100/100",
+          "|-activate|p1a: Iron Bundle|ability: Quark Drive|[fromitem]",
+          "|turn|2"
+        ],
+        "composition": "COMP-11",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.391
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "rockslide"
+          }
+        },
+        "chosen_score": 682.8,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 534.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 147.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.279,
+                0.165
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 147.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 534.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 147.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.279,
+                0.165
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 147.9
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 454.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 122.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.812,
+                0.165
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 228.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "ironbundle": {
+            "source": "historical_preset",
+            "categories": [
+              "special"
+            ],
+            "attacks": {}
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "rockslide": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          179,
+          118
+        ],
+        "estimated_opponent_speeds": [
+          234,
+          169
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "thundurus",
+          "move": "thunderbolt",
+          "foe": "ironbundle",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "greattusk",
+          "move": "closecombat",
+          "foe": "ironbundle",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "thunderbolt",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironbundle, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironbundle, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "thundurus",
+              "hp": 0.2792207792207792
+            },
+            {
+              "species": "greattusk",
+              "hp": 0.16666666666666666
+            }
+          ],
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.82
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1a: Iron Bundle|Protect|p1a: Iron Bundle",
+          "|move|p2a: Thundurus|Thunderbolt|p1a: Iron Bundle",
+          "|-activate|p1a: Iron Bundle|move: Protect",
+          "|move|p1b: Garchomp|Earthquake|p2b: Great Tusk|[spread] p2b",
+          "|-activate|p1a: Iron Bundle|move: Protect",
+          "|-immune|p2a: Thundurus",
+          "|-damage|p2b: Great Tusk|37/222",
+          "|move|p2b: Great Tusk|Close Combat|p1a: Iron Bundle",
+          "|-activate|p1a: Iron Bundle|move: Protect",
+          "|turn|3"
+        ],
+        "composition": "COMP-11",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.134
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "rockslide"
+          }
+        },
+        "chosen_score": 682.8,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "headlongrush",
+                "target": 2
+              }
+            },
+            "score": 502.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.134
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 180.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 411.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 4.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.167
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 271.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "salamence"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 350.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 18.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 332.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "ironbundle": {
+            "source": "historical_preset",
+            "categories": [
+              "special"
+            ],
+            "attacks": {}
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "earthquake": "physical",
+              "rockslide": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          179,
+          118
+        ],
+        "estimated_opponent_speeds": [
+          234,
+          169
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "thundurus",
+          "move": "thunderbolt",
+          "foe": "ironbundle",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "greattusk",
+          "move": "closecombat",
+          "foe": "ironbundle",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 1.0,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "rillaboom"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "salamence"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            {
+              "species": "garchomp",
+              "hp": 0.82
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1a: Iron Bundle|Protect|p1a: Iron Bundle",
+          "|move|p2a: Thundurus|Thunderbolt|p1a: Iron Bundle",
+          "|-activate|p1a: Iron Bundle|move: Protect",
+          "|move|p1b: Garchomp|Earthquake|p2b: Great Tusk|[spread] p2b",
+          "|-activate|p1a: Iron Bundle|move: Protect",
+          "|-immune|p2a: Thundurus",
+          "|-damage|p2b: Great Tusk|37/222",
+          "|move|p2b: Great Tusk|Close Combat|p1a: Iron Bundle",
+          "|-activate|p1a: Iron Bundle|move: Protect",
+          "|turn|3",
+          "|move|p1a: Iron Bundle|Hydro Pump|p2b: Great Tusk",
+          "|-damage|p2b: Great Tusk|0 fnt",
+          "|faint|p2b: Great Tusk",
+          "|move|p2a: Thundurus|Thunderbolt|p1a: Iron Bundle",
+          "|-damage|p1a: Iron Bundle|0 fnt",
+          "|faint|p1a: Iron Bundle",
+          "|-damage|p2a: Thundurus|28/154|[from] item: Life Orb",
+          "|move|p1b: Garchomp|Iron Head|p2a: Thundurus",
+          "|-damage|p2a: Thundurus|0 fnt",
+          "|faint|p2a: Thundurus"
+        ],
+        "composition": "COMP-11",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": -90.2,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.81,
+            0.496
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "rockslide"
+          }
+        },
+        "chosen_score": -90.2,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "salamence"
+              }
+            },
+            "score": -90.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -90.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.81,
+                0.496
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "salamence"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": -90.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -90.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.496,
+                0.81
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "earthquake": "physical",
+              "rockslide": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          169
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into hatterene, 1.5× STAB, estimated recoil 16% of maximum HP).",
+        "slot_1": "Chosen for pressure (2× into garchomp, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            {
+              "species": "salamence",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "hatterene",
+              "hp": 1.0
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.82
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1a: Iron Bundle|Hydro Pump|p2b: Great Tusk",
+          "|-damage|p2b: Great Tusk|0 fnt",
+          "|faint|p2b: Great Tusk",
+          "|move|p2a: Thundurus|Thunderbolt|p1a: Iron Bundle",
+          "|-damage|p1a: Iron Bundle|0 fnt",
+          "|faint|p1a: Iron Bundle",
+          "|-damage|p2a: Thundurus|28/154|[from] item: Life Orb",
+          "|move|p1b: Garchomp|Iron Head|p2a: Thundurus",
+          "|-damage|p2a: Thundurus|0 fnt",
+          "|faint|p2a: Thundurus",
+          "|switch|p1a: Hatterene|Hatterene, L50, F|100/100",
+          "|switch|p2a: Rillaboom|Rillaboom, L50, F|205/205",
+          "|switch|p2b: Salamence|Salamence, L50, M|171/171",
+          "|turn|4"
+        ],
+        "composition": "COMP-11",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 372.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.161,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.71,
+            0.659
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "dazzlinggleam",
+            "2": "rockslide"
+          }
+        },
+        "chosen_score": 936.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 936.1,
+            "projection": {
+              "score": 372.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.71,
+                0.659
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 936.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 372.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.71,
+                0.659
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 858.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 262.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.871,
+                0.659
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 78.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 733.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 409.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.657,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 202.5
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 715.1,
+            "setup_points": [
+              0,
+              130
+            ],
+            "projection": {
+              "score": 372.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.71,
+                0.659
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 221.0
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 460.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.591,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "rockslide"
+              }
+            },
+            "score_gap": 475.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "hatterene": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "Mystical Fire": "special"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "earthquake": "physical",
+              "rockslide": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124,
+          167
+        ],
+        "estimated_opponent_speeds": [
+          44,
+          169
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "woodhammer",
+          "foe": "hatterene",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "salamence",
+          "move": "dracometeor",
+          "foe": "garchomp",
+          "target": 2,
+          "target_hp": 0.82,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.8200000000000001,
+          "recoil": 0.2195121951219512,
+          "ko": false
+        }
+      },
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "grassyglide",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into hatterene, 1.5× STAB, estimated KO without recoil, priority can act before normal attacks).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.5609756097560976
+            },
+            null
+          ],
+          [
+            {
+              "species": "hatterene",
+              "hp": 0.24
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p1b: Garchomp|Protect|p1b: Garchomp",
+          "|move|p2b: Salamence|Draco Meteor|p1b: Garchomp",
+          "|-activate|p1b: Garchomp|move: Protect",
+          "|move|p2a: Rillaboom|Wood Hammer|p1a: Hatterene",
+          "|-damage|p1a: Hatterene|18/100",
+          "|-damage|p2a: Rillaboom|160/205|[from] Recoil",
+          "|move|p1a: Hatterene|Dazzling Gleam|p2b: Salamence|[spread] p2a,p2b",
+          "|-damage|p2a: Rillaboom|103/205",
+          "|-damage|p2b: Salamence|0 fnt",
+          "|faint|p2b: Salamence",
+          "|-heal|p1b: Garchomp|88/100|[from] Grassy Terrain",
+          "|-heal|p2a: Rillaboom|115/205|[from] Grassy Terrain",
+          "|-heal|p1a: Hatterene|24/100|[from] Grassy Terrain",
+          "|turn|5"
+        ],
+        "composition": "COMP-11",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 299.2,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.378,
+            0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "dazzlinggleam",
+            "2": "ironhead"
+          }
+        },
+        "chosen_score": 473.8,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 473.8,
+            "projection": {
+              "score": 299.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.378,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 473.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 299.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.378,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 369.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 299.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.378,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 104.6
+          },
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 364.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 299.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.039,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.339,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 109.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "hatterene": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "Mystical Fire": "special",
+              "dazzlinggleam": "special"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "earthquake": "physical",
+              "rockslide": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          44,
+          169
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "grassyglide",
+          "foe": "hatterene",
+          "target": 1,
+          "target_hp": 0.24,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "priority_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.24,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into garchomp, 1.5× STAB, estimated recoil 15% of maximum HP).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.44390243902439025
+            },
+            null
+          ],
+          [
+            null,
+            {
+              "species": "garchomp",
+              "hp": 0.94
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p2a: Rillaboom|Grassy Glide|p1a: Hatterene",
+          "|-damage|p1a: Hatterene|0 fnt",
+          "|faint|p1a: Hatterene",
+          "|move|p1b: Garchomp|Iron Head|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|79/205",
+          "|-heal|p1b: Garchomp|94/100|[from] Grassy Terrain",
+          "|-heal|p2a: Rillaboom|91/205|[from] Grassy Terrain",
+          "|turn|6"
+        ],
+        "composition": "COMP-11",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.1512,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.11,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "ironhead"
+          }
+        },
+        "chosen_score": 214.3,
+        "alternatives": {
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 214.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1512,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.11,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 109.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.261,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 104.7
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 109.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.261,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 104.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "earthquake": "physical",
+              "rockslide": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          169
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "woodhammer",
+          "foe": "garchomp",
+          "target": 2,
+          "target_hp": 0.94,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into garchomp, 1.5× STAB, estimated recoil 16% of maximum HP).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.5024390243902439
+            },
+            null
+          ],
+          [
+            null,
+            {
+              "species": "garchomp",
+              "hp": 0.99
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|6",
+          "|move|p1b: Garchomp|Protect|p1b: Garchomp",
+          "|move|p2a: Rillaboom|Wood Hammer|p1b: Garchomp",
+          "|-activate|p1b: Garchomp|move: Protect",
+          "|-heal|p1b: Garchomp|99/100|[from] Grassy Terrain",
+          "|-heal|p2a: Rillaboom|103/205|[from] Grassy Terrain",
+          "|turn|7"
+        ],
+        "composition": "COMP-11",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.161,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.159,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "ironhead"
+          }
+        },
+        "chosen_score": 213.1,
+        "alternatives": {
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 213.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.159,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 109.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.32,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 103.5
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 109.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.32,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 103.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "earthquake": "physical",
+              "rockslide": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          169
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "woodhammer",
+          "foe": "garchomp",
+          "target": 2,
+          "target_hp": 0.99,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

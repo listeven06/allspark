@@ -1,0 +1,1589 @@
+{
+  "composition_pool": {},
+  "match": "cc04f983bcaa0906579f",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "rillaboom",
+    "tornadus"
+  ],
+  "opponent_leads": [
+    "basculegion",
+    "farigiraf"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-thundurus",
+      "reason": "Best opening score for coverage and support across the available pool. Adjusted result score 41% from 24 recorded drafts, including 0 confirmed first picks.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "counter_availability": {},
+        "opening_pick": true
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-valiant",
+      "reason": "Close Combat has 2× type effectiveness into revealed Iron Bundle. Completes part of the composition core; fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Bundle"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Bundle"
+        ],
+        "viable_compositions": [
+          "COMP-09",
+          "COMP-11"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Basculegion. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Bundle"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Bundle"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-05"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 2× type effectiveness into revealed Torkoal.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Farigiraf",
+          "Iron Bundle",
+          "Torkoal"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Torkoal",
+          "Farigiraf",
+          "Basculegion"
+        ],
+        "viable_compositions": [
+          "COMP-05",
+          "COMP-09"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tornadus",
+      "reason": "Bleakwind Storm has 1× type effectiveness into revealed Torkoal. Completes part of the composition core; fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Farigiraf",
+          "Iron Bundle",
+          "Torkoal"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Torkoal",
+          "Farigiraf",
+          "Basculegion"
+        ],
+        "viable_compositions": [
+          "COMP-02",
+          "COMP-05"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ting-lu",
+      "reason": "Earthquake has 2× type effectiveness into revealed Torkoal. Completes part of the composition core; fits a viable composition; ruin ability weakens allied offense.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Cresselia",
+          "Farigiraf",
+          "Iron Bundle",
+          "Iron Hands",
+          "Torkoal"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Cresselia",
+          "Iron Hands",
+          "Torkoal"
+        ],
+        "viable_compositions": [
+          "COMP-09",
+          "COMP-11"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "rillaboom",
+          "tornadus",
+          "ironvaliant",
+          "landorustherian"
+        ],
+        "leads": [
+          "rillaboom",
+          "tornadus"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "cresselia",
+          "ironhands"
+        ],
+        "historical_score": 0.667,
+        "composition": "COMP-11",
+        "scripted_leads": false,
+        "exact_samples": 0
+      },
+      "training_seat_records": 268
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "uturn",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into farigiraf).",
+        "slot_1": "Chosen for pressure (1× into basculegion, 1× into farigiraf, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 1.0
+            },
+            {
+              "species": "farigiraf",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Rillaboom|Rillaboom, L50, F|205/205",
+          "|switch|p1b: Tornadus|Tornadus, L50, M|186/186",
+          "|switch|p2a: Basculegion|Basculegion, L50, M|100/100",
+          "|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100",
+          "|turn|1"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": 275.6,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.197
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "wavecrash",
+            "2": "dazzlinggleam"
+          }
+        },
+        "chosen_score": 595.6,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 595.6,
+            "projection": {
+              "score": 275.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.197
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 593.8,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": {
+              "score": 310.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.465
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 1.8
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 593.8,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": {
+              "score": 310.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.465
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 1.8
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 593.8,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": {
+              "score": 310.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.465
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 1.8
+          },
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 574.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 275.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.161,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.839,
+                0.197
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 20.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 481.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 341.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.704,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 114.1
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironvaliant"
+              }
+            },
+            "score": 412.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 273.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.177
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 182.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical"
+            }
+          },
+          "farigiraf": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124,
+          179
+        ],
+        "estimated_opponent_speeds": [
+          130,
+          72
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "uturn",
+          "foe": "farigiraf",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.51,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "ironvaliant"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            null
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.57
+            },
+            {
+              "species": "farigiraf",
+              "hp": 0.19
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Rillaboom|Rillaboom, L50, F|205/205",
+          "|switch|p1b: Tornadus|Tornadus, L50, M|186/186",
+          "|switch|p2a: Basculegion|Basculegion, L50, M|100/100",
+          "|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100",
+          "|turn|1",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Farigiraf|[spread] p2a,p2b",
+          "|-damage|p2a: Basculegion|66/100",
+          "|-damage|p2b: Farigiraf|70/100",
+          "|move|p2a: Basculegion|Liquidation|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|0 fnt",
+          "|faint|p1b: Tornadus",
+          "|-damage|p2a: Basculegion|57/100|[from] item: Life Orb",
+          "|move|p1a: Rillaboom|U-turn|p2b: Farigiraf",
+          "|-damage|p2b: Farigiraf|19/100"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": -172.7,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "wavecrash",
+            "2": "psychic"
+          }
+        },
+        "chosen_score": -172.7,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironvaliant"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -172.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -172.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -172.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -172.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "liquidation",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical",
+              "liquidation": "physical"
+            }
+          },
+          "farigiraf": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          130,
+          72
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "rillaboom"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "landorustherian"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            null
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.63
+            },
+            {
+              "species": "farigiraf",
+              "hp": 0.25
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Rillaboom|Rillaboom, L50, F|205/205",
+          "|switch|p1b: Tornadus|Tornadus, L50, M|186/186",
+          "|switch|p2a: Basculegion|Basculegion, L50, M|100/100",
+          "|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100",
+          "|turn|1",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Farigiraf|[spread] p2a,p2b",
+          "|-damage|p2a: Basculegion|66/100",
+          "|-damage|p2b: Farigiraf|70/100",
+          "|move|p2a: Basculegion|Liquidation|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|0 fnt",
+          "|faint|p1b: Tornadus",
+          "|-damage|p2a: Basculegion|57/100|[from] item: Life Orb",
+          "|move|p1a: Rillaboom|U-turn|p2b: Farigiraf",
+          "|-damage|p2b: Farigiraf|19/100",
+          "|switch|p1a: Iron Valiant|Iron Valiant, L50|149/149|[from] U-turn",
+          "|-activate|p1a: Iron Valiant|ability: Quark Drive|[fromitem]",
+          "|move|p2b: Farigiraf|Psychic|p1a: Iron Valiant",
+          "|-damage|p1a: Iron Valiant|0 fnt",
+          "|faint|p1a: Iron Valiant",
+          "|-heal|p2a: Basculegion|63/100|[from] Grassy Terrain",
+          "|-heal|p2b: Farigiraf|25/100|[from] Grassy Terrain"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": -270.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "liquidation",
+            "2": "psychic"
+          }
+        },
+        "chosen_score": -270.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": -270.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -270.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "liquidation",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": -270.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -270.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "liquidation",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical",
+              "liquidation": "physical"
+            }
+          },
+          "farigiraf": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          130,
+          72
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "grassyglide",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "uturn",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into basculegion, 1.5× STAB, estimated KO without recoil, priority can act before normal attacks).",
+        "slot_1": "Chosen for pressure (2× into farigiraf)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.63
+            },
+            {
+              "species": "farigiraf",
+              "hp": 0.25
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Farigiraf|[spread] p2a,p2b",
+          "|-damage|p2a: Basculegion|66/100",
+          "|-damage|p2b: Farigiraf|70/100",
+          "|move|p2a: Basculegion|Liquidation|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|0 fnt",
+          "|faint|p1b: Tornadus",
+          "|-damage|p2a: Basculegion|57/100|[from] item: Life Orb",
+          "|move|p1a: Rillaboom|U-turn|p2b: Farigiraf",
+          "|-damage|p2b: Farigiraf|19/100",
+          "|switch|p1a: Iron Valiant|Iron Valiant, L50|149/149|[from] U-turn",
+          "|-activate|p1a: Iron Valiant|ability: Quark Drive|[fromitem]",
+          "|move|p2b: Farigiraf|Psychic|p1a: Iron Valiant",
+          "|-damage|p1a: Iron Valiant|0 fnt",
+          "|faint|p1a: Iron Valiant",
+          "|-heal|p2a: Basculegion|63/100|[from] Grassy Terrain",
+          "|-heal|p2b: Farigiraf|25/100|[from] Grassy Terrain",
+          "|switch|p1a: Rillaboom|Rillaboom, L50, F|205/205",
+          "|switch|p1b: Landorus|Landorus-Therian, L50, M|164/164",
+          "|turn|2"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 319.9,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.537
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "aquajet",
+            "2": "dazzlinggleam"
+          }
+        },
+        "chosen_score": 677.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 2
+              }
+            },
+            "score": 677.1,
+            "projection": {
+              "score": 319.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.537
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 2
+              }
+            },
+            "score": 677.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 319.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.537
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 576.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 346.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.74,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 101.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 576.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 346.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.74,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 101.0
+          },
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 2
+              }
+            },
+            "score": 451.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1024,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.898,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 225.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical",
+              "liquidation": "physical"
+            }
+          },
+          "farigiraf": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124,
+          235
+        ],
+        "estimated_opponent_speeds": [
+          130,
+          72
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "grassyglide",
+          "foe": "basculegion",
+          "target": 1,
+          "target_hp": 0.63,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "landorustherian",
+          "move": "uturn",
+          "foe": "farigiraf",
+          "target": 2,
+          "target_hp": 0.25,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.25,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "grassyglide",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into basculegion, 1.5× STAB, estimated KO without recoil, priority can act before normal attacks).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            null
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.59
+            },
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion",
+          "|move|p1a: Rillaboom|Grassy Glide||[still]",
+          "|cant|p2b: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p1a: Rillaboom",
+          "|move|p1b: Landorus|U-turn|p2b: Farigiraf",
+          "|-damage|p2b: Farigiraf|0 fnt",
+          "|faint|p2b: Farigiraf",
+          "|move|p2a: Basculegion|Liquidation|p1b: Landorus",
+          "|-damage|p1b: Landorus|0 fnt",
+          "|faint|p1b: Landorus",
+          "|-damage|p2a: Basculegion|53/100|[from] item: Life Orb",
+          "|-heal|p2a: Basculegion|59/100|[from] Grassy Terrain",
+          "|switch|p2b: Torkoal|Torkoal, L50, F|100/100",
+          "|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal",
+          "|turn|3"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "aquajet",
+            "2": "eruption"
+          }
+        },
+        "chosen_score": 217.2,
+        "alternatives": {
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 217.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "eruption"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 201.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0976,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "eruption"
+              }
+            },
+            "score_gap": 15.4
+          },
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 201.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0976,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "eruption"
+              }
+            },
+            "score_gap": 15.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical",
+              "liquidation": "physical"
+            }
+          },
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          130,
+          36
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "grassyglide",
+          "foe": "basculegion",
+          "target": 1,
+          "target_hp": 0.59,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "priority_attack"
+      ]
+    }
+  ]
+}

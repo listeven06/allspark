@@ -1,0 +1,411 @@
+{
+  "match": "7195d2b284d37b5d4dc9",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "indeedeef",
+    "wochien"
+  ],
+  "opponent_leads": [
+    "tinglu",
+    "grimmsnarl"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-wo-chien"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-dragonite"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-klefki"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom"
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "indeedeef",
+          "wochien",
+          "dragonite",
+          "klefki"
+        ],
+        "leads": [
+          "indeedeef",
+          "wochien"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "gigadrain",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 2× into grimmsnarl).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "gigadrain",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 2× into grimmsnarl).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "gigadrain",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 2× into grimmsnarl).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB, attack stat at -2 (50% of normal))."
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "gigadrain",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 2× into grimmsnarl).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB, attack stat at -3 (40% of normal))."
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "dragonite"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 2× into grimmsnarl).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "extremespeed",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 2× into grimmsnarl).",
+        "slot_1": "Chosen for pressure (1× into grimmsnarl, priority can act before normal attacks)."
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 1× into ironbundle).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "klefki"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 8,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "extremespeed",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 1× into ironbundle, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into tinglu, priority can act before normal attacks)."
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 9,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 1× into ironbundle, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 10,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "extremespeed",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into tinglu, priority can act before normal attacks)."
+      },
+      "features": [
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 11,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "extremespeed",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into tinglu, priority can act before normal attacks)."
+      },
+      "features": [
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 12,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "extremespeed",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into tinglu, priority can act before normal attacks)."
+      },
+      "features": [
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 13,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "extremespeed",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into tinglu, priority can act before normal attacks)."
+      },
+      "features": [
+        "priority_attack"
+      ]
+    }
+  ]
+}

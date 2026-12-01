@@ -1,0 +1,219 @@
+{
+  "match": "aa3f7dbd3ed3e665e43a",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "sableye",
+    "wochien"
+  ],
+  "opponent_leads": [
+    "gyarados",
+    "irontreads"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sableye"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-wo-chien"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-baxcalibur"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sneasler"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-bundle"
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "sableye",
+          "wochien",
+          "baxcalibur",
+          "incineroar"
+        ],
+        "leads": [
+          "sableye",
+          "wochien"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "foulplay",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "foulplay",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into gyarados, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into gyarados, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "foulplay",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "foulplay",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into gyarados, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into gyarados, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "baxcalibur"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "glaiverush",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "foulplay",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into arcanine, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (1× into arcanine, 1.5× STAB)."
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "incineroar"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "glaiverush",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into arcanine, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (2× into irontreads, 1.5× STAB)."
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (2× into irontreads, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

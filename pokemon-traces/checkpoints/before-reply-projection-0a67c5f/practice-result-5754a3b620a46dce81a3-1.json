@@ -1,0 +1,908 @@
+{
+  "match": "5754a3b620a46dce81a3",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "urshifurapidstrike",
+    "amoonguss"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "whimsicott"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-urshifu-rapid-strike",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-great-tusk",
+      "reason": "Headlong Rush has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-amoonguss",
+      "reason": "Sludge Bomb has 4× type effectiveness into revealed Whimsicott.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Tornadus",
+          "Whimsicott"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Incineroar",
+          "Whimsicott",
+          "Tornadus"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tyranitar",
+      "reason": "Rock Slide has 2× type effectiveness into revealed Tornadus.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Tornadus",
+          "Whimsicott"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Incineroar",
+          "Whimsicott",
+          "Tornadus"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Indeedee-F.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Indeedee-F",
+          "Landorus-Therian",
+          "Tornadus",
+          "Whimsicott"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Incineroar",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-garchomp",
+      "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Indeedee-F",
+          "Landorus-Therian",
+          "Tornadus",
+          "Whimsicott"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Incineroar",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "urshifurapidstrike",
+          "amoonguss",
+          "greattusk",
+          "tyranitar"
+        ],
+        "leads": [
+          "urshifurapidstrike",
+          "amoonguss"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "sludgebomb",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB, attack stat at -1 (67% of normal), Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (4× into whimsicott, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 699.2,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "aquajet",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 620.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 79.2
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 573.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 125.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "greattusk"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 537.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 161.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "whimsicott": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          149.0,
+          50.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          184.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "greattusk"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "greattusk"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "tyranitar"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "flareblitz": "physical"
+            }
+          },
+          "whimsicott": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          50.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          184.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "headlongrush",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "sludgebomb",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (4× into whimsicott, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 857.1,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 857.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 601.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 256.1
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "tyranitar"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 540.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 317.1
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "flareblitz": "physical"
+            }
+          },
+          "whimsicott": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          118.0,
+          50.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "sludgebomb",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (1× into tornadus, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 251.0,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 1
+              }
+            },
+            "score": 251.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 1
+              }
+            },
+            "score": 234.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 16.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "tyranitar"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 1
+              }
+            },
+            "score": 132.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 118.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          },
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          118.0,
+          50.0
+        ],
+        "estimated_opponent_speeds": [
+          179.0,
+          157.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "tyranitar"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "tyranitar"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          },
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          118.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          179.0,
+          157.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tornadus, 1× into landorustherian, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (2× into tornadus, 1× into landorustherian, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 327.1,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              }
+            },
+            "score": 234.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 93.1
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              }
+            },
+            "score": 233.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 93.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          },
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          118.0,
+          81.0
+        ],
+        "estimated_opponent_speeds": [
+          179.0,
+          157.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (2× into tornadus, 1× into landorustherian, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 227.8,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 1
+              }
+            },
+            "score": 97.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 130.3
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 227.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          },
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          81.0
+        ],
+        "estimated_opponent_speeds": [
+          179.0,
+          157.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

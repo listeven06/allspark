@@ -1,0 +1,2221 @@
+{
+  "match": "1896d013772a74603393",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "farigiraf",
+    "greattusk"
+  ],
+  "opponent_leads": [
+    "ironvaliant",
+    "indeedeef"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-urshifu-rapid-strike",
+      "reason": "Prioritize Urshifu for strong contact attacks that bypass Protect.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-hatterene",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Valiant.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Valiant",
+          "Thundurus"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Iron Valiant",
+          "Thundurus"
+        ],
+        "viable_compositions": [
+          "COMP-06",
+          "COMP-01"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sylveon",
+      "reason": "Hyper Voice has 2× type effectiveness into revealed Iron Valiant. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Valiant",
+          "Thundurus"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Iron Valiant",
+          "Thundurus"
+        ],
+        "viable_compositions": [
+          "COMP-08",
+          "COMP-04"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-basculegion",
+      "reason": "Wave Crash has 1× type effectiveness into revealed Indeedee-F. Completes part of the composition core; fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Indeedee-F",
+          "Iron Valiant",
+          "Rillaboom",
+          "Thundurus"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Rillaboom",
+          "Iron Valiant"
+        ],
+        "viable_compositions": [
+          "COMP-08",
+          "COMP-03"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-farigiraf",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Valiant. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Indeedee-F",
+          "Iron Valiant",
+          "Rillaboom",
+          "Thundurus"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Rillaboom",
+          "Iron Valiant"
+        ],
+        "viable_compositions": [
+          "COMP-08",
+          "COMP-03"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-great-tusk",
+      "reason": "Headlong Rush has 2× type effectiveness into revealed Incineroar. Completes part of the composition core; fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Incineroar",
+          "Indeedee-F",
+          "Iron Valiant",
+          "Rillaboom",
+          "Thundurus"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Incineroar",
+          "Archaludon"
+        ],
+        "viable_compositions": [
+          "COMP-08",
+          "COMP-06"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "farigiraf",
+          "greattusk",
+          "urshifurapidstrike",
+          "basculegion"
+        ],
+        "leads": [
+          "farigiraf",
+          "greattusk"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "incineroar",
+          "indeedeef"
+        ],
+        "historical_score": 0.625,
+        "composition": null,
+        "scripted_leads": false,
+        "exact_samples": 0
+      },
+      "training_seat_records": 254
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironvaliant, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "farigiraf",
+              "hp": 1.0
+            },
+            {
+              "species": "greattusk",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "ironvaliant",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Farigiraf|Farigiraf, L50, F|227/227",
+          "|switch|p1b: Great Tusk|Great Tusk, L50|222/222",
+          "|switch|p2a: Iron Valiant|Iron Valiant, L50|100/100",
+          "|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100",
+          "|-activate|p2a: Iron Valiant|ability: Quark Drive|[fromitem]",
+          "|-activate|p1b: Great Tusk|ability: Protosynthesis|[fromitem]",
+          "|turn|1"
+        ],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": 178.5,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.296,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "psychic"
+          }
+        },
+        "chosen_score": 641.2,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 641.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 178.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.296,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "headlongrush",
+                "target": 1
+              }
+            },
+            "score": 502.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 138.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "urshifurapidstrike"
+              }
+            },
+            "score": 350.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 290.3
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 310.2,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 178.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.296,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 331.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72,
+          118
+        ],
+        "estimated_opponent_speeds": [
+          276,
+          105
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "farigiraf",
+          "move": "psychic",
+          "foe": "ironvaliant",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 1.0,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into rillaboom, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into rillaboom, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "farigiraf",
+              "hp": 0.4669603524229075
+            },
+            {
+              "species": "greattusk",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1b: Great Tusk|Protect|p1b: Great Tusk",
+          "|move|p2a: Iron Valiant|Close Combat|p1a: Farigiraf",
+          "|-damage|p1a: Farigiraf|106/227",
+          "|move|p2b: Indeedee|Psychic|p1b: Great Tusk",
+          "|-activate|p1b: Great Tusk|move: Protect",
+          "|move|p1a: Farigiraf|Psychic|p2a: Iron Valiant",
+          "|-damage|p2a: Iron Valiant|0 fnt",
+          "|faint|p2a: Iron Valiant",
+          "|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100",
+          "|turn|2"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.467,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "woodhammer",
+            "2": "psychic"
+          }
+        },
+        "chosen_score": 286.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 281.5,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.467,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "woodhammer",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 5.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 281.5,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.467,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "woodhammer",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 5.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "urshifurapidstrike"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 151.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "woodhammer",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 135.1
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 136.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -0.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.463
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 150.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72,
+          118
+        ],
+        "estimated_opponent_speeds": [
+          124,
+          105
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "farigiraf",
+          "move": "psychic",
+          "foe": "rillaboom",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "greattusk",
+          "move": "closecombat",
+          "foe": "rillaboom",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.73,
+          "recoil": 0.0,
+          "ko": false
+        },
+        "slot_0": {
+          "damage": 0.27,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "basculegion"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "farigiraf",
+              "hp": 0.5286343612334802
+            },
+            null
+          ],
+          [
+            null,
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1b: Great Tusk|Protect|p1b: Great Tusk",
+          "|move|p2a: Iron Valiant|Close Combat|p1a: Farigiraf",
+          "|-damage|p1a: Farigiraf|106/227",
+          "|move|p2b: Indeedee|Psychic|p1b: Great Tusk",
+          "|-activate|p1b: Great Tusk|move: Protect",
+          "|move|p1a: Farigiraf|Psychic|p2a: Iron Valiant",
+          "|-damage|p2a: Iron Valiant|0 fnt",
+          "|faint|p2a: Iron Valiant",
+          "|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100",
+          "|turn|2",
+          "|move|p2a: Rillaboom|Grassy Glide||[still]",
+          "|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2a: Rillaboom",
+          "|move|p1b: Great Tusk|Close Combat|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|27/100",
+          "|move|p2b: Indeedee|Psychic|p1b: Great Tusk",
+          "|-damage|p1b: Great Tusk|0 fnt",
+          "|faint|p1b: Great Tusk",
+          "|move|p1a: Farigiraf|Psychic|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|0 fnt",
+          "|faint|p2a: Rillaboom",
+          "|-heal|p1a: Farigiraf|120/227|[from] Grassy Terrain"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": -21.4,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.529,
+            0.646
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "psychic"
+          }
+        },
+        "chosen_score": -21.4,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "basculegion"
+              }
+            },
+            "score": -21.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -21.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.529,
+                0.646
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "urshifurapidstrike"
+              }
+            },
+            "score": -96.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -96.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.529,
+                0.071
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "psychic"
+              }
+            },
+            "score_gap": 74.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          105
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "liquidation",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into thundurus, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into indeedeef, 2× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "farigiraf",
+              "hp": 0.5286343612334802
+            },
+            {
+              "species": "basculegion",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "thundurus",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2a: Rillaboom|Grassy Glide||[still]",
+          "|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2a: Rillaboom",
+          "|move|p1b: Great Tusk|Close Combat|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|27/100",
+          "|move|p2b: Indeedee|Psychic|p1b: Great Tusk",
+          "|-damage|p1b: Great Tusk|0 fnt",
+          "|faint|p1b: Great Tusk",
+          "|move|p1a: Farigiraf|Psychic|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|0 fnt",
+          "|faint|p2a: Rillaboom",
+          "|-heal|p1a: Farigiraf|120/227|[from] Grassy Terrain",
+          "|switch|p2a: Thundurus|Thundurus, L50, M|100/100",
+          "|switch|p1b: Basculegion|Basculegion, L50, M|196/196",
+          "|turn|3"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 110.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.529,
+            0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "thunderbolt",
+            "2": "dazzlinggleam"
+          }
+        },
+        "chosen_score": 466.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 466.0,
+            "projection": {
+              "score": 110.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.529,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "thunderbolt",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 461.0,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.529,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "thunderbolt",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 5.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 461.0,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.529,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "thunderbolt",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 5.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "urshifurapidstrike"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 330.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "thunderbolt",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 135.1
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 253.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 61.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "thunderbolt",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 213.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "thundurus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Thunderbolt": "special",
+              "Sludge Bomb": "special"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72,
+          130
+        ],
+        "estimated_opponent_speeds": [
+          179,
+          105
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "farigiraf",
+          "move": "psychic",
+          "foe": "thundurus",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "basculegion",
+          "move": "liquidation",
+          "foe": "indeedeef",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.5900000000000001,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "urshifurapidstrike"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "farigiraf",
+              "hp": 0.5903083700440529
+            },
+            null
+          ],
+          [
+            {
+              "species": "thundurus",
+              "hp": 0.32
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2a: Rillaboom|Grassy Glide||[still]",
+          "|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2a: Rillaboom",
+          "|move|p1b: Great Tusk|Close Combat|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|27/100",
+          "|move|p2b: Indeedee|Psychic|p1b: Great Tusk",
+          "|-damage|p1b: Great Tusk|0 fnt",
+          "|faint|p1b: Great Tusk",
+          "|move|p1a: Farigiraf|Psychic|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|0 fnt",
+          "|faint|p2a: Rillaboom",
+          "|-heal|p1a: Farigiraf|120/227|[from] Grassy Terrain",
+          "|switch|p2a: Thundurus|Thundurus, L50, M|100/100",
+          "|switch|p1b: Basculegion|Basculegion, L50, M|196/196",
+          "|turn|3",
+          "|move|p2b: Indeedee|Helping Hand|p2a: Thundurus",
+          "|move|p2a: Thundurus|Thunderbolt|p1b: Basculegion",
+          "|-damage|p1b: Basculegion|0 fnt",
+          "|faint|p1b: Basculegion",
+          "|-damage|p2a: Thundurus|91/100|[from] item: Life Orb",
+          "|move|p1a: Farigiraf|Psychic|p2a: Thundurus",
+          "|-damage|p2a: Thundurus|32/100",
+          "|-heal|p1a: Farigiraf|134/227|[from] Grassy Terrain"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": -53.3,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.59,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "thunderbolt",
+            "2": "psychic"
+          }
+        },
+        "chosen_score": -53.3,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "urshifurapidstrike"
+              }
+            },
+            "score": -53.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -53.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.59,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "thunderbolt",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "thundurus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Thunderbolt": "special",
+              "Sludge Bomb": "special",
+              "thunderbolt": "special"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          179,
+          105
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "aquajet",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into thundurus, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into thundurus, 1.5× STAB, priority can act before normal attacks)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "farigiraf",
+              "hp": 0.5903083700440529
+            },
+            {
+              "species": "urshifurapidstrike",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "thundurus",
+              "hp": 0.32
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2b: Indeedee|Helping Hand|p2a: Thundurus",
+          "|move|p2a: Thundurus|Thunderbolt|p1b: Basculegion",
+          "|-damage|p1b: Basculegion|0 fnt",
+          "|faint|p1b: Basculegion",
+          "|-damage|p2a: Thundurus|91/100|[from] item: Life Orb",
+          "|move|p1a: Farigiraf|Psychic|p2a: Thundurus",
+          "|-damage|p2a: Thundurus|32/100",
+          "|-heal|p1a: Farigiraf|134/227|[from] Grassy Terrain",
+          "|switch|p1b: Urshifu|Urshifu-Rapid-Strike, L50, M|176/176",
+          "|turn|4"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 259.2,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.59,
+            0.071
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "sludgebomb",
+            "2": "psychic"
+          }
+        },
+        "chosen_score": 468.5,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "aquajet",
+                "target": 1
+              }
+            },
+            "score": 468.5,
+            "projection": {
+              "score": 259.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.59,
+                0.071
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "aquajet",
+                "target": 1
+              }
+            },
+            "score": 463.5,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 259.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.59,
+                0.071
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 5.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "aquajet",
+                "target": 1
+              }
+            },
+            "score": 463.5,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 259.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.59,
+                0.071
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 5.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 300.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 53.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "thunderbolt",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 168.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "thundurus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Thunderbolt": "special",
+              "Sludge Bomb": "special",
+              "thunderbolt": "special"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72,
+          149
+        ],
+        "estimated_opponent_speeds": [
+          179,
+          105
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "farigiraf",
+          "move": "psychic",
+          "foe": "thundurus",
+          "target": 1,
+          "target_hp": 0.32,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "urshifurapidstrike",
+          "move": "aquajet",
+          "foe": "thundurus",
+          "target": 1,
+          "target_hp": 0.32,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.32,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "helpinghand",
+          "target": -2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "surgingstrikes",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Boost the partner’s attack instead of attacking from this slot.",
+        "slot_1": "Chosen for pressure (1× into indeedeef, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "farigiraf",
+              "hp": 0.6519823788546255
+            },
+            {
+              "species": "urshifurapidstrike",
+              "hp": 0.19886363636363635
+            }
+          ],
+          [
+            null,
+            {
+              "species": "indeedeef",
+              "hp": 0.86
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p1b: Urshifu|Aqua Jet|p2a: Thundurus",
+          "|-damage|p2a: Thundurus|0 fnt",
+          "|faint|p2a: Thundurus",
+          "|move|p2b: Indeedee|Psychic|p1b: Urshifu",
+          "|-damage|p1b: Urshifu|24/176",
+          "|move|p1a: Farigiraf|Psychic|p2b: Indeedee",
+          "|-damage|p2b: Indeedee|80/100",
+          "|-heal|p1b: Urshifu|35/176|[from] Grassy Terrain",
+          "|-heal|p2b: Indeedee|86/100|[from] Grassy Terrain",
+          "|-heal|p1a: Farigiraf|148/227|[from] Grassy Terrain",
+          "|turn|5"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 294.3,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.652,
+            0.199
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "2": "dazzlinggleam"
+          }
+        },
+        "chosen_score": 598.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "helpinghand",
+                "target": -2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "surgingstrikes",
+                "target": 2
+              }
+            },
+            "score": 598.0,
+            "projection": {
+              "score": 294.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.652,
+                0.199
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "surgingstrikes",
+                "target": 2
+              }
+            },
+            "score": 576.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 294.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.652,
+                0.199
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 21.2
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "surgingstrikes",
+                "target": 2
+              }
+            },
+            "score": 496.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 294.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.652,
+                0.199
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 101.2
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 245.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 163.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.493,
+                0.199
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "psychic"
+              }
+            },
+            "score_gap": 352.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72,
+          149
+        ],
+        "estimated_opponent_speeds": [
+          105
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "urshifurapidstrike",
+          "move": "surgingstrikes",
+          "foe": "indeedeef",
+          "target": 2,
+          "target_hp": 0.86,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.71,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into indeedeef).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "farigiraf",
+              "hp": 0.5682819383259912
+            },
+            null
+          ],
+          [
+            null,
+            {
+              "species": "indeedeef",
+              "hp": 0.21
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p1a: Farigiraf|Helping Hand|p1b: Urshifu",
+          "|move|p1b: Urshifu|Surging Strikes|p2b: Indeedee",
+          "|-damage|p2b: Indeedee|50/100",
+          "|-damage|p1b: Urshifu|6/176|[from] item: Rocky Helmet|[of] p2b: Indeedee",
+          "|-damage|p2b: Indeedee|15/100",
+          "|-damage|p1b: Urshifu|0 fnt|[from] item: Rocky Helmet|[of] p2b: Indeedee",
+          "|faint|p1b: Urshifu",
+          "|move|p2b: Indeedee|Psychic|p1a: Farigiraf",
+          "|-damage|p1a: Farigiraf|115/227",
+          "|-heal|p2b: Indeedee|21/100|[from] Grassy Terrain",
+          "|-heal|p1a: Farigiraf|129/227|[from] Grassy Terrain",
+          "|turn|6"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.379,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "dazzlinggleam"
+          }
+        },
+        "chosen_score": 80.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 67.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.379,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 12.5
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 65.0,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.379,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 15.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          105
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

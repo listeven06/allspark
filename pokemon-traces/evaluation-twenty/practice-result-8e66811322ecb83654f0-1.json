@@ -1,0 +1,307 @@
+{
+  "match": "8e66811322ecb83654f0",
+  "seat": 1,
+  "policy": "evaluation-trained",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "ironvaliant",
+    "tornadus"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "klefki"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-valiant",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-arcanine",
+      "reason": "Flare Blitz has 2× type effectiveness into revealed Klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Great Tusk",
+          "Incineroar",
+          "Klefki"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Klefki",
+          "Incineroar",
+          "Great Tusk"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ursaluna",
+      "reason": "Headlong Rush has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Great Tusk",
+          "Incineroar",
+          "Klefki"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Klefki",
+          "Incineroar",
+          "Great Tusk"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-basculegion",
+      "reason": "Wave Crash has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Great Tusk",
+          "Incineroar",
+          "Klefki",
+          "Rillaboom",
+          "Ting-Lu"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Great Tusk"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tornadus",
+      "reason": "Bleakwind Storm has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Great Tusk",
+          "Incineroar",
+          "Klefki",
+          "Rillaboom",
+          "Ting-Lu"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Great Tusk"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "ironvaliant",
+          "tornadus",
+          "ironhands",
+          "arcanine"
+        ],
+        "leads": [
+          "ironvaliant",
+          "tornadus"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB, attack stat at -1 (67% of normal), Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (1× into incineroar, 0.5× into klefki, 1.5× STAB)."
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "ironhands"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (1× into incineroar, 0.5× into klefki, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into greattusk, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (2× into greattusk, 0.5× into klefki, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "arcanine"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into rillaboom, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into greattusk, 2× into rillaboom, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (2× into greattusk, 2× into rillaboom, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,806 @@
+{
+  "match": "68458566bfe935098487",
+  "seat": 1,
+  "policy": "evaluation-baseline",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "indeedeef"
+  ],
+  "opponent_leads": [
+    "ironhands",
+    "amoonguss"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-whimsicott",
+      "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Iron Valiant"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Iron Valiant"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Iron Valiant"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Iron Valiant"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-flutter-mane",
+      "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Iron Hands",
+          "Iron Valiant",
+          "Lucario"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Iron Hands",
+          "Iron Valiant"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-grimmsnarl",
+      "reason": "Spirit Break has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Iron Hands",
+          "Iron Valiant",
+          "Lucario"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Iron Hands",
+          "Iron Valiant"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Ting-Lu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Arcanine",
+          "Iron Hands",
+          "Iron Valiant",
+          "Lucario",
+          "Ting-Lu"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Arcanine",
+          "Iron Hands",
+          "Ting-Lu"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "indeedeef",
+          "whimsicott",
+          "fluttermane"
+        ],
+        "leads": [
+          "incineroar",
+          "indeedeef"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into amoonguss, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 711.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 711.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "whimsicott"
+              }
+            },
+            "score": 360.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 351.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          50.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "whimsicott"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "whimsicott"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "fluttermane"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "pollenpuff": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          50.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 954.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 778.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 175.5
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 601.5,
+            "setup_points": [
+              75,
+              0
+            ],
+            "projection": null,
+            "score_gap": 352.5
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 526.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 427.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "fluttermane"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 526.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 427.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "pollenpuff": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          184.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          50.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironvaliant, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironvaliant, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 636.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 493.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 142.5
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 486.0,
+            "setup_points": [
+              135,
+              0
+            ],
+            "projection": null,
+            "score_gap": 150.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 426.0,
+            "setup_points": [
+              75,
+              0
+            ],
+            "projection": null,
+            "score_gap": 210.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "fluttermane"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 351.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 285.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special"
+            }
+          },
+          "lucario": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Close Combat": "physical",
+              "Bullet Punch": "physical",
+              "Poison Jab": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          184.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          184.0,
+          156.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into lucario, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into lucario, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 318.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 240.5,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": null,
+            "score_gap": 77.5
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 240.5,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": null,
+            "score_gap": 77.5
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 175.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 142.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "fluttermane"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 175.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 142.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "lucario": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Close Combat": "physical",
+              "Bullet Punch": "physical",
+              "Poison Jab": "physical",
+              "poisonjab": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          184.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          156.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

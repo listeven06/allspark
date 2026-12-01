@@ -1,0 +1,2259 @@
+{
+  "match": "4b932f3abea0bcc6f350",
+  "seat": 0,
+  "policy": "evaluation-trained",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "klefki"
+  ],
+  "opponent_leads": [
+    "ironhands",
+    "indeedeef"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sneasler",
+      "reason": "Close Combat has 2× type effectiveness into revealed Lucario.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Lucario"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Lucario"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-flutter-mane",
+      "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Lucario"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Lucario"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-klefki",
+      "reason": "Foul Play has 2× type effectiveness into revealed Indeedee-F.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Indeedee-F",
+          "Iron Hands",
+          "Lucario"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Iron Hands",
+          "Archaludon"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 1× type effectiveness into revealed Indeedee-F.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Indeedee-F",
+          "Iron Hands",
+          "Lucario"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Iron Hands",
+          "Archaludon"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-basculegion",
+      "reason": "Wave Crash has 1× type effectiveness into revealed Indeedee-F.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Gyarados",
+          "Indeedee-F",
+          "Iron Hands",
+          "Lucario",
+          "Toxapex"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Iron Hands",
+          "Archaludon"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "klefki",
+          "fluttermane",
+          "sneasler"
+        ],
+        "leads": [
+          "incineroar",
+          "klefki"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1× into indeedeef, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "klefki",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, F|201/201",
+          "|switch|p1b: Klefki|Klefki, L50, F|164/164",
+          "|switch|p2a: Iron Hands|Iron Hands, L50|100/100",
+          "|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 232.6,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.824
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "psychic"
+          }
+        },
+        "chosen_score": 682.6,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 682.6,
+            "projection": {
+              "score": 232.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.824
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 465.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.056,
+                0.824
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 217.6
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 286.2,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 65.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.371,
+                0.824
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 396.4
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 236.4,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 15.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.056,
+                0.883
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 446.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "fluttermane"
+              }
+            },
+            "score": 161.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -33.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.056,
+                0.567
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 521.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          95.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          105.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "fluttermane"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "klefki",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.51
+            },
+            {
+              "species": "indeedeef",
+              "hp": 0.86
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, F|201/201",
+          "|switch|p1b: Klefki|Klefki, L50, F|164/164",
+          "|switch|p2a: Iron Hands|Iron Hands, L50|100/100",
+          "|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100",
+          "|turn|1",
+          "|move|p2b: Indeedee|Helping Hand|p2a: Iron Hands",
+          "|move|p1b: Klefki|Dazzling Gleam|p2a: Iron Hands|[spread] p2a,p2b",
+          "|move|p1a: Incineroar|Flare Blitz|p2a: Iron Hands",
+          "|move|p2a: Iron Hands|Close Combat|p1a: Incineroar",
+          "|faint|p1a: Incineroar"
+        ],
+        "projection": {
+          "score": -171.3,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "wildcharge",
+            "2": "psychic"
+          }
+        },
+        "chosen_score": -171.3,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "fluttermane"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -171.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -171.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wildcharge",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "sneasler"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -171.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -171.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wildcharge",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          95.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          105.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1× into indeedeef, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "fluttermane",
+              "hp": 1.0
+            },
+            {
+              "species": "klefki",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.51
+            },
+            {
+              "species": "indeedeef",
+              "hp": 0.86
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2b: Indeedee|Helping Hand|p2a: Iron Hands",
+          "|move|p1b: Klefki|Dazzling Gleam|p2a: Iron Hands|[spread] p2a,p2b",
+          "|move|p1a: Incineroar|Flare Blitz|p2a: Iron Hands",
+          "|move|p2a: Iron Hands|Close Combat|p1a: Incineroar",
+          "|faint|p1a: Incineroar",
+          "|switch|p1a: Flutter Mane|Flutter Mane, L50|130/130",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 323.7,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.567,
+            1.0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "psychic"
+          }
+        },
+        "chosen_score": 1111.2,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 1111.2,
+            "projection": {
+              "score": 323.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.567,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "foulplay",
+                "target": 2
+              }
+            },
+            "score": 877.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 323.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.567,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 233.3
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 815.0,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 361.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.711,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 296.2
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 777.5,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 323.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.567,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 333.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 721.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 357.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.824
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 389.8
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "sneasler"
+              }
+            },
+            "score": 537.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 573.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          205.0,
+          95.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          105.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into indeedeef, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1× into indeedeef, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.6230769230769231
+            },
+            {
+              "species": "klefki",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.51
+            },
+            {
+              "species": "indeedeef",
+              "hp": 0.72
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|switch|p2a: Lucario|Lucario, L50, F|100/100",
+          "|move|p1a: Flutter Mane|Moonblast|p2a: Lucario",
+          "|move|p2b: Indeedee|Psychic|p1a: Flutter Mane",
+          "|move|p1b: Klefki|Dazzling Gleam|p2b: Indeedee|[spread] p2a,p2b",
+          "|faint|p2a: Lucario",
+          "|switch|p2a: Iron Hands|Iron Hands, L50|51/100",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 441.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.623,
+            1.0
+          ],
+          "early_ko_targets": [
+            1,
+            2
+          ],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "dazzlinggleam"
+          }
+        },
+        "chosen_score": 853.5,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 853.5,
+            "projection": {
+              "score": 441.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.623,
+                1.0
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 829.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 274.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.19,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 23.8
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 623.5,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 312.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.334,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 230.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 586.0,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 274.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.19,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 267.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 582.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 308.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.623,
+                0.824
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 271.1
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "sneasler"
+              }
+            },
+            "score": 346.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 61.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.623,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 507.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          205.0,
+          95.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          105.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1× into indeedeef, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.3384615384615385
+            },
+            {
+              "species": "klefki",
+              "hp": 0.1402439024390244
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.32
+            },
+            {
+              "species": "indeedeef",
+              "hp": 0.04
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Indeedee",
+          "|move|p2b: Indeedee|Psychic|p1a: Flutter Mane",
+          "|move|p1b: Klefki|Dazzling Gleam|p2b: Indeedee|[spread] p2a,p2b",
+          "|move|p2a: Iron Hands|Close Combat|p1b: Klefki",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 255.3,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.04,
+            0.14
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "psychic"
+          }
+        },
+        "chosen_score": 1042.8,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 1042.8,
+            "projection": {
+              "score": 255.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.04,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 906.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 404.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.338,
+                0.14
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 136.3
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 731.0,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 277.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.14,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 311.8
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 709.0,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 255.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.04,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 333.8
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 642.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 278.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.338,
+                0.019
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 400.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "sneasler"
+              }
+            },
+            "score": 451.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 24.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.338,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "psychic"
+              }
+            },
+            "score_gap": 591.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          205.0,
+          95.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          105.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into archaludon, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into archaludon, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.06153846153846154
+            },
+            {
+              "species": "klefki",
+              "hp": 0.1402439024390244
+            }
+          ],
+          [
+            {
+              "species": "archaludon",
+              "hp": 1.0
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p1a: Flutter Mane|Moonblast|p2a: Iron Hands",
+          "|faint|p2a: Iron Hands",
+          "|move|p2b: Indeedee|Psychic|p1a: Flutter Mane",
+          "|move|p1b: Klefki|Dazzling Gleam|p2b: Indeedee",
+          "|faint|p2b: Indeedee",
+          "|switch|p2a: Archaludon|Archaludon, L50, F|100/100",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 268.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.062,
+            0.14
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "bodypress"
+          }
+        },
+        "chosen_score": 530.7,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 530.7,
+            "projection": {
+              "score": 268.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.062,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "shadowball",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 508.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 268.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.062,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 22.5
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 436.9,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 268.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.062,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 93.8
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 436.9,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 268.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.062,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 93.8
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "sneasler"
+              }
+            },
+            "score": 410.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 268.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.062,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 120.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 124.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.062,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 406.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "archaludon": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Body Press": "physical",
+              "Draco Meteor": "special",
+              "Flash Cannon": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          205.0,
+          95.0
+        ],
+        "estimated_opponent_speeds": [
+          105.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "sneasler"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "klefki",
+              "hp": 0.1402439024390244
+            }
+          ],
+          [
+            {
+              "species": "archaludon",
+              "hp": 0.13
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p1a: Flutter Mane|Moonblast|p2a: Iron Hands",
+          "|faint|p2a: Iron Hands",
+          "|move|p2b: Indeedee|Psychic|p1a: Flutter Mane",
+          "|move|p1b: Klefki|Dazzling Gleam|p2b: Indeedee",
+          "|faint|p2b: Indeedee",
+          "|switch|p2a: Archaludon|Archaludon, L50, F|100/100",
+          "|turn|5",
+          "|move|p1a: Flutter Mane|Moonblast|p2a: Archaludon",
+          "|move|p2a: Archaludon|Flash Cannon|p1a: Flutter Mane",
+          "|faint|p1a: Flutter Mane",
+          "|move|p1b: Klefki|Dazzling Gleam|p2a: Archaludon"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "bodypress"
+          }
+        },
+        "chosen_score": 0.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "sneasler"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "archaludon": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Body Press": "physical",
+              "Draco Meteor": "special",
+              "Flash Cannon": "special",
+              "flashcannon": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          95.0
+        ],
+        "estimated_opponent_speeds": [
+          105.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into archaludon, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (1× into archaludon, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "sneasler",
+              "hp": 1.0
+            },
+            {
+              "species": "klefki",
+              "hp": 0.1402439024390244
+            }
+          ],
+          [
+            {
+              "species": "archaludon",
+              "hp": 0.13
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p1a: Flutter Mane|Moonblast|p2a: Archaludon",
+          "|move|p2a: Archaludon|Flash Cannon|p1a: Flutter Mane",
+          "|faint|p1a: Flutter Mane",
+          "|move|p1b: Klefki|Dazzling Gleam|p2a: Archaludon",
+          "|switch|p1a: Sneasler|Sneasler, L50, M|156/156",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 268.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.14
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "bodypress"
+          }
+        },
+        "chosen_score": 587.7,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 587.7,
+            "projection": {
+              "score": 268.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "foulplay",
+                "target": 1
+              }
+            },
+            "score": 485.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 268.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 102.5
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 464.0,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 268.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 123.7
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 464.0,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 268.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.14
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 123.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 154.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "bodypress"
+              }
+            },
+            "score_gap": 433.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "archaludon": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Body Press": "physical",
+              "Draco Meteor": "special",
+              "Flash Cannon": "special",
+              "flashcannon": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          189.0,
+          95.0
+        ],
+        "estimated_opponent_speeds": [
+          105.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    }
+  ]
+}

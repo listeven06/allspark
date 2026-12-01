@@ -1,0 +1,2265 @@
+{
+  "match": "117411ffa41e84cc4a4b",
+  "seat": 0,
+  "policy": "evaluation-trained",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "whimsicott"
+  ],
+  "opponent_leads": [
+    "chiyu",
+    "tornadus"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-whimsicott",
+      "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Milotic"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Milotic"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Milotic.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Milotic"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Milotic"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-cresselia",
+      "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Arcanine",
+          "Chi-Yu",
+          "Iron Hands",
+          "Milotic"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Arcanine",
+          "Iron Hands",
+          "Chi-Yu"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 1× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Arcanine",
+          "Chi-Yu",
+          "Iron Hands",
+          "Milotic"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Arcanine",
+          "Iron Hands",
+          "Chi-Yu"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sableye",
+      "reason": "Foul Play has 1× type effectiveness into revealed Arcanine.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Arcanine",
+          "Chi-Yu",
+          "Iron Hands",
+          "Milotic",
+          "Pelipper",
+          "Tornadus"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Arcanine",
+          "Iron Hands",
+          "Chi-Yu"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "whimsicott",
+          "archaludon",
+          "cresselia"
+        ],
+        "leads": [
+          "incineroar",
+          "whimsicott"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "cresselia"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tornadus, 1.5× STAB).",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "whimsicott",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, M|201/201",
+          "|switch|p1b: Whimsicott|Whimsicott, L50, M|136/136",
+          "|switch|p2a: Chi-Yu|Chi-Yu, L50|100/100",
+          "|switch|p2b: Tornadus|Tornadus, L50, M|100/100",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 182.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.778,
+            0.189
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "darkpulse",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 362.1,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "cresselia"
+              }
+            },
+            "score": 362.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 182.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.778,
+                0.189
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "darkpulse",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 362.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 28.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.865,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.1
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 316.1,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 234.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.852,
+                0.294
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "darkpulse",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 46.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 180.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.643,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 182.1
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          184.0
+        ],
+        "estimated_opponent_speeds": [
+          167.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "archaludon"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.5074626865671642
+            },
+            null
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.37
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, M|201/201",
+          "|switch|p1b: Whimsicott|Whimsicott, L50, M|136/136",
+          "|switch|p2a: Chi-Yu|Chi-Yu, L50|100/100",
+          "|switch|p2b: Tornadus|Tornadus, L50, M|100/100",
+          "|turn|1",
+          "|switch|p1b: Cresselia|Cresselia, L50, F|227/227",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Cresselia|[spread] p1a,p1b",
+          "|move|p2a: Chi-Yu|Overheat|p1b: Cresselia",
+          "|faint|p1b: Cresselia",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Tornadus"
+        ],
+        "projection": {
+          "score": -60.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.285,
+            0.34
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "overheat",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": -60.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "archaludon"
+              }
+            },
+            "score": -60.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -60.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.285,
+                0.34
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "overheat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "whimsicott"
+              }
+            },
+            "score": -244.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -244.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.285,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "overheat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 184.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special",
+              "overheat": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          167.0,
+          179.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tornadus, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into chiyu, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.5074626865671642
+            },
+            {
+              "species": "archaludon",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.37
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|switch|p1b: Cresselia|Cresselia, L50, F|227/227",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Cresselia|[spread] p1a,p1b",
+          "|move|p2a: Chi-Yu|Overheat|p1b: Cresselia",
+          "|faint|p1b: Cresselia",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Tornadus",
+          "|switch|p1b: Archaludon|Archaludon, L50, M|197/197",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.285,
+            0.34
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "overheat",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 355.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 355.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.285,
+                0.34
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "overheat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 253.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 69.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.16,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "overheat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 101.6
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "whimsicott"
+              }
+            },
+            "score": -4.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -184.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.285,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "overheat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 359.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special",
+              "overheat": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          167.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "knockoff",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into pelipper, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.18407960199004975
+            },
+            {
+              "species": "archaludon",
+              "hp": 0.8629441624365483
+            }
+          ],
+          [
+            {
+              "species": "pelipper",
+              "hp": 1.0
+            },
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|switch|p2a: Pelipper|Pelipper, L50, F|100/100",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Archaludon|[spread] p1a,p1b",
+          "|move|p1b: Archaludon|Draco Meteor|p2a: Pelipper|[miss]",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Tornadus",
+          "|faint|p2b: Tornadus",
+          "|switch|p2b: Chi-Yu|Chi-Yu, L50|100/100",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 252.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.863
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "hurricane",
+            "2": "overheat"
+          }
+        },
+        "chosen_score": 354.0,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 354.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 252.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.863
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "overheat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 346.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 252.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.863
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "overheat"
+              }
+            },
+            "score_gap": 7.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "whimsicott"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              }
+            },
+            "score": 321.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 81.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.367
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "heatwave"
+              }
+            },
+            "score_gap": 32.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "pelipper": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hurricane": "special",
+              "Weather Ball": "special"
+            }
+          },
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special",
+              "overheat": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          53.33333333333333,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          85.0,
+          167.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "whimsicott"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.9238578680203046
+            }
+          ],
+          [
+            {
+              "species": "pelipper",
+              "hp": 1.0
+            },
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|switch|p2a: Pelipper|Pelipper, L50, F|100/100",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Archaludon|[spread] p1a,p1b",
+          "|move|p1b: Archaludon|Draco Meteor|p2a: Pelipper|[miss]",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Tornadus",
+          "|faint|p2b: Tornadus",
+          "|switch|p2b: Chi-Yu|Chi-Yu, L50|100/100",
+          "|turn|3",
+          "|move|p1b: Archaludon|Protect|p1b: Archaludon",
+          "|move|p2b: Chi-Yu|Overheat|p1b: Archaludon",
+          "|move|p2a: Pelipper|Hurricane|p1a: Incineroar",
+          "|faint|p1a: Incineroar"
+        ],
+        "projection": {
+          "score": -74.4,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.428
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "hurricane",
+            "2": "heatwave"
+          }
+        },
+        "chosen_score": -74.4,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "whimsicott"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -74.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -74.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.428
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "heatwave"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "pelipper": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hurricane": "special",
+              "Weather Ball": "special",
+              "hurricane": "special"
+            }
+          },
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special",
+              "overheat": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          85.0,
+          167.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "tailwind",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bodypress",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Change move order (estimated speed-control score 65).",
+        "slot_1": "Chosen for pressure (2× into chiyu)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "whimsicott",
+              "hp": 1.0
+            },
+            {
+              "species": "archaludon",
+              "hp": 0.9238578680203046
+            }
+          ],
+          [
+            {
+              "species": "pelipper",
+              "hp": 1.0
+            },
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1b: Archaludon|Protect|p1b: Archaludon",
+          "|move|p2b: Chi-Yu|Overheat|p1b: Archaludon",
+          "|move|p2a: Pelipper|Hurricane|p1a: Incineroar",
+          "|faint|p1a: Incineroar",
+          "|switch|p1a: Whimsicott|Whimsicott, L50, M|136/136",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 174.5,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.924
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "hurricane",
+            "2": "darkpulse"
+          }
+        },
+        "chosen_score": 479.5,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              }
+            },
+            "score": 479.5,
+            "projection": {
+              "score": 174.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.924
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "darkpulse"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              }
+            },
+            "score": 479.5,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": {
+              "score": 174.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.924
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "darkpulse"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              }
+            },
+            "score": 382.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.428
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "heatwave"
+              }
+            },
+            "score_gap": 97.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              }
+            },
+            "score": 346.5,
+            "setup_points": [
+              42.0,
+              0
+            ],
+            "projection": {
+              "score": 64.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.924
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "overheat"
+              }
+            },
+            "score_gap": 133.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 168.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 21.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.593
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "heatwave"
+              }
+            },
+            "score_gap": 311.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "pelipper": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hurricane": "special",
+              "Weather Ball": "special",
+              "hurricane": "special"
+            }
+          },
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special",
+              "overheat": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          184.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          85.0,
+          167.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "field_setup"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into pelipper, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "whimsicott",
+              "hp": 0.007352941176470588
+            },
+            {
+              "species": "archaludon",
+              "hp": 0.9847715736040609
+            }
+          ],
+          [
+            {
+              "species": "pelipper",
+              "hp": 1.0
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott",
+          "|-sidestart|p1: able-p0-bf84ae 1|move: Tailwind",
+          "|move|p1b: Archaludon|Body Press|p2b: Chi-Yu",
+          "|faint|p2b: Chi-Yu",
+          "|move|p2a: Pelipper|Hurricane|p1a: Whimsicott",
+          "|switch|p2b: Iron Hands|Iron Hands, L50|100/100",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.985
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "hurricane",
+            "2": "fakeout"
+          }
+        },
+        "chosen_score": 460.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 460.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.985
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 316.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.985
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 143.7
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 1
+              }
+            },
+            "score": 312.5,
+            "projection": {
+              "score": 110.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.985
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 148.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              }
+            },
+            "score": 201.8,
+            "setup_points": [
+              26.25,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.985
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 258.7
+          }
+        },
+        "active_side_setup": [
+          "tailwind"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "pelipper": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hurricane": "special",
+              "Weather Ball": "special",
+              "hurricane": "special"
+            }
+          },
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          368.0,
+          210.0
+        ],
+        "estimated_opponent_speeds": [
+          85.0,
+          73.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.700507614213198
+            }
+          ],
+          [
+            {
+              "species": "pelipper",
+              "hp": 0.23
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p2b: Iron Hands|Fake Out|p1a: Whimsicott",
+          "|faint|p1a: Whimsicott",
+          "|move|p1b: Archaludon|Draco Meteor|p2a: Pelipper",
+          "|move|p2a: Pelipper|Hurricane|p1b: Archaludon",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 231.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.701
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "hurricane",
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 235.4,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 235.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 231.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.701
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 1
+              }
+            },
+            "score": 190.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 45.4
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 1
+              }
+            },
+            "score": 190.0,
+            "projection": {
+              "score": 110.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 45.4
+          }
+        },
+        "active_side_setup": [
+          "tailwind"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "pelipper": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hurricane": "special",
+              "Weather Ball": "special",
+              "hurricane": "special"
+            }
+          },
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          210.0
+        ],
+        "estimated_opponent_speeds": [
+          85.0,
+          73.0
+        ]
+      },
+      "features": [
+        "defensive_support"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bodypress",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (0.5× into pelipper)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.7614213197969543
+            }
+          ],
+          [
+            {
+              "species": "pelipper",
+              "hp": 0.23
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|6",
+          "|move|p1b: Archaludon|Protect|p1b: Archaludon",
+          "|move|p2a: Pelipper|Hurricane|p1b: Archaludon",
+          "|move|p2b: Iron Hands|Close Combat|p1b: Archaludon",
+          "|turn|7"
+        ],
+        "projection": {
+          "score": 110.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "hurricane",
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 190.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 1
+              }
+            },
+            "score": 190.0,
+            "projection": {
+              "score": 110.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              }
+            },
+            "score": 160.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 30.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 190.0
+          }
+        },
+        "active_side_setup": [
+          "tailwind"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "pelipper": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hurricane": "special",
+              "Weather Ball": "special",
+              "hurricane": "special"
+            }
+          },
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          210.0
+        ],
+        "estimated_opponent_speeds": [
+          85.0,
+          73.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 8,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bodypress",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into ironhands)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "archaludon",
+              "hp": 0.10152284263959391
+            }
+          ],
+          [
+            {
+              "species": "pelipper",
+              "hp": 0.23
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|7",
+          "|move|p2a: Pelipper|Hurricane|p1b: Archaludon",
+          "|move|p2b: Iron Hands|Close Combat|p1b: Archaludon",
+          "|turn|8"
+        ],
+        "projection": {
+          "score": 110.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "hurricane",
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 470.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              }
+            },
+            "score": 470.0,
+            "projection": {
+              "score": 110.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 1
+              }
+            },
+            "score": 230.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 240.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 157.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 153.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.102
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 312.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "pelipper": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hurricane": "special",
+              "Weather Ball": "special",
+              "hurricane": "special"
+            }
+          },
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          85.0,
+          73.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

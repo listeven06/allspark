@@ -1,0 +1,1294 @@
+{
+  "match": "f70e19e8129da64e7118",
+  "seat": 0,
+  "policy": "evaluation-baseline",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "indeedeef"
+  ],
+  "opponent_leads": [
+    "ironhands",
+    "ironvaliant"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gholdengo",
+      "reason": "Make It Rain has 2× type effectiveness into revealed Iron Valiant.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Iron Valiant"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Iron Valiant"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-garchomp",
+      "reason": "Earthquake has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Iron Valiant"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Iron Valiant"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Iron Valiant",
+          "Milotic",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Iron Valiant",
+          "Milotic"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Milotic.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Iron Valiant",
+          "Milotic",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Iron Valiant",
+          "Milotic"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Basculegion.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Hands",
+          "Iron Valiant",
+          "Kingambit",
+          "Milotic",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Iron Valiant",
+          "Basculegion"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "indeedeef",
+          "gholdengo",
+          "garchomp"
+        ],
+        "leads": [
+          "incineroar",
+          "indeedeef"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 531.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 531.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "gholdengo"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 351.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 180.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 972.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 882.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 90.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "gholdengo"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 702.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 270.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "gholdengo"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "gholdengo"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "garchomp"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "milotic": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Scald": "special",
+              "Ice Beam": "special"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special",
+              "closecombat": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          101.0,
+          184.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "makeitrain",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into milotic, 2× into ironvaliant, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironvaliant, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 999.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "makeitrain",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 712.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 286.5
+          },
+          "nastyplot": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "nastyplot",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 591.5,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": null,
+            "score_gap": 407.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 530.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 468.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "garchomp"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 526.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 472.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "milotic": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Scald": "special",
+              "Ice Beam": "special"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special",
+              "closecombat": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          149.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          101.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "makeitrain",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into milotic, 2× into ironvaliant, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (2× into ironvaliant, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 791.9,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "shadowball",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 644.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 147.8
+          },
+          "nastyplot": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "nastyplot",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 591.5,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": null,
+            "score_gap": 200.4
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 530.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 261.1
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "garchomp"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 524.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 267.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "milotic": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Scald": "special",
+              "Ice Beam": "special",
+              "scald": "special"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special",
+              "closecombat": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          149.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          101.0,
+          184.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "garchomp"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in the reserve and clear any stat drops on the outgoing Pokémon.",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 339.3,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "garchomp"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 339.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "shadowball",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 289.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 50.1
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 235.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 103.4
+          },
+          "nastyplot": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "nastyplot",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 231.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 107.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "milotic": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Scald": "special",
+              "Ice Beam": "special",
+              "scald": "special"
+            }
+          },
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          149.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          101.0,
+          73.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into milotic, 0.5× into urshifurapidstrike).",
+        "slot_1": "Chosen for pressure (2× into urshifurapidstrike, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 253.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "gholdengo"
+              }
+            },
+            "score": 222.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 30.9
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "gholdengo"
+              }
+            },
+            "score": 222.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 30.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 181.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 71.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "milotic": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Scald": "special",
+              "Ice Beam": "special",
+              "scald": "special"
+            }
+          },
+          "urshifurapidstrike": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Surging Strikes": "physical",
+              "Close Combat": "physical",
+              "Aqua Jet": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          169.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          101.0,
+          149.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "gholdengo"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "gholdengo"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "gholdengo"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "milotic": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Scald": "special",
+              "Ice Beam": "special",
+              "scald": "special",
+              "icebeam": "special"
+            }
+          },
+          "urshifurapidstrike": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Surging Strikes": "physical",
+              "Close Combat": "physical",
+              "Aqua Jet": "physical",
+              "closecombat": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          101.0,
+          149.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "shadowball",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into urshifurapidstrike, 1.5× STAB).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 180.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "makeitrain",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 168.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 11.2
+          },
+          "nastyplot": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "nastyplot",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 180.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 180.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "milotic": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Scald": "special",
+              "Ice Beam": "special",
+              "scald": "special",
+              "icebeam": "special"
+            }
+          },
+          "urshifurapidstrike": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Surging Strikes": "physical",
+              "Close Combat": "physical",
+              "Aqua Jet": "physical",
+              "closecombat": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          149.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          101.0,
+          149.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

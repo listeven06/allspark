@@ -1,0 +1,2145 @@
+{
+  "match": "1478646f20112761eaeb",
+  "seat": 0,
+  "policy": "evaluation-trained",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "tornadus",
+    "baxcalibur"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "rillaboom"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ting-lu",
+      "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-arcanine",
+      "reason": "Flare Blitz has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Rillaboom",
+          "Torkoal"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Torkoal"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tornadus",
+      "reason": "Bleakwind Storm has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Rillaboom",
+          "Torkoal"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Torkoal"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-porygon2",
+      "reason": "Ice Beam has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Gyarados",
+          "Incineroar",
+          "Rillaboom",
+          "Torkoal",
+          "Tyranitar"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Torkoal"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-baxcalibur",
+      "reason": "Glaive Rush has 1× type effectiveness into revealed Torkoal.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Gyarados",
+          "Incineroar",
+          "Rillaboom",
+          "Torkoal",
+          "Tyranitar"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Torkoal"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "tornadus",
+          "baxcalibur",
+          "porygon2",
+          "ironhands"
+        ],
+        "leads": [
+          "tornadus",
+          "baxcalibur"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "ironhands"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into incineroar, 2× into rillaboom, 1.5× STAB).",
+        "slot_1": "Bring in the reserve and clear any stat drops on the outgoing Pokémon."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            },
+            {
+              "species": "baxcalibur",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Tornadus|Tornadus, L50, M|186/186",
+          "|switch|p1b: Baxcalibur|Baxcalibur, L50, M|191/191",
+          "|switch|p2a: Incineroar|Incineroar, L50, F|100/100",
+          "|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 9.4,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.48
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": 367.1,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 367.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 9.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.48
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "iceshard",
+                "target": 2
+              }
+            },
+            "score": 350.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.49,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 17.1
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 274.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.49,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 92.8
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 97.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 9.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.48
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 270.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          179.0,
+          152.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          124.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into incineroar, 2× into rillaboom, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into incineroar, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "tornadus",
+              "hp": 0.23655913978494625
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.88
+            },
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|switch|p1b: Iron Hands|Iron Hands, L50|259/259",
+          "|move|p2b: Rillaboom|Fake Out|p1a: Tornadus",
+          "|move|p2a: Incineroar|Flare Blitz|p1a: Tornadus",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "flareblitz",
+            "2": "grassyglide"
+          }
+        },
+        "chosen_score": 598.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 568.5,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 30.0
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 568.5,
+            "projection": {
+              "score": 110.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 30.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 568.5,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 30.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 395.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 63.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.237,
+                0.171
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 202.6
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "baxcalibur"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 369.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 41.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.523,
+                0.48
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 228.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "flareblitz": "physical"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          179.0,
+          73.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          124.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "porygon2"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "ironhands",
+              "hp": 0.5135135135135135
+            }
+          ],
+          [
+            null,
+            {
+              "species": "rillaboom",
+              "hp": 0.36
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|switch|p1b: Iron Hands|Iron Hands, L50|259/259",
+          "|move|p2b: Rillaboom|Fake Out|p1a: Tornadus",
+          "|move|p2a: Incineroar|Flare Blitz|p1a: Tornadus",
+          "|turn|2",
+          "|move|p1a: Tornadus|Bleakwind Storm|p2b: Rillaboom|[spread] p2b",
+          "|move|p2b: Rillaboom|Wood Hammer|p1b: Iron Hands",
+          "|move|p2a: Incineroar|Flare Blitz|p1a: Tornadus",
+          "|faint|p1a: Tornadus",
+          "|move|p1b: Iron Hands|Close Combat|p2a: Incineroar",
+          "|faint|p2a: Incineroar"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": 0.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "porygon2"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "baxcalibur"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          73.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "triattack",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into torkoal, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into rillaboom, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "porygon2",
+              "hp": 1.0
+            },
+            {
+              "species": "ironhands",
+              "hp": 0.5135135135135135
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.36
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1a: Tornadus|Bleakwind Storm|p2b: Rillaboom|[spread] p2b",
+          "|move|p2b: Rillaboom|Wood Hammer|p1b: Iron Hands",
+          "|move|p2a: Incineroar|Flare Blitz|p1a: Tornadus",
+          "|faint|p1a: Tornadus",
+          "|move|p1b: Iron Hands|Close Combat|p2a: Incineroar",
+          "|faint|p2a: Incineroar",
+          "|switch|p1a: Porygon2|Porygon2, L50|192/192",
+          "|switch|p2a: Torkoal|Torkoal, L50, M|100/100",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 171.5,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": 500.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              }
+            },
+            "score": 500.0,
+            "projection": {
+              "score": 171.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 488.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 171.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 12.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "baxcalibur"
+              }
+            },
+            "score": 452.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 272.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.188,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 47.3
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              }
+            },
+            "score": 148.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.527,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 351.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72.0,
+          73.0
+        ],
+        "estimated_opponent_speeds": [
+          36.0,
+          124.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "baxcalibur"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "porygon2",
+              "hp": 0.875
+            },
+            null
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 0.32
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.2
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1a: Tornadus|Bleakwind Storm|p2b: Rillaboom|[spread] p2b",
+          "|move|p2b: Rillaboom|Wood Hammer|p1b: Iron Hands",
+          "|move|p2a: Incineroar|Flare Blitz|p1a: Tornadus",
+          "|faint|p1a: Tornadus",
+          "|move|p1b: Iron Hands|Close Combat|p2a: Incineroar",
+          "|faint|p2a: Incineroar",
+          "|switch|p1a: Porygon2|Porygon2, L50|192/192",
+          "|switch|p2a: Torkoal|Torkoal, L50, M|100/100",
+          "|turn|3",
+          "|move|p2b: Rillaboom|Wood Hammer|p1b: Iron Hands",
+          "|faint|p1b: Iron Hands",
+          "|move|p1a: Porygon2|Tri Attack|p2a: Torkoal",
+          "|move|p2a: Torkoal|Eruption|p1a: Porygon2"
+        ],
+        "projection": {
+          "score": -43.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.667
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "heatwave",
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": -43.2,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "baxcalibur"
+              }
+            },
+            "score": -43.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -43.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.667
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          36.0,
+          124.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "triattack",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "iceshard",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into torkoal, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into rillaboom, 1.5× STAB, priority can act before normal attacks)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "porygon2",
+              "hp": 0.875
+            },
+            {
+              "species": "baxcalibur",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 0.32
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.2
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2b: Rillaboom|Wood Hammer|p1b: Iron Hands",
+          "|faint|p1b: Iron Hands",
+          "|move|p1a: Porygon2|Tri Attack|p2a: Torkoal",
+          "|move|p2a: Torkoal|Eruption|p1a: Porygon2",
+          "|switch|p1b: Baxcalibur|Baxcalibur, L50, M|191/191",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 517.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.875,
+            1.0
+          ],
+          "early_ko_targets": [
+            1,
+            2
+          ],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "grassyglide"
+          }
+        },
+        "chosen_score": 882.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "iceshard",
+                "target": 2
+              }
+            },
+            "score": 882.0,
+            "projection": {
+              "score": 517.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.875,
+                1.0
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "glaiverush",
+                "target": 2
+              }
+            },
+            "score": 826.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 517.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.875,
+                1.0
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 55.7
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "iceshard",
+                "target": 2
+              }
+            },
+            "score": 509.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 324.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.571,
+                0.667
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 372.8
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 485.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 301.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.062,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 396.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72.0,
+          152.0
+        ],
+        "estimated_opponent_speeds": [
+          36.0,
+          124.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "icebeam",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "glaiverush",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tyranitar).",
+        "slot_1": "Chosen for pressure (1× into tyranitar, 1.5× STAB, Incoming attacks cannot miss and deal double damage until the user acts again)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "porygon2",
+              "hp": 0.9375
+            },
+            {
+              "species": "baxcalibur",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "tyranitar",
+              "hp": 1.0
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p1b: Baxcalibur|Ice Shard|p2b: Rillaboom",
+          "|faint|p2b: Rillaboom",
+          "|move|p1a: Porygon2|Tri Attack|p2a: Torkoal",
+          "|faint|p2a: Torkoal",
+          "|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 211.7,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.938,
+            1.0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "knockoff"
+          }
+        },
+        "chosen_score": 491.7,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "icebeam",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "glaiverush",
+                "target": 1
+              }
+            },
+            "score": 491.7,
+            "projection": {
+              "score": 211.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.938,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "knockoff"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "glaiverush",
+                "target": 1
+              }
+            },
+            "score": 446.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 211.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.938,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "knockoff"
+              }
+            },
+            "score_gap": 45.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "glaiverush",
+                "target": 1
+              }
+            },
+            "score": 356.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 211.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.938,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "knockoff"
+              }
+            },
+            "score_gap": 135.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "icebeam",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 201.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 62.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.632,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "knockoff"
+              }
+            },
+            "score_gap": 290.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tyranitar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Rock Slide": "physical",
+              "Knock Off": "physical",
+              "Low Kick": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72.0,
+          152.0
+        ],
+        "estimated_opponent_speeds": [
+          81.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "icebeam",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tyranitar).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "porygon2",
+              "hp": 0.9375
+            },
+            null
+          ],
+          [
+            {
+              "species": "tyranitar",
+              "hp": 0.27
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p1b: Baxcalibur|Glaive Rush|p2a: Tyranitar",
+          "|move|p2a: Tyranitar|Rock Slide|p1a: Porygon2|[spread] p1b",
+          "|faint|p1b: Baxcalibur",
+          "|move|p1a: Porygon2|Ice Beam|p2a: Tyranitar",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.587,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "rockslide"
+          }
+        },
+        "chosen_score": 135.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 90.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.587,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide"
+              }
+            },
+            "score_gap": 45.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 65.0,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.587,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide"
+              }
+            },
+            "score_gap": 70.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tyranitar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Rock Slide": "physical",
+              "Knock Off": "physical",
+              "Low Kick": "physical",
+              "rockslide": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          81.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "icebeam",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tyranitar).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "porygon2",
+              "hp": 0.6354166666666666
+            },
+            null
+          ],
+          [
+            {
+              "species": "tyranitar",
+              "hp": 0.27
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|6",
+          "|move|p2a: Tyranitar|Rock Slide|p1a: Porygon2",
+          "|turn|7"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.285,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "rockslide"
+          }
+        },
+        "chosen_score": 135.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 90.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.285,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide"
+              }
+            },
+            "score_gap": 45.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 65.0,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.285,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide"
+              }
+            },
+            "score_gap": 70.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tyranitar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Rock Slide": "physical",
+              "Knock Off": "physical",
+              "Low Kick": "physical",
+              "rockslide": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          81.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 8,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "icebeam",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tyranitar).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "porygon2",
+              "hp": 0.3333333333333333
+            },
+            null
+          ],
+          [
+            {
+              "species": "tyranitar",
+              "hp": 0.07
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|7",
+          "|move|p2a: Tyranitar|Rock Slide|p1a: Porygon2",
+          "|move|p1a: Porygon2|Ice Beam|p2a: Tyranitar",
+          "|turn|8"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "rockslide"
+          }
+        },
+        "chosen_score": 135.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 90.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide"
+              }
+            },
+            "score_gap": 45.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 65.0,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide"
+              }
+            },
+            "score_gap": 70.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tyranitar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Rock Slide": "physical",
+              "Knock Off": "physical",
+              "Low Kick": "physical",
+              "rockslide": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          72.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          81.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2547 @@
+{
+  "match": "378c89bc68d8b4fe8931",
+  "seat": 0,
+  "policy": "evaluation-trained",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "rillaboom"
+  ],
+  "opponent_leads": [
+    "basculegion",
+    "tornadus"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Basculegion.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Hands"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-klefki",
+      "reason": "Dazzling Gleam has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Hands"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-toxapex",
+      "reason": "Liquidation has 2× type effectiveness into revealed Torkoal.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Bundle",
+          "Iron Hands",
+          "Torkoal"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Hands",
+          "Torkoal"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-scream-tail",
+      "reason": "Dazzling Gleam has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Bundle",
+          "Iron Hands",
+          "Torkoal"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Hands",
+          "Torkoal"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Tornadus.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Bundle",
+          "Iron Hands",
+          "Ting-Lu",
+          "Torkoal",
+          "Tornadus"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Hands",
+          "Torkoal"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "rillaboom",
+          "klefki",
+          "toxapex"
+        ],
+        "leads": [
+          "incineroar",
+          "rillaboom"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Try to stop Bleakwind Storm from hitting the team before the partner can act.",
+        "slot_1": "Chosen for pressure (2× into basculegion, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, M|201/201",
+          "|switch|p1b: Rillaboom|Rillaboom, L50, M|205/205",
+          "|switch|p2a: Basculegion|Basculegion, L50, M|100/100",
+          "|switch|p2b: Tornadus|Tornadus, L50, M|100/100",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 260.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.192,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "wavecrash",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 1000.1,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              }
+            },
+            "score": 750.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 327.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.712,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 249.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "toxapex"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              }
+            },
+            "score": 684.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 216.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.788,
+                0.068
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 315.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          130.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "klefki"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "rillaboom",
+              "hp": 0.8780487804878049
+            }
+          ],
+          [
+            null,
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, M|201/201",
+          "|switch|p1b: Rillaboom|Rillaboom, L50, M|205/205",
+          "|switch|p2a: Basculegion|Basculegion, L50, M|100/100",
+          "|switch|p2b: Tornadus|Tornadus, L50, M|100/100",
+          "|turn|1",
+          "|move|p1a: Incineroar|Fake Out|p2b: Tornadus",
+          "|move|p2a: Basculegion|Wave Crash|p1a: Incineroar",
+          "|faint|p1a: Incineroar",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Basculegion",
+          "|faint|p2a: Basculegion"
+        ],
+        "projection": {
+          "score": 140.8,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.861,
+            0.146
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 140.8,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "klefki"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 140.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 140.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.861,
+                0.146
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "toxapex"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 131.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 131.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.788,
+                0.146
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 9.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          179.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "lightscreen",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "toxapex"
+        }
+      },
+      "reasons": {
+        "slot_0": "Reduce likely special damage while the partner makes progress.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "klefki",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.8780487804878049
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1a: Incineroar|Fake Out|p2b: Tornadus",
+          "|move|p2a: Basculegion|Wave Crash|p1a: Incineroar",
+          "|faint|p1a: Incineroar",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Basculegion",
+          "|faint|p2a: Basculegion",
+          "|switch|p2a: Torkoal|Torkoal, L50, F|100/100",
+          "|switch|p1a: Klefki|Klefki, L50, F|164/164",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 309.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.339,
+            0.752
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 351.0,
+        "alternatives": {
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "toxapex"
+              }
+            },
+            "score": 351.0,
+            "setup_points": [
+              42.0,
+              0
+            ],
+            "projection": {
+              "score": 309.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.339,
+                0.752
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "toxapex"
+              }
+            },
+            "score": 351.0,
+            "setup_points": [
+              42.0,
+              0
+            ],
+            "projection": {
+              "score": 309.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.339,
+                0.752
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "toxapex"
+              }
+            },
+            "score": 340.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 205.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.008,
+                0.628
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 10.3
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "toxapex"
+              }
+            },
+            "score": 205.7,
+            "setup_points": [
+              0.0,
+              0
+            ],
+            "projection": {
+              "score": 205.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.008,
+                0.628
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 145.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          95.0,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          36.0,
+          179.0
+        ]
+      },
+      "features": [
+        "field_setup",
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "rillaboom"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "toxapex",
+              "hp": 0.7898089171974523
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1a: Incineroar|Fake Out|p2b: Tornadus",
+          "|move|p2a: Basculegion|Wave Crash|p1a: Incineroar",
+          "|faint|p1a: Incineroar",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Basculegion",
+          "|faint|p2a: Basculegion",
+          "|switch|p2a: Torkoal|Torkoal, L50, F|100/100",
+          "|switch|p1a: Klefki|Klefki, L50, F|164/164",
+          "|turn|2",
+          "|switch|p1b: Toxapex|Toxapex, L50, F|157/157",
+          "|move|p1a: Klefki|Light Screen|p1a: Klefki",
+          "|-sidestart|p1: able-p0-0485c5 1|move: Light Screen",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Klefki|[spread] p1b",
+          "|move|p2a: Torkoal|Eruption|p1b: Toxapex|[spread] p1a,p1b",
+          "|faint|p1a: Klefki"
+        ],
+        "projection": {
+          "score": -259.3,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.542
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": -259.3,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -259.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -259.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.542
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [
+          "lightscreen"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          55.0
+        ],
+        "estimated_opponent_speeds": [
+          36.0,
+          179.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "liquidation",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into torkoal, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into torkoal, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.8780487804878049
+            },
+            {
+              "species": "toxapex",
+              "hp": 0.7898089171974523
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|switch|p1b: Toxapex|Toxapex, L50, F|157/157",
+          "|move|p1a: Klefki|Light Screen|p1a: Klefki",
+          "|-sidestart|p1: able-p0-0485c5 1|move: Light Screen",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Klefki|[spread] p1b",
+          "|move|p2a: Torkoal|Eruption|p1b: Toxapex|[spread] p1a,p1b",
+          "|faint|p1a: Klefki",
+          "|switch|p1a: Rillaboom|Rillaboom, L50, M|180/205",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 314.6,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.39,
+            0.649
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 686.6,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 1
+              }
+            },
+            "score": 686.6,
+            "projection": {
+              "score": 314.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.39,
+                0.649
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 1
+              }
+            },
+            "score": 678.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 204.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.39,
+                0.649
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 8.2
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 267.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 223.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.39,
+                0.79
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 419.3
+          }
+        },
+        "active_side_setup": [
+          "lightscreen"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          55.0
+        ],
+        "estimated_opponent_speeds": [
+          36.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "liquidation",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into torkoal, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into torkoal, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.4
+            },
+            {
+              "species": "toxapex",
+              "hp": 0.6687898089171974
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 0.62
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Rillaboom|[spread] p1b",
+          "|move|p1a: Rillaboom|Wood Hammer|p2a: Torkoal",
+          "|move|p1b: Toxapex|Liquidation|p2a: Torkoal",
+          "|move|p2a: Torkoal|Eruption|p1a: Rillaboom|[spread] p1a,p1b",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 119.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.528
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 491.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 1
+              }
+            },
+            "score": 491.1,
+            "projection": {
+              "score": 119.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.528
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 1
+              }
+            },
+            "score": 427.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 119.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.528
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 63.4
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 148.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 27.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.669
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 342.4
+          }
+        },
+        "active_side_setup": [
+          "lightscreen"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          55.0
+        ],
+        "estimated_opponent_speeds": [
+          36.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "liquidation",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (2× into torkoal, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "toxapex",
+              "hp": 0.6114649681528662
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 0.25
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Rillaboom|[spread] p1a,p1b",
+          "|move|p1a: Rillaboom|Wood Hammer|p2a: Torkoal",
+          "|move|p1b: Toxapex|Liquidation|p2a: Torkoal",
+          "|move|p2a: Torkoal|Eruption|p1a: Rillaboom|[spread] p1a,p1b",
+          "|faint|p1a: Rillaboom",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 122.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.423
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 377.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 1
+              }
+            },
+            "score": 377.1,
+            "projection": {
+              "score": 122.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.423
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 127.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.331
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 249.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 40.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 36.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.611
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 336.3
+          }
+        },
+        "active_side_setup": [
+          "lightscreen"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          55.0
+        ],
+        "estimated_opponent_speeds": [
+          36.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "liquidation",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (2× into torkoal, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "toxapex",
+              "hp": 0.5222929936305732
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 0.18
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Toxapex",
+          "|move|p1b: Toxapex|Liquidation|p2a: Torkoal",
+          "|move|p2a: Torkoal|Eruption|p1b: Toxapex",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 122.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.334
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 377.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 1
+              }
+            },
+            "score": 377.1,
+            "projection": {
+              "score": 122.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.334
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 127.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.242
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 249.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 40.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 36.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.522
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 336.3
+          }
+        },
+        "active_side_setup": [
+          "lightscreen"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          55.0
+        ],
+        "estimated_opponent_speeds": [
+          36.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "liquidation",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (2× into torkoal, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "toxapex",
+              "hp": 0.36942675159235666
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 0.03
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|6",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Toxapex",
+          "|move|p1b: Toxapex|Liquidation|p2a: Torkoal",
+          "|move|p2a: Torkoal|Eruption|p1b: Toxapex",
+          "|turn|7"
+        ],
+        "projection": {
+          "score": 122.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.181
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 377.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 1
+              }
+            },
+            "score": 377.1,
+            "projection": {
+              "score": 122.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.181
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 127.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.089
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 249.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 40.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 36.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.369
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 336.3
+          }
+        },
+        "active_side_setup": [
+          "lightscreen"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          36.666666666666664
+        ],
+        "estimated_opponent_speeds": [
+          36.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 8,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "toxapex",
+              "hp": 0.24203821656050956
+            }
+          ],
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|7",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Toxapex",
+          "|move|p2a: Torkoal|Eruption|p1b: Toxapex",
+          "|move|p1b: Toxapex|Liquidation|p2a: Torkoal",
+          "|faint|p2a: Torkoal",
+          "|switch|p2a: Iron Bundle|Iron Bundle, L50|100/100",
+          "|turn|8"
+        ],
+        "projection": {
+          "score": 171.5,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.242
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "freezedry",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 175.8,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 175.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 171.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.242
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "freezedry",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 127.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hydropump",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 48.3
+          }
+        },
+        "active_side_setup": [
+          "lightscreen"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironbundle": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Freeze-Dry": "special",
+              "Hydro Pump": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          36.666666666666664
+        ],
+        "estimated_opponent_speeds": [
+          206.0,
+          179.0
+        ]
+      },
+      "features": [
+        "defensive_support"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 9,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "toxapex",
+              "hp": 0.29936305732484075
+            }
+          ],
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|8",
+          "|move|p1b: Toxapex|Protect|p1b: Toxapex",
+          "|move|p2a: Iron Bundle|Hydro Pump|p1b: Toxapex",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Toxapex",
+          "|turn|9"
+        ],
+        "projection": {
+          "score": 151.9,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.091
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "hydropump",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 156.2,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 156.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 151.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.091
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hydropump",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 127.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hydropump",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 28.7
+          }
+        },
+        "active_side_setup": [
+          "lightscreen"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironbundle": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Freeze-Dry": "special",
+              "Hydro Pump": "special",
+              "hydropump": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          36.666666666666664
+        ],
+        "estimated_opponent_speeds": [
+          206.0,
+          179.0
+        ]
+      },
+      "features": [
+        "defensive_support"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 10,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "toxapex",
+              "hp": 0.35668789808917195
+            }
+          ],
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|9",
+          "|move|p1b: Toxapex|Protect||[still]",
+          "|move|p2a: Iron Bundle|Hydro Pump|p1b: Toxapex|[miss]",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Toxapex|[miss]",
+          "|turn|10"
+        ],
+        "projection": {
+          "score": 186.4,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.357
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "freezedry",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 190.7,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 190.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 186.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.357
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "freezedry",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 127.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hydropump",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 63.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironbundle": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Freeze-Dry": "special",
+              "Hydro Pump": "special",
+              "hydropump": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          36.666666666666664
+        ],
+        "estimated_opponent_speeds": [
+          206.0,
+          179.0
+        ]
+      },
+      "features": [
+        "defensive_support"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 11,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "toxapex",
+              "hp": 0.4140127388535032
+            }
+          ],
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.88
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|10",
+          "|move|p1b: Toxapex|Protect|p1b: Toxapex",
+          "|move|p2a: Iron Bundle|Hydro Pump|p1b: Toxapex",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Toxapex",
+          "|turn|11"
+        ],
+        "projection": {
+          "score": 153.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.102
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "hydropump",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 157.5,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 157.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 153.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.102
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hydropump",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              }
+            },
+            "score": 127.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hydropump",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 30.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironbundle": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Freeze-Dry": "special",
+              "Hydro Pump": "special",
+              "hydropump": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          36.666666666666664
+        ],
+        "estimated_opponent_speeds": [
+          206.0,
+          179.0
+        ]
+      },
+      "features": [
+        "defensive_support"
+      ]
+    }
+  ]
+}

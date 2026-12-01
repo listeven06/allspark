@@ -1,0 +1,196 @@
+{
+  "match": "d9fcf7151642a8f680ad",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "garchomp"
+  ],
+  "opponent_leads": [
+    "ironhands",
+    "sableye"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-garchomp"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-lucario"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ursaluna"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-kingambit"
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "garchomp",
+          "lucario",
+          "ursaluna"
+        ],
+        "leads": [
+          "incineroar",
+          "garchomp"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "ironhead",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into sableye)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "lucario"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1× into sableye, 1.5× STAB)."
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into wochien, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into wochien, 1× into basculegion)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "ursaluna"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "headlongrush",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into basculegion, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into basculegion)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

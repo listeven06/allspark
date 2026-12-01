@@ -1,0 +1,302 @@
+{
+  "match": "ade4bb89859657af1c91",
+  "seat": 1,
+  "policy": "evaluation-trained",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "indeedeef"
+  ],
+  "opponent_leads": [
+    "lucario",
+    "klefki"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-flutter-mane",
+      "reason": "Moonblast has 2× type effectiveness into revealed Iron Valiant.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Valiant",
+          "Lucario"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Iron Valiant",
+          "Lucario"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Valiant.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Valiant",
+          "Lucario"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Iron Valiant",
+          "Lucario"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-toxapex",
+      "reason": "Liquidation has 2× type effectiveness into revealed Arcanine.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Arcanine",
+          "Iron Valiant",
+          "Klefki",
+          "Lucario"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Klefki",
+          "Iron Valiant",
+          "Arcanine"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-cresselia",
+      "reason": "Moonblast has 2× type effectiveness into revealed Iron Valiant.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Arcanine",
+          "Iron Valiant",
+          "Klefki",
+          "Lucario"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Klefki",
+          "Iron Valiant",
+          "Arcanine"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-baxcalibur",
+      "reason": "Glaive Rush has 1× type effectiveness into revealed Arcanine.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Arcanine",
+          "Iron Valiant",
+          "Klefki",
+          "Lucario",
+          "Rillaboom",
+          "Wo-Chien"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Klefki",
+          "Iron Valiant",
+          "Arcanine"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "indeedeef",
+          "fluttermane",
+          "toxapex"
+        ],
+        "leads": [
+          "incineroar",
+          "indeedeef"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "helpinghand",
+          "target": -1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into lucario, 1.5× STAB).",
+        "slot_1": "Boost the partner’s attack instead of attacking from this slot."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "fluttermane"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into lucario, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into lucario, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironvaliant, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironvaliant, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "shadowball",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into arcanine, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into arcanine, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "toxapex"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "liquidation",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into klefki, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (0.5× into klefki, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

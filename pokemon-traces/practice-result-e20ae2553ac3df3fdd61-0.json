@@ -1,0 +1,542 @@
+{
+  "match": "e20ae2553ac3df3fdd61",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "ironhands",
+    "amoonguss"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "whimsicott"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-valiant",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-amoonguss",
+      "reason": "Sludge Bomb has 4× type effectiveness into revealed Whimsicott.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Landorus-Therian",
+          "Whimsicott"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Incineroar",
+          "Whimsicott",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-basculegion",
+      "reason": "Wave Crash has 2× type effectiveness into revealed Landorus-Therian.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Landorus-Therian",
+          "Whimsicott"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Incineroar",
+          "Whimsicott",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-urshifu-rapid-strike",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Indeedee-F",
+          "Landorus-Therian",
+          "Tornadus",
+          "Whimsicott"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Incineroar",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-porygon2",
+      "reason": "Ice Beam has 4× type effectiveness into revealed Landorus-Therian.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Indeedee-F",
+          "Landorus-Therian",
+          "Tornadus",
+          "Whimsicott"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Incineroar",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "ironhands",
+          "amoonguss",
+          "ironvaliant",
+          "basculegion"
+        ],
+        "leads": [
+          "ironhands",
+          "amoonguss"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "sludgebomb",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Use the entry-turn flinch opportunity to give the partner room to act.",
+        "slot_1": "Chosen for pressure (4× into whimsicott, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 740.2,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 740.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironvaliant"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 540.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 200.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          73.0,
+          50.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "sludgebomb",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB, attack stat at -1 (67% of normal), Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (4× into whimsicott, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 699.9,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "drainpunch",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 688.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 11.6
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironvaliant"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 540.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 159.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          73.0,
+          50.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          184.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "basculegion"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "pollenpuff",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in the reserve and clear any stat drops on the outgoing Pokémon.",
+        "slot_1": "Chosen for pressure (2× into indeedeef)."
+      },
+      "comparison": {
+        "chosen_score": 335.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "basculegion"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "pollenpuff",
+                "target": 2
+              }
+            },
+            "score": 335.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "basculegion"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 2
+              }
+            },
+            "score": 290.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 45.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          73.0,
+          50.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          105.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "ironvaliant"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "ironhands"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironvaliant"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironvaliant"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          null,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          105.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into landorustherian, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into indeedeef, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "chosen_score": 280.1,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              }
+            },
+            "score": 280.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              }
+            },
+            "score": 250.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 29.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          184.0,
+          73.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          105.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    }
+  ]
+}

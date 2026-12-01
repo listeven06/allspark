@@ -1,0 +1,1914 @@
+{
+  "match": "9657443ab702fc2b1c8b",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "archaludon",
+    "porygon2"
+  ],
+  "opponent_leads": [
+    "torkoal",
+    "incineroar"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 2× type effectiveness into revealed Iron Bundle.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Bundle"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Iron Bundle"
+        ],
+        "viable_compositions": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Iron Bundle. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Bundle"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Iron Bundle"
+        ],
+        "viable_compositions": [
+          "COMP-01",
+          "COMP-03"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-porygon2",
+      "reason": "Ice Beam has 4× type effectiveness into revealed Garchomp.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Iron Bundle",
+          "Torkoal"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Garchomp",
+          "Torkoal",
+          "Iron Bundle"
+        ],
+        "viable_compositions": [
+          "COMP-03",
+          "COMP-07"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gholdengo",
+      "reason": "Make It Rain has 1× type effectiveness into revealed Iron Bundle. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Iron Bundle",
+          "Torkoal"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Garchomp",
+          "Torkoal",
+          "Iron Bundle"
+        ],
+        "viable_compositions": [
+          "COMP-03",
+          "COMP-04"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-arcanine",
+      "reason": "Flare Blitz has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Incineroar",
+          "Iron Bundle",
+          "Rillaboom",
+          "Torkoal"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Garchomp"
+        ],
+        "viable_compositions": [
+          "COMP-03",
+          "COMP-07"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-baxcalibur",
+      "reason": "Glaive Rush has 1× type effectiveness into revealed Rillaboom. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Incineroar",
+          "Iron Bundle",
+          "Rillaboom",
+          "Torkoal"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Garchomp"
+        ],
+        "viable_compositions": [
+          "COMP-03",
+          "COMP-07"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "archaludon",
+          "porygon2",
+          "ironhands",
+          "arcanine"
+        ],
+        "leads": [
+          "archaludon",
+          "porygon2"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "incineroar",
+          "rillaboom"
+        ],
+        "historical_score": 0.5,
+        "exact_samples": 0
+      },
+      "training_seat_records": 248
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "bodypress",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "triattack",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar).",
+        "slot_1": "Chosen for pressure (1× into torkoal, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "archaludon",
+              "hp": 1.0
+            },
+            {
+              "species": "porygon2",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            },
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Archaludon|Archaludon, L50, M|197/197",
+          "|switch|p1b: Porygon2|Porygon2, L50|192/192",
+          "|switch|p2a: Torkoal|Torkoal, L50, F|100/100",
+          "|switch|p2b: Incineroar|Incineroar, L50, F|100/100",
+          "|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 265.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.921
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "fakeout"
+          }
+        },
+        "chosen_score": 605.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              }
+            },
+            "score": 605.0,
+            "projection": {
+              "score": 265.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.921
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              }
+            },
+            "score": 588.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 232.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.673
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 16.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              }
+            },
+            "score": 414.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 232.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.673
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 190.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              }
+            },
+            "score": 412.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 232.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.673
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 192.2
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "bodypress",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              }
+            },
+            "score": 192.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 32.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.374,
+                0.602
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 412.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special"
+            }
+          },
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          105,
+          72
+        ],
+        "estimated_opponent_speeds": [
+          36,
+          80
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "archaludon",
+          "move": "bodypress",
+          "foe": "incineroar",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "porygon2",
+          "move": "triattack",
+          "foe": "torkoal",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.54,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "arcanine"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "porygon2",
+              "hp": 0.3541666666666667
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            },
+            {
+              "species": "incineroar",
+              "hp": 0.46
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Archaludon|Archaludon, L50, M|197/197",
+          "|switch|p1b: Porygon2|Porygon2, L50|192/192",
+          "|switch|p2a: Torkoal|Torkoal, L50, F|100/100",
+          "|switch|p2b: Incineroar|Incineroar, L50, F|100/100",
+          "|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal",
+          "|turn|1",
+          "|move|p2b: Incineroar|Fake Out|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|179/192",
+          "|move|p1a: Archaludon|Body Press|p2b: Incineroar",
+          "|-damage|p2b: Incineroar|46/100",
+          "|cant|p1b: Porygon2|flinch",
+          "|move|p2a: Torkoal|Eruption|p1a: Archaludon|[spread] p1a,p1b",
+          "|-damage|p1a: Archaludon|0 fnt",
+          "|-damage|p1b: Porygon2|68/192",
+          "|faint|p1a: Archaludon",
+          "|-weather|SunnyDay|[upkeep]"
+        ],
+        "projection": {
+          "score": -34.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.733,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "flareblitz"
+          }
+        },
+        "chosen_score": -34.8,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "arcanine"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -34.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -34.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.733,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -40.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -40.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.691,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 5.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          72
+        ],
+        "estimated_opponent_speeds": [
+          36,
+          80
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "extremespeed",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "triattack",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into incineroar, priority can act before normal attacks).",
+        "slot_1": "Chosen for pressure (1× into torkoal, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 1.0
+            },
+            {
+              "species": "porygon2",
+              "hp": 0.3541666666666667
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            },
+            {
+              "species": "incineroar",
+              "hp": 0.46
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2b: Incineroar|Fake Out|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|179/192",
+          "|move|p1a: Archaludon|Body Press|p2b: Incineroar",
+          "|-damage|p2b: Incineroar|46/100",
+          "|cant|p1b: Porygon2|flinch",
+          "|move|p2a: Torkoal|Eruption|p1a: Archaludon|[spread] p1a,p1b",
+          "|-damage|p1a: Archaludon|0 fnt",
+          "|-damage|p1b: Porygon2|68/192",
+          "|faint|p1a: Archaludon",
+          "|-weather|SunnyDay|[upkeep]",
+          "|switch|p1a: Arcanine|Arcanine, L50, F|197/197",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 440.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.354
+          ],
+          "early_ko_targets": [
+            1,
+            2
+          ],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "flareblitz"
+          }
+        },
+        "chosen_score": 703.2,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              }
+            },
+            "score": 703.2,
+            "projection": {
+              "score": 440.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.354
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              }
+            },
+            "score": 690.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 440.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0761,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.924,
+                0.354
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 12.3
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              }
+            },
+            "score": 483.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 301.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.131
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 219.6
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              }
+            },
+            "score": 481.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 301.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.131
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 221.5
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              }
+            },
+            "score": 337.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 254.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.733,
+                0.035
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 366.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          116,
+          72
+        ],
+        "estimated_opponent_speeds": [
+          36,
+          80
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "arcanine",
+          "move": "extremespeed",
+          "foe": "incineroar",
+          "target": 2,
+          "target_hp": 0.46,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "porygon2",
+          "move": "triattack",
+          "foe": "torkoal",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.28,
+          "recoil": 0.0,
+          "ko": false
+        },
+        "slot_1": {
+          "damage": 0.81,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "ironhands"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 0.9187817258883249
+            },
+            null
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 0.19
+            },
+            {
+              "species": "incineroar",
+              "hp": 0.07
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2b: Incineroar|Fake Out|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|179/192",
+          "|move|p1a: Archaludon|Body Press|p2b: Incineroar",
+          "|-damage|p2b: Incineroar|46/100",
+          "|cant|p1b: Porygon2|flinch",
+          "|move|p2a: Torkoal|Eruption|p1a: Archaludon|[spread] p1a,p1b",
+          "|-damage|p1a: Archaludon|0 fnt",
+          "|-damage|p1b: Porygon2|68/192",
+          "|faint|p1a: Archaludon",
+          "|-weather|SunnyDay|[upkeep]",
+          "|switch|p1a: Arcanine|Arcanine, L50, F|197/197",
+          "|turn|2",
+          "|move|p1a: Arcanine|Extreme Speed|p2b: Incineroar",
+          "|-damage|p2b: Incineroar|18/100",
+          "|move|p2b: Incineroar|Flare Blitz|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|2/192",
+          "|-damage|p2b: Incineroar|7/100|[from] Recoil",
+          "|move|p1b: Porygon2|Tri Attack|p2a: Torkoal",
+          "|-damage|p2a: Torkoal|19/100",
+          "|move|p2a: Torkoal|Eruption|p1b: Porygon2|[spread] p1a,p1b",
+          "|-damage|p1a: Arcanine|181/197",
+          "|-damage|p1b: Porygon2|0 fnt",
+          "|faint|p1b: Porygon2",
+          "|-weather|SunnyDay|[upkeep]"
+        ],
+        "projection": {
+          "score": -20.4,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.748,
+            0.591
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "heatwave",
+            "2": "flareblitz"
+          }
+        },
+        "chosen_score": -20.4,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": -20.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -20.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.748,
+                0.591
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical",
+              "flareblitz": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          116,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          36,
+          80
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "extremespeed",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into torkoal, priority can act before normal attacks).",
+        "slot_1": "Chosen for pressure (2× into incineroar, 1.5× STAB, +3.0 points from 15 prior seat outcomes, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 0.9187817258883249
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "torkoal",
+              "hp": 0.19
+            },
+            {
+              "species": "incineroar",
+              "hp": 0.07
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1a: Arcanine|Extreme Speed|p2b: Incineroar",
+          "|-damage|p2b: Incineroar|18/100",
+          "|move|p2b: Incineroar|Flare Blitz|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|2/192",
+          "|-damage|p2b: Incineroar|7/100|[from] Recoil",
+          "|move|p1b: Porygon2|Tri Attack|p2a: Torkoal",
+          "|-damage|p2a: Torkoal|19/100",
+          "|move|p2a: Torkoal|Eruption|p1b: Porygon2|[spread] p1a,p1b",
+          "|-damage|p1a: Arcanine|181/197",
+          "|-damage|p1b: Porygon2|0 fnt",
+          "|faint|p1b: Porygon2",
+          "|-weather|SunnyDay|[upkeep]",
+          "|switch|p1b: Iron Hands|Iron Hands, L50|259/259",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 158.1,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.919,
+            0.79
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "eruption",
+            "2": "flareblitz"
+          }
+        },
+        "chosen_score": 639.8,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              }
+            },
+            "score": 639.8,
+            "projection": {
+              "score": 158.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.919,
+                0.79
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "eruption",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              }
+            },
+            "score": 618.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 137.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.748,
+                0.801
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 20.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              }
+            },
+            "score": 358.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 22.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.919,
+                0.591
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 281.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "torkoal": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Eruption": "special",
+              "Heat Wave": "special",
+              "eruption": "special"
+            }
+          },
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical",
+              "flareblitz": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          116,
+          73
+        ],
+        "estimated_opponent_speeds": [
+          36,
+          80
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "arcanine",
+          "move": "extremespeed",
+          "foe": "torkoal",
+          "target": 1,
+          "target_hp": 0.19,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "ironhands",
+          "move": "closecombat",
+          "foe": "incineroar",
+          "target": 2,
+          "target_hp": 0.07,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack",
+        "risky_attack_without_cover"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.19,
+          "recoil": 0.0,
+          "ko": true
+        },
+        "slot_1": {
+          "damage": 0.07,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tinglu, 1.5× STAB, estimated recoil 16% of maximum HP).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 0.6446700507614214
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "tinglu",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1a: Arcanine|Extreme Speed|p2a: Torkoal",
+          "|-damage|p2a: Torkoal|0 fnt",
+          "|faint|p2a: Torkoal",
+          "|move|p2b: Incineroar|Knock Off|p1a: Arcanine",
+          "|-damage|p1a: Arcanine|127/197",
+          "|move|p1b: Iron Hands|Close Combat|p2b: Incineroar",
+          "|-damage|p2b: Incineroar|0 fnt",
+          "|faint|p2b: Incineroar",
+          "|-weather|SunnyDay|[upkeep]",
+          "|switch|p2b: Ting-Lu|Ting-Lu, L50|100/100",
+          "|switch|p2a: Iron Bundle|Iron Bundle, L50|100/100",
+          "|-activate|p2a: Iron Bundle|ability: Quark Drive|[fromitem]",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 241.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.1574,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.487,
+            1.0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 731.8,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              }
+            },
+            "score": 731.8,
+            "projection": {
+              "score": 241.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1574,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.487,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              }
+            },
+            "score": 730.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 241.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1675,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.477,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 1.3
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              }
+            },
+            "score": 684.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 241.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.645,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 47.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironbundle": {
+            "source": "historical_preset",
+            "categories": [
+              "special"
+            ],
+            "attacks": {}
+          },
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          116,
+          73
+        ],
+        "estimated_opponent_speeds": [
+          234,
+          65
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "arcanine",
+          "move": "flareblitz",
+          "foe": "tinglu",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "ironhands",
+          "move": "closecombat",
+          "foe": "tinglu",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.49,
+          "recoil": 0.21827411167512695,
+          "ko": false
+        },
+        "slot_1": {
+          "damage": 0.51,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironbundle, 1.5× STAB, estimated recoil 17% of maximum HP).",
+        "slot_1": "Chosen for pressure (2× into ironbundle, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 0.4263959390862944
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p2a: Iron Bundle|Protect|p2a: Iron Bundle",
+          "|move|p1a: Arcanine|Flare Blitz|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|51/100",
+          "|-damage|p1a: Arcanine|84/197|[from] Recoil",
+          "|move|p1b: Iron Hands|Close Combat|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|0 fnt",
+          "|faint|p2b: Ting-Lu",
+          "|-weather|SunnyDay|[upkeep]",
+          "|turn|5"
+        ],
+        "projection": null,
+        "chosen_score": 510.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 434.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 75.8
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 354.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 156.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironbundle": {
+            "source": "historical_preset",
+            "categories": [
+              "special"
+            ],
+            "attacks": {}
+          }
+        },
+        "estimated_ally_speeds": [
+          116,
+          73
+        ],
+        "estimated_opponent_speeds": [
+          234
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "arcanine",
+          "move": "flareblitz",
+          "foe": "ironbundle",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "ironhands",
+          "move": "closecombat",
+          "foe": "ironbundle",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    }
+  ]
+}

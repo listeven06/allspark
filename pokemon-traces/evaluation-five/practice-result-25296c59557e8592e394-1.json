@@ -1,0 +1,226 @@
+{
+  "match": "25296c59557e8592e394",
+  "seat": 1,
+  "policy": "evaluation-baseline",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "hatterene",
+    "sableye"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "grimmsnarl"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-klefki",
+      "reason": "Adds an attacker to the roster."
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reason": "Adds an attacker to the roster."
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-hatterene",
+      "reason": "Adds an attacker to the roster."
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Adds an attacker to the roster."
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-wo-chien",
+      "reason": "Adds an attacker to the roster."
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sableye",
+      "reason": "Adds support or coverage from the remaining legal cards."
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "hatterene",
+          "sableye",
+          "klefki",
+          "indeedeef"
+        ],
+        "leads": [
+          "hatterene",
+          "sableye"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into incineroar, 2× into grimmsnarl, 1.5× STAB).",
+        "slot_1": "Use the entry-turn flinch opportunity to give the partner room to act."
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "foulplay",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into incineroar, 2× into grimmsnarl, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (0.5× into incineroar, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "klefki"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into incineroar, 2× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into incineroar, 2× into ironhands, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "indeedeef"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into salamence, 2× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into salamence, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into salamence, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

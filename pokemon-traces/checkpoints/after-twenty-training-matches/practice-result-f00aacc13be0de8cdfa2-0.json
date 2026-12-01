@@ -1,0 +1,219 @@
+{
+  "match": "f00aacc13be0de8cdfa2",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "ironvaliant",
+    "amoonguss"
+  ],
+  "opponent_leads": [
+    "indeedeef",
+    "incineroar"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-valiant"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-amoonguss"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-pelipper"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-dragonite"
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-cresselia"
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "ironvaliant",
+          "amoonguss",
+          "pelipper",
+          "landorustherian"
+        ],
+        "leads": [
+          "ironvaliant",
+          "amoonguss"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "pollenpuff",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into indeedeef)."
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "pelipper"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "hurricane",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "pollenpuff",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into indeedeef, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into indeedeef)."
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "landorustherian"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "hurricane",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into indeedeef, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into indeedeef, 2× into gyarados)."
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (0.5× into ironhands, 2× into gyarados)."
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "hurricane",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (0.5× into ironhands)."
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "hurricane",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (0.5× into ironhands)."
+      }
+    }
+  ]
+}

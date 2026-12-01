@@ -1,0 +1,1202 @@
+{
+  "match": "49ed83ac0fa30b08572b",
+  "seat": 0,
+  "policy": "projection-diagnostic",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "grimmsnarl"
+  ],
+  "opponent_leads": [
+    "basculegion",
+    "klefki"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Basculegion.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Valiant"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Valiant"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gholdengo",
+      "reason": "Make It Rain has 2× type effectiveness into revealed Iron Valiant.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Valiant"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Valiant"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-wo-chien",
+      "reason": "Foul Play has 2× type effectiveness into revealed Basculegion.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Valiant",
+          "Kingambit",
+          "Ting-Lu"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Ting-Lu",
+          "Basculegion",
+          "Iron Valiant"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-farigiraf",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Valiant.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Valiant",
+          "Kingambit",
+          "Ting-Lu"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Ting-Lu",
+          "Basculegion",
+          "Iron Valiant"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-grimmsnarl",
+      "reason": "Spirit Break has 2× type effectiveness into revealed Ting-Lu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Baxcalibur",
+          "Iron Valiant",
+          "Kingambit",
+          "Klefki",
+          "Ting-Lu"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Klefki",
+          "Iron Valiant",
+          "Ting-Lu"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "grimmsnarl",
+          "rillaboom",
+          "gholdengo"
+        ],
+        "leads": [
+          "incineroar",
+          "grimmsnarl"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into klefki, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into basculegion, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 1.0
+            },
+            {
+              "species": "klefki",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, M|201/201",
+          "|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|202/202",
+          "|switch|p2a: Basculegion|Basculegion, L50, M|100/100",
+          "|switch|p2b: Klefki|Klefki, L50, F|100/100",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.076,
+            0.745
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "wavecrash",
+            "2": "dazzlinggleam"
+          }
+        },
+        "chosen_score": 472.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 459.5,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 57.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.346,
+                0.745
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 13.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 459.5,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 57.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.346,
+                0.745
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 13.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 418.4,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 32.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.115,
+                0.83
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "dazzlinggleam"
+              }
+            },
+            "score_gap": 54.1
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": 368.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 8.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.192,
+                0.692
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 104.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical"
+            }
+          },
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          80.0
+        ],
+        "estimated_opponent_speeds": [
+          130.0,
+          95.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "rillaboom"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.6268656716417911
+            },
+            null
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.58
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, M|201/201",
+          "|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|202/202",
+          "|switch|p2a: Basculegion|Basculegion, L50, M|100/100",
+          "|switch|p2b: Klefki|Klefki, L50, F|100/100",
+          "|turn|1",
+          "|move|p2a: Basculegion|Wave Crash|p1b: Grimmsnarl",
+          "|move|p2b: Klefki|Dazzling Gleam|p1a: Incineroar|[spread] p1a,p1b",
+          "|faint|p1b: Grimmsnarl",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Klefki",
+          "|faint|p2b: Klefki"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "wavecrash"
+          }
+        },
+        "chosen_score": 0.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "gholdengo"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical",
+              "wavecrash": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          130.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "knockoff",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into basculegion, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into basculegion, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.6268656716417911
+            },
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.58
+            },
+            {
+              "species": "ironvaliant",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Basculegion|Wave Crash|p1b: Grimmsnarl",
+          "|move|p2b: Klefki|Dazzling Gleam|p1a: Incineroar|[spread] p1a,p1b",
+          "|faint|p1b: Grimmsnarl",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Klefki",
+          "|faint|p2b: Klefki",
+          "|switch|p2b: Iron Valiant|Iron Valiant, L50|100/100",
+          "|switch|p1b: Rillaboom|Rillaboom, L50, F|205/205",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "wavecrash",
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 663.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              }
+            },
+            "score": 648.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 15.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "gholdengo"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              }
+            },
+            "score": 554.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 86.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.511,
+                0.452
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 108.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical",
+              "wavecrash": "physical"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          130.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "gholdengo"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "rillaboom",
+              "hp": 0.6487804878048781
+            }
+          ],
+          [
+            null,
+            {
+              "species": "ironvaliant",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Basculegion|Wave Crash|p1b: Grimmsnarl",
+          "|move|p2b: Klefki|Dazzling Gleam|p1a: Incineroar|[spread] p1a,p1b",
+          "|faint|p1b: Grimmsnarl",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Klefki",
+          "|faint|p2b: Klefki",
+          "|switch|p2b: Iron Valiant|Iron Valiant, L50|100/100",
+          "|switch|p1b: Rillaboom|Rillaboom, L50, F|205/205",
+          "|turn|2",
+          "|move|p2b: Iron Valiant|Moonblast|p1b: Rillaboom",
+          "|move|p2a: Basculegion|Wave Crash|p1a: Incineroar",
+          "|faint|p1a: Incineroar",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Basculegion",
+          "|faint|p2a: Basculegion"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.1
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "moonblast"
+          }
+        },
+        "chosen_score": 0.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "gholdengo"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.1
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          184.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "makeitrain",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into kingambit, 2× into ironvaliant, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (0.5× into kingambit, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "gholdengo",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.6487804878048781
+            }
+          ],
+          [
+            {
+              "species": "kingambit",
+              "hp": 1.0
+            },
+            {
+              "species": "ironvaliant",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2b: Iron Valiant|Moonblast|p1b: Rillaboom",
+          "|move|p2a: Basculegion|Wave Crash|p1a: Incineroar",
+          "|faint|p1a: Incineroar",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Basculegion",
+          "|faint|p2a: Basculegion",
+          "|switch|p2a: Kingambit|Kingambit, L50, F|100/100",
+          "|switch|p1a: Gholdengo|Gholdengo, L50|162/162",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 143.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.025,
+            0.1
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "suckerpunch",
+            "2": "moonblast"
+          }
+        },
+        "chosen_score": 597.7,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "makeitrain",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              }
+            },
+            "score": 571.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.1
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "kowtowcleave",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 26.2
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              }
+            },
+            "score": 382.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 117.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "kowtowcleave",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 214.9
+          },
+          "nastyplot": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "nastyplot",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              }
+            },
+            "score": 234.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.1
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "kowtowcleave",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 363.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "kingambit": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Sucker Punch": "physical",
+              "Iron Head": "physical",
+              "Kowtow Cleave": "physical"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          149.0,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          71.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (1× into ironvaliant, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "rillaboom",
+              "hp": 0.12682926829268293
+            }
+          ],
+          [
+            {
+              "species": "kingambit",
+              "hp": 0.77
+            },
+            {
+              "species": "ironvaliant",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2a: Kingambit|Sucker Punch|p1a: Gholdengo",
+          "|faint|p1a: Gholdengo",
+          "|move|p2b: Iron Valiant|Close Combat|p1b: Rillaboom",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Kingambit",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "ironhead",
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 351.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              }
+            },
+            "score": 160.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "ironhead",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 190.1
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "kingambit": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Sucker Punch": "physical",
+              "Iron Head": "physical",
+              "Kowtow Cleave": "physical",
+              "suckerpunch": "physical"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special",
+              "closecombat": "physical",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          71.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

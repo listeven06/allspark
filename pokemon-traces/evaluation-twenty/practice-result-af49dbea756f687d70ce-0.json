@@ -1,0 +1,313 @@
+{
+  "match": "af49dbea756f687d70ce",
+  "seat": 0,
+  "policy": "evaluation-trained",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "greattusk",
+    "tornadus"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "grimmsnarl"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-great-tusk",
+      "reason": "Headlong Rush has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tornadus",
+      "reason": "Bleakwind Storm has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Incineroar",
+          "Rillaboom"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-amoonguss",
+      "reason": "Sludge Bomb has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Incineroar",
+          "Rillaboom"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ting-lu",
+      "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Grimmsnarl",
+          "Incineroar",
+          "Indeedee-F",
+          "Rillaboom"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-milotic",
+      "reason": "Scald has 1× type effectiveness into revealed Flutter Mane.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Grimmsnarl",
+          "Incineroar",
+          "Indeedee-F",
+          "Rillaboom"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "greattusk",
+          "tornadus",
+          "ironhands",
+          "amoonguss"
+        ],
+        "leads": [
+          "greattusk",
+          "tornadus"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "headlongrush",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB, attack stat at -1 (67% of normal), Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (1× into incineroar, 1× into grimmsnarl, 1.5× STAB)."
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (2× into rillaboom, 1× into grimmsnarl, 1.5× STAB)."
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "amoonguss"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in the reserve and clear any stat drops on the outgoing Pokémon.",
+        "slot_1": "Chosen for pressure (2× into rillaboom, 1× into grimmsnarl, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "sludgebomb",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into rillaboom, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (2× into rillaboom, 1× into grimmsnarl, 1.5× STAB)."
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "sludgebomb",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into grimmsnarl, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (1× into fluttermane, 1× into grimmsnarl, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "features": [
+        "attack_through_drop"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "ironhands"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "spore",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Pressure this foe with sleep so the partner has more room to act.",
+        "slot_1": "Chosen for pressure (1× into fluttermane, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack",
+        "status_control"
+      ]
+    }
+  ]
+}

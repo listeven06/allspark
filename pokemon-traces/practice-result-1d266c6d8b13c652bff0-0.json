@@ -1,0 +1,1146 @@
+{
+  "composition_pool": {
+    "composition": "COMP-04",
+    "band": "opponent_has_counter",
+    "opponent": [
+      "incineroar",
+      "kingambit"
+    ],
+    "available": [],
+    "owned": [
+      "rillaboom"
+    ]
+  },
+  "match": "1d266c6d8b13c652bff0",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "torkoal",
+    "hatterene"
+  ],
+  "opponent_leads": [
+    "archaludon",
+    "tornadus"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-torkoal",
+      "reason": "Best opening score for coverage and support across the available pool. Adjusted result score 61% from 25 recorded drafts, including 0 confirmed first picks.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "counter_availability": {},
+        "opening_pick": true
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-thundurus",
+      "reason": "Thunderbolt has 2× type effectiveness into revealed Basculegion. Answers an opposing core.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Basculegion"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Archaludon",
+          "Basculegion"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ],
+        "counter_availability": {
+          "composition": "COMP-11",
+          "band": "contested",
+          "opponent": [],
+          "available": [
+            "cresselia",
+            "hatterene",
+            "rillaboom"
+          ],
+          "owned": [],
+          "outcome_samples": 0
+        }
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Basculegion.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Basculegion"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Archaludon",
+          "Basculegion"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-valiant",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar. Completes part of the composition core; fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Basculegion",
+          "Incineroar",
+          "Kingambit"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Archaludon",
+          "Basculegion",
+          "Incineroar"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-04"
+        ],
+        "counter_availability": {
+          "composition": "COMP-11",
+          "band": "contested",
+          "opponent": [],
+          "available": [
+            "cresselia",
+            "hatterene"
+          ],
+          "owned": [
+            "rillaboom"
+          ],
+          "outcome_samples": 0
+        }
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sableye",
+      "reason": "Foul Play has 2× type effectiveness into revealed Basculegion.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Basculegion",
+          "Incineroar",
+          "Kingambit"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Archaludon",
+          "Basculegion",
+          "Incineroar"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-05"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-hatterene",
+      "reason": "Mystical Fire has 2× type effectiveness into revealed Whimsicott. Completes part of the composition core; fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Basculegion",
+          "Incineroar",
+          "Kingambit",
+          "Tornadus",
+          "Whimsicott"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Incineroar",
+          "Whimsicott",
+          "Archaludon"
+        ],
+        "viable_compositions": [
+          "COMP-11",
+          "COMP-04"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "torkoal",
+          "hatterene",
+          "thundurus",
+          "ironvaliant"
+        ],
+        "leads": [
+          "torkoal",
+          "hatterene"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "incineroar",
+          "whimsicott"
+        ],
+        "historical_score": 0.533,
+        "composition": "COMP-04",
+        "scripted_leads": false,
+        "exact_samples": 0
+      },
+      "training_seat_records": 262
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "eruption",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into archaludon, 1× into tornadus, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into archaludon, 1× into tornadus, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            },
+            {
+              "species": "hatterene",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "archaludon",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Torkoal|Torkoal, L50, M|177/177",
+          "|switch|p1b: Hatterene|Hatterene, L50, F|164/164",
+          "|switch|p2a: Archaludon|Archaludon, L50, F|100/100",
+          "|switch|p2b: Tornadus|Tornadus, L50, M|100/100",
+          "|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal",
+          "|turn|1"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-04",
+        "composition_phase": "opening",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.576,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "flashcannon",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 585.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "eruption",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "thundurus"
+              }
+            },
+            "score": 547.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 142.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.576,
+                0.017
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "dracometeor",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 37.9
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "eruption",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "thundurus"
+              }
+            },
+            "score": 547.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 142.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.576,
+                0.017
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "dracometeor",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 37.9
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "eruption",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              }
+            },
+            "score": 541.2,
+            "setup_points": [
+              0,
+              135
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.576,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flashcannon",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 43.8
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 236.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 55.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flashcannon",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 348.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "archaludon": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Body Press": "physical",
+              "Draco Meteor": "special",
+              "Flash Cannon": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          36,
+          44
+        ],
+        "estimated_opponent_speeds": [
+          105,
+          179
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "thundurus"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            },
+            null
+          ],
+          [
+            null,
+            {
+              "species": "tornadus",
+              "hp": 0.06
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Torkoal|Torkoal, L50, M|177/177",
+          "|switch|p1b: Hatterene|Hatterene, L50, F|164/164",
+          "|switch|p2a: Archaludon|Archaludon, L50, F|100/100",
+          "|switch|p2b: Tornadus|Tornadus, L50, M|100/100",
+          "|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal",
+          "|turn|1",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Hatterene|[spread] p1b",
+          "|-miss|p2b: Tornadus|p1a: Torkoal",
+          "|-damage|p1b: Hatterene|85/164",
+          "|move|p2a: Archaludon|Flash Cannon|p1b: Hatterene",
+          "|-damage|p1b: Hatterene|0 fnt",
+          "|faint|p1b: Hatterene",
+          "|move|p1a: Torkoal|Eruption|p2a: Archaludon|[spread] p2a,p2b",
+          "|-damage|p2a: Archaludon|0 fnt",
+          "|-damage|p2b: Tornadus|6/100",
+          "|faint|p2a: Archaludon",
+          "|-weather|SunnyDay|[upkeep]"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-04",
+        "composition_phase": "opening",
+        "projection": {
+          "score": -10.3,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.576,
+            0.78
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": -10.3,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "thundurus"
+              }
+            },
+            "score": -10.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -10.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.576,
+                0.78
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironvaliant"
+              }
+            },
+            "score": -251.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -251.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.576,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 241.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          36,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          179
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "eruption",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "thunderbolt",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into basculegion, 1× into tornadus, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into basculegion, 1.5× STAB, -4.3 points from 4 prior seat outcomes)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            },
+            {
+              "species": "thundurus",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.06
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Hatterene|[spread] p1b",
+          "|-miss|p2b: Tornadus|p1a: Torkoal",
+          "|-damage|p1b: Hatterene|85/164",
+          "|move|p2a: Archaludon|Flash Cannon|p1b: Hatterene",
+          "|-damage|p1b: Hatterene|0 fnt",
+          "|faint|p1b: Hatterene",
+          "|move|p1a: Torkoal|Eruption|p2a: Archaludon|[spread] p2a,p2b",
+          "|-damage|p2a: Archaludon|0 fnt",
+          "|-damage|p2b: Tornadus|6/100",
+          "|faint|p2a: Archaludon",
+          "|-weather|SunnyDay|[upkeep]",
+          "|switch|p2a: Basculegion|Basculegion, L50, M|100/100",
+          "|switch|p1b: Thundurus|Thundurus, L50, M|154/154",
+          "|turn|2"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-04",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 197.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.235,
+            0.78
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "aquajet",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 847.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "heatwave",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              }
+            },
+            "score": 716.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 197.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.235,
+                0.78
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 130.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              }
+            },
+            "score": 655.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 252.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.445
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 191.8
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironvaliant"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "thunderbolt",
+                "target": 1
+              }
+            },
+            "score": 329.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -17.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.445
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 518.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          36,
+          179
+        ],
+        "estimated_opponent_speeds": [
+          130,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "thundurus",
+          "move": "thunderbolt",
+          "foe": "basculegion",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 1.0,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "eruption",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "sludgebomb",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into whimsicott, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (4× into whimsicott)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "torkoal",
+              "hp": 0.576271186440678
+            },
+            {
+              "species": "thundurus",
+              "hp": 0.6753246753246753
+            }
+          ],
+          [
+            {
+              "species": "whimsicott",
+              "hp": 1.0
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Torkoal|[spread] p1a,p1b",
+          "|-damage|p1a: Torkoal|102/177",
+          "|-damage|p1b: Thundurus|119/154",
+          "|move|p1b: Thundurus|Thunderbolt|p2a: Basculegion",
+          "|-damage|p2a: Basculegion|0 fnt",
+          "|faint|p2a: Basculegion",
+          "|-damage|p1b: Thundurus|104/154|[from] item: Life Orb",
+          "|move|p1a: Torkoal|Eruption|p2b: Tornadus",
+          "|-damage|p2b: Tornadus|0 fnt",
+          "|faint|p2b: Tornadus",
+          "|-weather|SunnyDay|[upkeep]",
+          "|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100",
+          "|turn|3"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-04",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.576,
+            0.176
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast"
+          }
+        },
+        "chosen_score": 777.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "heatwave",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 1
+              }
+            },
+            "score": 775.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.576,
+                0.176
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast"
+              }
+            },
+            "score_gap": 1.8
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 1
+              }
+            },
+            "score": 469.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.576,
+                0.176
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast"
+              }
+            },
+            "score_gap": 308.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironvaliant"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "sludgebomb",
+                "target": 1
+              }
+            },
+            "score": 262.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -205.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.675
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast"
+              }
+            },
+            "score_gap": 514.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "whimsicott": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          36,
+          179
+        ],
+        "estimated_opponent_speeds": [
+          184
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "thundurus",
+          "move": "sludgebomb",
+          "foe": "whimsicott",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

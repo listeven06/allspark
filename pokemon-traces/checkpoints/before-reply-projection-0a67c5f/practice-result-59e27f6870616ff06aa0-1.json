@@ -1,0 +1,865 @@
+{
+  "match": "59e27f6870616ff06aa0",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "ironhands",
+    "arcanine"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "indeedeef"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-basculegion",
+      "reason": "Wave Crash has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-arcanine",
+      "reason": "Flare Blitz has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Landorus-Therian",
+          "Rillaboom"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ursaluna",
+      "reason": "Headlong Rush has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Landorus-Therian",
+          "Rillaboom"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-bundle",
+      "reason": "Hydro Pump has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Indeedee-F",
+          "Landorus-Therian",
+          "Rillaboom",
+          "Ting-Lu"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-milotic",
+      "reason": "Ice Beam has 4× type effectiveness into revealed Landorus-Therian.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Indeedee-F",
+          "Landorus-Therian",
+          "Rillaboom",
+          "Ting-Lu"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "ironhands",
+          "arcanine",
+          "basculegion",
+          "ursaluna"
+        ],
+        "leads": [
+          "ironhands",
+          "arcanine"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB, attack stat at -1 (67% of normal), Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (1× into indeedeef, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "comparison": {
+        "chosen_score": 276.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "drainpunch",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              }
+            },
+            "score": 265.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 10.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 162.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 114.6
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "basculegion"
+              }
+            },
+            "score": 156.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 120.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73.0,
+          116.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          105.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into indeedeef, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (2× into rillaboom, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "comparison": {
+        "chosen_score": 325.7,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "drainpunch",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              }
+            },
+            "score": 310.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 15.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "basculegion"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              }
+            },
+            "score": 235.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 90.1
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 91.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 234.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73.0,
+          116.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0,
+          105.0
+        ]
+      },
+      "features": [
+        "attack_through_drop"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "basculegion"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "basculegion"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ursaluna"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          116.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0,
+          105.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wavecrash",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into indeedeef, 2× STAB).",
+        "slot_1": "Chosen for pressure (2× into rillaboom, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "comparison": {
+        "chosen_score": 477.9,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              }
+            },
+            "score": 407.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 70.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              }
+            },
+            "score": 296.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 181.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ursaluna"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              }
+            },
+            "score": 237.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 240.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          },
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          130.0,
+          116.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0,
+          105.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "ursaluna"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ursaluna"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "opposing_attack_evidence": {},
+        "estimated_ally_speeds": [
+          null,
+          116.0
+        ],
+        "estimated_opponent_speeds": []
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "facade",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into landorustherian, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (1× into landorustherian, 1.5× STAB, attack stat at -2 (50% of normal))."
+      },
+      "comparison": {
+        "chosen_score": 155.7,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "facade",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "snarl",
+                "target": 0
+              }
+            },
+            "score": 120.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 35.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              }
+            },
+            "score": 91.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 64.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          70.0,
+          116.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0
+        ]
+      },
+      "features": [
+        "attack_through_drop"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "facade",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into landorustherian, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "chosen_score": 67.9,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "facade",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 67.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 67.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          70.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          157.0
+        ]
+      },
+      "features": [
+        "attack_through_drop"
+      ]
+    }
+  ]
+}

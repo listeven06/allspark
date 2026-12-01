@@ -1,0 +1,1066 @@
+{
+  "match": "638bfbc78fa96d316e6f",
+  "seat": 0,
+  "policy": "evaluation-baseline",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "ironhands",
+    "basculegion"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "klefki"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-basculegion",
+      "reason": "Wave Crash has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-pelipper",
+      "reason": "Hurricane has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Incineroar",
+          "Rillaboom"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Garchomp"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sneasler",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Garchomp",
+          "Incineroar",
+          "Rillaboom"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Garchomp"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-bundle",
+      "reason": "Hydro Pump has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Garchomp",
+          "Incineroar",
+          "Rillaboom",
+          "Wo-Chien"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Archaludon"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-chien-pao",
+      "reason": "Sacred Sword has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Garchomp",
+          "Incineroar",
+          "Rillaboom",
+          "Wo-Chien"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Archaludon"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "ironhands",
+          "basculegion",
+          "chienpao",
+          "pelipper"
+        ],
+        "leads": [
+          "ironhands",
+          "basculegion"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "wavecrash",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Try to stop Dazzling Gleam from hitting the team before the partner can act.",
+        "slot_1": "Chosen for pressure (2× into incineroar, 2× STAB, attack stat at -1 (67% of normal))."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 526.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 1
+              }
+            },
+            "score": 475.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 50.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "chienpao"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 1
+              }
+            },
+            "score": 315.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 210.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 217.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 308.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73.0,
+          130.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          95.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "wavecrash",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into klefki, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (1× into klefki, 2× STAB, attack stat at -1 (67% of normal))."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 245.2,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "drainpunch",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 2
+              }
+            },
+            "score": 230.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 15.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "chienpao"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 2
+              }
+            },
+            "score": 155.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 89.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 146.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 98.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical"
+            }
+          },
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73.0,
+          130.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0,
+          95.0
+        ]
+      },
+      "features": [
+        "attack_through_drop"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "chienpao"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "chienpao"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "pelipper"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          124.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "drainpunch",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "iciclecrash",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into rillaboom, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (4× into garchomp, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 531.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "drainpunch",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "iciclecrash",
+                "target": 2
+              }
+            },
+            "score": 531.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "pelipper"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "iciclecrash",
+                "target": 2
+              }
+            },
+            "score": 456.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 74.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "drainpunch",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 76.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 454.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73.0,
+          205.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0,
+          169.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "pelipper"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "pelipper"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          205.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0,
+          169.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "hurricane",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "iciclecrash",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into rillaboom, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (4× into garchomp, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 690.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "iciclecrash",
+                "target": 2
+              }
+            },
+            "score": 589.0,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": null,
+            "score_gap": 101.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "iciclecrash",
+                "target": 2
+              }
+            },
+            "score": 589.0,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": null,
+            "score_gap": 101.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "iciclecrash",
+                "target": 2
+              }
+            },
+            "score": 463.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 226.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          85.0,
+          205.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "iciclecrash",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (4× into garchomp, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 459.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "iciclecrash",
+                "target": 1
+              }
+            },
+            "score": 229.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 229.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 459.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "rockslide": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          205.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "iciclecrash",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (4× into garchomp, 1.5× STAB)."
+      },
+      "comparison": {
+        "projection": null,
+        "chosen_score": 459.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "iciclecrash",
+                "target": 1
+              }
+            },
+            "score": 229.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 229.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 459.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical",
+              "grassyglide": "physical"
+            }
+          },
+          "garchomp": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "Iron Head": "physical",
+              "rockslide": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          205.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0,
+          169.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

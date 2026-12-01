@@ -1,0 +1,266 @@
+{
+  "match": "bad8c390856786b0b912",
+  "seat": 1,
+  "policy": "evaluation-baseline",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "greattusk",
+    "tornadus"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "grimmsnarl"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-great-tusk",
+      "reason": "Headlong Rush has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gholdengo",
+      "reason": "Make It Rain has 1× type effectiveness into revealed Indeedee-F.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Indeedee-F",
+          "Iron Bundle"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Incineroar",
+          "Iron Bundle"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ting-lu",
+      "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Indeedee-F",
+          "Iron Bundle"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Incineroar",
+          "Iron Bundle"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-amoonguss",
+      "reason": "Pollen Puff has 4× type effectiveness into revealed Wo-Chien.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Grimmsnarl",
+          "Incineroar",
+          "Indeedee-F",
+          "Iron Bundle",
+          "Wo-Chien"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Wo-Chien",
+          "Grimmsnarl"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tornadus",
+      "reason": "Bleakwind Storm has 2× type effectiveness into revealed Wo-Chien.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Grimmsnarl",
+          "Incineroar",
+          "Indeedee-F",
+          "Iron Bundle",
+          "Wo-Chien"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Indeedee-F",
+          "Wo-Chien",
+          "Grimmsnarl"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "greattusk",
+          "tornadus",
+          "gholdengo",
+          "landorustherian"
+        ],
+        "leads": [
+          "greattusk",
+          "tornadus"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "headlongrush",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB, attack stat at -1 (67% of normal), Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (1× into incineroar, 1× into grimmsnarl, 1.5× STAB)."
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (1× into indeedeef, 1× into grimmsnarl, 1.5× STAB)."
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "landorustherian"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in the reserve and clear any stat drops on the outgoing Pokémon.",
+        "slot_1": "Chosen for pressure (1× into indeedeef, 1× into grimmsnarl, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into indeedeef, 1× into grimmsnarl, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into indeedeef, 1× into grimmsnarl, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironbundle, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into ironbundle, 1.5× STAB)."
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1643 @@
+{
+  "match": "0e91a9b6631ce5ebbd1c",
+  "seat": 1,
+  "policy": "projection-diagnostic",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "indeedeef"
+  ],
+  "opponent_leads": [
+    "urshifurapidstrike",
+    "tornadus"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Urshifu-Rapid-Strike.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Urshifu-Rapid-Strike"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-garchomp",
+      "reason": "Earthquake has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Urshifu-Rapid-Strike"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Arcanine",
+          "Chi-Yu",
+          "Iron Hands",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Arcanine",
+          "Iron Hands",
+          "Chi-Yu"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gyarados",
+      "reason": "Waterfall has 2× type effectiveness into revealed Arcanine.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Arcanine",
+          "Chi-Yu",
+          "Iron Hands",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Arcanine",
+          "Iron Hands",
+          "Chi-Yu"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Arcanine.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Arcanine",
+          "Chi-Yu",
+          "Iron Hands",
+          "Tornadus",
+          "Urshifu-Rapid-Strike"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Arcanine",
+          "Iron Hands",
+          "Chi-Yu"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "indeedeef",
+          "rillaboom",
+          "garchomp"
+        ],
+        "leads": [
+          "incineroar",
+          "indeedeef"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Use the entry-turn flinch opportunity to give the partner room to act.",
+        "slot_1": "Chosen for pressure (2× into urshifurapidstrike, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "urshifurapidstrike",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Urshifu|Urshifu-Rapid-Strike, L50, F|100/100",
+          "|switch|p1b: Tornadus|Tornadus, L50, M|100/100",
+          "|switch|p2a: Incineroar|Incineroar, L50, F|201/201",
+          "|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 193.8,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.105,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 712.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 531.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.691
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 181.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "garchomp"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 512.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 161.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.168,
+                0.691
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 199.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "urshifurapidstrike": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Surging Strikes": "physical",
+              "Close Combat": "physical",
+              "Aqua Jet": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          149.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tornadus, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into tornadus, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.87
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|switch|p1a: Chi-Yu|Chi-Yu, L50|100/100",
+          "|move|p2a: Incineroar|Fake Out|p1b: Tornadus",
+          "|move|p2b: Indeedee|Psychic|p1a: Chi-Yu",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.778,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "darkpulse",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 355.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": 340.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 160.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.778,
+                0.157
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "darkpulse",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 15.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": 340.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 160.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.778,
+                0.157
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "darkpulse",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 15.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          167.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "garchomp"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.3880597014925373
+            },
+            null
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.24
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|switch|p1a: Chi-Yu|Chi-Yu, L50|100/100",
+          "|move|p2a: Incineroar|Fake Out|p1b: Tornadus",
+          "|move|p2b: Indeedee|Psychic|p1a: Chi-Yu",
+          "|turn|2",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Indeedee|[spread] p2a,p2b",
+          "|move|p1a: Chi-Yu|Dark Pulse|p2b: Indeedee",
+          "|faint|p2b: Indeedee",
+          "|move|p2a: Incineroar|Flare Blitz|p1b: Tornadus"
+        ],
+        "projection": {
+          "score": 52.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.166,
+            0.157
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "darkpulse",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 52.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": 52.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 52.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.166,
+                0.157
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "darkpulse",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": -108.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -108.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.166,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "overheat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 160.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special",
+              "darkpulse": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          167.0,
+          179.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tornadus, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into chiyu, 2× into tornadus)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.3880597014925373
+            },
+            {
+              "species": "garchomp",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.24
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Indeedee|[spread] p2a,p2b",
+          "|move|p1a: Chi-Yu|Dark Pulse|p2b: Indeedee",
+          "|faint|p2b: Indeedee",
+          "|move|p2a: Incineroar|Flare Blitz|p1b: Tornadus",
+          "|switch|p2b: Garchomp|Garchomp, L50, F|184/184",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.166,
+            0.157
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "darkpulse",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 382.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              }
+            },
+            "score": 300.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.166,
+                0.157
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "darkpulse",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 82.5
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 219.6,
+            "projection": {
+              "score": 107.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.268,
+                0.645
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "darkpulse",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 162.9
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 219.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 107.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.268,
+                0.645
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "darkpulse",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 162.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 132.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -52.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "overheat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 250.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special",
+              "darkpulse": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          167.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "rillaboom"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "garchomp",
+              "hp": 0.5380434782608695
+            }
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 0.36
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Indeedee|[spread] p2a,p2b",
+          "|move|p1a: Chi-Yu|Dark Pulse|p2b: Indeedee",
+          "|faint|p2b: Indeedee",
+          "|move|p2a: Incineroar|Flare Blitz|p1b: Tornadus",
+          "|switch|p2b: Garchomp|Garchomp, L50, F|184/184",
+          "|turn|3",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2a: Incineroar|[spread] p2a,p2b",
+          "|move|p2b: Garchomp|Rock Slide|p1b: Tornadus|[spread] p1a,p1b",
+          "|faint|p1b: Tornadus",
+          "|move|p1a: Chi-Yu|Dark Pulse|p2a: Incineroar",
+          "|faint|p2a: Incineroar"
+        ],
+        "projection": {
+          "score": -206.6,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.538
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "overheat"
+          }
+        },
+        "chosen_score": -206.6,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -206.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -206.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.538
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "overheat"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special",
+              "darkpulse": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          167.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into urshifurapidstrike, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into chiyu, 1× into urshifurapidstrike, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.5380434782608695
+            }
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 0.36
+            },
+            {
+              "species": "urshifurapidstrike",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2a: Incineroar|[spread] p2a,p2b",
+          "|move|p2b: Garchomp|Rock Slide|p1b: Tornadus|[spread] p1a,p1b",
+          "|faint|p1b: Tornadus",
+          "|move|p1a: Chi-Yu|Dark Pulse|p2a: Incineroar",
+          "|faint|p2a: Incineroar",
+          "|switch|p1b: Urshifu|Urshifu-Rapid-Strike, L50, F|100/100",
+          "|switch|p2a: Rillaboom|Rillaboom, L50, M|205/205",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 380.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "darkpulse",
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 960.5,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 960.5,
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "darkpulse",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 884.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 557.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.292
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "darkpulse",
+                "2": "aquajet"
+              }
+            },
+            "score_gap": 75.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 472.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "overheat",
+                "2": "surgingstrikes"
+              }
+            },
+            "score_gap": 488.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special",
+              "darkpulse": "special"
+            }
+          },
+          "urshifurapidstrike": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Surging Strikes": "physical",
+              "Close Combat": "physical",
+              "Aqua Jet": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          167.0,
+          149.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 2× into chiyu, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.16097560975609757
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.5978260869565217
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.81
+            },
+            {
+              "species": "chiyu",
+              "hp": 0.36
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|switch|p1a: Iron Hands|Iron Hands, L50|100/100",
+          "|move|p2b: Garchomp|Earthquake|p1a: Iron Hands|[spread] p2a,p1a,p1b",
+          "|move|p1b: Urshifu|Close Combat|p2a: Rillaboom",
+          "|move|p2a: Rillaboom|Wood Hammer|p1b: Urshifu",
+          "|faint|p1b: Urshifu",
+          "|switch|p1b: Chi-Yu|Chi-Yu, L50|36/100",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 466.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.161,
+            0.426
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "fakeout",
+            "2": "darkpulse"
+          }
+        },
+        "chosen_score": 869.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 869.0,
+            "projection": {
+              "score": 466.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.161,
+                0.426
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "fakeout",
+                "2": "darkpulse"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 742.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 466.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.161,
+                0.426
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "fakeout",
+                "2": "darkpulse"
+              }
+            },
+            "score_gap": 126.8
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 456.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 217.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.598
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "fakeout",
+                "2": "darkpulse"
+              }
+            },
+            "score_gap": 413.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical"
+            }
+          },
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Heat Wave": "special",
+              "Dark Pulse": "special",
+              "Overheat": "special",
+              "Snarl": "special",
+              "darkpulse": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          167.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "garchomp",
+              "hp": 0.657608695652174
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.63
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p1a: Iron Hands|Fake Out|p2a: Rillaboom",
+          "|move|p2b: Garchomp|Earthquake|p1b: Chi-Yu|[spread] p2a,p1a,p1b",
+          "|faint|p2a: Rillaboom",
+          "|faint|p1b: Chi-Yu",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 335.5,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.658
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "closecombat"
+          }
+        },
+        "chosen_score": 485.5,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 485.5,
+            "projection": {
+              "score": 335.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.658
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 229.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 225.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.658
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat"
+              }
+            },
+            "score_gap": 255.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 229.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 225.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.658
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat"
+              }
+            },
+            "score_gap": 255.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

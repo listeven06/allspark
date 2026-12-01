@@ -1,1 +1,5 @@
 output/pdf/*.pdf binary
+pokemon-traces/**/*.json text eol=lf
+pokemon-traces/**/*.jsonl text eol=lf
+pokemon-traces/**/*.md text eol=lf
+pokemon-traces/**/*.sqlite3 binary

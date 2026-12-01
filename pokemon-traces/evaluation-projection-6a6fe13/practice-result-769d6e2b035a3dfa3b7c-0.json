@@ -1,0 +1,1656 @@
+{
+  "match": "769d6e2b035a3dfa3b7c",
+  "seat": 0,
+  "policy": "evaluation-trained",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "rillaboom"
+  ],
+  "opponent_leads": [
+    "greattusk",
+    "tornadus"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Great Tusk.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Great Tusk",
+          "Iron Hands"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Great Tusk",
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-flutter-mane",
+      "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Great Tusk",
+          "Iron Hands"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Great Tusk",
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Great Tusk",
+          "Iron Hands",
+          "Salamence",
+          "Ursaluna"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Great Tusk",
+          "Ursaluna",
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-klefki",
+      "reason": "Dazzling Gleam has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Great Tusk",
+          "Iron Hands",
+          "Salamence",
+          "Ursaluna"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Great Tusk",
+          "Ursaluna",
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-baxcalibur",
+      "reason": "Glaive Rush has 1× type effectiveness into revealed Tornadus.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Great Tusk",
+          "Iron Hands",
+          "Salamence",
+          "Tornadus",
+          "Ursaluna"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Hands",
+          "Archaludon"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "rillaboom",
+          "fluttermane",
+          "indeedeef"
+        ],
+        "leads": [
+          "incineroar",
+          "rillaboom"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Try to stop Bleakwind Storm from hitting the team before the partner can act.",
+        "slot_1": "Chosen for pressure (2× into greattusk, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "greattusk",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, M|201/201",
+          "|switch|p1b: Rillaboom|Rillaboom, L50, F|205/205",
+          "|switch|p2a: Great Tusk|Great Tusk, L50|100/100",
+          "|switch|p2b: Tornadus|Tornadus, L50, M|100/100",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 475.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            1.0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 1215.2,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              }
+            },
+            "score": 1215.2,
+            "projection": {
+              "score": 475.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              }
+            },
+            "score": 1091.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 351.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.778,
+                0.268
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 124.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "indeedeef"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              }
+            },
+            "score": 807.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 339.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.691,
+                0.268
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 407.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "greattusk": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Headlong Rush": "physical",
+              "Close Combat": "physical",
+              "Rock Slide": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          118.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into greattusk, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into greattusk, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.2537313432835821
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.8
+            }
+          ],
+          [
+            {
+              "species": "greattusk",
+              "hp": 0.33
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.87
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1a: Incineroar|Fake Out|p2b: Tornadus",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Great Tusk",
+          "|move|p2a: Great Tusk|Headlong Rush|p1a: Incineroar",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 403.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.032,
+            0.068
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 1375.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              }
+            },
+            "score": 1375.0,
+            "projection": {
+              "score": 403.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.032,
+                0.068
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              }
+            },
+            "score": 1285.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 403.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.032,
+                0.068
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 90.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "indeedeef"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              }
+            },
+            "score": 1093.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 391.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.691,
+                0.068
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 281.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "greattusk": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Headlong Rush": "physical",
+              "Close Combat": "physical",
+              "Rock Slide": "physical",
+              "headlongrush": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          118.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "indeedeef"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "rillaboom",
+              "hp": 0.7414634146341463
+            }
+          ],
+          [
+            null,
+            {
+              "species": "tornadus",
+              "hp": 0.3
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1a: Incineroar|Fake Out|p2b: Tornadus",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Great Tusk",
+          "|move|p2a: Great Tusk|Headlong Rush|p1a: Incineroar",
+          "|turn|2",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Incineroar|[spread] p1a",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Great Tusk",
+          "|faint|p2a: Great Tusk",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Tornadus",
+          "|faint|p1a: Incineroar"
+        ],
+        "projection": {
+          "score": 101.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.691,
+            0.009
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 101.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "indeedeef"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 101.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 101.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.691,
+                0.009
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "fluttermane"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 96.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 96.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.657,
+                0.009
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 4.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          179.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.7414634146341463
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.3
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Incineroar|[spread] p1a",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Great Tusk",
+          "|faint|p2a: Great Tusk",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Tornadus",
+          "|faint|p1a: Incineroar",
+          "|switch|p2a: Iron Hands|Iron Hands, L50|100/100",
+          "|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 339.8,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.691,
+            0.009
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 870.8,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              }
+            },
+            "score": 870.8,
+            "projection": {
+              "score": 339.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.691,
+                0.009
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              }
+            },
+            "score": 780.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 339.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.691,
+                0.009
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 90.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "fluttermane"
+              }
+            },
+            "score": 741.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 390.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.691,
+                0.657
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 129.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          105.0,
+          124.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "fluttermane"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into salamence, 1× into tornadus).",
+        "slot_1": "Bring in the reserve and clear any stat drops on the outgoing Pokémon."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "indeedeef",
+              "hp": 0.011299435028248588
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.05365853658536585
+            }
+          ],
+          [
+            {
+              "species": "salamence",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.3
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Indeedee|[spread] p1a,p1b",
+          "|move|p1a: Indeedee|Psychic|p2a: Iron Hands",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Iron Hands",
+          "|move|p2a: Iron Hands|Close Combat|p1a: Indeedee",
+          "|faint|p2a: Iron Hands",
+          "|switch|p2a: Salamence|Salamence, L50, M|100/100",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 116.7,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.657
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "dracometeor",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 406.9,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "fluttermane"
+              }
+            },
+            "score": 406.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 116.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.657
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "dracometeor",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "fluttermane"
+              }
+            },
+            "score": 402.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 116.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.657
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "dracometeor",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 4.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "salamence": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Draco Meteor": "special",
+              "Hurricane": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          105.0,
+          82.66666666666666
+        ],
+        "estimated_opponent_speeds": [
+          167.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "rillaboom"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "fluttermane",
+              "hp": 0.6923076923076923
+            }
+          ],
+          [
+            {
+              "species": "salamence",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.3
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Indeedee|[spread] p1a,p1b",
+          "|move|p1a: Indeedee|Psychic|p2a: Iron Hands",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Iron Hands",
+          "|move|p2a: Iron Hands|Close Combat|p1a: Indeedee",
+          "|faint|p2a: Iron Hands",
+          "|switch|p2a: Salamence|Salamence, L50, M|100/100",
+          "|turn|4",
+          "|switch|p1b: Flutter Mane|Flutter Mane, L50|130/130",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Indeedee|[spread] p1a,p1b",
+          "|faint|p1a: Indeedee",
+          "|move|p2a: Salamence|Hurricane|p1b: Flutter Mane|[miss]"
+        ],
+        "projection": {
+          "score": -84.7,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.349
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "hurricane",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": -84.7,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -84.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -84.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.349
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "salamence": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Draco Meteor": "special",
+              "Hurricane": "special",
+              "hurricane": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          205.0
+        ],
+        "estimated_opponent_speeds": [
+          167.0,
+          179.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Try to stop Bleakwind Storm from hitting the team before the partner can act.",
+        "slot_1": "Chosen for pressure (2× into salamence, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.05365853658536585
+            },
+            {
+              "species": "fluttermane",
+              "hp": 0.6923076923076923
+            }
+          ],
+          [
+            {
+              "species": "salamence",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.3
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|switch|p1b: Flutter Mane|Flutter Mane, L50|130/130",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Indeedee|[spread] p1a,p1b",
+          "|faint|p1a: Indeedee",
+          "|move|p2a: Salamence|Hurricane|p1b: Flutter Mane|[miss]",
+          "|switch|p1a: Rillaboom|Rillaboom, L50, F|11/205",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 411.6,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.054,
+            0.692
+          ],
+          "early_ko_targets": [
+            1,
+            2
+          ],
+          "opposing_replies": {
+            "1": "dracometeor",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 922.9,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 922.9,
+            "projection": {
+              "score": 411.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.054,
+                0.692
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "dracometeor",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 750.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 411.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.054,
+                0.692
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "dracometeor",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 172.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 212.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 154.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.692
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "dracometeor",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 710.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "salamence": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Draco Meteor": "special",
+              "Hurricane": "special",
+              "hurricane": "special"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          205.0
+        ],
+        "estimated_opponent_speeds": [
+          167.0,
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0.5× into tornadus, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into tornadus, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.11219512195121951
+            },
+            {
+              "species": "fluttermane",
+              "hp": 0.7538461538461538
+            }
+          ],
+          [
+            null,
+            {
+              "species": "tornadus",
+              "hp": 0.11
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p1a: Rillaboom|Fake Out|p2b: Tornadus",
+          "|move|p1b: Flutter Mane|Moonblast|p2a: Salamence",
+          "|faint|p2a: Salamence",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 309.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.112,
+            0.754
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 568.7,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 568.7,
+            "projection": {
+              "score": 309.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.112,
+                0.754
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 559.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 309.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.112,
+                0.754
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 9.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 420.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 309.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.112,
+                0.754
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 148.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          205.0
+        ],
+        "estimated_opponent_speeds": [
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

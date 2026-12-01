@@ -1,0 +1,708 @@
+{
+  "match": "eaba44c77c29358988da",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "ironhands",
+    "indeedeef"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "gyarados"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-lucario",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reason": "Psychic has 4× type effectiveness into revealed Sneasler.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Incineroar",
+          "Sneasler"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Flutter Mane",
+          "Incineroar",
+          "Sneasler"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-arcanine",
+      "reason": "Flare Blitz has 1× type effectiveness into revealed Flutter Mane.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Incineroar",
+          "Sneasler"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Flutter Mane",
+          "Incineroar",
+          "Sneasler"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-salamence",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Gyarados.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Gyarados",
+          "Incineroar",
+          "Milotic",
+          "Sneasler"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Flutter Mane",
+          "Gyarados",
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tornadus",
+      "reason": "Bleakwind Storm has 1× type effectiveness into revealed Gyarados.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Gyarados",
+          "Incineroar",
+          "Milotic",
+          "Sneasler"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Flutter Mane",
+          "Gyarados",
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "ironhands",
+          "indeedeef",
+          "lucario",
+          "arcanine"
+        ],
+        "leads": [
+          "ironhands",
+          "indeedeef"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (4× into gyarados, 1.5× STAB, attack stat at -2 (50% of normal)).",
+        "slot_1": "Chosen for pressure (1× into gyarados, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 443.7,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "helpinghand",
+                "target": -1
+              }
+            },
+            "score": 403.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 40.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "lucario"
+              }
+            },
+            "score": 268.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 175.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          73.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          102.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "lucario"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "lucario"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "arcanine"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          73.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          102.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (4× into gyarados, 1.5× STAB, attack stat at -2 (50% of normal)).",
+        "slot_1": "Chosen for pressure (2× into incineroar, 1.5× STAB, Drops one or both defenses after the attack)."
+      },
+      "comparison": {
+        "chosen_score": 584.4,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "drainpunch",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 426.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 157.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 324.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 259.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "arcanine"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 316.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 268.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          73.0,
+          156.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          102.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "arcanine"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "poisonjab",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in the reserve and clear any stat drops on the outgoing Pokémon.",
+        "slot_1": "Chosen for pressure (1× into fluttermane)."
+      },
+      "comparison": {
+        "chosen_score": 190.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "arcanine"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "poisonjab",
+                "target": 2
+              }
+            },
+            "score": 190.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "arcanine"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              }
+            },
+            "score": 156.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 33.8
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 122.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 67.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          73.0,
+          156.0
+        ],
+        "estimated_opponent_speeds": [
+          189.0,
+          205.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "ironhands"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          116.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          189.0,
+          205.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into sneasler, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into sneasler, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 472.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 2
+              }
+            },
+            "score": 405.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 67.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              }
+            },
+            "score": 204.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 268.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          116.0,
+          73.0
+        ],
+        "estimated_opponent_speeds": [
+          189.0,
+          205.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into fluttermane, 1.5× STAB).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "chosen_score": 180.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "snarl",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 52.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 127.8
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 180.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [],
+        "estimated_ally_speeds": [
+          116.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          205.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

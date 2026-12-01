@@ -1,0 +1,1624 @@
+{
+  "match": "d47035f7e042afc95332",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "ironhands",
+    "tornadus"
+  ],
+  "opponent_leads": [
+    "chiyu",
+    "rillaboom"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 2× type effectiveness into revealed Chi-Yu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chi-Yu"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Chi-Yu"
+        ],
+        "viable_compositions": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-basculegion",
+      "reason": "Wave Crash has 2× type effectiveness into revealed Chi-Yu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chi-Yu"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Chi-Yu"
+        ],
+        "viable_compositions": [
+          "COMP-08",
+          "COMP-04"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Flare Blitz has 2× type effectiveness into revealed Rillaboom. Completes part of the composition core; fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chi-Yu",
+          "Rillaboom",
+          "Thundurus"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Chi-Yu",
+          "Rillaboom",
+          "Thundurus"
+        ],
+        "viable_compositions": [
+          "COMP-03",
+          "COMP-08"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-baxcalibur",
+      "reason": "Glaive Rush has 1× type effectiveness into revealed Thundurus.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chi-Yu",
+          "Rillaboom",
+          "Thundurus"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Chi-Yu",
+          "Rillaboom",
+          "Thundurus"
+        ],
+        "viable_compositions": [
+          "COMP-08",
+          "COMP-04"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-salamence",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Sableye.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chi-Yu",
+          "Rillaboom",
+          "Sableye",
+          "Sylveon",
+          "Thundurus"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Sableye",
+          "Thundurus",
+          "Sylveon"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tornadus",
+      "reason": "Bleakwind Storm has 1× type effectiveness into revealed Sableye. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chi-Yu",
+          "Rillaboom",
+          "Sableye",
+          "Sylveon",
+          "Thundurus"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Sableye",
+          "Thundurus",
+          "Sylveon"
+        ],
+        "viable_compositions": [
+          "COMP-03",
+          "COMP-04"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "ironhands",
+          "tornadus",
+          "salamence",
+          "baxcalibur"
+        ],
+        "leads": [
+          "ironhands",
+          "tornadus"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "hatterene",
+          "sableye"
+        ],
+        "historical_score": 0.571,
+        "composition": null,
+        "scripted_leads": false,
+        "exact_samples": 0
+      },
+      "training_seat_records": 258
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into chiyu, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (1× into chiyu, 2× into rillaboom, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Iron Hands|Iron Hands, L50|259/259",
+          "|switch|p1b: Tornadus|Tornadus, L50, M|186/186",
+          "|switch|p2a: Chi-Yu|Chi-Yu, L50|100/100",
+          "|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100",
+          "|turn|1"
+        ],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.48,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": 601.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "drainpunch",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 495.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.48,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 106.5
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 461.6,
+            "setup_points": [
+              0,
+              130
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.48,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 139.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 333.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.48,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 267.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "salamence"
+              }
+            },
+            "score": 331.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.48,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 270.1
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "historical_preset",
+            "categories": [
+              "special"
+            ],
+            "attacks": {}
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73,
+          179
+        ],
+        "estimated_opponent_speeds": [
+          120,
+          124
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironhands",
+          "move": "closecombat",
+          "foe": "chiyu",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "salamence"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "tornadus",
+              "hp": 0.15591397849462366
+            }
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 0.67
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.2
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Iron Hands|Iron Hands, L50|259/259",
+          "|switch|p1b: Tornadus|Tornadus, L50, M|186/186",
+          "|switch|p2a: Chi-Yu|Chi-Yu, L50|100/100",
+          "|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100",
+          "|turn|1",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2a: Chi-Yu|[spread] p2a,p2b",
+          "|-damage|p2a: Chi-Yu|61/100",
+          "|-damage|p2b: Rillaboom|36/100",
+          "|move|p2a: Chi-Yu|Heat Wave|p1b: Tornadus|[spread] p1a,p1b",
+          "|-damage|p1a: Iron Hands|132/259",
+          "|-damage|p1b: Tornadus|29/186",
+          "|move|p2b: Rillaboom|Wood Hammer|p1a: Iron Hands",
+          "|-damage|p1a: Iron Hands|0 fnt",
+          "|faint|p1a: Iron Hands",
+          "|-damage|p2b: Rillaboom|15/100|[from] Recoil",
+          "|-heal|p2a: Chi-Yu|67/100|[from] Grassy Terrain",
+          "|-heal|p2b: Rillaboom|20/100|[from] Grassy Terrain"
+        ],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": -26.4,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.797,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "heatwave",
+            "2": "fakeout"
+          }
+        },
+        "chosen_score": -26.4,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "salamence"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -26.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -26.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.797,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "baxcalibur"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -44.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -44.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.656,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 18.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "heatwave": "special"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          179
+        ],
+        "estimated_opponent_speeds": [
+          120,
+          82
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "hurricane",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into rillaboom, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into chiyu, 2× into rillaboom, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "salamence",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.15591397849462366
+            }
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 0.67
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.2
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2a: Chi-Yu|[spread] p2a,p2b",
+          "|-damage|p2a: Chi-Yu|61/100",
+          "|-damage|p2b: Rillaboom|36/100",
+          "|move|p2a: Chi-Yu|Heat Wave|p1b: Tornadus|[spread] p1a,p1b",
+          "|-damage|p1a: Iron Hands|132/259",
+          "|-damage|p1b: Tornadus|29/186",
+          "|move|p2b: Rillaboom|Wood Hammer|p1a: Iron Hands",
+          "|-damage|p1a: Iron Hands|0 fnt",
+          "|faint|p1a: Iron Hands",
+          "|-damage|p2b: Rillaboom|15/100|[from] Recoil",
+          "|-heal|p2a: Chi-Yu|67/100|[from] Grassy Terrain",
+          "|-heal|p2b: Rillaboom|20/100|[from] Grassy Terrain",
+          "|switch|p1a: Salamence|Salamence, L50, F|171/171",
+          "|turn|2"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.797,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "heatwave",
+            "2": "grassyglide"
+          }
+        },
+        "chosen_score": 501.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 445.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.797,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 55.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hurricane",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 371.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 138.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.628,
+                0.156
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 129.4
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hurricane",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "baxcalibur"
+              }
+            },
+            "score": 311.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 80.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.797,
+                0.385
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 189.8
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 270.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.797,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 231.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "heatwave": "special"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          167,
+          179
+        ],
+        "estimated_opponent_speeds": [
+          120,
+          82
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "salamence",
+          "move": "hurricane",
+          "foe": "rillaboom",
+          "target": 2,
+          "target_hp": 0.2,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.2,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "baxcalibur"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "salamence",
+              "hp": 0.3157894736842105
+            },
+            null
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 0.73
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2a: Chi-Yu|[spread] p2a,p2b",
+          "|-damage|p2a: Chi-Yu|61/100",
+          "|-damage|p2b: Rillaboom|36/100",
+          "|move|p2a: Chi-Yu|Heat Wave|p1b: Tornadus|[spread] p1a,p1b",
+          "|-damage|p1a: Iron Hands|132/259",
+          "|-damage|p1b: Tornadus|29/186",
+          "|move|p2b: Rillaboom|Wood Hammer|p1a: Iron Hands",
+          "|-damage|p1a: Iron Hands|0 fnt",
+          "|faint|p1a: Iron Hands",
+          "|-damage|p2b: Rillaboom|15/100|[from] Recoil",
+          "|-heal|p2a: Chi-Yu|67/100|[from] Grassy Terrain",
+          "|-heal|p2b: Rillaboom|20/100|[from] Grassy Terrain",
+          "|switch|p1a: Salamence|Salamence, L50, F|171/171",
+          "|turn|2",
+          "|move|p2b: Rillaboom|Grassy Glide|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|0 fnt",
+          "|faint|p1b: Tornadus",
+          "|move|p2a: Chi-Yu|Heat Wave|p1a: Salamence",
+          "|-damage|p1a: Salamence|54/171",
+          "|move|p1a: Salamence|Hurricane|p2b: Rillaboom",
+          "|-damage|p2b: Rillaboom|0 fnt",
+          "|faint|p2b: Rillaboom",
+          "|-heal|p2a: Chi-Yu|73/100|[from] Grassy Terrain"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": -35.9,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.113,
+            0.656
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "heatwave"
+          }
+        },
+        "chosen_score": -35.9,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "baxcalibur"
+              }
+            },
+            "score": -35.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -35.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.113,
+                0.656
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "heatwave"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "heatwave": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          167,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          120
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "glaiverush",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (1× into chiyu, 1.5× STAB, Incoming attacks cannot miss and deal double damage until the user acts again)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "salamence",
+              "hp": 0.3157894736842105
+            },
+            {
+              "species": "baxcalibur",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chiyu",
+              "hp": 0.73
+            },
+            {
+              "species": "sylveon",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2b: Rillaboom|Grassy Glide|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|0 fnt",
+          "|faint|p1b: Tornadus",
+          "|move|p2a: Chi-Yu|Heat Wave|p1a: Salamence",
+          "|-damage|p1a: Salamence|54/171",
+          "|move|p1a: Salamence|Hurricane|p2b: Rillaboom",
+          "|-damage|p2b: Rillaboom|0 fnt",
+          "|faint|p2b: Rillaboom",
+          "|-heal|p2a: Chi-Yu|73/100|[from] Grassy Terrain",
+          "|switch|p1b: Baxcalibur|Baxcalibur, L50, M|191/191",
+          "|switch|p2b: Sylveon|Sylveon, L50, F|100/100",
+          "|turn|3"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 297.3,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.316,
+            0.704
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "heatwave",
+            "2": "shadowball"
+          }
+        },
+        "chosen_score": 471.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "glaiverush",
+                "target": 1
+              }
+            },
+            "score": 471.1,
+            "projection": {
+              "score": 297.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.316,
+                0.704
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "shadowball"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "glaiverush",
+                "target": 1
+              }
+            },
+            "score": 471.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 297.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.316,
+                0.704
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "shadowball"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "glaiverush",
+                "target": 1
+              }
+            },
+            "score": 446.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 154.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "shadowball"
+              }
+            },
+            "score_gap": 24.3
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "glaiverush",
+                "target": 1
+              }
+            },
+            "score": 271.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 154.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "heatwave",
+                "2": "shadowball"
+              }
+            },
+            "score_gap": 199.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "chiyu": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "heatwave": "special"
+            }
+          },
+          "sylveon": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hyper Voice": "special",
+              "Shadow Ball": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          167,
+          152
+        ],
+        "estimated_opponent_speeds": [
+          120,
+          80
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "baxcalibur",
+          "move": "glaiverush",
+          "foe": "chiyu",
+          "target": 1,
+          "target_hp": 0.73,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.73,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into thundurus, 1.5× STAB).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "salamence",
+              "hp": 0.3157894736842105
+            },
+            null
+          ],
+          [
+            {
+              "species": "thundurus",
+              "hp": 1.0
+            },
+            {
+              "species": "sylveon",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1a: Salamence|Protect|p1a: Salamence",
+          "|move|p2a: Chi-Yu|Heat Wave|p1b: Baxcalibur|[spread] p1b",
+          "|-activate|p1a: Salamence|move: Protect",
+          "|-damage|p1b: Baxcalibur|26/191",
+          "|move|p1b: Baxcalibur|Glaive Rush|p2a: Chi-Yu",
+          "|-damage|p2a: Chi-Yu|0 fnt",
+          "|faint|p2a: Chi-Yu",
+          "|move|p2b: Sylveon|Hyper Voice|p1b: Baxcalibur|[spread] p1b",
+          "|-activate|p1a: Salamence|move: Protect",
+          "|-damage|p1b: Baxcalibur|0 fnt",
+          "|faint|p1b: Baxcalibur",
+          "|switch|p2a: Thundurus|Thundurus, L50, M|100/100",
+          "|turn|4"
+        ],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "sludgebomb",
+            "2": "hypervoice"
+          }
+        },
+        "chosen_score": 175.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hurricane",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 115.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "hypervoice"
+              }
+            },
+            "score_gap": 60.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 65.0,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "hypervoice"
+              }
+            },
+            "score_gap": 110.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "thunderbolt",
+                "2": "hypervoice"
+              }
+            },
+            "score_gap": 175.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "thundurus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Thunderbolt": "special",
+              "Sludge Bomb": "special"
+            }
+          },
+          "sylveon": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hyper Voice": "special",
+              "Shadow Ball": "special",
+              "hypervoice": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          167,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          179,
+          80
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "salamence",
+          "move": "dracometeor",
+          "foe": "thundurus",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

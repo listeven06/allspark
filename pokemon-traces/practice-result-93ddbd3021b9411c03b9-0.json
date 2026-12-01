@@ -1,0 +1,1162 @@
+{
+  "match": "93ddbd3021b9411c03b9",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "grimmsnarl"
+  ],
+  "opponent_leads": [
+    "lucario",
+    "klefki"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 2× type effectiveness into revealed Lucario.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Great Tusk",
+          "Lucario"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Great Tusk",
+          "Lucario"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-flutter-mane",
+      "reason": "Moonblast has 2× type effectiveness into revealed Great Tusk.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Great Tusk",
+          "Lucario"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Great Tusk",
+          "Lucario"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-garchomp",
+      "reason": "Earthquake has 2× type effectiveness into revealed Lucario.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Great Tusk",
+          "Lucario",
+          "Porygon2"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Archaludon",
+          "Great Tusk",
+          "Lucario"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-grimmsnarl",
+      "reason": "Spirit Break has 2× type effectiveness into revealed Great Tusk.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Great Tusk",
+          "Lucario",
+          "Porygon2"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Archaludon",
+          "Great Tusk",
+          "Lucario"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ting-lu",
+      "reason": "Earthquake has 2× type effectiveness into revealed Arcanine.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Arcanine",
+          "Archaludon",
+          "Great Tusk",
+          "Klefki",
+          "Lucario",
+          "Porygon2"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Archaludon",
+          "Arcanine",
+          "Great Tusk"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "grimmsnarl",
+          "fluttermane",
+          "landorustherian"
+        ],
+        "leads": [
+          "incineroar",
+          "grimmsnarl"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "reflect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into lucario, 1.5× STAB).",
+        "slot_1": "Reduce likely physical damage while the partner makes progress."
+      },
+      "comparison": {
+        "chosen_score": 480.0,
+        "alternatives": {
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 480.0,
+            "setup_points": [
+              0,
+              120
+            ],
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 480.0,
+            "setup_points": [
+              0,
+              120
+            ],
+            "score_gap": 0.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 360.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 120.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "fluttermane"
+              }
+            },
+            "score": 360.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 120.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "lucario": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Close Combat": "physical",
+              "Bullet Punch": "physical",
+              "Poison Jab": "physical"
+            }
+          },
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          80.0
+        ],
+        "estimated_opponent_speeds": [
+          156.0,
+          95.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "field_setup"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "fluttermane"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "fluttermane"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "lucario": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Close Combat": "physical",
+              "Bullet Punch": "physical",
+              "Poison Jab": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical",
+              "dazzlinggleam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          80.0
+        ],
+        "estimated_opponent_speeds": [
+          156.0,
+          95.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into lucario, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into lucario, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 382.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "shadowball",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 348.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 33.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 282.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 100.4
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 213.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 168.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 213.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 168.7
+          }
+        },
+        "active_side_setup": [
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "lucario": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Close Combat": "physical",
+              "Bullet Punch": "physical",
+              "Poison Jab": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical",
+              "dazzlinggleam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          205.0,
+          80.0
+        ],
+        "estimated_opponent_speeds": [
+          156.0,
+          95.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into greattusk, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into greattusk, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 510.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "shadowball",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 345.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 165.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 285.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 225.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 285.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 225.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 283.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 226.7
+          }
+        },
+        "active_side_setup": [
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "greattusk": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Headlong Rush": "physical",
+              "Close Combat": "physical",
+              "Rock Slide": "physical"
+            }
+          },
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical",
+              "dazzlinggleam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          205.0,
+          80.0
+        ],
+        "estimated_opponent_speeds": [
+          118.0,
+          95.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into porygon2, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into porygon2, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 255.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "shadowball",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 232.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 22.5
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 217.5,
+            "setup_points": [
+              0,
+              75
+            ],
+            "score_gap": 37.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 142.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 112.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 115.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 139.2
+          }
+        },
+        "active_side_setup": [
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "porygon2": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Tri Attack": "special",
+              "Ice Beam": "special"
+            }
+          },
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical",
+              "dazzlinggleam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          205.0,
+          80.0
+        ],
+        "estimated_opponent_speeds": [
+          72.0,
+          95.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into porygon2, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into porygon2, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 255.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "shadowball",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 232.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 22.5
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 217.5,
+            "setup_points": [
+              0,
+              75
+            ],
+            "score_gap": 37.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 142.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 112.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 115.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 139.2
+          }
+        },
+        "active_side_setup": [
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "porygon2": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Tri Attack": "special",
+              "Ice Beam": "special"
+            }
+          },
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical",
+              "dazzlinggleam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          205.0,
+          80.0
+        ],
+        "estimated_opponent_speeds": [
+          72.0,
+          95.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "landorustherian"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "chosen_score": 0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0
+          }
+        },
+        "active_side_setup": [
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical",
+              "dazzlinggleam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          205.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          95.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (2× into klefki, 1.5× STAB)."
+      },
+      "comparison": {
+        "chosen_score": 303.3,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 303.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "shadowball",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 195.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "score_gap": 108.3
+          }
+        },
+        "active_side_setup": [
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Foul Play": "physical",
+              "dazzlinggleam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          205.0,
+          235.5
+        ],
+        "estimated_opponent_speeds": [
+          95.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    }
+  ]
+}

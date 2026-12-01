@@ -1,0 +1,1596 @@
+{
+  "match": "1dca8eb820b6cd054868",
+  "seat": 1,
+  "policy": "evaluation-trained",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "whimsicott"
+  ],
+  "opponent_leads": [
+    "ironhands",
+    "amoonguss"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Basculegion.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Hands"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Iron Hands"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Hands"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-whimsicott",
+      "reason": "Moonblast has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Basculegion",
+          "Iron Hands",
+          "Pelipper"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Iron Hands",
+          "Basculegion"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Basculegion",
+          "Iron Hands",
+          "Pelipper"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Iron Hands",
+          "Basculegion"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-farigiraf",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Basculegion",
+          "Garchomp",
+          "Iron Hands",
+          "Pelipper",
+          "Ting-Lu"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Iron Hands",
+          "Garchomp"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "whimsicott",
+          "rillaboom",
+          "landorustherian"
+        ],
+        "leads": [
+          "incineroar",
+          "whimsicott"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into amoonguss, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "whimsicott",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            },
+            {
+              "species": "amoonguss",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Iron Hands|Iron Hands, L50|100/100",
+          "|switch|p1b: Amoonguss|Amoonguss, L50, M|100/100",
+          "|switch|p2a: Incineroar|Incineroar, L50, F|201/201",
+          "|switch|p2b: Whimsicott|Whimsicott, L50, M|136/136",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 480.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.826
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "fakeout",
+            "2": "pollenpuff"
+          }
+        },
+        "chosen_score": 1125.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 1125.1,
+            "projection": {
+              "score": 480.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.826
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "fakeout",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 811.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.056,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 313.9
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 766.2,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.056,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 358.9
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 740.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.056,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 385.1
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": 740.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.056,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 385.1
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          184.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          50.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into amoonguss, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.8905472636815921
+            },
+            {
+              "species": "whimsicott",
+              "hp": 0.007352941176470588
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.53
+            },
+            {
+              "species": "amoonguss",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1a: Iron Hands|Fake Out|p2a: Incineroar",
+          "|move|p2b: Whimsicott|Moonblast|p1a: Iron Hands",
+          "|move|p1b: Amoonguss|Sludge Bomb|p2b: Whimsicott",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 616.7,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.891,
+            0.007
+          ],
+          "early_ko_targets": [
+            1,
+            2
+          ],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "pollenpuff"
+          }
+        },
+        "chosen_score": 1261.7,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 1261.7,
+            "projection": {
+              "score": 616.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.891,
+                0.007
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 830.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 365.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.891,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 431.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 661.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 481.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.693,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 600.7
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 637.1,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 250.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.007
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 624.6
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 610.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 250.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.007
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 650.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "fakeout": "physical"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80.0,
+          184.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          50.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "rillaboom"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "landorustherian"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            null
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.11
+            },
+            {
+              "species": "amoonguss",
+              "hp": 0.29
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1a: Iron Hands|Fake Out|p2a: Incineroar",
+          "|move|p2b: Whimsicott|Moonblast|p1a: Iron Hands",
+          "|move|p1b: Amoonguss|Sludge Bomb|p2b: Whimsicott",
+          "|turn|2",
+          "|move|p2b: Whimsicott|Moonblast|p1a: Iron Hands",
+          "|move|p2a: Incineroar|Flare Blitz|p1b: Amoonguss",
+          "|move|p1a: Iron Hands|Close Combat|p2a: Incineroar",
+          "|faint|p2a: Incineroar",
+          "|move|p1b: Amoonguss|Sludge Bomb|p2b: Whimsicott",
+          "|faint|p2b: Whimsicott"
+        ],
+        "projection": {
+          "score": -270.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "sludgebomb"
+          }
+        },
+        "chosen_score": -270.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "rillaboom"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": -270.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -270.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": -270.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -270.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "fakeout": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          50.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1× into amoonguss, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.11
+            },
+            {
+              "species": "amoonguss",
+              "hp": 0.29
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2b: Whimsicott|Moonblast|p1a: Iron Hands",
+          "|move|p2a: Incineroar|Flare Blitz|p1b: Amoonguss",
+          "|move|p1a: Iron Hands|Close Combat|p2a: Incineroar",
+          "|faint|p2a: Incineroar",
+          "|move|p1b: Amoonguss|Sludge Bomb|p2b: Whimsicott",
+          "|faint|p2b: Whimsicott",
+          "|switch|p2b: Landorus|Landorus-Therian, L50, M|164/164",
+          "|switch|p2a: Rillaboom|Rillaboom, L50, M|205/205",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 349.9,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            1.0
+          ],
+          "early_ko_targets": [
+            1,
+            2
+          ],
+          "opposing_replies": {
+            "1": "closecombat",
+            "2": "pollenpuff"
+          }
+        },
+        "chosen_score": 869.6,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 869.6,
+            "projection": {
+              "score": 349.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 2
+              }
+            },
+            "score": 770.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 349.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 98.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 511.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 156.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.355,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "closecombat",
+                "2": "sludgebomb"
+              }
+            },
+            "score_gap": 358.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "fakeout": "physical",
+              "closecombat": "physical"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          235.5
+        ],
+        "estimated_opponent_speeds": [
+          73.0,
+          50.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into pelipper, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into amoonguss, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.3121951219512195
+            },
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "pelipper",
+              "hp": 0.11
+            },
+            {
+              "species": "amoonguss",
+              "hp": 0.16
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|switch|p1a: Pelipper|Pelipper, L50, F|100/100",
+          "|move|p2b: Landorus|Earthquake|p1b: Amoonguss|[spread] p2a,p1b",
+          "|move|p2a: Rillaboom|Wood Hammer|p1a: Pelipper",
+          "|move|p1b: Amoonguss|Sludge Bomb|p2a: Rillaboom",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 400.6,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.312,
+            1.0
+          ],
+          "early_ko_targets": [
+            1,
+            2
+          ],
+          "opposing_replies": {
+            "1": "hurricane",
+            "2": "pollenpuff"
+          }
+        },
+        "chosen_score": 634.6,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 634.6,
+            "projection": {
+              "score": 400.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.312,
+                1.0
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 572.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 400.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.312,
+                1.0
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "hurricane",
+                "2": "pollenpuff"
+              }
+            },
+            "score_gap": 61.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "pelipper": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Hurricane": "special",
+              "Weather Ball": "special"
+            }
+          },
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          235.5
+        ],
+        "estimated_opponent_speeds": [
+          85.0,
+          50.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into basculegion, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into basculegion, 2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.24390243902439024
+            },
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 1.0
+            },
+            {
+              "species": "ironhands",
+              "hp": 0.11
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p2b: Landorus|Earthquake|p1b: Amoonguss|[spread] p2a,p1b",
+          "|faint|p1b: Amoonguss",
+          "|move|p2a: Rillaboom|Wood Hammer|p1a: Pelipper",
+          "|faint|p1a: Pelipper",
+          "|switch|p1a: Basculegion|Basculegion, L50, M|100/100",
+          "|switch|p1b: Iron Hands|Iron Hands, L50|11/100",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 171.7,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.244,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "liquidation",
+            "2": "fakeout"
+          }
+        },
+        "chosen_score": 752.2,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 675.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 348.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.244,
+                0.283
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 76.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical"
+            }
+          },
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "fakeout": "physical",
+              "closecombat": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          235.5
+        ],
+        "estimated_opponent_speeds": [
+          130.0,
+          73.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "woodhammer",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironhands, 1.5× STAB).",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.08780487804878048
+            },
+            null
+          ],
+          [
+            null,
+            {
+              "species": "ironhands",
+              "hp": 0.17
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p1b: Iron Hands|Fake Out|p2b: Landorus",
+          "|move|p1a: Basculegion|Wave Crash|p2b: Landorus",
+          "|faint|p2b: Landorus",
+          "|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion",
+          "|faint|p1a: Basculegion",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 261.4,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.088,
+            0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 495.4,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 495.4,
+            "projection": {
+              "score": 261.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.088,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 433.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 261.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.088,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 61.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "fakeout": "physical",
+              "closecombat": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          73.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

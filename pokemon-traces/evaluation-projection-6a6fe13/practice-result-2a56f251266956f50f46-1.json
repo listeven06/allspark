@@ -1,0 +1,2976 @@
+{
+  "match": "2a56f251266956f50f46",
+  "seat": 1,
+  "policy": "evaluation-trained",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "ironhands",
+    "tornadus"
+  ],
+  "opponent_leads": [
+    "landorustherian",
+    "whimsicott"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Adds an attacker to the roster. No opposing picks are visible yet.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "evaluated_threats": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-garchomp",
+      "reason": "Earthquake has 2× type effectiveness into revealed Iron Treads.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Treads",
+          "Landorus-Therian"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Landorus-Therian",
+          "Iron Treads"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ting-lu",
+      "reason": "Earthquake has 2× type effectiveness into revealed Iron Treads.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Treads",
+          "Landorus-Therian"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Landorus-Therian",
+          "Iron Treads"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gholdengo",
+      "reason": "Make It Rain has 2× type effectiveness into revealed Whimsicott.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Treads",
+          "Landorus-Therian",
+          "Rillaboom",
+          "Whimsicott"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Rillaboom",
+          "Whimsicott",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tornadus",
+      "reason": "Bleakwind Storm has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Treads",
+          "Landorus-Therian",
+          "Rillaboom",
+          "Whimsicott"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Rillaboom",
+          "Whimsicott",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-valiant",
+      "reason": "Moonblast has 1× type effectiveness into revealed Landorus-Therian.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Hatterene",
+          "Iron Treads",
+          "Landorus-Therian",
+          "Rillaboom",
+          "Tyranitar",
+          "Whimsicott"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Rillaboom",
+          "Whimsicott",
+          "Landorus-Therian"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "ironhands",
+          "tornadus",
+          "garchomp",
+          "tinglu"
+        ],
+        "leads": [
+          "ironhands",
+          "tornadus"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Try to stop Earthquake from hitting the team before the partner can act.",
+        "slot_1": "Chosen for pressure (1× into landorustherian, 2× into whimsicott, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            },
+            {
+              "species": "whimsicott",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Landorus|Landorus-Therian, L50, M|100/100",
+          "|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100",
+          "|switch|p2a: Iron Hands|Iron Hands, L50|259/259",
+          "|switch|p2b: Tornadus|Tornadus, L50, M|186/186",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 81.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.322,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "earthquake",
+            "2": "moonblast"
+          }
+        },
+        "chosen_score": 560.4,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 492.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 88.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.929,
+                0.447
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 68.1
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "tinglu"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 314.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 46.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.523,
+                0.447
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 245.8
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 179.8,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": {
+              "score": 88.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.929,
+                0.447
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 380.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 127.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 96.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.44,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 432.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical"
+            }
+          },
+          "whimsicott": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73.0,
+          179.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "tinglu"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in the reserve and clear any stat drops on the outgoing Pokémon.",
+        "slot_1": "Chosen for pressure (1× into landorustherian, 2× into whimsicott, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.5984555984555985
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 0.44
+            },
+            {
+              "species": "whimsicott",
+              "hp": 0.01
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Iron Hands|Fake Out|p1a: Landorus",
+          "|move|p1b: Whimsicott|Moonblast|p2a: Iron Hands",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Whimsicott|[spread] p1a,p1b",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 167.4,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.523,
+            0.447
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "rockslide",
+            "2": "moonblast"
+          }
+        },
+        "chosen_score": 435.1,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "tinglu"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 435.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 167.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.523,
+                0.447
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 426.2,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": {
+              "score": 318.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.528,
+                0.447
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 8.9
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 426.2,
+            "projection": {
+              "score": 318.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.528,
+                0.447
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 8.9
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 426.2,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": {
+              "score": 318.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.528,
+                0.447
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 8.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "tinglu"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 203.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 201.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.275,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 231.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical"
+            }
+          },
+          "whimsicott": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73.0,
+          179.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          122.66666666666666
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (1× into landorustherian, 2× into whimsicott, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.6870229007633588
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.43010752688172044
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 0.15
+            },
+            {
+              "species": "whimsicott",
+              "hp": 0.01
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|switch|p2a: Ting-Lu|Ting-Lu, L50|262/262",
+          "|move|p1a: Landorus|Rock Slide|p2b: Tornadus|[spread] p2a,p2b",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Whimsicott|[spread] p1a",
+          "|move|p1b: Whimsicott|Moonblast|p2a: Ting-Lu",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 62.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.687,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "rockslide",
+            "2": "moonblast"
+          }
+        },
+        "chosen_score": 391.3,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 391.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 62.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.687,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 326.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.21,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 65.1
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 285.1,
+            "projection": {
+              "score": 163.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.625,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 106.2
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 285.1,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": {
+              "score": 163.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.625,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 106.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 234.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -35.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.251,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "rockslide",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 156.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "rockslide": "physical"
+            }
+          },
+          "whimsicott": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          65.0,
+          179.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          122.66666666666666
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "garchomp"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.7480916030534351
+            },
+            null
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 0.15
+            },
+            {
+              "species": "whimsicott",
+              "hp": 0.01
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|switch|p2a: Ting-Lu|Ting-Lu, L50|262/262",
+          "|move|p1a: Landorus|Rock Slide|p2b: Tornadus|[spread] p2a,p2b",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1b: Whimsicott|[spread] p1a",
+          "|move|p1b: Whimsicott|Moonblast|p2a: Ting-Lu",
+          "|turn|3",
+          "|move|p2a: Ting-Lu|Protect|p2a: Ting-Lu",
+          "|move|p1a: Landorus|Rock Slide|p2b: Tornadus|[spread] p2b",
+          "|faint|p2b: Tornadus",
+          "|move|p1b: Whimsicott|Moonblast|p2a: Ting-Lu"
+        ],
+        "projection": {
+          "score": -205.4,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.502,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "earthquake",
+            "2": "moonblast"
+          }
+        },
+        "chosen_score": -205.4,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": -205.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -205.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.502,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": -205.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -205.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.502,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "rockslide": "physical"
+            }
+          },
+          "whimsicott": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          65.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          122.66666666666666
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "ironhead",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (2× into whimsicott)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.7480916030534351
+            },
+            {
+              "species": "garchomp",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 0.15
+            },
+            {
+              "species": "whimsicott",
+              "hp": 0.01
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2a: Ting-Lu|Protect|p2a: Ting-Lu",
+          "|move|p1a: Landorus|Rock Slide|p2b: Tornadus|[spread] p2b",
+          "|faint|p2b: Tornadus",
+          "|move|p1b: Whimsicott|Moonblast|p2a: Ting-Lu",
+          "|switch|p2b: Garchomp|Garchomp, L50, F|184/184",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 333.7,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.584,
+            0.562
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "earthquake",
+            "2": "moonblast"
+          }
+        },
+        "chosen_score": 498.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 2
+              }
+            },
+            "score": 498.0,
+            "projection": {
+              "score": 333.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.584,
+                0.562
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 2
+              }
+            },
+            "score": 498.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 333.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.584,
+                0.562
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "spikes",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 2
+              }
+            },
+            "score": 483.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 323.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.502,
+                0.562
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 14.9
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 2
+              }
+            },
+            "score": 442.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 282.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.44,
+                0.562
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 55.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "rockslide": "physical"
+            }
+          },
+          "whimsicott": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          65.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          122.66666666666666
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0× into landorustherian, 2× into irontreads, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.7480916030534351
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.8913043478260869
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 0.15
+            },
+            {
+              "species": "irontreads",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p2a: Ting-Lu|Protect||[still]",
+          "|move|p1a: Landorus|Rock Slide|p2a: Ting-Lu|[spread] p2a,p2b",
+          "|move|p2b: Garchomp|Iron Head|p1b: Whimsicott",
+          "|faint|p1b: Whimsicott",
+          "|switch|p1b: Iron Treads|Iron Treads, L50|100/100",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 89.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.178,
+            0.891
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "uturn",
+            "2": "highhorsepower"
+          }
+        },
+        "chosen_score": 318.3,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 318.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 89.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.178,
+                0.891
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn",
+                "2": "highhorsepower"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 297.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 212.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.748,
+                0.427
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "highhorsepower"
+              }
+            },
+            "score_gap": 21.2
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 297.1,
+            "projection": {
+              "score": 212.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.748,
+                0.427
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "highhorsepower"
+              }
+            },
+            "score_gap": 21.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 244.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 164.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.531,
+                0.525
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 73.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "rockslide": "physical"
+            }
+          },
+          "irontreads": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Iron Head": "physical",
+              "High Horsepower": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          65.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          173.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "ironhead",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (1× into landorustherian)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.5343511450381679
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.8913043478260869
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 0.15
+            },
+            {
+              "species": "irontreads",
+              "hp": 0.43
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p2b: Garchomp|Protect|p2b: Garchomp",
+          "|move|p1b: Iron Treads|Earthquake|p2b: Garchomp|[spread] p2a",
+          "|move|p1a: Landorus|Rock Slide|p2b: Garchomp|[spread] p2a",
+          "|move|p2a: Ting-Lu|Earthquake|p1b: Iron Treads|[spread] p1b",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 212.8,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.534,
+            0.427
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "earthquake",
+            "2": "highhorsepower"
+          }
+        },
+        "chosen_score": 297.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 297.1,
+            "projection": {
+              "score": 212.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.534,
+                0.427
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "highhorsepower"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 297.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 212.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.534,
+                0.427
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "highhorsepower"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "spikes",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 278.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 198.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.329,
+                0.525
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 18.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 244.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 164.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.531,
+                0.525
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 52.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "rockslide": "physical"
+            }
+          },
+          "irontreads": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Iron Head": "physical",
+              "High Horsepower": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          65.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          173.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "earthquake",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (0× into landorustherian, 2× into irontreads, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.5954198473282443
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.41847826086956524
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 0.15
+            },
+            {
+              "species": "irontreads",
+              "hp": 0.43
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|6",
+          "|move|p2a: Ting-Lu|Protect|p2a: Ting-Lu",
+          "|move|p1b: Iron Treads|Earthquake|p2b: Garchomp|[spread] p2b",
+          "|move|p1a: Landorus|Rock Slide|p2b: Garchomp|[spread] p2b",
+          "|turn|7"
+        ],
+        "projection": {
+          "score": 152.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.025,
+            0.418
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "uturn",
+            "2": "highhorsepower"
+          }
+        },
+        "chosen_score": 381.4,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 381.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 152.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.025,
+                0.418
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn",
+                "2": "highhorsepower"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 226.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 141.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.595,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "highhorsepower"
+              }
+            },
+            "score_gap": 155.2
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 226.2,
+            "projection": {
+              "score": 141.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.595,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "highhorsepower"
+              }
+            },
+            "score_gap": 155.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 221.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 141.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "highhorsepower"
+              }
+            },
+            "score_gap": 159.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "rockslide": "physical"
+            }
+          },
+          "irontreads": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Iron Head": "physical",
+              "High Horsepower": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          65.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          173.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 8,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "ironhead",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (1× into landorustherian)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.38549618320610685
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.41847826086956524
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 0.15
+            },
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|7",
+          "|move|p2b: Garchomp|Protect|p2b: Garchomp",
+          "|move|p1b: Iron Treads|Earthquake|p2a: Ting-Lu|[spread] p2a",
+          "|move|p1a: Landorus|Rock Slide|p2a: Ting-Lu|[spread] p2a",
+          "|move|p2a: Ting-Lu|Earthquake|p1a: Landorus|[spread] p1b",
+          "|faint|p1b: Iron Treads",
+          "|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100",
+          "|turn|8"
+        ],
+        "projection": {
+          "score": 125.9,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.385,
+            0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "earthquake",
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": 265.2,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 265.2,
+            "projection": {
+              "score": 125.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.385,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 265.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 125.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.385,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "spikes",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 205.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 125.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.385,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 59.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 205.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 125.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 59.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Rock Slide": "physical",
+              "U-turn": "physical",
+              "rockslide": "physical"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          65.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          157.0,
+          124.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 9,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "ironhands"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in the reserve and clear any stat drops on the outgoing Pokémon.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.5076335877862596
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.4782608695652174
+            }
+          ],
+          [
+            null,
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|8",
+          "|move|p2a: Ting-Lu|Protect|p2a: Ting-Lu",
+          "|move|p1a: Landorus|Rock Slide|p2a: Ting-Lu|[spread] ",
+          "|move|p2b: Garchomp|Iron Head|p1a: Landorus",
+          "|faint|p1a: Landorus",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Ting-Lu",
+          "|turn|9"
+        ],
+        "projection": {
+          "score": 138.5,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.48,
+            0.478
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": 142.8,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 142.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 138.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.48,
+                0.478
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 142.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 138.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.48,
+                0.478
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 2
+              }
+            },
+            "score": 84.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.478
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 58.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          65.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 10,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "ironhead",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Use the entry-turn flinch opportunity to give the partner room to act.",
+        "slot_1": "Chosen for pressure (1× into rillaboom)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.18146718146718147
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.5380434782608695
+            }
+          ],
+          [
+            null,
+            {
+              "species": "rillaboom",
+              "hp": 0.86
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|9",
+          "|switch|p2a: Iron Hands|Iron Hands, L50|155/259",
+          "|move|p2b: Garchomp|Protect|p2b: Garchomp",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Iron Hands",
+          "|turn|10"
+        ],
+        "projection": {
+          "score": 209.9,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.181,
+            0.538
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "grassyglide"
+          }
+        },
+        "chosen_score": 389.9,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              }
+            },
+            "score": 374.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 209.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.181,
+                0.538
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 15.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 254.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 209.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.181,
+                0.538
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 135.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "tinglu"
+              }
+            },
+            "score": 249.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 209.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.181,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 140.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 11,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "ironhead",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into rillaboom, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (1× into rillaboom)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.24324324324324326
+            },
+            {
+              "species": "garchomp",
+              "hp": 0.5978260869565217
+            }
+          ],
+          [
+            null,
+            {
+              "species": "rillaboom",
+              "hp": 0.48
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|10",
+          "|move|p2a: Iron Hands|Fake Out|p1b: Rillaboom",
+          "|move|p2b: Garchomp|Iron Head|p1b: Rillaboom",
+          "|turn|11"
+        ],
+        "projection": {
+          "score": 327.7,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.243,
+            0.598
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "2": "grassyglide"
+          }
+        },
+        "chosen_score": 577.2,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 2
+              }
+            },
+            "score": 577.2,
+            "projection": {
+              "score": 327.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.243,
+                0.598
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "drainpunch",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 2
+              }
+            },
+            "score": 520.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 327.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.243,
+                0.598
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 57.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "tinglu"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 2
+              }
+            },
+            "score": 407.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 327.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.598
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 169.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 219.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 46.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.598
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "grassyglide"
+              }
+            },
+            "score_gap": 357.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73.0,
+          169.0
+        ],
+        "estimated_opponent_speeds": [
+          124.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ]
+    }
+  ]
+}

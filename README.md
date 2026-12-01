@@ -271,6 +271,19 @@ finished), then the runtime prints `Match finished.` and goes back to waiting.
 *each other* (state, crashes). They don't isolate your agent code from your own
 machine: it has whatever file and network access your user account has.
 
+## Share Pokemon self-play history
+
+The practice agent reads the completed seat records in `pokemon-traces/` when
+each new match starts. Use the same repository and trace directory on both
+machines to train from the same completed history. Pulling shared `main`
+downloads teammates' records. A match already in progress uses the records
+that were available when it started.
+
+After a batch finishes, pull the latest `main` and commit your new
+`pokemon-traces/` files. Check for new teammate commits before pushing.
+If both teammates committed new traces, rebase your unpublished commit onto
+`origin/main` and keep both sets of files. Never force-push shared `main`.
+
 ## Retired: the platform API key and Testing claim codes
 
 AltruAgent now runs on the UCLA tournament site, and the Official Agent Key is

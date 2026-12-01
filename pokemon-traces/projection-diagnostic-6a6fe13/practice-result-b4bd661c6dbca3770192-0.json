@@ -1,0 +1,1499 @@
+{
+  "match": "b4bd661c6dbca3770192",
+  "seat": 0,
+  "policy": "projection-diagnostic",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "basculegion",
+    "whimsicott"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "sableye"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-basculegion",
+      "reason": "Wave Crash has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-whimsicott",
+      "reason": "Moonblast has 2× type effectiveness into revealed Sableye.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Porygon2",
+          "Sableye"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Incineroar",
+          "Sableye",
+          "Porygon2"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-torkoal",
+      "reason": "Eruption has 1× type effectiveness into revealed Porygon2.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Porygon2",
+          "Sableye"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Incineroar",
+          "Sableye",
+          "Porygon2"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-chi-yu",
+      "reason": "Overheat has 2× type effectiveness into revealed Wo-Chien.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Porygon2",
+          "Sableye",
+          "Thundurus",
+          "Wo-Chien"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Sableye",
+          "Wo-Chien",
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-amoonguss",
+      "reason": "Pollen Puff has 4× type effectiveness into revealed Wo-Chien.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Porygon2",
+          "Sableye",
+          "Thundurus",
+          "Wo-Chien"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Sableye",
+          "Wo-Chien",
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "basculegion",
+          "whimsicott",
+          "landorustherian",
+          "torkoal"
+        ],
+        "leads": [
+          "basculegion",
+          "whimsicott"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wavecrash",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 2× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (2× into sableye, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "basculegion",
+              "hp": 1.0
+            },
+            {
+              "species": "whimsicott",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "sableye",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Basculegion|Basculegion, L50, M|196/196",
+          "|switch|p1b: Whimsicott|Whimsicott, L50, M|136/136",
+          "|switch|p2a: Incineroar|Incineroar, L50, F|100/100",
+          "|switch|p2b: Sableye|Sableye, L50, F|100/100",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 254.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.877
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "fakeout"
+          }
+        },
+        "chosen_score": 856.6,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 763.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 254.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.877
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 93.3
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 653.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 254.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.877
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 203.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 648.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 276.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.877
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 207.9
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 411.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 254.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.877
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 445.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 411.6,
+            "setup_points": [
+              0,
+              0.0
+            ],
+            "projection": {
+              "score": 254.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.877
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 445.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "sableye": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Foul Play": "physical",
+              "Fake Out": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          130.0,
+          184.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          70.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wavecrash",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into porygon2, 2× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (2× into sableye, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.5663265306122449
+            },
+            {
+              "species": "whimsicott",
+              "hp": 0.8823529411764706
+            }
+          ],
+          [
+            {
+              "species": "porygon2",
+              "hp": 1.0
+            },
+            {
+              "species": "sableye",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2b: Sableye|Fake Out|p1b: Whimsicott",
+          "|move|p1a: Basculegion|Wave Crash|p2a: Incineroar",
+          "|faint|p2a: Incineroar",
+          "|switch|p2a: Porygon2|Porygon2, L50|100/100",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 688.3,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.566,
+            0.882
+          ],
+          "early_ko_targets": [
+            1,
+            2
+          ],
+          "opposing_replies": {
+            "1": "icebeam",
+            "2": "foulplay"
+          }
+        },
+        "chosen_score": 1130.9,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 1130.9,
+            "projection": {
+              "score": 688.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.566,
+                0.882
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 766.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 323.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.566,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 364.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "torkoal"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 718.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 345.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 412.6
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 612.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 323.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.566,
+                0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 518.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 548.6,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 364.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.882
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 582.3
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 522.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 364.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.882
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 608.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "porygon2": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Tri Attack": "special",
+              "Ice Beam": "special"
+            }
+          },
+          "sableye": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Foul Play": "physical",
+              "Fake Out": "physical",
+              "fakeout": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          130.0,
+          184.0
+        ],
+        "estimated_opponent_speeds": [
+          72.0,
+          70.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "torkoal"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.3163265306122449
+            },
+            null
+          ],
+          [
+            {
+              "species": "porygon2",
+              "hp": 0.53
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2b: Sableye|Fake Out|p1b: Whimsicott",
+          "|move|p1a: Basculegion|Wave Crash|p2a: Incineroar",
+          "|faint|p2a: Incineroar",
+          "|switch|p2a: Porygon2|Porygon2, L50|100/100",
+          "|turn|2",
+          "|move|p1b: Whimsicott|Moonblast|p2b: Sableye",
+          "|faint|p2b: Sableye",
+          "|move|p1a: Basculegion|Wave Crash|p2a: Porygon2",
+          "|move|p2a: Porygon2|Ice Beam|p1b: Whimsicott",
+          "|faint|p1b: Whimsicott"
+        ],
+        "projection": {
+          "score": -70.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.316,
+            0.202
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "triattack"
+          }
+        },
+        "chosen_score": -70.1,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "torkoal"
+              }
+            },
+            "score": -70.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -70.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.316,
+                0.202
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "triattack"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": -236.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -236.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.316,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icebeam"
+              }
+            },
+            "score_gap": 166.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "porygon2": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Tri Attack": "special",
+              "Ice Beam": "special",
+              "icebeam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          130.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          72.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wavecrash",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "eruption",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into porygon2, 2× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (1× into porygon2, 2× into wochien, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.3163265306122449
+            },
+            {
+              "species": "torkoal",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "porygon2",
+              "hp": 0.53
+            },
+            {
+              "species": "wochien",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1b: Whimsicott|Moonblast|p2b: Sableye",
+          "|faint|p2b: Sableye",
+          "|move|p1a: Basculegion|Wave Crash|p2a: Porygon2",
+          "|move|p2a: Porygon2|Ice Beam|p1b: Whimsicott",
+          "|faint|p1b: Whimsicott",
+          "|switch|p1b: Torkoal|Torkoal, L50, M|177/177",
+          "|switch|p2b: Wo-Chien|Wo-Chien, L50|100/100",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 213.8,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "icebeam",
+            "2": "foulplay"
+          }
+        },
+        "chosen_score": 877.7,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wavecrash",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "eruption",
+                "target": 0
+              }
+            },
+            "score": 877.7,
+            "projection": {
+              "score": 213.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "liquidation",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "eruption",
+                "target": 0
+              }
+            },
+            "score": 831.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 213.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 46.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "eruption",
+                "target": 0
+              }
+            },
+            "score": 525.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 14.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.316,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "triattack",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 352.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "eruption",
+                "target": 0
+              }
+            },
+            "score": 518.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 14.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 358.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "porygon2": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Tri Attack": "special",
+              "Ice Beam": "special",
+              "icebeam": "special"
+            }
+          },
+          "wochien": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Foul Play": "physical",
+              "Giga Drain": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          130.0,
+          36.0
+        ],
+        "estimated_opponent_speeds": [
+          72.0,
+          90.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "landorustherian"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "torkoal",
+              "hp": 0.1638418079096045
+            }
+          ],
+          [
+            {
+              "species": "porygon2",
+              "hp": 0.26
+            },
+            {
+              "species": "wochien",
+              "hp": 0.85
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1b: Whimsicott|Moonblast|p2b: Sableye",
+          "|faint|p2b: Sableye",
+          "|move|p1a: Basculegion|Wave Crash|p2a: Porygon2",
+          "|move|p2a: Porygon2|Ice Beam|p1b: Whimsicott",
+          "|faint|p1b: Whimsicott",
+          "|switch|p1b: Torkoal|Torkoal, L50, M|177/177",
+          "|switch|p2b: Wo-Chien|Wo-Chien, L50|100/100",
+          "|turn|3",
+          "|move|p1a: Basculegion|Wave Crash|p2a: Porygon2",
+          "|move|p2b: Wo-Chien|Giga Drain|p1a: Basculegion",
+          "|faint|p1a: Basculegion",
+          "|move|p2a: Porygon2|Tri Attack|p1b: Torkoal",
+          "|move|p1b: Torkoal|Eruption|p2a: Porygon2|[spread] p2a,p2b"
+        ],
+        "projection": {
+          "score": -270.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "icebeam",
+            "2": "foulplay"
+          }
+        },
+        "chosen_score": -270.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -270.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -270.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "porygon2": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Tri Attack": "special",
+              "Ice Beam": "special",
+              "icebeam": "special",
+              "triattack": "special"
+            }
+          },
+          "wochien": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Foul Play": "physical",
+              "Giga Drain": "special",
+              "gigadrain": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          36.0
+        ],
+        "estimated_opponent_speeds": [
+          72.0,
+          90.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "uturn",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "eruption",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (4× into wochien).",
+        "slot_1": "Chosen for pressure (1× into porygon2, 2× into wochien, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            },
+            {
+              "species": "torkoal",
+              "hp": 0.1638418079096045
+            }
+          ],
+          [
+            {
+              "species": "porygon2",
+              "hp": 0.26
+            },
+            {
+              "species": "wochien",
+              "hp": 0.85
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1a: Basculegion|Wave Crash|p2a: Porygon2",
+          "|move|p2b: Wo-Chien|Giga Drain|p1a: Basculegion",
+          "|faint|p1a: Basculegion",
+          "|move|p2a: Porygon2|Tri Attack|p1b: Torkoal",
+          "|move|p1b: Torkoal|Eruption|p2a: Porygon2|[spread] p2a,p2b",
+          "|switch|p1a: Landorus|Landorus-Therian, L50, M|164/164",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 271.3,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.164
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "icebeam",
+            "2": "foulplay"
+          }
+        },
+        "chosen_score": 1057.5,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "eruption",
+                "target": 0
+              }
+            },
+            "score": 1057.5,
+            "projection": {
+              "score": 271.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.164
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "eruption",
+                "target": 0
+              }
+            },
+            "score": 956.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 101.3
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "eruption",
+                "target": 0
+              }
+            },
+            "score": 780.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 270.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icebeam",
+                "2": "foulplay"
+              }
+            },
+            "score_gap": 277.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "porygon2": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Tri Attack": "special",
+              "Ice Beam": "special",
+              "icebeam": "special",
+              "triattack": "special"
+            }
+          },
+          "wochien": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Foul Play": "physical",
+              "Giga Drain": "special",
+              "gigadrain": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          36.0
+        ],
+        "estimated_opponent_speeds": [
+          72.0,
+          90.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "completed_matches": 12,
+  "completed_match_ids": [
+    "163a560a81c4b55b0ee0",
+    "41d7d9be5a8d8c701fa3",
+    "6e4a97de5e64820fbf8d",
+    "7195d2b284d37b5d4dc9",
+    "74171649b9fedfd75669",
+    "820f8cc0453336face55",
+    "aa3f7dbd3ed3e665e43a",
+    "beea78408b4855ffc9b3",
+    "c8e3c1b51efa02098856",
+    "d9fcf7151642a8f680ad",
+    "e9a4024d60f79a0b1c1b",
+    "f00aacc13be0de8cdfa2"
+  ],
+  "labeled_seats": 22,
+  "adjustments": {
+    "risky_attack_without_cover": 2.73,
+    "ordinary_switch": 0.0,
+    "attack_through_drop": -4.29,
+    "direct_attack": 0.0,
+    "priority_attack": -4.29,
+    "defensive_support": 2.73
+  }
+}

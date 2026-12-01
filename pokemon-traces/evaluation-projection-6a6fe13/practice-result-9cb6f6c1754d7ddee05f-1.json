@@ -1,0 +1,1741 @@
+{
+  "match": "9cb6f6c1754d7ddee05f",
+  "seat": 1,
+  "policy": "evaluation-trained",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "garchomp",
+    "tornadus"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "rillaboom"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-bundle",
+      "reason": "Hydro Pump has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-garchomp",
+      "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-arcanine",
+      "reason": "Flare Blitz has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Porygon2",
+          "Rillaboom"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Porygon2"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-tornadus",
+      "reason": "Bleakwind Storm has 2× type effectiveness into revealed Rillaboom.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Porygon2",
+          "Rillaboom"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Porygon2"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gholdengo",
+      "reason": "Make It Rain has 1× type effectiveness into revealed Porygon2.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Porygon2",
+          "Rillaboom",
+          "Thundurus",
+          "Toxapex"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Porygon2"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-baxcalibur",
+      "reason": "Glaive Rush has 1× type effectiveness into revealed Porygon2.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Porygon2",
+          "Rillaboom",
+          "Thundurus",
+          "Toxapex"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Incineroar",
+          "Rillaboom",
+          "Porygon2"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "garchomp",
+          "tornadus",
+          "ironbundle",
+          "arcanine"
+        ],
+        "leads": [
+          "garchomp",
+          "tornadus"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1× into rillaboom, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (1× into incineroar, 2× into rillaboom, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "garchomp",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, F|100/100",
+          "|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100",
+          "|switch|p2a: Garchomp|Garchomp, L50, F|184/184",
+          "|switch|p2b: Tornadus|Tornadus, L50, M|186/186",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.188,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": 368.9,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 361.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.188,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 7.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "arcanine"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 328.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 61.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.49
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 40.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 313.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 39.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.49
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 55.4
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 98.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.188,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 270.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          169.0,
+          179.0
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          124.0
+        ]
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "arcanine"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in the reserve and clear any stat drops on the outgoing Pokémon.",
+        "slot_1": "Chosen for pressure (1× into incineroar, 2× into rillaboom, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "garchomp",
+              "hp": 0.21739130434782608
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.74
+            },
+            {
+              "species": "rillaboom",
+              "hp": 0.72
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1a: Incineroar|Fake Out|p2a: Garchomp",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Incineroar|[spread] p1a",
+          "|move|p1b: Rillaboom|Wood Hammer|p2a: Garchomp",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 123.9,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.49
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "woodhammer"
+          }
+        },
+        "chosen_score": 391.6,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "arcanine"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 391.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 123.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.49
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 376.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 101.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.217,
+                0.49
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 15.4
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 376.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 101.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.217,
+                0.49
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 15.4
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "arcanine"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 121.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 123.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.49
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 270.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "fakeout": "physical"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "woodhammer": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          169.0,
+          179.0
+        ],
+        "estimated_opponent_speeds": [
+          53.33333333333333,
+          124.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "bleakwindstorm",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into porygon2, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into incineroar, 1× into porygon2, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.6236559139784946
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.46
+            },
+            {
+              "species": "porygon2",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|switch|p2a: Arcanine|Arcanine, L50, M|197/197",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Incineroar|[spread] p1a,p1b",
+          "|faint|p1b: Rillaboom",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Tornadus",
+          "|switch|p1b: Porygon2|Porygon2, L50|100/100",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 277.9,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.215
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "flareblitz",
+            "2": "icebeam"
+          }
+        },
+        "chosen_score": 637.9,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "bleakwindstorm",
+                "target": 0
+              }
+            },
+            "score": 637.9,
+            "projection": {
+              "score": 277.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.215
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "icebeam"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 492.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 308.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.826,
+                0.624
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "icebeam"
+              }
+            },
+            "score_gap": 145.2
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 492.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 308.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.826,
+                0.624
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "icebeam"
+              }
+            },
+            "score_gap": 145.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": 488.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 308.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.826,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "icebeam"
+              }
+            },
+            "score_gap": 149.5
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 457.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 277.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.215
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "icebeam"
+              }
+            },
+            "score_gap": 180.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "flareblitz": "physical",
+              "fakeout": "physical"
+            }
+          },
+          "porygon2": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Tri Attack": "special",
+              "Ice Beam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          116.0,
+          179.0
+        ],
+        "estimated_opponent_speeds": [
+          53.33333333333333,
+          72.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "ironbundle"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 0.9289340101522843
+            },
+            null
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.21
+            },
+            {
+              "species": "porygon2",
+              "hp": 0.38
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|switch|p2a: Arcanine|Arcanine, L50, M|197/197",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Incineroar|[spread] p1a,p1b",
+          "|faint|p1b: Rillaboom",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Tornadus",
+          "|switch|p1b: Porygon2|Porygon2, L50|100/100",
+          "|turn|3",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Incineroar|[spread] p1a,p1b",
+          "|move|p2a: Arcanine|Flare Blitz|p1b: Porygon2",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Tornadus",
+          "|move|p1b: Porygon2|Ice Beam|p2b: Tornadus",
+          "|faint|p2b: Tornadus"
+        ],
+        "projection": {
+          "score": -190.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.929,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "flareblitz",
+            "2": "triattack"
+          }
+        },
+        "chosen_score": -190.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironbundle"
+              }
+            },
+            "score": -190.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -190.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.929,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "triattack"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": -212.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -212.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.754,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "icebeam"
+              }
+            },
+            "score_gap": 22.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "flareblitz": "physical",
+              "fakeout": "physical"
+            }
+          },
+          "porygon2": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Tri Attack": "special",
+              "Ice Beam": "special",
+              "icebeam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          116.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          53.33333333333333,
+          48.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "hydropump",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into porygon2, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into incineroar, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 0.9289340101522843
+            },
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.21
+            },
+            {
+              "species": "porygon2",
+              "hp": 0.38
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2b: Tornadus|Bleakwind Storm|p1a: Incineroar|[spread] p1a,p1b",
+          "|move|p2a: Arcanine|Flare Blitz|p1b: Porygon2",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Tornadus",
+          "|move|p1b: Porygon2|Ice Beam|p2b: Tornadus",
+          "|faint|p2b: Tornadus",
+          "|switch|p2b: Iron Bundle|Iron Bundle, L50|132/132",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 328.8,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.929,
+            0.606
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "flareblitz",
+            "2": "icebeam"
+          }
+        },
+        "chosen_score": 772.8,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              }
+            },
+            "score": 772.8,
+            "projection": {
+              "score": 328.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.929,
+                0.606
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "icebeam"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              }
+            },
+            "score": 682.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 273.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.929,
+                0.183
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "triattack"
+              }
+            },
+            "score_gap": 89.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 541.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 357.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.754,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "icebeam"
+              }
+            },
+            "score_gap": 231.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": 537.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 357.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.754,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "icebeam"
+              }
+            },
+            "score_gap": 235.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "flareblitz": "physical",
+              "fakeout": "physical"
+            }
+          },
+          "porygon2": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Tri Attack": "special",
+              "Ice Beam": "special",
+              "icebeam": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          116.0,
+          206.0
+        ],
+        "estimated_opponent_speeds": [
+          53.33333333333333,
+          48.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into thundurus, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 0.868020304568528
+            },
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "thundurus",
+              "hp": 1.0
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p2b: Iron Bundle|Hydro Pump|p1a: Incineroar",
+          "|faint|p1a: Incineroar",
+          "|move|p2a: Arcanine|Flare Blitz|p1b: Porygon2",
+          "|faint|p1b: Porygon2",
+          "|switch|p1a: Thundurus|Thundurus, L50, M|100/100",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 204.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.36,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "thunderbolt"
+          }
+        },
+        "chosen_score": 388.3,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 388.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 204.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.36,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "thunderbolt"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": 384.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 204.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.36,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "thunderbolt"
+              }
+            },
+            "score_gap": 4.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": 384.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 204.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.36,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "thunderbolt"
+              }
+            },
+            "score_gap": 4.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "thundurus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Thunderbolt": "special",
+              "Sludge Bomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          116.0,
+          206.0
+        ],
+        "estimated_opponent_speeds": [
+          179.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "extremespeed",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "hydropump",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into thundurus, priority can act before normal attacks).",
+        "slot_1": "Chosen for pressure (1× into thundurus, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 0.6802030456852792
+            },
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "thundurus",
+              "hp": 0.05
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p2b: Iron Bundle|Protect|p2b: Iron Bundle",
+          "|move|p1a: Thundurus|Thunderbolt|p2b: Iron Bundle",
+          "|move|p2a: Arcanine|Flare Blitz|p1a: Thundurus",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 380.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.68,
+            1.0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "sludgebomb"
+          }
+        },
+        "chosen_score": 657.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              }
+            },
+            "score": 657.0,
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.68,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 529.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.68,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb"
+              }
+            },
+            "score_gap": 127.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 529.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.68,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb"
+              }
+            },
+            "score_gap": 127.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "garchomp"
+              }
+            },
+            "score": 525.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.68,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb"
+              }
+            },
+            "score_gap": 132.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "thundurus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Thunderbolt": "special",
+              "Sludge Bomb": "special",
+              "thunderbolt": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          116.0,
+          206.0
+        ],
+        "estimated_opponent_speeds": [
+          179.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "priority_attack"
+      ]
+    }
+  ]
+}

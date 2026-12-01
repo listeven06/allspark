@@ -1,0 +1,18 @@
+{
+  "completed_match_ids": [
+    "41d7d9be5a8d8c701fa3",
+    "74171649b9fedfd75669",
+    "aa3f7dbd3ed3e665e43a",
+    "c8e3c1b51efa02098856",
+    "d9fcf7151642a8f680ad",
+    "f00aacc13be0de8cdfa2"
+  ],
+  "seat_results": 12,
+  "training_seats": 10,
+  "adjustments": {
+    "direct_attack": 0.0,
+    "attack_through_drop": 0.0,
+    "ordinary_switch": 0.0
+  },
+  "opening_observations": 30
+}

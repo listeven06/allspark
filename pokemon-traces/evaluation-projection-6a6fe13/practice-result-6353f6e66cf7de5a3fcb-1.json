@@ -1,0 +1,1601 @@
+{
+  "match": "6353f6e66cf7de5a3fcb",
+  "seat": 1,
+  "policy": "evaluation-trained",
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "chiyu",
+    "indeedeef"
+  ],
+  "opponent_leads": [
+    "klefki",
+    "ironhands"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-chi-yu",
+      "reason": "Overheat has 2× type effectiveness into revealed Klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Klefki"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Klefki"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 2× type effectiveness into revealed Klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Klefki"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Klefki"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-garchomp",
+      "reason": "Earthquake has 2× type effectiveness into revealed Iron Hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chien-Pao",
+          "Iron Hands",
+          "Klefki"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Klefki",
+          "Chien-Pao"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-hatterene",
+      "reason": "Dazzling Gleam has 2× type effectiveness into revealed Chien-Pao.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Chien-Pao",
+          "Iron Hands",
+          "Klefki"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Iron Hands",
+          "Klefki",
+          "Chien-Pao"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reason": "Psychic has 2× type effectiveness into revealed Toxapex.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Chien-Pao",
+          "Iron Hands",
+          "Klefki",
+          "Toxapex"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Klefki",
+          "Toxapex",
+          "Archaludon"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-treads",
+      "reason": "Earthquake has 2× type effectiveness into revealed Klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Archaludon",
+          "Chien-Pao",
+          "Iron Hands",
+          "Klefki",
+          "Toxapex"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Klefki",
+          "Toxapex",
+          "Archaludon"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "chiyu",
+          "indeedeef",
+          "hatterene",
+          "landorustherian"
+        ],
+        "leads": [
+          "chiyu",
+          "indeedeef"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "overheat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into klefki, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "chiyu",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "klefki",
+              "hp": 1.0
+            },
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Klefki|Klefki, L50, F|100/100",
+          "|switch|p1b: Iron Hands|Iron Hands, L50|100/100",
+          "|switch|p2a: Chi-Yu|Chi-Yu, L50|131/131",
+          "|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 380.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            1.0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 1082.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "overheat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 1082.0,
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "heatwave",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 1019.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 62.4
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "hatterene"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 731.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 351.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "klefki": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          167.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          95.0,
+          73.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "hatterene"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ],
+          [
+            null,
+            {
+              "species": "ironhands",
+              "hp": 0.36
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Klefki|Klefki, L50, F|100/100",
+          "|switch|p1b: Iron Hands|Iron Hands, L50|100/100",
+          "|switch|p2a: Chi-Yu|Chi-Yu, L50|131/131",
+          "|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177",
+          "|turn|1",
+          "|move|p2a: Chi-Yu|Overheat|p1a: Klefki",
+          "|faint|p1a: Klefki",
+          "|move|p2b: Indeedee|Psychic|p1b: Iron Hands",
+          "|move|p1b: Iron Hands|Close Combat|p2a: Chi-Yu",
+          "|faint|p2a: Chi-Yu"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.302
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 0.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "hatterene"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.302
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.302
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          73.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into ironhands, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironhands, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "hatterene",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 1.0
+            },
+            {
+              "species": "ironhands",
+              "hp": 0.36
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Chi-Yu|Overheat|p1a: Klefki",
+          "|faint|p1a: Klefki",
+          "|move|p2b: Indeedee|Psychic|p1b: Iron Hands",
+          "|move|p1b: Iron Hands|Close Combat|p2a: Chi-Yu",
+          "|faint|p2a: Chi-Yu",
+          "|switch|p2a: Hatterene|Hatterene, L50, F|164/164",
+          "|switch|p1a: Chien-Pao|Chien-Pao, L50|100/100",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 200.7,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.51,
+            1.0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "iciclecrash",
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 1253.7,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 1253.7,
+            "projection": {
+              "score": 200.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.51,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 1177.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 200.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.51,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 76.5
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 857.2,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 200.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.51,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 396.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 520.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -5.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 732.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical"
+            }
+          },
+          "ironhands": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Close Combat": "physical",
+              "Wild Charge": "physical",
+              "Drain Punch": "physical",
+              "closecombat": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          44.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          73.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into toxapex, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into toxapex, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "hatterene",
+              "hp": 0.3353658536585366
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 1.0
+            },
+            {
+              "species": "toxapex",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1a: Chien-Pao|Icicle Crash|p2a: Hatterene",
+          "|move|p2b: Indeedee|Psychic|p1b: Iron Hands",
+          "|faint|p1b: Iron Hands",
+          "|move|p2a: Hatterene|Psychic|p1a: Chien-Pao",
+          "|switch|p1b: Toxapex|Toxapex, L50, F|100/100",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "iciclecrash",
+            "2": "liquidation"
+          }
+        },
+        "chosen_score": 702.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 576.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "liquidation"
+              }
+            },
+            "score_gap": 126.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 481.0,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "liquidation"
+              }
+            },
+            "score_gap": 221.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 264.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -86.4,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.335,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "liquidation"
+              }
+            },
+            "score_gap": 437.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical",
+              "iciclecrash": "physical"
+            }
+          },
+          "toxapex": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Liquidation": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          44.0,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          55.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "landorustherian"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "indeedeef",
+              "hp": 0.7570621468926554
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 1.0
+            },
+            {
+              "species": "toxapex",
+              "hp": 0.36
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p1a: Chien-Pao|Icicle Crash|p2a: Hatterene",
+          "|move|p2b: Indeedee|Psychic|p1b: Iron Hands",
+          "|faint|p1b: Iron Hands",
+          "|move|p2a: Hatterene|Psychic|p1a: Chien-Pao",
+          "|switch|p1b: Toxapex|Toxapex, L50, F|100/100",
+          "|turn|3",
+          "|move|p1a: Chien-Pao|Icicle Crash|p2a: Hatterene",
+          "|faint|p2a: Hatterene",
+          "|move|p2b: Indeedee|Psychic|p1b: Toxapex",
+          "|move|p1b: Toxapex|Liquidation|p2b: Indeedee"
+        ],
+        "projection": {
+          "score": -190.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.757
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "iciclecrash",
+            "2": "liquidation"
+          }
+        },
+        "chosen_score": -190.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -190.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -190.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.757
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "liquidation"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical",
+              "iciclecrash": "physical"
+            }
+          },
+          "toxapex": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Liquidation": "physical",
+              "liquidation": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          55.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (2× into toxapex, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 0.7570621468926554
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 1.0
+            },
+            {
+              "species": "toxapex",
+              "hp": 0.36
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1a: Chien-Pao|Icicle Crash|p2a: Hatterene",
+          "|faint|p2a: Hatterene",
+          "|move|p2b: Indeedee|Psychic|p1b: Toxapex",
+          "|move|p1b: Toxapex|Liquidation|p2b: Indeedee",
+          "|switch|p2a: Landorus|Landorus-Therian, L50, M|164/164",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 343.8,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.479
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "iciclecrash",
+            "2": "liquidation"
+          }
+        },
+        "chosen_score": 919.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 919.1,
+            "projection": {
+              "score": 343.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.479
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "liquidation"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 919.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 343.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.479
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "iciclecrash",
+                "2": "liquidation"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 2
+              }
+            },
+            "score": 833.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 342.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.714,
+                0.757
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "suckerpunch",
+                "2": "liquidation"
+              }
+            },
+            "score_gap": 85.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical",
+              "iciclecrash": "physical"
+            }
+          },
+          "toxapex": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Liquidation": "physical",
+              "liquidation": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          55.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Chosen for pressure (2× into chienpao)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 0.7570621468926554
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 1.0
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p2a: Landorus|Protect|p2a: Landorus",
+          "|move|p1a: Chien-Pao|Icicle Crash|p2a: Landorus",
+          "|move|p2b: Indeedee|Psychic|p1b: Toxapex",
+          "|faint|p1b: Toxapex",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 150.8,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.083,
+            0.757
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "iciclecrash"
+          }
+        },
+        "chosen_score": 315.1,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 315.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 150.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.083,
+                0.757
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "followme",
+                "target": 0
+              }
+            },
+            "score": 159.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 150.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.083,
+                0.757
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "iciclecrash"
+              }
+            },
+            "score_gap": 155.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical",
+              "iciclecrash": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0
+        ]
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (2× into chienpao)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "indeedeef",
+              "hp": 0.7570621468926554
+            }
+          ],
+          [
+            {
+              "species": "chienpao",
+              "hp": 0.42
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p2a: Landorus|Protect||[still]",
+          "|move|p1a: Chien-Pao|Icicle Crash|p2a: Landorus",
+          "|faint|p2a: Landorus",
+          "|move|p2b: Indeedee|Dazzling Gleam|p1a: Chien-Pao",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 0.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.293
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "suckerpunch"
+          }
+        },
+        "chosen_score": 160.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "followme",
+                "target": 0
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.293
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "suckerpunch"
+              }
+            },
+            "score_gap": 160.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "chienpao": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Icicle Crash": "physical",
+              "Sacred Sword": "physical",
+              "Sucker Punch": "physical",
+              "iciclecrash": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

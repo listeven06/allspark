@@ -1,0 +1,1339 @@
+{
+  "match": "cbb5c2b90bb61a9d9ba0",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "hatterene",
+    "indeedeef"
+  ],
+  "opponent_leads": [
+    "landorustherian",
+    "incineroar"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-milotic",
+      "reason": "Ice Beam has 4× type effectiveness into revealed Landorus-Therian.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Landorus-Therian"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Landorus-Therian"
+        ],
+        "viable_compositions": []
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gyarados",
+      "reason": "Waterfall has 2× type effectiveness into revealed Landorus-Therian. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Landorus-Therian"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Landorus-Therian"
+        ],
+        "viable_compositions": [
+          "COMP-10",
+          "COMP-09"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-hatterene",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Valiant.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Valiant",
+          "Landorus-Therian",
+          "Thundurus"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Iron Valiant",
+          "Landorus-Therian",
+          "Thundurus"
+        ],
+        "viable_compositions": [
+          "COMP-09",
+          "COMP-10"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Thundurus.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Valiant",
+          "Landorus-Therian",
+          "Thundurus"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Iron Valiant",
+          "Landorus-Therian",
+          "Thundurus"
+        ],
+        "viable_compositions": [
+          "COMP-09",
+          "COMP-04"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ursaluna",
+      "reason": "Headlong Rush has 2× type effectiveness into revealed Incineroar. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Iron Valiant",
+          "Landorus-Therian",
+          "Sneasler",
+          "Thundurus"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Incineroar",
+          "Iron Valiant",
+          "Landorus-Therian"
+        ],
+        "viable_compositions": [
+          "COMP-09",
+          "COMP-04"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Valiant. Fits a viable composition.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar",
+          "Iron Valiant",
+          "Landorus-Therian",
+          "Sneasler",
+          "Thundurus"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Incineroar",
+          "Iron Valiant",
+          "Landorus-Therian"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "hatterene",
+          "indeedeef",
+          "ursaluna",
+          "archaludon"
+        ],
+        "leads": [
+          "hatterene",
+          "indeedeef"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "amoonguss",
+          "ironvaliant"
+        ],
+        "historical_score": 0.531,
+        "exact_samples": 0
+      },
+      "training_seat_records": 250
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into landorustherian, 1× into incineroar, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into landorustherian, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "hatterene",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            },
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Hatterene|Hatterene, L50, F|164/164",
+          "|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177",
+          "|switch|p2a: Landorus|Landorus-Therian, L50, M|100/100",
+          "|switch|p2b: Incineroar|Incineroar, L50, M|100/100",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.459,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "flareblitz"
+          }
+        },
+        "chosen_score": 355.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 351.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.459,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 4.5
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 305.5,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.459,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 50.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ursaluna"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 180.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 4.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.496
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "knockoff"
+              }
+            },
+            "score_gap": 175.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          44,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          111,
+          80
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "indeedeef",
+          "move": "psychic",
+          "foe": "landorustherian",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into landorustherian, 1× into incineroar, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into landorustherian, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "hatterene",
+              "hp": 0.1402439024390244
+            },
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            },
+            {
+              "species": "incineroar",
+              "hp": 0.58
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Landorus|U-turn|p1a: Hatterene",
+          "|-damage|p1a: Hatterene|117/164",
+          "|switch|p2a: Thundurus|Thundurus, L50, M|100/100|[from] U-turn",
+          "|move|p1b: Indeedee|Psychic|p2a: Thundurus",
+          "|-damage|p2a: Thundurus|50/100",
+          "|move|p2b: Incineroar|Flare Blitz|p1a: Hatterene",
+          "|-damage|p1a: Hatterene|23/164",
+          "|-damage|p2b: Incineroar|85/100|[from] Recoil",
+          "|move|p1a: Hatterene|Dazzling Gleam|p2a: Thundurus|[spread] p2a,p2b",
+          "|-damage|p2a: Thundurus|0 fnt",
+          "|-damage|p2b: Incineroar|58/100",
+          "|faint|p2a: Thundurus",
+          "|switch|p2a: Landorus|Landorus-Therian, L50, M|100/100",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "uturn",
+            "2": "flareblitz"
+          }
+        },
+        "chosen_score": 355.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 351.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 4.5
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 305.5,
+            "setup_points": [
+              130,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 50.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ursaluna"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 211.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 36.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.06
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn",
+                "2": "knockoff"
+              }
+            },
+            "score_gap": 144.1
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "uturn": "physical"
+            }
+          },
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical",
+              "flareblitz": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          44,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          111,
+          80
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "indeedeef",
+          "move": "psychic",
+          "foe": "landorustherian",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "ursaluna"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "indeedeef",
+              "hp": 0.3446327683615819
+            }
+          ],
+          [
+            null,
+            {
+              "species": "incineroar",
+              "hp": 0.42
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Landorus|U-turn|p1a: Hatterene",
+          "|-damage|p1a: Hatterene|117/164",
+          "|switch|p2a: Thundurus|Thundurus, L50, M|100/100|[from] U-turn",
+          "|move|p1b: Indeedee|Psychic|p2a: Thundurus",
+          "|-damage|p2a: Thundurus|50/100",
+          "|move|p2b: Incineroar|Flare Blitz|p1a: Hatterene",
+          "|-damage|p1a: Hatterene|23/164",
+          "|-damage|p2b: Incineroar|85/100|[from] Recoil",
+          "|move|p1a: Hatterene|Dazzling Gleam|p2a: Thundurus|[spread] p2a,p2b",
+          "|-damage|p2a: Thundurus|0 fnt",
+          "|-damage|p2b: Incineroar|58/100",
+          "|faint|p2a: Thundurus",
+          "|switch|p2a: Landorus|Landorus-Therian, L50, M|100/100",
+          "|turn|2",
+          "|move|p2a: Landorus|U-turn|p1a: Hatterene",
+          "|-damage|p1a: Hatterene|0 fnt",
+          "|faint|p1a: Hatterene",
+          "|switch|p2a: Iron Valiant|Iron Valiant, L50|100/100|[from] U-turn",
+          "|-activate|p2a: Iron Valiant|ability: Quark Drive|[fromitem]",
+          "|move|p1b: Indeedee|Psychic|p2a: Iron Valiant",
+          "|-damage|p2a: Iron Valiant|0 fnt",
+          "|faint|p2a: Iron Valiant",
+          "|move|p2b: Incineroar|Knock Off|p1b: Indeedee",
+          "|-damage|p1b: Indeedee|61/177",
+          "|-damage|p2b: Incineroar|42/100|[from] item: Rocky Helmet|[of] p1b: Indeedee"
+        ],
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "flareblitz"
+          }
+        },
+        "chosen_score": 0.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ursaluna"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "archaludon"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical",
+              "flareblitz": "physical",
+              "knockoff": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          80
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "headlongrush",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB, attack stat at -1 (67% of normal), Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (1× into landorustherian, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ursaluna",
+              "hp": 1.0
+            },
+            {
+              "species": "indeedeef",
+              "hp": 0.3446327683615819
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            },
+            {
+              "species": "incineroar",
+              "hp": 0.42
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2a: Landorus|U-turn|p1a: Hatterene",
+          "|-damage|p1a: Hatterene|0 fnt",
+          "|faint|p1a: Hatterene",
+          "|switch|p2a: Iron Valiant|Iron Valiant, L50|100/100|[from] U-turn",
+          "|-activate|p2a: Iron Valiant|ability: Quark Drive|[fromitem]",
+          "|move|p1b: Indeedee|Psychic|p2a: Iron Valiant",
+          "|-damage|p2a: Iron Valiant|0 fnt",
+          "|faint|p2a: Iron Valiant",
+          "|move|p2b: Incineroar|Knock Off|p1b: Indeedee",
+          "|-damage|p1b: Indeedee|61/177",
+          "|-damage|p2b: Incineroar|42/100|[from] item: Rocky Helmet|[of] p1b: Indeedee",
+          "|switch|p2a: Landorus|Landorus-Therian, L50, M|100/100",
+          "|switch|p1a: Ursaluna|Ursaluna, L50, F|237/237",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "uturn",
+            "2": "flareblitz"
+          }
+        },
+        "chosen_score": 347.8,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "headlongrush",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 292.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 55.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "headlongrush",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "archaludon"
+              }
+            },
+            "score": 290.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 118.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.488,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 57.4
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "psychic",
+                "target": 1
+              }
+            },
+            "score": 176.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn",
+                "2": "flareblitz"
+              }
+            },
+            "score_gap": 171.1
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "uturn": "physical"
+            }
+          },
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical",
+              "flareblitz": "physical",
+              "knockoff": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          70,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          111,
+          80
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ursaluna",
+          "move": "headlongrush",
+          "foe": "incineroar",
+          "target": 2,
+          "target_hp": 0.42,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "indeedeef",
+          "move": "psychic",
+          "foe": "landorustherian",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.5,
+          "recoil": 0.0,
+          "ko": false
+        },
+        "slot_0": {
+          "damage": 0.29,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "facade",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "psychic",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into landorustherian, 1.5× STAB, attack stat at -1 (67% of normal)).",
+        "slot_1": "Chosen for pressure (1× into landorustherian, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ursaluna",
+              "hp": 0.4767932489451477
+            },
+            {
+              "species": "indeedeef",
+              "hp": 0.3446327683615819
+            }
+          ],
+          [
+            {
+              "species": "landorustherian",
+              "hp": 0.5
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2a: Landorus|U-turn|p1a: Ursaluna",
+          "|-damage|p1a: Ursaluna|188/237",
+          "|move|p1b: Indeedee|Psychic|p2a: Landorus",
+          "|-damage|p2a: Landorus|50/100",
+          "|move|p2b: Incineroar|Flare Blitz|p1a: Ursaluna",
+          "|-damage|p1a: Ursaluna|113/237",
+          "|-damage|p2b: Incineroar|29/100|[from] Recoil",
+          "|move|p1a: Ursaluna|Headlong Rush|p2b: Incineroar",
+          "|-damage|p2b: Incineroar|0 fnt",
+          "|faint|p2b: Incineroar",
+          "|-status|p1a: Ursaluna|brn|[from] item: Flame Orb",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.477,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "uturn"
+          }
+        },
+        "chosen_score": 242.3,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "facade",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "archaludon"
+              }
+            },
+            "score": 229.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 163.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.31,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn"
+              }
+            },
+            "score_gap": 12.4
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "facade",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "archaludon"
+              }
+            },
+            "score": 229.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 163.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.31,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn"
+              }
+            },
+            "score_gap": 12.4
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "archaludon"
+              }
+            },
+            "score": 177.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 176.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.477,
+                0.935
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "uturn"
+              }
+            },
+            "score_gap": 64.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "landorustherian": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "uturn": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          70,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          111
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ursaluna",
+          "move": "facade",
+          "foe": "landorustherian",
+          "target": 1,
+          "target_hp": 0.5,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "indeedeef",
+          "move": "psychic",
+          "foe": "landorustherian",
+          "target": 1,
+          "target_hp": 0.5,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    }
+  ]
+}

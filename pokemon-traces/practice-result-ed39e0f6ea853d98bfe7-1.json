@@ -1,0 +1,3631 @@
+{
+  "match": "ed39e0f6ea853d98bfe7",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "ironbundle",
+    "landorustherian"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "gyarados"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-bundle",
+      "reason": "Hydro Pump has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-klefki",
+      "reason": "Dazzling Gleam has 2× type effectiveness into revealed Sableye.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Incineroar",
+          "Sableye"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Incineroar",
+          "Sableye",
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-ting-lu",
+      "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Incineroar",
+          "Sableye"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Incineroar",
+          "Sableye",
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-hatterene",
+      "reason": "Dazzling Gleam has 2× type effectiveness into revealed Sableye.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Gyarados",
+          "Incineroar",
+          "Sableye",
+          "Scream Tail"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Incineroar",
+          "Sableye",
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-toxapex",
+      "reason": "Liquidation has 2× type effectiveness into revealed Incineroar.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Flutter Mane",
+          "Gyarados",
+          "Incineroar",
+          "Sableye",
+          "Scream Tail"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Incineroar",
+          "Sableye",
+          "Flutter Mane"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "ironbundle",
+          "landorustherian",
+          "klefki",
+          "tinglu"
+        ],
+        "leads": [
+          "ironbundle",
+          "landorustherian"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "incineroar",
+          "indeedeef"
+        ],
+        "historical_score": 0.5,
+        "exact_samples": 0
+      },
+      "training_seat_records": 236
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "hydropump",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "gyarados",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, F|100/100",
+          "|switch|p1b: Gyarados|Gyarados, L50, F|100/100",
+          "|switch|p2a: Iron Bundle|Iron Bundle, L50|132/132",
+          "|switch|p2b: Landorus|Landorus-Therian, L50, M|164/164",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 64.2,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.766,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 384.4,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 384.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 64.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.766,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              }
+            },
+            "score": 362.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.272
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 22.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "tinglu"
+              }
+            },
+            "score": 340.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 77.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.646
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 44.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          206.0,
+          235.5
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          102.0
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironbundle",
+          "move": "hydropump",
+          "foe": "incineroar",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.78,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "hydropump",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "tinglu"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB).",
+        "slot_1": "Bring in the reserve and clear any stat drops on the outgoing Pokémon."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.22
+            },
+            {
+              "species": "gyarados",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2b: Landorus|Protect|p2b: Landorus",
+          "|move|p1a: Incineroar|Fake Out|p2b: Landorus",
+          "|move|p2a: Iron Bundle|Hydro Pump|p1a: Incineroar",
+          "|-damage|p1a: Incineroar|22/100",
+          "|move|p1b: Gyarados|Waterfall|p2b: Landorus",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 77.1,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.646
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "waterfall"
+          }
+        },
+        "chosen_score": 340.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "tinglu"
+              }
+            },
+            "score": 340.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 77.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.646
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 296.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 31.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.515
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 43.3
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 296.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 31.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.515
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 43.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "fakeout": "physical"
+            }
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          206.0,
+          235.5
+        ],
+        "estimated_opponent_speeds": [
+          80.0,
+          102.0
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironbundle",
+          "move": "hydropump",
+          "foe": "incineroar",
+          "target": 1,
+          "target_hp": 0.22,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "switch_to_reset_offense"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.22,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Cover incoming pressure or an ally’s spread move this turn.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "tinglu",
+              "hp": 0.7404580152671756
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 1.0
+            },
+            {
+              "species": "gyarados",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|switch|p2b: Ting-Lu|Ting-Lu, L50|262/262",
+          "|move|p2a: Iron Bundle|Hydro Pump|p1a: Incineroar",
+          "|-damage|p1a: Incineroar|0 fnt",
+          "|faint|p1a: Incineroar",
+          "|move|p1b: Gyarados|Waterfall|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|178/262",
+          "|-heal|p2b: Ting-Lu|194/262|[from] item: Leftovers",
+          "|switch|p1a: Flutter Mane|Flutter Mane, L50|100/100",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 316.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.74
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "icywind",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 318.4,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 318.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 316.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.74
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icywind",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 289.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 46.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.74
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 29.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "klefki"
+              }
+            },
+            "score": 208.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 207.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.166
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "shadowball",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 109.7
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Shadow Ball": "special",
+              "Icy Wind": "special"
+            }
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          206.0,
+          65.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          102.0
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "klefki"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in the reserve and clear any stat drops on the outgoing Pokémon.",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            },
+            {
+              "species": "tinglu",
+              "hp": 0.8015267175572519
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 1.0
+            },
+            {
+              "species": "gyarados",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2a: Iron Bundle|Protect|p2a: Iron Bundle",
+          "|move|p2b: Ting-Lu|Protect|p2b: Ting-Lu",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Ting-Lu",
+          "|move|p1b: Gyarados|Waterfall|p2b: Ting-Lu",
+          "|-heal|p2b: Ting-Lu|210/262|[from] item: Leftovers",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 196.6,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.549,
+            0.334
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 197.7,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "klefki"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 197.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 196.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.549,
+                0.334
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "klefki"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 197.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 196.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.549,
+                0.334
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 196.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 194.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.301,
+                0.566
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 0.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Shadow Ball": "special",
+              "Icy Wind": "special",
+              "moonblast": "special"
+            }
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          206.0,
+          65.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          102.0
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support",
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into fluttermane, 1× into gyarados, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "klefki",
+              "hp": 1.0
+            },
+            {
+              "species": "tinglu",
+              "hp": 0.10687022900763359
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 1.0
+            },
+            {
+              "species": "gyarados",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|switch|p2a: Klefki|Klefki, L50, M|164/164",
+          "|move|p2b: Ting-Lu|Protect||[still]",
+          "|-fail|p2b: Ting-Lu",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|102/262",
+          "|move|p1b: Gyarados|Waterfall|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|12/262",
+          "|-heal|p2b: Ting-Lu|28/262|[from] item: Leftovers",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 112.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.166,
+            0.107
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "shadowball",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 404.0,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 404.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 112.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.166,
+                0.107
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "shadowball",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "foulplay",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 319.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 112.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.166,
+                0.107
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "shadowball",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 85.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 177.9,
+            "setup_points": [
+              26.25,
+              0
+            ],
+            "projection": {
+              "score": 151.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.317,
+                0.107
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "shadowball",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 226.1
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 172.0,
+            "setup_points": [
+              26.25,
+              0
+            ],
+            "projection": {
+              "score": 146.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.294,
+                0.107
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "shadowball",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 232.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 122.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -57.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.933,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icywind",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 281.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Shadow Ball": "special",
+              "Icy Wind": "special",
+              "moonblast": "special"
+            }
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          95.0,
+          65.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          102.0
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into fluttermane, 1× into gyarados, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "klefki",
+              "hp": 1.0
+            },
+            {
+              "species": "tinglu",
+              "hp": 0.16793893129770993
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.87
+            },
+            {
+              "species": "gyarados",
+              "hp": 0.9
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p2b: Ting-Lu|Protect|p2b: Ting-Lu",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Ting-Lu",
+          "|move|p1b: Gyarados|Waterfall|p2b: Ting-Lu",
+          "|move|p2a: Klefki|Dazzling Gleam|p1a: Flutter Mane|[spread] p1a,p1b",
+          "|-damage|p1a: Flutter Mane|87/100",
+          "|-damage|p1b: Gyarados|90/100",
+          "|-heal|p2b: Ting-Lu|44/262|[from] item: Leftovers",
+          "|turn|6"
+        ],
+        "projection": {
+          "score": 8.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "waterfall"
+          }
+        },
+        "chosen_score": 190.0,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 190.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 8.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ruination",
+                "target": 1
+              }
+            },
+            "score": 180.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.933,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icywind",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 10.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 71.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -108.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.933,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icywind",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 118.2
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 34.8,
+            "setup_points": [
+              26.25,
+              0
+            ],
+            "projection": {
+              "score": 8.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 155.2
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ruination",
+                "target": 1
+              }
+            },
+            "score": 24.8,
+            "setup_points": [
+              26.25,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.933,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icywind",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 165.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Shadow Ball": "special",
+              "Icy Wind": "special",
+              "moonblast": "special"
+            }
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          95.0,
+          65.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          102.0
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "protect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into fluttermane, 1× into gyarados, 1.5× STAB).",
+        "slot_1": "Cover incoming pressure or an ally’s spread move this turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "klefki",
+              "hp": 1.0
+            },
+            {
+              "species": "tinglu",
+              "hp": 0.22900763358778625
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.72
+            },
+            {
+              "species": "gyarados",
+              "hp": 0.78
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|6",
+          "|move|p2b: Ting-Lu|Protect|p2b: Ting-Lu",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Ting-Lu",
+          "|move|p1b: Gyarados|Waterfall|p2b: Ting-Lu",
+          "|move|p2a: Klefki|Dazzling Gleam|p1b: Gyarados|[spread] p1a,p1b",
+          "|-damage|p1a: Flutter Mane|72/100",
+          "|-damage|p1b: Gyarados|78/100",
+          "|-heal|p2b: Ting-Lu|60/262|[from] item: Leftovers",
+          "|turn|7"
+        ],
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "moonblast",
+            "2": "waterfall"
+          }
+        },
+        "chosen_score": 181.2,
+        "alternatives": {
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 181.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ruination",
+                "target": 1
+              }
+            },
+            "score": 180.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 1.2
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 112.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 68.8
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 26.0,
+            "setup_points": [
+              26.25,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 155.2
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ruination",
+                "target": 1
+              }
+            },
+            "score": 24.8,
+            "setup_points": [
+              26.25,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 156.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Shadow Ball": "special",
+              "Icy Wind": "special",
+              "moonblast": "special"
+            }
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          95.0,
+          65.0
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          102.0
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "defensive_support",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "landorustherian"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "klefki",
+              "hp": 0.6463414634146342
+            },
+            null
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.56
+            },
+            {
+              "species": "gyarados",
+              "hp": 0.64
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|6",
+          "|move|p2b: Ting-Lu|Protect|p2b: Ting-Lu",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Ting-Lu",
+          "|move|p1b: Gyarados|Waterfall|p2b: Ting-Lu",
+          "|move|p2a: Klefki|Dazzling Gleam|p1b: Gyarados|[spread] p1a,p1b",
+          "|-damage|p1a: Flutter Mane|72/100",
+          "|-damage|p1b: Gyarados|78/100",
+          "|-heal|p2b: Ting-Lu|60/262|[from] item: Leftovers",
+          "|turn|7",
+          "|move|p2b: Ting-Lu|Protect||[still]",
+          "|-fail|p2b: Ting-Lu",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|0 fnt",
+          "|faint|p2b: Ting-Lu",
+          "|move|p1b: Gyarados|Waterfall|p2a: Klefki",
+          "|-damage|p2a: Klefki|106/164",
+          "|move|p2a: Klefki|Dazzling Gleam|p1a: Flutter Mane|[spread] p1a,p1b",
+          "|-damage|p1a: Flutter Mane|56/100",
+          "|-damage|p1b: Gyarados|64/100"
+        ],
+        "projection": {
+          "score": -54.7,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.579,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "icywind",
+            "2": "waterfall"
+          }
+        },
+        "chosen_score": -54.7,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": -54.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -54.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.579,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "icywind",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironbundle"
+              }
+            },
+            "score": -104.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -104.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.196,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "moonblast",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 49.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Shadow Ball": "special",
+              "Icy Wind": "special",
+              "moonblast": "special"
+            }
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          95.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          102.0
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 8,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "rockslide",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into fluttermane, 1× into gyarados, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into fluttermane, 2× into gyarados)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "klefki",
+              "hp": 0.6463414634146342
+            },
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "fluttermane",
+              "hp": 0.56
+            },
+            {
+              "species": "gyarados",
+              "hp": 0.64
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|7",
+          "|move|p2b: Ting-Lu|Protect||[still]",
+          "|-fail|p2b: Ting-Lu",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|0 fnt",
+          "|faint|p2b: Ting-Lu",
+          "|move|p1b: Gyarados|Waterfall|p2a: Klefki",
+          "|-damage|p2a: Klefki|106/164",
+          "|move|p2a: Klefki|Dazzling Gleam|p1a: Flutter Mane|[spread] p1a,p1b",
+          "|-damage|p1a: Flutter Mane|56/100",
+          "|-damage|p1b: Gyarados|64/100",
+          "|switch|p2b: Landorus|Landorus-Therian, L50, M|164/164",
+          "|turn|8"
+        ],
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.579,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "icywind",
+            "2": "waterfall"
+          }
+        },
+        "chosen_score": 331.9,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 290.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 54.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "shadowball",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 41.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 290.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 54.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "shadowball",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 41.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 230.2,
+            "setup_points": [
+              26.25,
+              0
+            ],
+            "projection": {
+              "score": 204.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.049,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "shadowball",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 101.7
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 227.5,
+            "setup_points": [
+              26.25,
+              0
+            ],
+            "projection": {
+              "score": 201.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.035,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "shadowball",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 104.4
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironbundle"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 204.1,
+            "projection": {
+              "score": 316.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.446
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "icywind",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 127.8
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironbundle"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "earthquake",
+                "target": 0
+              }
+            },
+            "score": 204.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 316.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.446
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "icywind",
+                "2": "waterfall"
+              }
+            },
+            "score_gap": 127.8
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "fluttermane": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Shadow Ball": "special",
+              "Icy Wind": "special",
+              "moonblast": "special"
+            }
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          95.0,
+          235.5
+        ],
+        "estimated_opponent_speeds": [
+          205.0,
+          102.0
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 8,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "ironbundle"
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "klefki",
+              "hp": 0.6463414634146342
+            },
+            null
+          ],
+          [
+            null,
+            {
+              "species": "gyarados",
+              "hp": 0.31
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|7",
+          "|move|p2b: Ting-Lu|Protect||[still]",
+          "|-fail|p2b: Ting-Lu",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|0 fnt",
+          "|faint|p2b: Ting-Lu",
+          "|move|p1b: Gyarados|Waterfall|p2a: Klefki",
+          "|-damage|p2a: Klefki|106/164",
+          "|move|p2a: Klefki|Dazzling Gleam|p1a: Flutter Mane|[spread] p1a,p1b",
+          "|-damage|p1a: Flutter Mane|56/100",
+          "|-damage|p1b: Gyarados|64/100",
+          "|switch|p2b: Landorus|Landorus-Therian, L50, M|164/164",
+          "|turn|8",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Landorus",
+          "|-damage|p2b: Landorus|44/164",
+          "|move|p2b: Landorus|Rock Slide|p1a: Flutter Mane|[spread] p1a,p1b",
+          "|-damage|p1a: Flutter Mane|7/100",
+          "|-damage|p1b: Gyarados|20/100",
+          "|-heal|p1b: Gyarados|45/100|[from] item: Sitrus Berry",
+          "|move|p1b: Gyarados|Waterfall|p2b: Landorus",
+          "|-damage|p2b: Landorus|0 fnt",
+          "|faint|p2b: Landorus",
+          "|move|p2a: Klefki|Dazzling Gleam|p1a: Flutter Mane|[spread] p1a,p1b",
+          "|-damage|p1a: Flutter Mane|0 fnt",
+          "|-damage|p1b: Gyarados|31/100",
+          "|faint|p1a: Flutter Mane"
+        ],
+        "projection": {
+          "score": -8.3,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.304,
+            0.822
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": -8.3,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironbundle"
+              }
+            },
+            "score": -8.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -8.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.304,
+                0.822
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          95.0,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          102.0
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 9,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "hydropump",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into sableye, 1× into gyarados, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into sableye, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "klefki",
+              "hp": 0.6463414634146342
+            },
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "sableye",
+              "hp": 1.0
+            },
+            {
+              "species": "gyarados",
+              "hp": 0.31
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|8",
+          "|move|p1a: Flutter Mane|Moonblast|p2b: Landorus",
+          "|-damage|p2b: Landorus|44/164",
+          "|move|p2b: Landorus|Rock Slide|p1a: Flutter Mane|[spread] p1a,p1b",
+          "|-damage|p1a: Flutter Mane|7/100",
+          "|-damage|p1b: Gyarados|20/100",
+          "|-heal|p1b: Gyarados|45/100|[from] item: Sitrus Berry",
+          "|move|p1b: Gyarados|Waterfall|p2b: Landorus",
+          "|-damage|p2b: Landorus|0 fnt",
+          "|faint|p2b: Landorus",
+          "|move|p2a: Klefki|Dazzling Gleam|p1a: Flutter Mane|[spread] p1a,p1b",
+          "|-damage|p1a: Flutter Mane|0 fnt",
+          "|-damage|p1b: Gyarados|31/100",
+          "|faint|p1a: Flutter Mane",
+          "|switch|p1a: Sableye|Sableye, L50, M|100/100",
+          "|switch|p2b: Iron Bundle|Iron Bundle, L50|132/132",
+          "|turn|9"
+        ],
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.304,
+            0.506
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "foulplay",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 402.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 2
+              }
+            },
+            "score": 336.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.304,
+                0.506
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "foulplay",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 66.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 313.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 42.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.135,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "foulplay",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 88.7
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              }
+            },
+            "score": 245.0,
+            "setup_points": [
+              42.0,
+              0
+            ],
+            "projection": {
+              "score": 72.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.418,
+                0.671
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "foulplay",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 157.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              }
+            },
+            "score": 130.6,
+            "setup_points": [
+              0.0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.304,
+                0.506
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "foulplay",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 271.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "sableye": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Foul Play": "physical",
+              "Fake Out": "physical"
+            }
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          95.0,
+          206.0
+        ],
+        "estimated_opponent_speeds": [
+          70.0,
+          102.0
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "ironbundle",
+          "move": "hydropump",
+          "foe": "sableye",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.56,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 10,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "hydropump",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into sableye, 1× into gyarados, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into sableye, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "klefki",
+              "hp": 0.32926829268292684
+            },
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "sableye",
+              "hp": 0.44
+            },
+            {
+              "species": "gyarados",
+              "hp": 0.31
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|9",
+          "|move|p1a: Sableye|Fake Out|p2a: Klefki",
+          "|-damage|p2a: Klefki|99/164",
+          "|move|p2b: Iron Bundle|Hydro Pump|p1a: Sableye",
+          "|-damage|p1a: Sableye|44/100",
+          "|move|p1b: Gyarados|Waterfall|p2a: Klefki",
+          "|-damage|p2a: Klefki|54/164",
+          "|cant|p2a: Klefki|flinch",
+          "|turn|10"
+        ],
+        "projection": {
+          "score": 151.1,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.822
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "foulplay",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 553.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              }
+            },
+            "score": 553.1,
+            "projection": {
+              "score": 151.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.822
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "foulplay",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 2
+              }
+            },
+            "score": 487.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 151.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.822
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "foulplay",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 66.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 445.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 174.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "foulplay",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 107.7
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              }
+            },
+            "score": 375.1,
+            "setup_points": [
+              42.0,
+              0
+            ],
+            "projection": {
+              "score": 202.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.101,
+                0.671
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "foulplay",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 178.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 1
+              }
+            },
+            "score": 130.6,
+            "setup_points": [
+              0.0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.506
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "foulplay",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 422.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "sableye": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Foul Play": "physical",
+              "Fake Out": "physical",
+              "fakeout": "physical"
+            }
+          },
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          95.0,
+          206.0
+        ],
+        "estimated_opponent_speeds": [
+          70.0,
+          102.0
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "ironbundle",
+          "move": "hydropump",
+          "foe": "sableye",
+          "target": 1,
+          "target_hp": 0.44,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.44,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 11,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "dazzlinggleam",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "hydropump",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into gyarados, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (0.5× into gyarados, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "klefki",
+              "hp": 0.06707317073170732
+            },
+            {
+              "species": "ironbundle",
+              "hp": 1.0
+            }
+          ],
+          [
+            null,
+            {
+              "species": "gyarados",
+              "hp": 0.13
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|10",
+          "|move|p2b: Iron Bundle|Hydro Pump|p1a: Sableye",
+          "|-damage|p1a: Sableye|0 fnt",
+          "|faint|p1a: Sableye",
+          "|move|p1b: Gyarados|Waterfall|p2a: Klefki",
+          "|-damage|p2a: Klefki|11/164",
+          "|move|p2a: Klefki|Dazzling Gleam|p1b: Gyarados",
+          "|-damage|p1b: Gyarados|13/100",
+          "|turn|11"
+        ],
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.822
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 186.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 144.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 23.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 41.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 144.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 23.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 41.7
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 2
+              }
+            },
+            "score": 106.2,
+            "setup_points": [
+              26.25,
+              0
+            ],
+            "projection": {
+              "score": 15.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.881
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 79.8
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "hydropump",
+                "target": 2
+              }
+            },
+            "score": 64.6,
+            "setup_points": [
+              0.0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.822
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 121.4
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          95.0,
+          206.0
+        ],
+        "estimated_opponent_speeds": [
+          102.0
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "ironbundle",
+          "move": "hydropump",
+          "foe": "gyarados",
+          "target": 2,
+          "target_hp": 0.13,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}

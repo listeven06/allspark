@@ -1,0 +1,1856 @@
+{
+  "match": "fcfa67e80f431deeb524",
+  "seat": 1,
+  "policy": "evaluation-trained",
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "greattusk",
+    "whimsicott"
+  ],
+  "opponent_leads": [
+    "klefki",
+    "ironvaliant"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-arcanine",
+      "reason": "Flare Blitz has 2× type effectiveness into revealed Klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Klefki"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Klefki"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-great-tusk",
+      "reason": "Headlong Rush has 2× type effectiveness into revealed Klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Klefki"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Klefki"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-whimsicott",
+      "reason": "Moonblast has 2× type effectiveness into revealed Ting-Lu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Klefki",
+          "Rillaboom",
+          "Ting-Lu"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Klefki",
+          "Rillaboom",
+          "Ting-Lu"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-landorus-therian",
+      "reason": "Earthquake has 2× type effectiveness into revealed Klefki.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Klefki",
+          "Rillaboom",
+          "Ting-Lu"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Klefki",
+          "Rillaboom",
+          "Ting-Lu"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-gyarados",
+      "reason": "Waterfall has 2× type effectiveness into revealed Ting-Lu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Valiant",
+          "Klefki",
+          "Milotic",
+          "Rillaboom",
+          "Ting-Lu"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Iron Valiant",
+          "Klefki",
+          "Ting-Lu"
+        ]
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-grimmsnarl",
+      "reason": "Spirit Break has 2× type effectiveness into revealed Ting-Lu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Valiant",
+          "Klefki",
+          "Milotic",
+          "Rillaboom",
+          "Ting-Lu"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Iron Valiant",
+          "Klefki",
+          "Ting-Lu"
+        ]
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "greattusk",
+          "whimsicott",
+          "arcanine",
+          "landorustherian"
+        ],
+        "leads": [
+          "greattusk",
+          "whimsicott"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "headlongrush",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "tailwind",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into ironvaliant, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Change move order (estimated speed-control score 130)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "greattusk",
+              "hp": 1.0
+            },
+            {
+              "species": "whimsicott",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "klefki",
+              "hp": 1.0
+            },
+            {
+              "species": "ironvaliant",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Klefki|Klefki, L50, F|100/100",
+          "|switch|p1b: Iron Valiant|Iron Valiant, L50|100/100",
+          "|switch|p2a: Great Tusk|Great Tusk, L50|222/222",
+          "|switch|p2b: Whimsicott|Whimsicott, L50, M|136/136",
+          "|turn|1"
+        ],
+        "projection": {
+          "score": 380.0,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            1.0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 658.5,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "headlongrush",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 658.5,
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "headlongrush",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 658.5,
+            "setup_points": [
+              0,
+              130
+            ],
+            "projection": {
+              "score": 380.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "headlongrush",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 613.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 45.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 566.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 167.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.208
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 92.2
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "headlongrush",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 526.5,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 171.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.163,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 132.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "arcanine"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 452.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 167.0,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.208
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 206.5
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "klefki": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          118.0,
+          184.0
+        ],
+        "estimated_opponent_speeds": [
+          95.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack",
+        "field_setup",
+        "risky_attack_without_cover"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "arcanine"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "whimsicott",
+              "hp": 0.6176470588235294
+            }
+          ],
+          [
+            {
+              "species": "klefki",
+              "hp": 1.0
+            },
+            {
+              "species": "ironvaliant",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Klefki|Klefki, L50, F|100/100",
+          "|switch|p1b: Iron Valiant|Iron Valiant, L50|100/100",
+          "|switch|p2a: Great Tusk|Great Tusk, L50|222/222",
+          "|switch|p2b: Whimsicott|Whimsicott, L50, M|136/136",
+          "|turn|1",
+          "|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott",
+          "|-sidestart|p2: able-p1-3a62a3 1|move: Tailwind",
+          "|move|p1b: Iron Valiant|Moonblast|p2a: Great Tusk",
+          "|faint|p2a: Great Tusk",
+          "|move|p1a: Klefki|Dazzling Gleam|p2b: Whimsicott"
+        ],
+        "projection": {
+          "score": -12.8,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.902,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "dazzlinggleam",
+            "2": "moonblast"
+          }
+        },
+        "chosen_score": -12.8,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "arcanine"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -12.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -12.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.902,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -30.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -30.7,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.764,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 17.9
+          }
+        },
+        "active_side_setup": [
+          "tailwind"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "dazzlinggleam": "special"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          368.0
+        ],
+        "estimated_opponent_speeds": [
+          95.0,
+          184.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into klefki, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into ironvaliant, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 1.0
+            },
+            {
+              "species": "whimsicott",
+              "hp": 0.6176470588235294
+            }
+          ],
+          [
+            {
+              "species": "klefki",
+              "hp": 1.0
+            },
+            {
+              "species": "ironvaliant",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott",
+          "|-sidestart|p2: able-p1-3a62a3 1|move: Tailwind",
+          "|move|p1b: Iron Valiant|Moonblast|p2a: Great Tusk",
+          "|faint|p2a: Great Tusk",
+          "|move|p1a: Klefki|Dazzling Gleam|p2b: Whimsicott",
+          "|switch|p2a: Arcanine|Arcanine, L50, M|197/197",
+          "|turn|2"
+        ],
+        "projection": {
+          "score": 453.1,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.618
+          ],
+          "early_ko_targets": [
+            1,
+            2
+          ],
+          "opposing_replies": {
+            "1": "dazzlinggleam",
+            "2": "closecombat"
+          }
+        },
+        "chosen_score": 1098.1,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 1098.1,
+            "projection": {
+              "score": 453.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.618
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 756.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 291.5,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.902,
+                0.319
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 341.6
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 682.2,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 280.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.089
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 415.9
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 621.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 261.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.375
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "moonblast"
+              }
+            },
+            "score_gap": 476.2
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 2
+              }
+            },
+            "score": 593.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 304.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.319
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "closecombat"
+              }
+            },
+            "score_gap": 504.6
+          }
+        },
+        "active_side_setup": [
+          "tailwind"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "klefki": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "dazzlinggleam": "special"
+            }
+          },
+          "ironvaliant": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Moonblast": "special",
+              "Close Combat": "physical",
+              "Thunderbolt": "special",
+              "moonblast": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          232.0,
+          368.0
+        ],
+        "estimated_opponent_speeds": [
+          95.0,
+          184.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into rillaboom, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 0.7258883248730964
+            },
+            {
+              "species": "whimsicott",
+              "hp": 0.6176470588235294
+            }
+          ],
+          [
+            {
+              "species": "tinglu",
+              "hp": 1.0
+            },
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2b: Whimsicott|Moonblast|p1b: Iron Valiant",
+          "|faint|p1b: Iron Valiant",
+          "|move|p2a: Arcanine|Flare Blitz|p1a: Klefki",
+          "|faint|p1a: Klefki",
+          "|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100",
+          "|switch|p1a: Ting-Lu|Ting-Lu, L50|100/100",
+          "|turn|3"
+        ],
+        "projection": {
+          "score": 178.2,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.411,
+            0.294
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "earthquake",
+            "2": "fakeout"
+          }
+        },
+        "chosen_score": 823.2,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 758.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 293.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.726,
+                0.017
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 65.1
+          },
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 758.1,
+            "projection": {
+              "score": 293.1,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.726,
+                0.017
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 65.1
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 564.5,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 178.2,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.411,
+                0.294
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 258.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "landorustherian"
+              }
+            },
+            "score": 558.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 198.3,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.411,
+                0.832
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "fakeout"
+              }
+            },
+            "score_gap": 264.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 357.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 40.9,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.726,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "woodhammer"
+              }
+            },
+            "score_gap": 465.5
+          }
+        },
+        "active_side_setup": [
+          "tailwind"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical"
+            }
+          },
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          232.0,
+          368.0
+        ],
+        "estimated_opponent_speeds": [
+          65.0,
+          124.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into tinglu, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "arcanine",
+              "hp": 0.12690355329949238
+            },
+            {
+              "species": "whimsicott",
+              "hp": 0.5661764705882353
+            }
+          ],
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.82
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2b: Whimsicott|Moonblast|p1a: Ting-Lu",
+          "|move|p2a: Arcanine|Flare Blitz|p1b: Rillaboom",
+          "|faint|p1b: Rillaboom",
+          "|move|p1a: Ting-Lu|Earthquake|p2a: Arcanine|[spread] p2a,p2b",
+          "|turn|4"
+        ],
+        "projection": {
+          "score": 280.6,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.127,
+            0.566
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "earthquake"
+          }
+        },
+        "chosen_score": 745.6,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 745.6,
+            "projection": {
+              "score": 280.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.127,
+                0.566
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "extremespeed",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 645.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 280.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.127,
+                0.566
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 100.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 569.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 280.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.127,
+                0.566
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 175.7
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 565.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 280.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.566
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 180.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 486.9,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 280.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.127,
+                0.566
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 258.7
+          }
+        },
+        "active_side_setup": [
+          "tailwind"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          232.0,
+          368.0
+        ],
+        "estimated_opponent_speeds": [
+          65.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "landorustherian"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "whimsicott",
+              "hp": 0.47794117647058826
+            }
+          ],
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.32
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2b: Whimsicott|Moonblast|p1a: Ting-Lu",
+          "|move|p2a: Arcanine|Flare Blitz|p1b: Rillaboom",
+          "|faint|p1b: Rillaboom",
+          "|move|p1a: Ting-Lu|Earthquake|p2a: Arcanine|[spread] p2a,p2b",
+          "|turn|4",
+          "|move|p2b: Whimsicott|Moonblast|p1a: Ting-Lu",
+          "|move|p2a: Arcanine|Flare Blitz|p1a: Ting-Lu",
+          "|faint|p2a: Arcanine",
+          "|move|p1a: Ting-Lu|Earthquake|p2b: Whimsicott"
+        ],
+        "projection": {
+          "score": 4.8,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.369
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "earthquake"
+          }
+        },
+        "chosen_score": 4.8,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "landorustherian"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": 4.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 4.8,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.369
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          184.0
+        ],
+        "estimated_opponent_speeds": [
+          65.0
+        ]
+      },
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "uturn",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "moonblast",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu).",
+        "slot_1": "Chosen for pressure (2× into tinglu, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "landorustherian",
+              "hp": 1.0
+            },
+            {
+              "species": "whimsicott",
+              "hp": 0.47794117647058826
+            }
+          ],
+          [
+            {
+              "species": "tinglu",
+              "hp": 0.32
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p2b: Whimsicott|Moonblast|p1a: Ting-Lu",
+          "|move|p2a: Arcanine|Flare Blitz|p1a: Ting-Lu",
+          "|faint|p2a: Arcanine",
+          "|move|p1a: Ting-Lu|Earthquake|p2b: Whimsicott",
+          "|switch|p2a: Landorus|Landorus-Therian, L50, M|164/164",
+          "|turn|5"
+        ],
+        "projection": {
+          "score": 119.6,
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            1.0,
+            0.478
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "earthquake"
+          }
+        },
+        "chosen_score": 544.6,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 544.6,
+            "projection": {
+              "score": 119.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.478
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "rockslide",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 438.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 119.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.478
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 106.2
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "moonblast",
+                "target": 1
+              }
+            },
+            "score": 408.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 119.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.478
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 135.7
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 285.9,
+            "setup_points": [
+              0,
+              26.25
+            ],
+            "projection": {
+              "score": 119.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.478
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 258.7
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "uturn",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 259.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 119.6,
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.478
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake"
+              }
+            },
+            "score_gap": 285.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          235.5,
+          184.0
+        ],
+        "estimated_opponent_speeds": [
+          65.0
+        ]
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}
