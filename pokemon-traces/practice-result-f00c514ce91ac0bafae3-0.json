@@ -1,0 +1,3142 @@
+{
+  "composition_pool": {},
+  "match": "f00c514ce91ac0bafae3",
+  "seat": 0,
+  "policy": "llm-matchup",
+  "support_outcomes": [],
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "incineroar",
+    "porygon2"
+  ],
+  "opponent_leads": [
+    "rillaboom",
+    "gholdengo"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-incineroar",
+      "reasons": "Preset move: Fake Out. Incineroar is the most flexible first pick due to Intimidate and Fake Out, anchoring any team core effectively. This provides immediate board control while keeping options open for subsequent synergy.",
+      "features": [],
+      "decision_source": "model",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "draft_evidence": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "counter_availability": {},
+        "opening_pick": true
+      },
+      "draft_scoring": [
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 167.3,
+          "prior_drafts": 113,
+          "confirmed_first_picks": 2,
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-basculegion",
+          "score": 125.4,
+          "prior_drafts": 46,
+          "confirmed_first_picks": 0,
+          "counter_availability": {
+            "composition": "COMP-03",
+            "band": "contested",
+            "opponent": [],
+            "available": [
+              "amoonguss",
+              "ironbundle",
+              "ironhands",
+              "rillaboom"
+            ],
+            "owned": [],
+            "outcome_samples": 0
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-gholdengo",
+          "score": 121.9,
+          "prior_drafts": 19,
+          "confirmed_first_picks": 0,
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-great-tusk",
+          "score": 120.0,
+          "prior_drafts": 39,
+          "confirmed_first_picks": 0,
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-incineroar",
+          "score": 119.5,
+          "prior_drafts": 118,
+          "confirmed_first_picks": 93,
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-sneasler",
+          "score": 107.3,
+          "prior_drafts": 19,
+          "confirmed_first_picks": 0,
+          "counter_availability": {}
+        }
+      ],
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [],
+        "pick_number": 1,
+        "counter_availability": {},
+        "opening_pick": true
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-porygon2",
+      "reasons": "Preset move: Trick Room. Porygon2 is a staple Trick Room setter that pairs well with Incineroar to control the game against the opponent's bulk-oriented Rillaboom/Amoonguss core.",
+      "features": [],
+      "decision_source": "model",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "draft_evidence": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Rillaboom"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Rillaboom"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ],
+        "counter_availability": {}
+      },
+      "draft_scoring": [
+        {
+          "action_id": "draft_pick:vgc-iron-bundle",
+          "score": 137.2,
+          "reason": "Freeze-Dry has 2× type effectiveness into revealed Amoonguss.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-sneasler",
+          "score": 68.4,
+          "reason": "Dire Claw has 2× type effectiveness into revealed Rillaboom.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 62.5,
+          "reason": "Close Combat has 1× type effectiveness into revealed Rillaboom. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-indeedee-f",
+          "score": 62,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-porygon2",
+          "score": 54,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-pelipper",
+          "score": 53.3,
+          "reason": "Hurricane has 2× type effectiveness into revealed Amoonguss.",
+          "counter_availability": {
+            "composition": "COMP-03",
+            "band": "opponent_has_counter",
+            "opponent": [
+              "amoonguss",
+              "rillaboom"
+            ],
+            "available": [
+              "ironbundle",
+              "ironhands"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        }
+      ],
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Rillaboom"
+        ],
+        "pick_number": 4,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Rillaboom"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-cresselia",
+      "reasons": "I chose Cresselia to anchor a Hard Trick Room composition (COMP-08) as it synergizes well with my existing Porygon2 and Incineroar, while providing a necessary pivot against the opponent's Amoonguss/Rillaboom core.",
+      "features": [],
+      "decision_source": "model",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "draft_evidence": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Rillaboom"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Rillaboom"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ],
+        "counter_availability": {}
+      },
+      "draft_scoring": [
+        {
+          "action_id": "draft_pick:vgc-iron-bundle",
+          "score": 129.2,
+          "reason": "Freeze-Dry has 2× type effectiveness into revealed Amoonguss.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-sneasler",
+          "score": 68.4,
+          "reason": "Dire Claw has 2× type effectiveness into revealed Rillaboom.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 62.5,
+          "reason": "Close Combat has 1× type effectiveness into revealed Rillaboom. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-indeedee-f",
+          "score": 62,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-cresselia",
+          "score": 52,
+          "reason": "Adds support or coverage from the remaining legal cards. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-lucario",
+          "score": 49.0,
+          "reason": "Close Combat has 1× type effectiveness into revealed Rillaboom.",
+          "counter_availability": {}
+        }
+      ],
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Rillaboom"
+        ],
+        "pick_number": 5,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Rillaboom"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-indeedee-f",
+      "reasons": "I drafted Indeedee-F to establish Psychic Terrain for the Psyspam composition and block priority moves, which neutralizes Rillaboom's Grassy Glide. This pick complements my existing Trick Room core by providing a reliable redirector to facilitate set-up.",
+      "features": [],
+      "decision_source": "model",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "draft_evidence": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Gholdengo",
+          "Iron Bundle",
+          "Rillaboom"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Rillaboom",
+          "Gholdengo"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ],
+        "counter_availability": {}
+      },
+      "draft_scoring": [
+        {
+          "action_id": "draft_pick:vgc-sneasler",
+          "score": 68.4,
+          "reason": "Dire Claw has 2× type effectiveness into revealed Rillaboom.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 62.5,
+          "reason": "Close Combat has 1× type effectiveness into revealed Rillaboom. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-indeedee-f",
+          "score": 62,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-lucario",
+          "score": 49.0,
+          "reason": "Close Combat has 1× type effectiveness into revealed Rillaboom.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-pelipper",
+          "score": 45.3,
+          "reason": "Hurricane has 2× type effectiveness into revealed Amoonguss.",
+          "counter_availability": {
+            "composition": "COMP-03",
+            "band": "opponent_has_counter",
+            "opponent": [
+              "amoonguss",
+              "ironbundle",
+              "rillaboom"
+            ],
+            "available": [
+              "ironhands"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-great-tusk",
+          "score": 39.2,
+          "reason": "Headlong Rush has 1× type effectiveness into revealed Amoonguss.",
+          "counter_availability": {}
+        }
+      ],
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Gholdengo",
+          "Iron Bundle",
+          "Rillaboom"
+        ],
+        "pick_number": 8,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Rillaboom",
+          "Gholdengo"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reasons": "Preset move: Fake Out. Drafting Iron Hands secures a powerful Fake Out user and Fighting-type coverage to combat Iron Bundle and Gholdengo, while also serving as a key pivot for my Trick Room composition (COMP-08). This trade-off prioritizes defensive utility and Fake Out pressur",
+      "features": [],
+      "decision_source": "model",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "draft_evidence": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Gholdengo",
+          "Iron Bundle",
+          "Rillaboom"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Rillaboom",
+          "Gholdengo"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ],
+        "counter_availability": {}
+      },
+      "draft_scoring": [
+        {
+          "action_id": "draft_pick:vgc-sneasler",
+          "score": 68.4,
+          "reason": "Dire Claw has 2× type effectiveness into revealed Rillaboom.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 62.5,
+          "reason": "Close Combat has 1× type effectiveness into revealed Rillaboom. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-lucario",
+          "score": 49.0,
+          "reason": "Close Combat has 1× type effectiveness into revealed Rillaboom.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-pelipper",
+          "score": 45.3,
+          "reason": "Hurricane has 2× type effectiveness into revealed Amoonguss.",
+          "counter_availability": {
+            "composition": "COMP-03",
+            "band": "opponent_has_counter",
+            "opponent": [
+              "amoonguss",
+              "ironbundle",
+              "rillaboom"
+            ],
+            "available": [
+              "ironhands"
+            ],
+            "owned": [],
+            "outcome_samples": 1
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-great-tusk",
+          "score": 39.2,
+          "reason": "Headlong Rush has 1× type effectiveness into revealed Amoonguss.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-tyranitar",
+          "score": 18,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        }
+      ],
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Gholdengo",
+          "Iron Bundle",
+          "Rillaboom"
+        ],
+        "pick_number": 9,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Rillaboom",
+          "Gholdengo"
+        ],
+        "viable_compositions": [
+          "COMP-04",
+          "COMP-08"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-archaludon",
+      "reasons": "Preset move: Draco Meteor. Archaludon is the strongest flexible pick that provides essential resistance to Gholdengo and Iron Bundle while punishing rain-based teams. It solidifies my core against the opponent's composition, though it requires careful management of its Special At",
+      "features": [],
+      "decision_source": "model",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "draft_evidence": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Basculegion",
+          "Gholdengo",
+          "Iron Bundle",
+          "Pelipper",
+          "Rillaboom"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Basculegion",
+          "Gholdengo"
+        ],
+        "viable_compositions": [
+          "COMP-06",
+          "COMP-03"
+        ],
+        "counter_availability": {}
+      },
+      "draft_scoring": [
+        {
+          "action_id": "draft_pick:vgc-archaludon",
+          "score": 94.0,
+          "reason": "Draco Meteor has 1× type effectiveness into revealed Basculegion. Completes part of the composition core; fits a viable composition; denies a revealed opposing core.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-great-tusk",
+          "score": 69.2,
+          "reason": "Headlong Rush has 1× type effectiveness into revealed Amoonguss. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-sneasler",
+          "score": 24,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-lucario",
+          "score": 10,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-tyranitar",
+          "score": 10,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        }
+      ],
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Amoonguss",
+          "Basculegion",
+          "Gholdengo",
+          "Iron Bundle",
+          "Pelipper",
+          "Rillaboom"
+        ],
+        "pick_number": 12,
+        "evaluated_threats": [
+          "Amoonguss",
+          "Basculegion",
+          "Gholdengo"
+        ],
+        "viable_compositions": [
+          "COMP-06",
+          "COMP-03"
+        ],
+        "counter_availability": {}
+      }
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "porygon2",
+          "ironhands",
+          "archaludon"
+        ],
+        "leads": [
+          "incineroar",
+          "porygon2"
+        ]
+      },
+      "reasons": "I chose Incineroar and Porygon2 to lead for Fake Out and Trick Room setup capability, with Iron Hands and Archaludon in reserve to handle opposing physical attackers and pressure through bulk.",
+      "features": [],
+      "decision_source": "model",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "amoonguss",
+          "basculegion"
+        ],
+        "historical_score": 0.608,
+        "composition": null,
+        "scripted_leads": false,
+        "exact_samples": 0,
+        "historical_lead_options": [],
+        "required_reserves": [],
+        "reason": "Lead with the best available pressure and support pair. Expected leads: amoonguss and basculegion."
+      },
+      "recommended_lineup": {
+        "type": "select_lineup",
+        "bring": [
+          "incineroar",
+          "cresselia",
+          "ironhands",
+          "archaludon"
+        ],
+        "leads": [
+          "incineroar",
+          "cresselia"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "trickroom",
+          "target": 0
+        }
+      },
+      "reasons": "Incineroar uses fakeout into Rillaboom. Porygon2 uses trickroom. I selected Incineroar's Fake Out on Rillaboom and Porygon2's Trick Room to safely set up speed control on the opening turn. This combination disrupts the opponent's immediate offense while establishing the preferred",
+      "features": [
+        "field_setup",
+        "priority_attack"
+      ],
+      "decision_source": "model",
+      "original_model_explanation": "I selected Incineroar's Fake Out on Rillaboom and Porygon2's Trick Room to safely set up speed control on the opening turn. This combination disrupts the opponent's immediate offense while establishing the preferred field condition for this team.",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "ranked_attack_pairs": [
+        {
+          "slot_0": 6,
+          "slot_1": 2,
+          "pressure": 608.7,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.669,
+              0.313
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "woodhammer",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 7,
+          "slot_1": 2,
+          "pressure": 608.7,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.669,
+              0.313
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "woodhammer",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 6,
+          "slot_1": 1,
+          "pressure": 518.7,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.669,
+              0.313
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "woodhammer",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 7,
+          "slot_1": 1,
+          "pressure": 518.7,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.669,
+              0.313
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "woodhammer",
+              "2": "makeitrain"
+            }
+          }
+        }
+      ],
+      "turn": 1,
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "porygon2",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            {
+              "species": "gholdengo",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, M|201/201",
+          "|switch|p1b: Porygon2|Porygon2, L50|192/192",
+          "|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100",
+          "|switch|p2b: Gholdengo|Gholdengo, L50|100/100",
+          "|turn|1"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.1642,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.669,
+            0.313
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "woodhammer",
+            "2": "makeitrain"
+          }
+        },
+        "chosen_score": 608.7,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "icebeam",
+                "target": 1
+              }
+            },
+            "score": 608.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.669,
+                0.313
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "woodhammer",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              }
+            },
+            "score": 472.7,
+            "setup_points": [
+              0,
+              135
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.669,
+                0.313
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "woodhammer",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 136.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 362.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 23.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.669,
+                0.496
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "woodhammer",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 246.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical"
+            }
+          },
+          "gholdengo": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Make It Rain": "special",
+              "Shadow Ball": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          72
+        ],
+        "estimated_opponent_speeds": [
+          124,
+          149
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "incineroar",
+          "move": "fakeout",
+          "foe": "rillaboom",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.08999999999999997,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "trickroom",
+          "target": 0
+        }
+      },
+      "reasons": "Incineroar uses flareblitz into Rillaboom. Porygon2 uses trickroom. I chose Flare Blitz on Rillaboom to secure a knockout while setting Trick Room with Porygon2 to ensure we move first in subsequent turns. This removes the primary threat to our sustainability and establishes nece",
+      "features": [
+        "direct_attack",
+        "field_setup"
+      ],
+      "decision_source": "model",
+      "original_model_explanation": "I chose Flare Blitz on Rillaboom to secure a knockout while setting Trick Room with Porygon2 to ensure we move first in subsequent turns. This removes the primary threat to our sustainability and establishes necessary speed control.",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "ranked_attack_pairs": [
+        {
+          "slot_0": 5,
+          "slot_1": 2,
+          "pressure": 609.3,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1592,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.638,
+              0.087
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "woodhammer",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 6,
+          "slot_1": 2,
+          "pressure": 608.7,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.633,
+              0.087
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "woodhammer",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 5,
+          "slot_1": 1,
+          "pressure": 519.3,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1592,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.638,
+              0.087
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "woodhammer",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 6,
+          "slot_1": 1,
+          "pressure": 518.7,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.633,
+              0.087
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "woodhammer",
+              "2": "makeitrain"
+            }
+          }
+        }
+      ],
+      "turn": 2,
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.9104477611940298
+            },
+            {
+              "species": "porygon2",
+              "hp": 0.671875
+            }
+          ],
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.97
+            },
+            {
+              "species": "gholdengo",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Rillaboom|Fake Out|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|180/192",
+          "|move|p1a: Incineroar|Fake Out|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|91/100",
+          "|move|p2b: Gholdengo|Make It Rain|p1b: Porygon2|[spread] p1a,p1b",
+          "|-damage|p1a: Incineroar|171/201",
+          "|-damage|p1b: Porygon2|117/192",
+          "|cant|p1b: Porygon2|flinch",
+          "|-heal|p2a: Rillaboom|97/100|[from] Grassy Terrain",
+          "|-heal|p1a: Incineroar|183/201|[from] Grassy Terrain",
+          "|-heal|p1b: Porygon2|129/192|[from] Grassy Terrain",
+          "|turn|2"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.1592,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.638,
+            0.087
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "woodhammer",
+            "2": "makeitrain"
+          }
+        },
+        "chosen_score": 609.3,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "icebeam",
+                "target": 1
+              }
+            },
+            "score": 608.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.633,
+                0.087
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "woodhammer",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 0.6
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              }
+            },
+            "score": 473.4,
+            "setup_points": [
+              0,
+              135
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1592,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.638,
+                0.087
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "woodhammer",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 135.9
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 356.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 17.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1592,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.638,
+                0.546
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "woodhammer",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 253.1
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "rillaboom": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Wood Hammer": "physical",
+              "Grassy Glide": "physical",
+              "U-turn": "physical",
+              "fakeout": "physical"
+            }
+          },
+          "gholdengo": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Make It Rain": "special",
+              "Shadow Ball": "special",
+              "makeitrain": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          72
+        ],
+        "estimated_opponent_speeds": [
+          124,
+          149
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "incineroar",
+          "move": "flareblitz",
+          "foe": "rillaboom",
+          "target": 1,
+          "target_hp": 0.97,
+          "safer_ko_moves": []
+        }
+      },
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.86,
+          "recoil": 0.2885572139303483,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "icebeam",
+          "target": 1
+        }
+      },
+      "reasons": "Incineroar uses flareblitz into Gholdengo. Porygon2 uses icebeam into Amoonguss. Incineroar uses Flare Blitz to knockout Gholdengo, while Porygon2 uses Ice Beam to knockout Amoonguss. This aggressive play removes both immediate threats to ensure a safe board state.",
+      "features": [
+        "direct_attack"
+      ],
+      "decision_source": "model",
+      "original_model_explanation": "Incineroar uses Flare Blitz to knockout Gholdengo, while Porygon2 uses Ice Beam to knockout Amoonguss. This aggressive play removes both immediate threats to ensure a safe board state.",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "ranked_attack_pairs": [
+        {
+          "slot_0": 6,
+          "slot_1": 2,
+          "pressure": 751.2,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 142.5,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.215,
+              0.193
+            ],
+            "early_ko_targets": [
+              2
+            ],
+            "opposing_replies": {
+              "1": "sludgebomb",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 6,
+          "slot_1": 1,
+          "pressure": 661.2,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 142.5,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.215,
+              0.193
+            ],
+            "early_ko_targets": [
+              2
+            ],
+            "opposing_replies": {
+              "1": "sludgebomb",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 5,
+          "slot_1": 2,
+          "pressure": 610.5,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.129,
+              0.03
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "sludgebomb",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 6,
+          "slot_1": 3,
+          "pressure": 548.7,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 142.5,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.215,
+              0.193
+            ],
+            "early_ko_targets": [
+              2
+            ],
+            "opposing_replies": {
+              "1": "sludgebomb",
+              "2": "makeitrain"
+            }
+          }
+        }
+      ],
+      "turn": 3,
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.5771144278606966
+            },
+            {
+              "species": "porygon2",
+              "hp": 0.19270833333333334
+            }
+          ],
+          [
+            {
+              "species": "amoonguss",
+              "hp": 1.0
+            },
+            {
+              "species": "gholdengo",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2b: Gholdengo|Make It Rain|p1a: Incineroar|[spread] p1a,p1b",
+          "|-damage|p1a: Incineroar|162/201",
+          "|-damage|p1b: Porygon2|92/192",
+          "|move|p2a: Rillaboom|Wood Hammer|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|25/192",
+          "|-damage|p2a: Rillaboom|86/100|[from] Recoil",
+          "|move|p1a: Incineroar|Flare Blitz|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|0 fnt",
+          "|faint|p2a: Rillaboom",
+          "|-damage|p1a: Incineroar|104/201|[from] Recoil",
+          "|move|p1b: Porygon2|Trick Room|p1b: Porygon2",
+          "|-heal|p1b: Porygon2|37/192|[from] Grassy Terrain",
+          "|-heal|p1a: Incineroar|116/201|[from] Grassy Terrain",
+          "|switch|p2a: Amoonguss|Amoonguss, L50, M|100/100",
+          "|turn|3"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 142.5,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.1642,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.215,
+            0.193
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "sludgebomb",
+            "2": "makeitrain"
+          }
+        },
+        "chosen_score": 751.2,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "icebeam",
+                "target": 1
+              }
+            },
+            "score": 751.2,
+            "projection": {
+              "score": 142.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.215,
+                0.193
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              }
+            },
+            "score": 661.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 142.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.215,
+                0.193
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 90.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 481.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 142.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.215,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 270.1
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              }
+            },
+            "score": 480.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 142.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.215,
+                0.193
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 271.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special"
+            }
+          },
+          "gholdengo": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Make It Rain": "special",
+              "Shadow Ball": "special",
+              "makeitrain": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          72
+        ],
+        "estimated_opponent_speeds": [
+          50,
+          149
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "incineroar",
+          "move": "flareblitz",
+          "foe": "gholdengo",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "porygon2",
+          "move": "icebeam",
+          "foe": "amoonguss",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.8,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "knockoff",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "icebeam",
+          "target": 1
+        }
+      },
+      "reasons": "Incineroar uses knockoff into Basculegion. Porygon2 uses icebeam into Amoonguss. Incineroar uses Knock Off to secure a definitive knockout on the dangerous Basculegion, while Porygon2 uses Ice Beam to finish off the weakened Amoonguss. This eliminates both immediate threats from",
+      "features": [
+        "direct_attack"
+      ],
+      "decision_source": "model",
+      "original_model_explanation": "Incineroar uses Knock Off to secure a definitive knockout on the dangerous Basculegion, while Porygon2 uses Ice Beam to finish off the weakened Amoonguss. This eliminates both immediate threats from the board.",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "ranked_attack_pairs": [
+        {
+          "slot_0": 1,
+          "slot_1": 2,
+          "pressure": 674.8,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 209.8,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.537,
+              0
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "pollenpuff",
+              "2": "aquajet"
+            }
+          }
+        },
+        {
+          "slot_0": 1,
+          "slot_1": 1,
+          "pressure": 584.8,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 209.8,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.537,
+              0
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "pollenpuff",
+              "2": "aquajet"
+            }
+          }
+        },
+        {
+          "slot_0": 7,
+          "slot_1": 2,
+          "pressure": 479.7,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 209.8,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              1.0,
+              0
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "pollenpuff",
+              "2": "aquajet"
+            }
+          }
+        },
+        {
+          "slot_0": 8,
+          "slot_1": 2,
+          "pressure": 479.7,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 209.8,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              1.0,
+              0
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "pollenpuff",
+              "2": "aquajet"
+            }
+          }
+        }
+      ],
+      "turn": 4,
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.5373134328358209
+            },
+            {
+              "species": "porygon2",
+              "hp": 0.078125
+            }
+          ],
+          [
+            {
+              "species": "amoonguss",
+              "hp": 0.25
+            },
+            {
+              "species": "basculegion",
+              "hp": 0.7
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|switch|p2b: Basculegion|Basculegion, L50, M|100/100",
+          "|move|p2a: Amoonguss|Sludge Bomb|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|3/192",
+          "|move|p1b: Porygon2|Ice Beam|p2a: Amoonguss",
+          "|-damage|p2a: Amoonguss|20/100",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Basculegion",
+          "|-damage|p2b: Basculegion|70/100",
+          "|-status|p2b: Basculegion|brn",
+          "|-damage|p1a: Incineroar|96/201|[from] Recoil",
+          "|-heal|p2a: Amoonguss|25/100|[from] Grassy Terrain",
+          "|-heal|p1b: Porygon2|15/192|[from] Grassy Terrain",
+          "|-heal|p1a: Incineroar|108/201|[from] Grassy Terrain",
+          "|-heal|p2b: Basculegion|76/100 brn|[from] Grassy Terrain",
+          "|-damage|p2b: Basculegion|70/100 brn|[from] brn",
+          "|turn|4"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 209.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.537,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "pollenpuff",
+            "2": "aquajet"
+          }
+        },
+        "chosen_score": 674.8,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "triattack",
+                "target": 1
+              }
+            },
+            "score": 584.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 209.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.537,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "pollenpuff",
+                "2": "aquajet"
+              }
+            },
+            "score_gap": 90.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "icebeam",
+                "target": 1
+              }
+            },
+            "score": 479.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 209.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "pollenpuff",
+                "2": "aquajet"
+              }
+            },
+            "score_gap": 195.1
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "knockoff",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              }
+            },
+            "score": 403.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 209.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.537,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "pollenpuff",
+                "2": "aquajet"
+              }
+            },
+            "score_gap": 270.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          },
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          72
+        ],
+        "estimated_opponent_speeds": [
+          50,
+          130
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "incineroar",
+          "move": "knockoff",
+          "foe": "basculegion",
+          "target": 2,
+          "target_hp": 0.7,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "porygon2",
+          "move": "icebeam",
+          "foe": "amoonguss",
+          "target": 1,
+          "target_hp": 0.25,
+          "safer_ko_moves": []
+        }
+      },
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.6,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "archaludon"
+        }
+      },
+      "reasons": "Incineroar has no action. Slot 2 switches to Archaludon. I selected Pass for Incineroar and a switch to Archaludon for the empty slot to reset positions and maintain defensive presence. Archaludon provides a solid check against the opponent's Amoonguss while Incineroar conserves",
+      "features": [
+        "ordinary_switch"
+      ],
+      "decision_source": "model",
+      "original_model_explanation": "I selected Pass for Incineroar and a switch to Archaludon for the empty slot to reset positions and maintain defensive presence. Archaludon provides a solid check against the opponent's Amoonguss while Incineroar conserves its remaining HP.",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "ranked_attack_pairs": [
+        {
+          "slot_0": 0,
+          "slot_1": 0,
+          "pressure": 0.0,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.061,
+              1.0
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "sludgebomb"
+            }
+          }
+        },
+        {
+          "slot_0": 0,
+          "slot_1": 1,
+          "pressure": 0.0,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 0.0,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0.061,
+              1.0
+            ],
+            "early_ko_targets": [],
+            "opposing_replies": {
+              "1": "sludgebomb"
+            }
+          }
+        }
+      ],
+      "turn": 4,
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.25870646766169153
+            },
+            null
+          ],
+          [
+            {
+              "species": "amoonguss",
+              "hp": 0.31
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|switch|p2b: Basculegion|Basculegion, L50, M|100/100",
+          "|move|p2a: Amoonguss|Sludge Bomb|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|3/192",
+          "|move|p1b: Porygon2|Ice Beam|p2a: Amoonguss",
+          "|-damage|p2a: Amoonguss|20/100",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Basculegion",
+          "|-damage|p2b: Basculegion|70/100",
+          "|-status|p2b: Basculegion|brn",
+          "|-damage|p1a: Incineroar|96/201|[from] Recoil",
+          "|-heal|p2a: Amoonguss|25/100|[from] Grassy Terrain",
+          "|-heal|p1b: Porygon2|15/192|[from] Grassy Terrain",
+          "|-heal|p1a: Incineroar|108/201|[from] Grassy Terrain",
+          "|-heal|p2b: Basculegion|76/100 brn|[from] Grassy Terrain",
+          "|-damage|p2b: Basculegion|70/100 brn|[from] brn",
+          "|turn|4",
+          "|move|p2b: Basculegion|Aqua Jet|p1a: Incineroar",
+          "|-damage|p1a: Incineroar|40/201",
+          "|-damage|p2b: Basculegion|60/100 brn|[from] item: Life Orb",
+          "|move|p2a: Amoonguss|Sludge Bomb|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|0 fnt",
+          "|faint|p1b: Porygon2",
+          "|move|p1a: Incineroar|Knock Off|p2b: Basculegion",
+          "|-damage|p2b: Basculegion|0 fnt",
+          "|faint|p2b: Basculegion",
+          "|-heal|p2a: Amoonguss|31/100|[from] Grassy Terrain",
+          "|-heal|p1a: Incineroar|52/201|[from] Grassy Terrain"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.061,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "sludgebomb"
+          }
+        },
+        "chosen_score": 0.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.061,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "archaludon"
+              }
+            },
+            "score": 0.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.061,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "sludgebomb"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          50
+        ]
+      },
+      "move_predictions": {}
+    },
+    {
+      "phase": "moving",
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "flareblitz",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        }
+      },
+      "reasons": "Incineroar uses flareblitz into Gholdengo. Archaludon uses dracometeor into Amoonguss. Incineroar uses Flare Blitz to guarantee a knockout on Gholdengo, while Archaludon targets Amoonguss with Draco Meteor to ensure its removal. This double-targeting plan removes both immediate o",
+      "features": [
+        "direct_attack"
+      ],
+      "decision_source": "model",
+      "original_model_explanation": "Incineroar uses Flare Blitz to guarantee a knockout on Gholdengo, while Archaludon targets Amoonguss with Draco Meteor to ensure its removal. This double-targeting plan removes both immediate offensive and disruptive threats from the field.",
+      "shared_training_history": {
+        "completed_matches": 144,
+        "completed_seat_records": 288,
+        "battle_training_seats": 286,
+        "targeted_matchup_adjustments": 16,
+        "observed_turn_adjustments": 16,
+        "support_adjustments": 4
+      },
+      "ranked_attack_pairs": [
+        {
+          "slot_0": 6,
+          "slot_1": 1,
+          "pressure": 696.3,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 182.1,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0,
+              1.0
+            ],
+            "early_ko_targets": [
+              2
+            ],
+            "opposing_replies": {
+              "1": "sludgebomb",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 6,
+          "slot_1": 3,
+          "pressure": 640.8,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 182.1,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0,
+              1.0
+            ],
+            "early_ko_targets": [
+              2
+            ],
+            "opposing_replies": {
+              "1": "sludgebomb",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 6,
+          "slot_1": 2,
+          "pressure": 608.5,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 182.1,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0,
+              1.0
+            ],
+            "early_ko_targets": [
+              2
+            ],
+            "opposing_replies": {
+              "1": "sludgebomb",
+              "2": "makeitrain"
+            }
+          }
+        },
+        {
+          "slot_0": 6,
+          "slot_1": 4,
+          "pressure": 580.8,
+          "setup_points": [
+            0,
+            0
+          ],
+          "projection": {
+            "score": 182.1,
+            "sucker_punch_avoided_slots": {},
+            "estimated_recoil_hp_fraction": [
+              0.1642,
+              0
+            ],
+            "new_boosted_ko_targets": [],
+            "estimated_remaining_hp": [
+              0,
+              1.0
+            ],
+            "early_ko_targets": [
+              2
+            ],
+            "opposing_replies": {
+              "1": "sludgebomb",
+              "2": "makeitrain"
+            }
+          }
+        }
+      ],
+      "turn": 5,
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.25870646766169153
+            },
+            {
+              "species": "archaludon",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "amoonguss",
+              "hp": 0.31
+            },
+            {
+              "species": "gholdengo",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p2b: Basculegion|Aqua Jet|p1a: Incineroar",
+          "|-damage|p1a: Incineroar|40/201",
+          "|-damage|p2b: Basculegion|60/100 brn|[from] item: Life Orb",
+          "|move|p2a: Amoonguss|Sludge Bomb|p1b: Porygon2",
+          "|-damage|p1b: Porygon2|0 fnt",
+          "|faint|p1b: Porygon2",
+          "|move|p1a: Incineroar|Knock Off|p2b: Basculegion",
+          "|-damage|p2b: Basculegion|0 fnt",
+          "|faint|p2b: Basculegion",
+          "|-heal|p2a: Amoonguss|31/100|[from] Grassy Terrain",
+          "|-heal|p1a: Incineroar|52/201|[from] Grassy Terrain",
+          "|switch|p1b: Archaludon|Archaludon, L50, M|197/197",
+          "|switch|p2b: Gholdengo|Gholdengo, L50|100/100",
+          "|turn|5"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 182.1,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.1642,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "sludgebomb",
+            "2": "makeitrain"
+          }
+        },
+        "chosen_score": 696.3,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              }
+            },
+            "score": 696.3,
+            "projection": {
+              "score": 182.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "flashcannon",
+                "target": 1
+              }
+            },
+            "score": 640.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 182.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 55.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 534.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 182.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 161.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "flareblitz",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 520.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 182.1,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1642,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "sludgebomb",
+                "2": "makeitrain"
+              }
+            },
+            "score_gap": 175.6
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "special",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "amoonguss": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Pollen Puff": "special",
+              "Sludge Bomb": "special",
+              "sludgebomb": "special"
+            }
+          },
+          "gholdengo": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Make It Rain": "special",
+              "Shadow Ball": "special",
+              "makeitrain": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          105
+        ],
+        "estimated_opponent_speeds": [
+          50,
+          149
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "incineroar",
+          "move": "flareblitz",
+          "foe": "gholdengo",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "archaludon",
+          "move": "dracometeor",
+          "foe": "amoonguss",
+          "target": 1,
+          "target_hp": 0.31,
+          "safer_ko_moves": []
+        }
+      }
+    }
+  ],
+  "learning_summary": {
+    "evidence": {
+      "attacks_with_outcomes": 4,
+      "knockouts": 2,
+      "recoil_events": 1,
+      "opposing_actions_denied": 0,
+      "attacks_blocked": 0,
+      "review_flags": []
+    },
+    "score_changes": [
+      {
+        "type": "turn_adjustments",
+        "decision": [
+          "incineroar",
+          "flareblitz",
+          "rillaboom",
+          "high"
+        ],
+        "before": 0,
+        "after": 3.11
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "knockoff",
+          "basculegion"
+        ],
+        "before": 0,
+        "after": 2.13
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "field_setup"
+        ],
+        "before": -0.91,
+        "after": -0.09
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "priority_attack"
+        ],
+        "before": 0.81,
+        "after": 0.97
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "attack_through_drop"
+        ],
+        "before": -2.25,
+        "after": -2.36
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "risky_attack_without_cover"
+        ],
+        "before": -0.42,
+        "after": -0.52
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "defensive_support"
+        ],
+        "before": 0.0,
+        "after": -0.1
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "switch_to_reset_offense"
+        ],
+        "before": 0.0,
+        "after": -0.09
+      },
+      {
+        "type": "adjustments",
+        "decision": [
+          "risky_attack_with_cover"
+        ],
+        "before": -10.0,
+        "after": -10.05
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "flareblitz",
+          "ironhands"
+        ],
+        "before": 1.67,
+        "after": 1.63
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "rillaboom",
+          "woodhammer",
+          "ironhands"
+        ],
+        "before": 4.57,
+        "after": 4.54
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "whimsicott",
+          "moonblast",
+          "ironhands"
+        ],
+        "before": 3.95,
+        "after": 3.92
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "indeedeef",
+          "psychic",
+          "ironhands"
+        ],
+        "before": 0.79,
+        "after": 0.76
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "ironhands",
+          "closecombat",
+          "incineroar"
+        ],
+        "before": 3.0,
+        "after": 2.97
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "whimsicott",
+          "moonblast",
+          "ironvaliant"
+        ],
+        "before": 4.29,
+        "after": 4.27
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "arcanine",
+          "flareblitz",
+          "indeedeef"
+        ],
+        "before": -2.14,
+        "after": -2.16
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "arcanine",
+          "flareblitz",
+          "rillaboom"
+        ],
+        "before": 3.0,
+        "after": 2.98
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "fakeout",
+          "tornadus"
+        ],
+        "before": -2.37,
+        "after": -2.39
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "flareblitz",
+          "greattusk"
+        ],
+        "before": -2.14,
+        "after": -2.16
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "flareblitz",
+          "tornadus"
+        ],
+        "before": -2.65,
+        "after": -2.67
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "rillaboom",
+          "fakeout",
+          "tornadus"
+        ],
+        "before": -2.14,
+        "after": -2.16
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "thundurus",
+          "thunderbolt",
+          "basculegion"
+        ],
+        "before": -3.0,
+        "after": -3.02
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "incineroar",
+          "flareblitz",
+          "amoonguss"
+        ],
+        "before": 1.88,
+        "after": 1.86
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "ironhands",
+          "closecombat",
+          "rillaboom"
+        ],
+        "before": 1.88,
+        "after": 1.86
+      },
+      {
+        "type": "matchup_adjustments",
+        "decision": [
+          "greattusk",
+          "headlongrush",
+          "ironhands"
+        ],
+        "before": 2.14,
+        "after": 2.13
+      }
+    ],
+    "support_highlights": [],
+    "training_status": "eligible",
+    "training_seats_before": 286,
+    "training_seats_after": 287,
+    "summary": "Observed 4 attack outcomes, 2 KOs, 1 recoil event, 0 opposing actions denied, and 0 attacks blocked. Updated 25 battle scores. Biggest change: incineroar / flareblitz / rillaboom / high from +0.00 to +3.11."
+  }
+}
