@@ -262,7 +262,7 @@ class LLMAgent:
                 "fixed_presets": fixed_presets(lineup.cards, names),
                 "guide": guide_context(names, "preview"),
                 "composition_playbook": composition_context([lineup.lead_reason.get("composition")], names, "preview"),
-                "instructions": "Choose four to bring and two leads. If lead_evidence.psyspam_lead_risk advises against the default pair, favor a lead that can handle the listed pressure before bringing in the Trick Room core. In reasoning_summary explain the lead matchup and which reserve enables or closes the plan.",
+                "instructions": "Choose four to bring and two leads. Check lead_evidence for unsafe Psyspam openings and possible double targets when choosing your lead. In reasoning_summary explain the lead matchup and which reserve enables or closes the plan.",
             })
         return choice
 

@@ -166,7 +166,7 @@ def _load_observations(directory, prefix, size):
 
 class PracticeLineup:
     def __init__(self, directory, *, memory_directory=None, learn_opening_pick=False, records=None,
-                 guard_psyspam_leads=True):
+                 guard_psyspam_leads=True, guard_opening_pressure=True):
         self.cards = {}
         self.directory = Path(directory) if directory else None
         memory = Path(memory_directory) if memory_directory is not None else self.directory
@@ -185,6 +185,7 @@ class PracticeLineup:
         self.results = {}
         self.learn_opening_pick = learn_opening_pick
         self.guard_psyspam_leads = guard_psyspam_leads
+        self.guard_opening_pressure = guard_opening_pressure
         self.drafted_results = defaultdict(list)
         self.first_pick_results = defaultdict(list)
         self.lead_matchups = defaultdict(list)
@@ -451,13 +452,13 @@ class PracticeLineup:
             self.drafted.add(species_id(card["species"]))
         return action
 
-    def _psyspam_lead_risk(self, threats):
+    def _opening_pressure(self, leads, threats, terrain=None):
         from examples.llm.pokemon_matchups import move_facts
         from examples.llm.pokemon_projection import combatant
 
         allies = [combatant({**self.cards.get(name, {}), "species": name, "current_hp_fraction": 1}, self.cards)
-                  for name in ("hatterene", "indeedeef")]
-        pressure = [[], [], []]  # Hatterene, Indeedee, and damage Follow Me cannot redirect.
+                  for name in leads]
+        pressure = [[], [], []]  # Both allies, plus spread damage into the first ally.
         for name in sorted(threats):
             card = self.cards.get(name, {})
             foe = combatant(card, self.cards)
@@ -470,7 +471,7 @@ class PracticeLineup:
                           "base_power": info["power"], "damage_stat": stat}
                 for pos in (1, 2):
                     hits = move_facts(attack, pos, None, allies, False, attacker=foe,
-                                     terrain="psychicterrain").get("foe_matchups", ())
+                                     terrain=terrain).get("foe_matchups", ())
                     hit = next((hit for hit in hits if hit["position"] == pos), {})
                     damage = hit.get("rough_damage_hp_fraction", (0, 0))[1]
                     strongest[pos - 1] = max(strongest[pos - 1], damage)
@@ -478,8 +479,11 @@ class PracticeLineup:
                         strongest[2] = max(strongest[2], damage)
             for group, damage in zip(pressure, strongest):
                 group.append(damage)
-        setter, redirector, spread = [sum(sorted(group, reverse=True)[:2]) for group in pressure]
-        follow_me = any(species_id(move) == "followme" for move in allies[1].get("moves", ()))
+        return tuple(sum(sorted(group, reverse=True)[:2]) for group in pressure)
+
+    def _psyspam_lead_risk(self, threats):
+        setter, redirector, spread = self._opening_pressure(("hatterene", "indeedeef"), threats, "psychicterrain")
+        follow_me = any(species_id(move) == "followme" for move in self.cards.get("indeedeef", {}).get("moves", ()))
         unsafe_setup = spread >= 1 or setter >= 1 and (redirector >= 1 or not follow_me)
         return {"counters": sorted(threats & PSYSPAM_LEAD_COUNTERS), "unsafe_setup": unsafe_setup,
                 "hatterene_damage_upper": round(setter, 2), "indeedee_damage_upper": round(redirector, 2)}
@@ -527,13 +531,47 @@ class PracticeLineup:
                 for main, support in ((first, second), (second, first))
             )
 
-        leads = list(max(combinations(roster, 2), key=score))
+        pairs = list(combinations(roster, 2))
+        scores = {pair: score(pair) for pair in pairs}
+        initial = max(pairs, key=scores.__getitem__)
+        leads = list(initial)
+        lead_pressure = {}
+        if self.guard_opening_pressure and opponent_ids and all(species_id(name) in self.cards for name in initial):
+            scenarios = [pair for pair, _ in self.openings.most_common() if set(pair) <= opponent_ids][:3]
+            if not scenarios:
+                likely = self._likely_threats(opponent_ids)
+                scenarios = list(combinations(likely, 2)) or [tuple(likely)]
+
+            def pressure(pair):
+                names = tuple(map(species_id, pair))
+                terrain = "psychicterrain" if any(species_id(str(self.cards[name].get("ability") or "")) == "psychicsurge"
+                                                  for name in names) else None
+                damage = [self._opening_pressure(names, foes, terrain)[:2] for foes in scenarios]
+                average = tuple(sum(min(hit, 1.5) for hit in hits) / len(damage) for hits in zip(*damage))
+                return average, sum(max(hits) >= 1 for hits in damage)
+
+            original_damage, original_ko_risks = pressure(initial)
+            if original_ko_risks:
+                alternatives = {pair: pressure(pair) for pair in pairs if pair != initial and scores[pair][0]
+                                and all(species_id(name) in self.cards for name in pair)}
+                safer = [pair for pair, (damage, ko_risks) in alternatives.items()
+                         if ko_risks < original_ko_risks and max(original_damage) - max(damage) >= .2]
+                if safer:
+                    leads = list(max(safer, key=scores.__getitem__))
+                chosen_damage, chosen_ko_risks = alternatives.get(tuple(leads), (original_damage, original_ko_risks))
+                lead_pressure = {"opposing_openers": scenarios, "original_leads": list(initial),
+                                 "original_average_damage_upper": [round(x, 2) for x in original_damage],
+                                 "chosen_average_damage_upper": [round(x, 2) for x in chosen_damage],
+                                 "original_ko_risk_openers": original_ko_risks, "chosen_ko_risk_openers": chosen_ko_risks,
+                                 "changed_leads": leads != list(initial)}
+
+        lead_score = scores[tuple(leads)]
         self.lead_reason = {"predicted_opposing_leads": list(predicted or ()),
-                            "historical_score": round(score(leads)[3], 3),
-                            "composition": comp, "scripted_leads": score(leads)[1],
+                            "historical_score": round(lead_score[3], 3),
+                            "composition": comp, "scripted_leads": lead_score[1],
                             "exact_samples": len(self.results.get((predicted, tuple(sorted(map(species_id, leads)))), ()))}
         historical_pairs = []
-        for pair in combinations(roster, 2):
+        for pair in pairs:
             exact = self.results.get((predicted, tuple(sorted(map(species_id, pair)))), ())
             if exact:
                 historical_pairs.append({"leads": list(pair), "samples": len(exact),
@@ -564,6 +602,10 @@ class PracticeLineup:
         )
         if risk:
             self.lead_reason["psyspam_lead_risk"] = {**risk, "avoid_default_pair": bool(avoid_psyspam)}
+        if lead_pressure:
+            self.lead_reason["opening_pressure"] = lead_pressure
+            if lead_pressure["changed_leads"]:
+                self.lead_reason["reason"] += " Prefer a lead that better survives a possible double target."
         if avoid_psyspam:
             if risk["counters"]:
                 self.lead_reason["reason"] += f" Avoid the default Psyspam lead into {', '.join(risk['counters'])}."

@@ -662,7 +662,40 @@ def test_psyspam_lead_guard_checks_damage_from_revealed_sets():
     assert set(decision["leads"]) != set(roster[:2])
 
 
-def test_psyspam_benchmark_uses_same_snapshot_and_swaps_seats(tmp_path, monkeypatch):
+def test_opening_pressure_changes_the_replacement_for_an_unsafe_psyspam_lead():
+    from examples.llm.pokemon_lineup import PracticeLineup
+
+    def card(species, moves, **stats):
+        return {"species": species, "moves": moves, **stats}
+
+    ours = [card("Iron Bundle", ["Hydro Pump", "Freeze-Dry", "Protect"]),
+            card("Indeedee-F", ["Psychic", "Follow Me"], ability="Psychic Surge"),
+            card("Hatterene", ["Psychic", "Trick Room"]), card("Talonflame", ["Brave Bird", "Tailwind"]),
+            card("Iron Hands", ["Wild Charge", "Drain Punch", "Fake Out"], evs={"hp": 252}),
+            card("Garchomp", ["Earthquake", "Dragon Claw"])]
+    theirs = [card("Arcanine", ["Flare Blitz"], evs={"atk": 252}, nature="Adamant"),
+              card("Iron Valiant", ["Close Combat"], evs={"atk": 252}, nature="Adamant"),
+              card("Rillaboom", ["Wood Hammer"], evs={"atk": 252}, nature="Adamant")]
+    observation = {"your_roster": ours, "opponent_roster": theirs}
+
+    def preview(guard_opening_pressure):
+        planner = PracticeLineup(None, guard_opening_pressure=guard_opening_pressure)
+        planner.observe(observation)
+        planner.openings.update({("arcanine", "ironvaliant"): 2, ("arcanine", "rillaboom"): 1,
+                                 ("ironvaliant", "rillaboom"): 1})
+        return planner.choose([card["species"] for card in ours], observation), planner.lead_reason
+
+    baseline, _ = preview(False)
+    candidate, evidence = preview(True)
+    assert baseline["leads"] == ["Iron Bundle", "Indeedee-F"]
+    assert candidate["leads"] == ["Talonflame", "Iron Hands"]
+    assert set(candidate["bring"][2:]) == {"Hatterene", "Indeedee-F"}
+    assert evidence["opening_pressure"]["original_ko_risk_openers"] == 3
+    assert evidence["opening_pressure"]["chosen_ko_risk_openers"] == 1
+
+
+@pytest.mark.parametrize("mode", ["PSYSPAM_LEADS", "OPENING_PRESSURE"])
+def test_lead_benchmarks_use_same_snapshot_and_swap_seats(tmp_path, monkeypatch, mode):
     from examples import pokemon_benchmark_agent
 
     checkpoint = tmp_path / "checkpoint"
@@ -670,7 +703,9 @@ def test_psyspam_benchmark_uses_same_snapshot_and_swaps_seats(tmp_path, monkeypa
     monkeypatch.setenv("ALLSPARK_BASELINE_MEMORY", str(checkpoint))
     monkeypatch.setenv("ALLSPARK_TRAINED_MEMORY", str(checkpoint))
     monkeypatch.setenv("ALLSPARK_DECISION_LOG_DIR", str(tmp_path / "results"))
-    monkeypatch.setenv("ALLSPARK_COMPARE_PSYSPAM_LEADS", "1")
+    monkeypatch.delenv("ALLSPARK_COMPARE_PSYSPAM_LEADS", raising=False)
+    monkeypatch.delenv("ALLSPARK_COMPARE_OPENING_PRESSURE", raising=False)
+    monkeypatch.setenv(f"ALLSPARK_COMPARE_{mode}", "1")
     monkeypatch.setenv("ALLSPARK_MATCHUP_SEAT", "1")
     monkeypatch.delenv("ALLSPARK_COMPARE_REPLY_POLICY", raising=False)
     created = []
@@ -685,7 +720,9 @@ def test_psyspam_benchmark_uses_same_snapshot_and_swaps_seats(tmp_path, monkeypa
             agent = pokemon_benchmark_agent.create_learning_benchmark()
             agent(None, DecisionContext(session_id, None, "pokemon_vgc_doubles_draft", "agent", seat))
 
-    assert [entry["guard_psyspam_leads"] for entry in created] == [True, False, False, True]
+    alternating = [True, False, False, True]
+    assert [entry["guard_psyspam_leads"] for entry in created] == (alternating if mode == "PSYSPAM_LEADS" else [True] * 4)
+    assert [entry["guard_opening_pressure"] for entry in created] == (alternating if mode == "OPENING_PRESSURE" else [False] * 4)
     assert all(entry["memory_directory"] == checkpoint and entry["project_replies"] for entry in created)
 
 

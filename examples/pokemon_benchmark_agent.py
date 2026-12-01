@@ -84,10 +84,11 @@ def create_learning_benchmark():
     if not baseline_dir.is_dir() or not trained_dir.is_dir():
         raise ValueError("Both evaluation memory snapshots must exist.")
     compare_tactics = os.getenv("ALLSPARK_COMPARE_REPLY_POLICY") == "1"
+    compare_opening = os.getenv("ALLSPARK_COMPARE_OPENING_PRESSURE") == "1"
     compare_psyspam = os.getenv("ALLSPARK_COMPARE_PSYSPAM_LEADS") == "1"
-    if compare_tactics and compare_psyspam:
+    if sum((compare_tactics, compare_psyspam, compare_opening)) > 1:
         raise ValueError("Choose one policy change to evaluate at a time.")
-    compare_policy = compare_tactics or compare_psyspam
+    compare_policy = compare_tactics or compare_psyspam or compare_opening
     if compare_policy and baseline_dir != trained_dir:
         raise ValueError("Use the same frozen memory for both tactical policies.")
     if results_dir in {baseline_dir, trained_dir} or (baseline_dir == trained_dir and not compare_policy):
@@ -120,10 +121,13 @@ def create_learning_benchmark():
             label = "evaluation-trained" if use_trained else "evaluation-baseline"
             if compare_psyspam:
                 label = "psyspam-lead-guard" if use_trained else "psyspam-lead-baseline"
+            elif compare_opening:
+                label = "opening-pressure-guard" if use_trained else "opening-pressure-baseline"
             selected["agent"] = smoke_agent.create_practice_agent(
                 memory_directory=trained_dir if use_trained else baseline_dir, evaluation_label=label,
-                project_replies=compare_psyspam or (compare_tactics and use_trained),
+                project_replies=compare_psyspam or compare_opening or (compare_tactics and use_trained),
                 guard_psyspam_leads=use_trained if compare_psyspam else True,
+                guard_opening_pressure=use_trained if compare_opening else not compare_psyspam,
             )
             print(f"[learning benchmark] Player {context.seat_position + 1}: {label}", flush=True)
         return selected["agent"](state, context)
