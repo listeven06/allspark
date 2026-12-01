@@ -1,0 +1,2758 @@
+{
+  "composition_pool": {
+    "composition": "COMP-07",
+    "band": "one_available",
+    "opponent": [],
+    "available": [
+      "toxapex"
+    ],
+    "owned": [
+      "hatterene"
+    ]
+  },
+  "match": "b01bd57854de79c2daca",
+  "seat": 1,
+  "policy": "guarded-v2",
+  "support_outcomes": [
+    {
+      "turn": 1,
+      "move": "fakeout",
+      "target": "tornadus",
+      "actions_denied": 1
+    }
+  ],
+  "outcome": "lost",
+  "termination_reason": "completed",
+  "our_leads": [
+    "rillaboom",
+    "grimmsnarl"
+  ],
+  "opponent_leads": [
+    "incineroar",
+    "tornadus"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-hatterene",
+      "reason": "Psychic has 2× type effectiveness into revealed Iron Hands. Scored 4.0 points above sylveon.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Iron Hands"
+        ],
+        "viable_compositions": [],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-hatterene",
+          "score": 166.7,
+          "reason": "Psychic has 2× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-sylveon",
+          "score": 162.7,
+          "reason": "Hyper Voice has 2× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "contested",
+            "opponent": [],
+            "available": [
+              "hatterene",
+              "toxapex"
+            ],
+            "owned": [],
+            "outcome_samples": 0
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-bundle",
+          "score": 121.0,
+          "reason": "Freeze-Dry has 1× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-basculegion",
+          "score": 116.1,
+          "reason": "Wave Crash has 1× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-treads",
+          "score": 113.0,
+          "reason": "Earthquake has 2× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-klefki",
+          "score": 108.2,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sylveon",
+      "reason": "Hyper Voice has 2× type effectiveness into revealed Iron Hands. Fits a viable composition; comp-07 has few available counters. Scored 61.6 points above cresselia.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Iron Hands"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Iron Hands"
+        ],
+        "viable_compositions": [
+          "COMP-08",
+          "COMP-04"
+        ],
+        "counter_availability": {
+          "composition": "COMP-07",
+          "band": "one_available",
+          "opponent": [],
+          "available": [
+            "toxapex"
+          ],
+          "owned": [
+            "hatterene"
+          ],
+          "outcome_samples": 0
+        }
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-sylveon",
+          "score": 113.6,
+          "reason": "Hyper Voice has 2× type effectiveness into revealed Iron Hands. Fits a viable composition; comp-07 has few available counters.",
+          "counter_availability": {
+            "composition": "COMP-07",
+            "band": "one_available",
+            "opponent": [],
+            "available": [
+              "toxapex"
+            ],
+            "owned": [
+              "hatterene"
+            ],
+            "outcome_samples": 0
+          }
+        },
+        {
+          "action_id": "draft_pick:vgc-cresselia",
+          "score": 52,
+          "reason": "Adds support or coverage from the remaining legal cards. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-basculegion",
+          "score": 51.0,
+          "reason": "Wave Crash has 1× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-treads",
+          "score": 47.9,
+          "reason": "Earthquake has 2× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-bundle",
+          "score": 47.9,
+          "reason": "Freeze-Dry has 1× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-klefki",
+          "score": 43.1,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-rillaboom",
+      "reason": "Wood Hammer has 2× type effectiveness into revealed Basculegion. Scored 22.7 points above sneasler.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Incineroar",
+          "Iron Hands"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Hands",
+          "Incineroar"
+        ],
+        "viable_compositions": [
+          "COMP-08",
+          "COMP-07"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-rillaboom",
+          "score": 203.2,
+          "reason": "Wood Hammer has 2× type effectiveness into revealed Basculegion.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-sneasler",
+          "score": 180.5,
+          "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-sableye",
+          "score": 144.0,
+          "reason": "Foul Play has 2× type effectiveness into revealed Basculegion.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-bundle",
+          "score": 141.1,
+          "reason": "Hydro Pump has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-wo-chien",
+          "score": 124.0,
+          "reason": "Foul Play has 2× type effectiveness into revealed Basculegion.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-gyarados",
+          "score": 115.4,
+          "reason": "Waterfall has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-sneasler",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar. Fits a viable composition. Scored 31.4 points above iron-bundle.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Incineroar",
+          "Iron Hands"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Basculegion",
+          "Iron Hands",
+          "Incineroar"
+        ],
+        "viable_compositions": [
+          "COMP-08",
+          "COMP-05"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-sneasler",
+          "score": 188.5,
+          "reason": "Close Combat has 2× type effectiveness into revealed Incineroar. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-bundle",
+          "score": 157.1,
+          "reason": "Hydro Pump has 2× type effectiveness into revealed Incineroar. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-gyarados",
+          "score": 107.4,
+          "reason": "Waterfall has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-lucario",
+          "score": 87.7,
+          "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-tornadus",
+          "score": 79.7,
+          "reason": "Bleakwind Storm has 1× type effectiveness into revealed Incineroar. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-sableye",
+          "score": 74.0,
+          "reason": "Foul Play has 2× type effectiveness into revealed Basculegion.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-bundle",
+      "reason": "Hydro Pump has 2× type effectiveness into revealed Iron Treads. Fits a viable composition. Scored 89.3 points above gyarados.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Incineroar",
+          "Iron Hands",
+          "Iron Treads",
+          "Tornadus"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Hands",
+          "Iron Treads"
+        ],
+        "viable_compositions": [
+          "COMP-05",
+          "COMP-08"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-iron-bundle",
+          "score": 164.7,
+          "reason": "Hydro Pump has 2× type effectiveness into revealed Iron Treads. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-gyarados",
+          "score": 75.4,
+          "reason": "Waterfall has 2× type effectiveness into revealed Iron Treads.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-cresselia",
+          "score": 57.8,
+          "reason": "Icy Wind has 2× type effectiveness into revealed Tornadus. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-sableye",
+          "score": 50.8,
+          "reason": "Foul Play has 1× type effectiveness into revealed Tornadus.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-lucario",
+          "score": 43.4,
+          "reason": "Close Combat has 2× type effectiveness into revealed Iron Treads.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-grimmsnarl",
+          "score": 36.7,
+          "reason": "Spirit Break has 1× type effectiveness into revealed Tornadus.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-grimmsnarl",
+      "reason": "Spirit Break has 2× type effectiveness into revealed Iron Hands. Completes part of the composition core; fits a viable composition. Scored 3.2 points above cresselia.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Basculegion",
+          "Incineroar",
+          "Iron Hands",
+          "Iron Treads",
+          "Tornadus"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Tornadus",
+          "Iron Hands",
+          "Iron Treads"
+        ],
+        "viable_compositions": [
+          "COMP-08",
+          "COMP-07"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-grimmsnarl",
+          "score": 55.2,
+          "reason": "Spirit Break has 2× type effectiveness into revealed Iron Hands. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-cresselia",
+          "score": 52,
+          "reason": "Adds support or coverage from the remaining legal cards. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-klefki",
+          "score": 43.1,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Iron Hands. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-gyarados",
+          "score": 28.0,
+          "reason": "Waterfall has 2× type effectiveness into revealed Iron Treads.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-toxapex",
+          "score": 18,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-lucario",
+          "score": 9.4,
+          "reason": "Close Combat has 1× type effectiveness into revealed Iron Hands.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "rillaboom",
+          "grimmsnarl",
+          "sylveon",
+          "hatterene"
+        ],
+        "leads": [
+          "rillaboom",
+          "grimmsnarl"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "ironhands",
+          "tornadus"
+        ],
+        "historical_score": 0.567,
+        "composition": "COMP-07",
+        "scripted_leads": false,
+        "exact_samples": 0,
+        "required_reserves": [],
+        "reason": "Lead with the best available pressure and support pair. Expected leads: ironhands and tornadus."
+      },
+      "training_seat_records": 274
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "fakeout",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Try to stop Bleakwind Storm from hitting the team before the partner can act. Similar support plays scored +10.0 points from 5 seat records.",
+        "slot_1": "Chosen for pressure (1× into incineroar, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 1.0
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            {
+              "species": "tornadus",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Incineroar|Incineroar, L50, M|100/100",
+          "|switch|p1b: Tornadus|Tornadus, L50, M|100/100",
+          "|switch|p2a: Rillaboom|Rillaboom, L50, M|205/205",
+          "|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|202/202",
+          "|turn|1"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "opening",
+        "projection": {
+          "score": 185.6,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.104,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "flareblitz",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 430.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 430.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 185.6,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.104,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 353.6,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 270.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.67,
+                0.836
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "fakeout",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 76.9
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 330.1,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 250.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.402,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 100.4
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "fakeout",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "sylveon"
+              }
+            },
+            "score": 267.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 225.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.505,
+                0.772
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "fakeout",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 163.2
+          },
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 137.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0829,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.753
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 293.3
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 110.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.753
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 320.3
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          80,
+          179
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "rillaboom",
+          "move": "fakeout",
+          "foe": "tornadus",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "incineroar",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "attack_through_drop",
+        "priority_attack"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.10999999999999999,
+          "recoil": 0.0,
+          "ko": false
+        },
+        "slot_1": {
+          "damage": 0.18000000000000005,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "sylveon"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "reflect",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in the reserve and clear any stat drops on the outgoing Pokémon.",
+        "slot_1": "Reduce likely physical damage while the partner makes progress."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "rillaboom",
+              "hp": 0.2097560975609756
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.6
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.89
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p2a: Rillaboom|Fake Out|p1b: Tornadus",
+          "|-damage|p1b: Tornadus|89/100",
+          "|cant|p1b: Tornadus|flinch",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1a: Incineroar",
+          "|-damage|p1a: Incineroar|82/100",
+          "|move|p1a: Incineroar|Flare Blitz|p2a: Rillaboom",
+          "|-damage|p2a: Rillaboom|31/205",
+          "|-damage|p1a: Incineroar|54/100|[from] Recoil",
+          "|-heal|p2a: Rillaboom|43/205|[from] Grassy Terrain",
+          "|-heal|p1a: Incineroar|60/100|[from] Grassy Terrain",
+          "|turn|2"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 119.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.377,
+            0.753
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "flareblitz",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 249.4,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "sylveon"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 249.4,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 119.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.377,
+                0.753
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "reflect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "sylveon"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "reflect",
+                "target": 0
+              }
+            },
+            "score": 249.4,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 119.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.377,
+                0.753
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "hatterene"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 244.6,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 114.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.774,
+                0.245
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 4.8
+          },
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "hatterene"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 244.6,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 114.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.774,
+                0.245
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 4.8
+          },
+          "woodhammer": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "woodhammer",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 134.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.1024,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.753
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 114.8
+          },
+          "grassyglide": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "grassyglide",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 110.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.753
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 139.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical",
+              "flareblitz": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          124,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          80,
+          179
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "field_setup",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "hypervoice",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "lightscreen",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into incineroar, 1× into tornadus, 1.5× STAB).",
+        "slot_1": "Reduce likely special damage while the partner makes progress."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "sylveon",
+              "hp": 1.0
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 0.6584158415841584
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.52
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.89
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|switch|p2a: Sylveon|Sylveon, L50, F|201/201",
+          "|move|p1b: Tornadus|Tailwind|p1b: Tornadus",
+          "|-sidestart|p1: able-p0-35418f 1|move: Tailwind",
+          "|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl",
+          "|-sidestart|p2: able-p1-35418f 1|Reflect",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Grimmsnarl",
+          "|-damage|p2b: Grimmsnarl|121/202",
+          "|-damage|p1a: Incineroar|46/100|[from] Recoil",
+          "|-heal|p1a: Incineroar|52/100|[from] Grassy Terrain",
+          "|-heal|p2b: Grimmsnarl|133/202|[from] Grassy Terrain",
+          "|turn|3"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 41.2,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.453,
+            0.494
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "flareblitz",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 284.6,
+        "alternatives": {
+          "lightscreen": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hypervoice",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 284.6,
+            "setup_points": [
+              0,
+              42.0
+            ],
+            "projection": {
+              "score": 41.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.453,
+                0.494
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hypervoice",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 275.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.377,
+                0.412
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 9.6
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hypervoice",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "hatterene"
+              }
+            },
+            "score": 274.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 2.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.377,
+                0.661
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 10.1
+          },
+          "calmmind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "calmmind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "lightscreen",
+                "target": 0
+              }
+            },
+            "score": 212.9,
+            "setup_points": [
+              65,
+              42.0
+            ],
+            "projection": {
+              "score": 107.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [
+                2
+              ],
+              "estimated_remaining_hp": [
+                0.453,
+                0.494
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 71.7
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 116.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 29.9,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.018
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 167.7
+          }
+        },
+        "active_side_setup": [
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical",
+              "flareblitz": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          80
+        ],
+        "estimated_opponent_speeds": [
+          160,
+          358
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "direct_attack",
+        "field_setup"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "hypervoice",
+          "target": 0
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into incineroar, 1× into tornadus, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (1× into incineroar, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "sylveon",
+              "hp": 0.5621890547263682
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 0.5693069306930693
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 0.19
+            },
+            {
+              "species": "tornadus",
+              "hp": 0.41
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl",
+          "|-sidestart|p2: able-p1-35418f 1|move: Light Screen",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Grimmsnarl|[spread] p2a,p2b",
+          "|-damage|p2a: Sylveon|173/201",
+          "|-damage|p2b: Grimmsnarl|103/202",
+          "|move|p1a: Incineroar|Flare Blitz|p2a: Sylveon",
+          "|-damage|p2a: Sylveon|101/201",
+          "|-damage|p1a: Incineroar|40/100|[from] Recoil",
+          "|move|p2a: Sylveon|Hyper Voice|p1b: Tornadus|[spread] p1a,p1b",
+          "|-damage|p1a: Incineroar|13/100",
+          "|-damage|p1b: Tornadus|41/100",
+          "|-heal|p1a: Incineroar|19/100|[from] Grassy Terrain",
+          "|-heal|p2b: Grimmsnarl|115/202|[from] Grassy Terrain",
+          "|-heal|p2a: Sylveon|113/201|[from] Grassy Terrain",
+          "|turn|4"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.015,
+            0.405
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "flareblitz",
+            "2": "bleakwindstorm"
+          }
+        },
+        "chosen_score": 275.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hypervoice",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 2
+              }
+            },
+            "score": 275.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.015,
+                0.405
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hypervoice",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "hatterene"
+              }
+            },
+            "score": 211.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 9.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.015,
+                0.774
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 64.0
+          },
+          "calmmind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "calmmind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 188.0,
+            "setup_points": [
+              65,
+              0
+            ],
+            "projection": {
+              "score": 50.5,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [
+                1
+              ],
+              "estimated_remaining_hp": [
+                0.015,
+                0.405
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 87.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              }
+            },
+            "score": 107.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 20.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.562,
+                0.011
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "flareblitz",
+                "2": "bleakwindstorm"
+              }
+            },
+            "score_gap": 168.0
+          }
+        },
+        "active_side_setup": [
+          "lightscreen",
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Fake Out": "physical",
+              "Knock Off": "physical",
+              "Flare Blitz": "physical",
+              "flareblitz": "physical"
+            }
+          },
+          "tornadus": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Bleakwind Storm": "special",
+              "bleakwindstorm": "special"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          53,
+          53
+        ],
+        "estimated_opponent_speeds": [
+          160,
+          358
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "incineroar",
+          "target": 1,
+          "target_hp": 0.19,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "shadowball",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "rillaboom"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into basculegion).",
+        "slot_1": "Bring in the reserve and clear any stat drops on the outgoing Pokémon."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "sylveon",
+              "hp": 0.48756218905472637
+            },
+            {
+              "species": "grimmsnarl",
+              "hp": 0.11386138613861387
+            }
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 1.0
+            },
+            {
+              "species": "irontreads",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Grimmsnarl|[spread] p2a,p2b",
+          "|-damage|p2a: Sylveon|86/201",
+          "|-damage|p2b: Grimmsnarl|83/202",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Grimmsnarl",
+          "|-damage|p2b: Grimmsnarl|11/202",
+          "|-damage|p1a: Incineroar|7/100|[from] Recoil",
+          "|move|p2a: Sylveon|Hyper Voice|p1a: Incineroar|[spread] p1a,p1b",
+          "|-damage|p1a: Incineroar|0 fnt",
+          "|-damage|p1b: Tornadus|0 fnt",
+          "|faint|p1a: Incineroar",
+          "|faint|p1b: Tornadus",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1: Incineroar|[notarget]",
+          "|-fail|p2b: Grimmsnarl",
+          "|-heal|p2a: Sylveon|98/201|[from] Grassy Terrain",
+          "|-heal|p2b: Grimmsnarl|23/202|[from] Grassy Terrain",
+          "|switch|p1b: Iron Treads|Iron Treads, L50|100/100",
+          "|switch|p1a: Basculegion|Basculegion, L50, M|100/100",
+          "|-activate|p1b: Iron Treads|ability: Quark Drive|[fromitem]",
+          "|turn|5"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 22.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "wavecrash",
+            "2": "ironhead"
+          }
+        },
+        "chosen_score": 291.5,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "shadowball",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": 291.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 22.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "hypervoice",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": 283.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 22.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 8.2
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": 282.3,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 158.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.488,
+                0.559
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 9.2
+          },
+          "calmmind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "calmmind",
+                "target": 0
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "rillaboom"
+              }
+            },
+            "score": 131.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 22.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 160.0
+          }
+        },
+        "active_side_setup": [
+          "lightscreen",
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical"
+            }
+          },
+          "irontreads": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Iron Head": "physical",
+              "High Horsepower": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          53,
+          40
+        ],
+        "estimated_opponent_speeds": [
+          260,
+          518
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "sylveon",
+          "move": "shadowball",
+          "foe": "basculegion",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "switch_to_reset_offense"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "grimmsnarl"
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "hatterene"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "Bring in a reserve for this board position."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            null
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.97
+            },
+            {
+              "species": "irontreads",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|move|p1b: Tornadus|Bleakwind Storm|p2b: Grimmsnarl|[spread] p2a,p2b",
+          "|-damage|p2a: Sylveon|86/201",
+          "|-damage|p2b: Grimmsnarl|83/202",
+          "|move|p1a: Incineroar|Flare Blitz|p2b: Grimmsnarl",
+          "|-damage|p2b: Grimmsnarl|11/202",
+          "|-damage|p1a: Incineroar|7/100|[from] Recoil",
+          "|move|p2a: Sylveon|Hyper Voice|p1a: Incineroar|[spread] p1a,p1b",
+          "|-damage|p1a: Incineroar|0 fnt",
+          "|-damage|p1b: Tornadus|0 fnt",
+          "|faint|p1a: Incineroar",
+          "|faint|p1b: Tornadus",
+          "|move|p2b: Grimmsnarl|Spirit Break|p1: Incineroar|[notarget]",
+          "|-fail|p2b: Grimmsnarl",
+          "|-heal|p2a: Sylveon|98/201|[from] Grassy Terrain",
+          "|-heal|p2b: Grimmsnarl|23/202|[from] Grassy Terrain",
+          "|switch|p1b: Iron Treads|Iron Treads, L50|100/100",
+          "|switch|p1a: Basculegion|Basculegion, L50, M|100/100",
+          "|-activate|p1b: Iron Treads|ability: Quark Drive|[fromitem]",
+          "|turn|5",
+          "|switch|p2b: Rillaboom|Rillaboom, L50, M|43/205",
+          "|move|p1b: Iron Treads|Iron Head|p2b: Rillaboom",
+          "|-damage|p2b: Rillaboom|0 fnt",
+          "|faint|p2b: Rillaboom",
+          "|move|p1a: Basculegion|Liquidation|p2a: Sylveon",
+          "|-damage|p2a: Sylveon|0 fnt",
+          "|faint|p2a: Sylveon",
+          "|-damage|p1a: Basculegion|91/100|[from] item: Life Orb",
+          "|-heal|p1a: Basculegion|97/100|[from] Grassy Terrain"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": -270.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "wavecrash",
+            "2": "ironhead"
+          }
+        },
+        "chosen_score": -270.0,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "grimmsnarl"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "hatterene"
+              }
+            },
+            "score": -270.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -270.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "hatterene"
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "grimmsnarl"
+              }
+            },
+            "score": -270.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -270.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "wavecrash",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 0.0
+          }
+        },
+        "active_side_setup": [
+          "lightscreen",
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical",
+              "liquidation": "physical"
+            }
+          },
+          "irontreads": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Iron Head": "physical",
+              "High Horsepower": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          null
+        ],
+        "estimated_opponent_speeds": [
+          130,
+          259
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "spiritbreak",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "mysticalfire",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (1× into basculegion, 1.5× STAB).",
+        "slot_1": "Chosen for pressure (2× into irontreads)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "grimmsnarl",
+              "hp": 0.11386138613861387
+            },
+            {
+              "species": "hatterene",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.97
+            },
+            {
+              "species": "irontreads",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|switch|p2b: Rillaboom|Rillaboom, L50, M|43/205",
+          "|move|p1b: Iron Treads|Iron Head|p2b: Rillaboom",
+          "|-damage|p2b: Rillaboom|0 fnt",
+          "|faint|p2b: Rillaboom",
+          "|move|p1a: Basculegion|Liquidation|p2a: Sylveon",
+          "|-damage|p2a: Sylveon|0 fnt",
+          "|faint|p2a: Sylveon",
+          "|-damage|p1a: Basculegion|91/100|[from] item: Life Orb",
+          "|-heal|p1a: Basculegion|97/100|[from] Grassy Terrain",
+          "|switch|p2b: Hatterene|Hatterene, L50, F|164/164",
+          "|switch|p2a: Grimmsnarl|Grimmsnarl, L50, M|23/202",
+          "|turn|6"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0.726
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "aquajet",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 262.5,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 247.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.726
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 15.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "spiritbreak",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              }
+            },
+            "score": 246.4,
+            "setup_points": [
+              0,
+              135
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0.726
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "aquajet",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 16.1
+          }
+        },
+        "active_side_setup": [
+          "lightscreen",
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical",
+              "liquidation": "physical"
+            }
+          },
+          "irontreads": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Iron Head": "physical",
+              "High Horsepower": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          80,
+          44
+        ],
+        "estimated_opponent_speeds": [
+          130,
+          259
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "grimmsnarl",
+          "move": "spiritbreak",
+          "foe": "basculegion",
+          "target": 1,
+          "target_hp": 0.97,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "hatterene",
+          "move": "mysticalfire",
+          "foe": "irontreads",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.83,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 7,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "pass"
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "mysticalfire",
+          "target": 2
+        }
+      },
+      "reasons": {
+        "slot_0": "This slot has no action in the selected turn.",
+        "slot_1": "Chosen for pressure (2× into irontreads)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "hatterene",
+              "hp": 0.40853658536585363
+            }
+          ],
+          [
+            {
+              "species": "basculegion",
+              "hp": 0.87
+            },
+            {
+              "species": "irontreads",
+              "hp": 0.17
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|6",
+          "|move|p1b: Iron Treads|Iron Head|p2b: Hatterene",
+          "|-damage|p2b: Hatterene|67/164",
+          "|move|p1a: Basculegion|Liquidation|p2a: Grimmsnarl",
+          "|-damage|p2a: Grimmsnarl|0 fnt",
+          "|faint|p2a: Grimmsnarl",
+          "|-damage|p1a: Basculegion|87/100|[from] item: Life Orb",
+          "|move|p2b: Hatterene|Mystical Fire|p1b: Iron Treads",
+          "|-damage|p1b: Iron Treads|17/100",
+          "|turn|7"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": "COMP-07",
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 0.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "liquidation",
+            "2": "ironhead"
+          }
+        },
+        "chosen_score": 150.0,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dazzlinggleam",
+                "target": 0
+              }
+            },
+            "score": 135.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "liquidation",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 15.0
+          },
+          "trickroom": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "pass"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "trickroom",
+                "target": 0
+              }
+            },
+            "score": 128.9,
+            "setup_points": [
+              0,
+              130
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "liquidation",
+                "2": "ironhead"
+              }
+            },
+            "score_gap": 21.1
+          }
+        },
+        "active_side_setup": [
+          "lightscreen",
+          "reflect"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "basculegion": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Wave Crash": "physical",
+              "Aqua Jet": "physical",
+              "Liquidation": "physical",
+              "liquidation": "physical"
+            }
+          },
+          "irontreads": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Earthquake": "physical",
+              "Iron Head": "physical",
+              "High Horsepower": "physical",
+              "ironhead": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          44
+        ],
+        "estimated_opponent_speeds": [
+          130,
+          259
+        ]
+      },
+      "move_predictions": {
+        "slot_1": {
+          "user": "hatterene",
+          "move": "mysticalfire",
+          "foe": "irontreads",
+          "target": 2,
+          "target_hp": 0.17,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack"
+      ]
+    }
+  ]
+}
