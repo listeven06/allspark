@@ -6,7 +6,7 @@ from itertools import combinations
 import json
 from pathlib import Path
 
-from examples.llm.pokemon_guide import COMP_IDS, DENIAL_CORES, viable_comps
+from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, DENIAL_CORES, execution_comp, scripted_leads, viable_comps
 from examples.llm.pokemon_learning import completed_records
 from examples.llm.pokemon_matchups import ally_hit_multiplier
 from examples.llm.pokemon_items import offensive_item_multiplier
@@ -352,6 +352,9 @@ class PracticeLineup:
             score = best + 6 * attacks + 4 * utility - 8 * same_role
             name = species_id(card.get("species", ""))
             synergy = []
+            if any(name in CORES.get(comp, ()) for comp in comps):
+                score += 22
+                synergy.append("completes part of the composition core")
             if set(comps) & COMP_IDS.get(name, set()):
                 score += 16
                 synergy.append("fits a viable composition")
@@ -404,6 +407,9 @@ class PracticeLineup:
             key=self.openings.get, default=None,
         )
         threats = predicted or opponent_ids
+        team = {species_id(name) for name in roster}
+        comp = execution_comp(team)
+        scripts = list(scripted_leads(comp))
         expected_intimidate = any(
             species_id(str(self.cards.get(name, {}).get("ability", ""))) == "intimidate" for name in threats
         )
@@ -422,14 +428,20 @@ class PracticeLineup:
             estimates = [(sum(v) + 5) / (len(v) + 10) for v in partial if len(v) >= 4]
             prior = sum(estimates) / len(estimates) if estimates else 0.5
             learned = (sum(record) + 4 * prior) / (len(record) + 4) if len(record) >= 2 else prior
+            names = {species_id(name) for name in pair}
+            danger = sum(max((draft_counter(self.cards[foe], self.cards[ally])[0]
+                              for foe in threats if foe in self.cards), default=0)
+                         for ally in names if ally in self.cards)
+            scripted = names in scripts and danger < 390
             return max(
-                (main[0], bool(support[2]), learned, main[3], main[1] + support[2], main[1])
+                (scripted or main[0], scripted, bool(support[2]), learned, main[3], main[1] + support[2], main[1])
                 for main, support in ((first, second), (second, first))
             )
 
         leads = list(max(combinations(roster, 2), key=score))
         self.lead_reason = {"predicted_opposing_leads": list(predicted or ()),
-                            "historical_score": round(score(leads)[2], 3),
+                            "historical_score": round(score(leads)[3], 3),
+                            "composition": comp, "scripted_leads": {species_id(n) for n in leads} in scripts,
                             "exact_samples": len(self.results.get((predicted, tuple(sorted(map(species_id, leads)))), ()))}
         reserves = [name for name in roster if name not in leads]
         def reserve_score(name):
@@ -441,7 +453,9 @@ class PracticeLineup:
             ability = species_id(str(card.get("ability", "")))
             field_flip = ability in {"grassysurge", "psychicsurge", "drizzle", "drought", "sandstream"}
             defense = self._counter_value(card) if self._defense_threat(opponent_ids) else 0
-            return counter + 8 * len(utility) + 15 * field_flip + 12 * defense
+            core_value = 36 if species_id(name) in CORES.get(comp, ()) else 0
+            flex_value = 12 if species_id(name) in FLEX.get(comp, ()) else 0
+            return counter + 8 * len(utility) + 15 * field_flip + 12 * defense + core_value + flex_value
 
         reserves.sort(key=reserve_score, reverse=True)
         return {"type": "select_lineup", "bring": leads + reserves[:2], "leads": leads}

@@ -179,6 +179,8 @@ class LLMAgent:
         if value is None:
             self._log(f"[llm] {choice.kind}: FALLBACK to a default legal action (no valid model answer in time)")
             return WithReasoning(choice.fallback(), "Fallback: the model gave no valid answer, so a default legal action was played.")
+        if choice.kind == "select_lineup" and self._pokemon_lineup:
+            self._pokemon_bring = value["bring"]
         summary = str(answer.get("reasoning_summary") or "").strip()[:REASONING_CHAR_LIMIT]
         self._log(f"[llm] {choice.kind}: {summary or '(no summary)'}")
         return WithReasoning(value, summary)
@@ -198,13 +200,15 @@ class LLMAgent:
                 choice = _discrete_choice(actions)
                 if lineup and context:
                     fallback = lineup.choose_draft(actions, observation, context.seat_position, context.agent_id)
-                    from examples.llm.pokemon_guide import guide_context, guide_id
+                    from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
                     shortlist = {r["action_id"].removeprefix("draft_pick:vgc-") for r in lineup.draft_rankings}
                     shortlist |= {guide_id(n) for n in lineup.draft_visibility.get("opponent_revealed", [])}
                     return replace(choice, fallback=lambda: fallback, prompt={
                         **choice.prompt, "draft_scoring": lineup.draft_rankings,
                         "draft_evidence": lineup.draft_visibility,
                         "guide": guide_context(shortlist, "draft"),
+                        "composition_playbook": composition_context(lineup.draft_visibility.get("viable_compositions", []),
+                                                                    shortlist, "draft"),
                         "instructions": "Select a legal pick. Give one sentence on coverage, denial, or composition fit.",
                     })
                 return choice
@@ -219,16 +223,18 @@ class LLMAgent:
             )
         if lineup and context and template_type == "doubles_turn":
             return factory(templates[0], state, seat_position=context.seat_position, cards=lineup.cards,
-                           audit=getattr(self, "_turn_audit", None))
+                           audit=getattr(self, "_turn_audit", None), team=getattr(self, "_pokemon_bring", ()))
         choice = factory(templates[0], state)
         if lineup and context and template_type == "select_lineup":
-            from examples.llm.pokemon_guide import guide_context, guide_id
+            from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
             roster = choice.prompt["roster"]
             recommended = lineup.choose(roster, observation, context.seat_position, context.agent_id)
             names = {guide_id(n) for n in roster} | lineup._opponent_ids(observation, context.seat_position, context.agent_id)
+            self._pokemon_bring = recommended["bring"]
             return replace(choice, fallback=lambda: recommended, prompt={
                 **choice.prompt, "recommended_lineup": recommended, "lead_evidence": lineup.lead_reason,
                 "guide": guide_context(names, "preview"),
+                "composition_playbook": composition_context([lineup.lead_reason.get("composition")], names, "preview"),
                 "instructions": "Choose four to bring and two leads. Use the two reserves as closers, pivots, or field-control replacements.",
             })
         return choice

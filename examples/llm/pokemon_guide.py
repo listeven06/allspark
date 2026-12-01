@@ -39,6 +39,42 @@ def guide_context(names, phase):
 
 
 
-def composition_context(ids, names):
-    return [{"id": comp, "relevant_members": [GUIDE[name]["Pokemon"] for name in sorted(names)
-                                              if comp in COMP_IDS.get(name, ())]} for comp in ids]
+with Path(__file__).with_name("vgc_48_team_compositions_master-v3.csv").open(encoding="utf-8-sig", newline="") as source:
+    COMPOSITIONS = {row["Comp_ID"]: row for row in csv.DictReader(source)}
+
+
+def members(text):
+    return {guide_id(name) for name in text.split(",")} & GUIDE.keys()
+
+
+CORES = {key: members(row["Core_4_Must_Draft"]) for key, row in COMPOSITIONS.items()}
+FLEX = {key: members(row["Flex_2_Options"]) for key, row in COMPOSITIONS.items()}
+
+
+def execution_comp(team):
+    """Prefer a core that the current roster can actually field."""
+    eligible = [key for key in COMPOSITIONS if len(team & CORES[key]) >= 2]
+    return max(eligible, key=lambda key: (len(team & CORES[key]), len(team & FLEX[key])), default=None)
+
+
+def scripted_leads(comp):
+    row = COMPOSITIONS.get(comp, {})
+    for script in row.get("Lead_Pair_Scripts", "").split(";"):
+        match = re.match(r"Lead (.+?) \+ (.+?)(?: \(.*|$)", script.strip())
+        if match:
+            for first in match[1].split("/"):
+                for second in match[2].split("/"):
+                    yield {guide_id(first), guide_id(second)}
+
+
+def composition_context(ids, names, phase="battle"):
+    fields = {
+        "draft": ("Core_4_Must_Draft", "Flex_2_Options", "Draft_Pivot_If_Key_Piece_Sniped", "Draft_Counter_Priority_Order"),
+        "preview": ("Playstyle_Identity", "Lead_Pair_Scripts", "How_To_Play_Hard_Matchups", "Worst_Matchups_Vulnerable_To"),
+        "battle": ("Playstyle_Identity", "Turn1_Execution_Protocol", "Turn2_To_Endgame_Loop",
+                   "Mandatory_Move_Priorities_And_DoNotClick", "How_To_Play_Hard_Matchups"),
+    }[phase]
+    return [{"id": comp, "name": COMPOSITIONS[comp]["Archetype_Name"],
+             "available_members": [GUIDE[name]["Pokemon"] for name in sorted(names & (CORES[comp] | FLEX[comp]))],
+             **{key: COMPOSITIONS[comp][key] for key in fields}}
+            for comp in ids if comp in COMPOSITIONS]

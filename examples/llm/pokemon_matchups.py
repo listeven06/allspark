@@ -591,9 +591,15 @@ def _setup_value(option, own, partner, threats):
     if category:
         count = threats.count(category)
         item = _id(str((own.get("active") or {}).get("item") or ""))
-        return (75 + 45 * (count - 1)) * (1.2 if item == "lightclay" else 1) if count else 0
+        return (75 + 45 * (count - 1)) * (1.2 if item == "lightclay" else 1) + option.get("composition_setup", 0) if count else 0
     if move in {"tailwind", "trickroom"}:
-        return option.get("speed_control_value", 0)
+        bonus = option.get("composition_setup", 0)
+        if move == "trickroom" and bonus:
+            covered = partner.get("move_id") in {"followme", "ragepowder"}
+            covered |= risky_move_plan({"risk_after_move": True}, partner) == "risky_attack_with_cover"
+            if not covered and own.get("incoming_type_pressure", 0) > 2:
+                bonus = 0
+        return option.get("speed_control_value", 0) + bonus
     stat = BOOST_STAT.get(move)
     if not stat or not any(o.get("damage_stat") == stat and _pressure(o) > 0 for o in own["options"]):
         return 0
@@ -743,7 +749,11 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
             setup_scores = tuple(value * 0.35 if option.get("move_id") in {"reflect", "lightscreen"} else value
                                  for option, value in zip((first, second), setup_scores))
             score += reply["score"]
-        score += sum(setup_scores) + first.get("disruption_value", 0) + second.get("disruption_value", 0)
+        score += sum(setup_scores)
+        score += sum(o.get("disruption_value", 0) + o.get("composition_positioning", 0) for o in (first, second))
+        for setup, cover in ((first, second), (second, first)):
+            if setup.get("move_id") == "trickroom" and setup.get("composition_setup") and cover.get("move_id") == "protect":
+                score += 24
         score += _priority_value(first, first_score) + _priority_value(second, second_score)
         score += _status_value(first, second, second_score) + _status_value(second, first, first_score)
         score += _support_value(first, second_score)

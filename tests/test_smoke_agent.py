@@ -560,3 +560,18 @@ def test_observed_protect_and_wide_guard_get_turn_error_tags():
                                         "|move|p1b: C|Rock Slide|p2b: D",
                                         "|-activate|p2b: D|move: Wide Guard"])
     assert decision["error_tags"] == ["attack_blocked_by_protect", "attacked_into_wide_guard"]
+
+
+def test_composition_plan_prefers_revealed_psyspam_leads():
+    from examples.llm.pokemon_guide import COMPOSITIONS, composition_context, execution_comp
+    from examples.llm.pokemon_lineup import PracticeLineup
+
+    roster = ["Hatterene", "Indeedee-F", "Ursaluna", "Milotic", "Gyarados", "Archaludon"]
+    assert len(COMPOSITIONS) == 12
+    assert execution_comp({"hatterene", "indeedeef", "ursaluna"}) == "COMP-04"
+    choice = PracticeLineup(None).choose(roster, {})
+    assert set(choice["leads"]) == {"Hatterene", "Indeedee-F"}
+    assert "Ursaluna" in choice["bring"]
+    context = composition_context(["COMP-04"], {"hatterene", "indeedeef"}, "battle")
+    assert "Trick Room" in context[0]["Turn1_Execution_Protocol"]
+    assert len(context) == 1

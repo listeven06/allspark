@@ -13,7 +13,7 @@ from examples.llm.pokemon_turn_outcomes import hp_band
 from examples.llm.pokemon_projection import acts_first, combatant, prepare_projection
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_lineup import DRAFT_DATA, PracticeLineup, card_role, card_types, draft_attacks, draft_rosters
-from examples.llm.pokemon_guide import composition_context, guide_context, viable_comps
+from examples.llm.pokemon_guide import composition_context, execution_comp, guide_context, viable_comps
 from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, matchup_key, train_battle_policy
 from examples.llm.pokemon_matchups import (
@@ -224,7 +224,7 @@ def _current_stages(pokemon, logged):
     }
 
 
-def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None, audit=None, project_replies=True):
+def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None, audit=None, project_replies=True, team=()):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -364,6 +364,12 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         for slot in choice.prompt["slots"] if isinstance((active := slot.get("active")), dict)
         and isinstance(active.get("species"), str) and active.get("types") and not active.get("is_terastallized")
     }
+    team_names = {_species_id(name) for name in team}
+    comp = execution_comp(team_names)
+    room_team = {"ursaluna", "torkoal", "ironhands", "hatterene", "porygon2", "amoonguss"}
+    slow_reserves = [speed_for({"species": name}, {}, False) for name in sorted(team_names & room_team)]
+    useful_room = not trick_room and any(speed and any(foe and foe > speed for foe in foe_speeds)
+                                       for speed in slow_reserves)
     for slot in choice.prompt["slots"]:
         key = f"slot_{slot['slot']}"
         candidates = []
@@ -468,6 +474,17 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                         )
                     )
                 )
+                composition_positioning = 0
+                if option.get("type") == "switch":
+                    weather_setter = {"COMP-03": ("drizzle", "rain"), "COMP-06": ("drought", "sun"),
+                                      "COMP-12": ("sandstream", "sandstorm")}.get(comp)
+                    if weather_setter and weather != weather_setter[1] and (
+                            _species_id(str(option.get("ability") or "")) == weather_setter[0]):
+                        composition_positioning = 30
+                if comp == "COMP-01" and move in {"partingshot", "uturn"} and any(
+                    o.get("type") == "switch" for o in slot["options"]
+                ):
+                    composition_positioning = 18
                 contact_risk = 0
                 if move in DRAFT_DATA["contact_moves"] and isinstance(foe, dict):
                     contact_risk = (1 / 6 if _species_id(str(foe.get("item") or "")) == "rockyhelmet" else 0)
@@ -481,6 +498,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     {
                         **details,
                         "target": label,
+                        **({"composition_positioning": composition_positioning} if composition_positioning else {}),
+                        **({"composition_setup": 72} if comp in {"COMP-04", "COMP-08"} and useful_room
+                           and move == "trickroom" else {}),
+                        **({"composition_setup": 28} if comp == "COMP-02" and move == "tailwind"
+                           and option.get("speed_control_value", 0) else {}),
+                        **({"composition_setup": 30} if comp == "COMP-07" and move in {"reflect", "lightscreen"}
+                           and ({"reflect": "physical", "lightscreen": "special"}[move] in threats) else {}),
                         **({"contact_risk": 130 * contact_risk, "contact_hp_cost_fraction": round(contact_risk, 3)}
                            if contact_risk else {}),
                         **({"bypasses_protect": True} if move in DRAFT_DATA["contact_moves"]
@@ -643,7 +667,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                                       and line.startswith(("|turn|", "|move|", "|faint|", "|-activate|", "|-block|", "|switch|", "|drag|", "|replace|", "|-sidestart|",
                                                            "|-damage|", "|-heal|", "|-sethp|", "|-immune|", "|-miss|",
                                                            "|-fail|", "|cant|", "|upkeep|", "|-weather|", "|-status|"))]
-        audit.update(projection=selected_projection, chosen_score=selected_score, alternatives=alternatives,
+        audit.update(composition=comp, composition_phase="opening" if current_turn == 1 else "midgame_or_endgame",
+                     projection=selected_projection, chosen_score=selected_score, alternatives=alternatives,
                      active_side_setup=sorted(active_setup), opposing_attack_categories=threats,
                      opposing_attack_evidence=threat_evidence,
                      estimated_ally_speeds=own_speeds, estimated_opponent_speeds=foe_speeds)
@@ -658,7 +683,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                          if isinstance(mon, str) or isinstance(mon, dict) and isinstance(mon.get("species"), str)}
     opponent_reserves -= foe_names
     visible_names = own_names | foe_names | own_bench_names | opponent_reserves
-    comp_ids = viable_comps(own_names, own_bench_names)
+    comp_ids = [comp] if comp else viable_comps(own_names, own_bench_names)
     speed_rows = [{"species": (slot.get("active") or {}).get("species"), "side": "ally", "speed": speed}
                   for slot, speed in zip(slots, own_speeds) if speed is not None]
     speed_rows += [{"species": foe.get("species"), "side": "foe", "speed": speed}
@@ -679,6 +704,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                            "Check post-switch ally damage, contact chip and Glaive Rush exposure."] if matchup_facts else [],
             "speed_order": {"trick_room": trick_room, "normal_priority": speed_rows, "reserve_on_entry": bench_speeds},
             "strategy_guide": guide_context(visible_names, "battle") if matchup_facts else {},
+            "composition_phase": "opening" if current_turn == 1 else "midgame_or_endgame",
             "relevant_compositions": composition_context(comp_ids, visible_names) if matchup_facts else [],
             "revealed_opponent_roster_candidates": sorted(opponent_reserves),
 
@@ -696,6 +722,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "Use speed_order for same-priority actions. Equal speeds are ties. "
                     "Check the damage labels, Protect, redirection, priority blockers and the strongest opposing reply. "
                     "Use reasoning_summary to state the speed advantage, biggest threat and turn goal in 2 or 3 short lines. "
+                    "Use the applicable composition phase plan when its required Pokemon and moves are present. "
                     "Choose the pair that best advances the next turn. Treat unrevealed targets, moves and reserve selections as uncertain. "
                     "Check friendly fire after switches. "
                     "Guide notes describe typical play. The live fields and listed legal moves decide this turn. "

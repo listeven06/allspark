@@ -210,6 +210,7 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
     opening_name = f"{time_ns()}-{uuid4().hex[:8]}"
     decisions = []
     terminal_events = []
+    selected_team = []
 
     def play(state, context):
         action = state.legal_actions[0] if state.legal_actions else None
@@ -219,6 +220,7 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
             template = _template(action, "select_lineup")
             _select_lineup(template)
             decision = lineup.choose(template["roster"], observation, context.seat_position, context.agent_id)
+            selected_team[:] = decision["bring"]
             decisions.append({"phase": "team_preview", "action": decision, "lead_evidence": lineup.lead_reason,
                               "training_seat_records": battle_policy.sample_count})
             print(f"[practice] leads: {', '.join(decision['leads'])}", flush=True)
@@ -237,7 +239,7 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
         lineup.record_opening(observation, opening_name)
         audit = {}
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards,
-                                         battle_policy=battle_policy, audit=audit, project_replies=project_replies)
+                                         battle_policy=battle_policy, audit=audit, project_replies=project_replies, team=selected_team)
         for slot in choice.prompt["slots"]:
             active = slot.get("active") or {}
             if active.get("species") and active.get("types") and not active.get("is_terastallized"):
