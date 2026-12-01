@@ -49,7 +49,7 @@ TARGET_POSITIONS = {
     0: "No selected target",
 }
 ALLY_HEALING_ATTACKS = {"pollenpuff"}
-FOE_STATUS_MOVES = {"leechseed"}
+FOE_STATUS_MOVES = {"leechseed", "partingshot"}
 DISRUPTION = {"taunt", "encore"}
 SETUP_CONDITIONS = {"tailwind", "reflect", "lightscreen", "auroraveil"}
 PAIRED_SPECIES = ("dondozo", "tatsugiri")
@@ -501,13 +501,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 )
                 hits_partner = (
                     target_id == partner_target
-                    and (
-                        option.get("move_id") in FOE_STATUS_MOVES
-                        or (
-                            option.get("category", "").lower() in {"physical", "special"}
-                            and option.get("move_id") not in ALLY_HEALING_ATTACKS
-                        )
-                    )
+                    and option.get("category", "").lower() in {"physical", "special"}
+                    and move not in ALLY_HEALING_ATTACKS
                 )
                 composition_positioning = 0
                 if option.get("type") == "switch":
@@ -587,7 +582,11 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 if immune_reserves:
                     details["choice_lock_risk"] = 22
                     details["immune_opponent_reserves"] = immune_reserves
-        retained = [item for item in candidates if not item[0]] or candidates
+        # Keep ally debuffs out even when all remaining actions have soft warnings.
+        without_ally_debuffs = [item for item in candidates
+                                if item[1].get("move_id") not in FOE_STATUS_MOVES or item[2]["target"] not in (-1, -2)]
+        allowed = without_ally_debuffs or candidates
+        retained = [item for item in allowed if not item[0]] or allowed
         available = [{"id": index, **details} for index, (_, details, _) in enumerate(retained)]
         answers[key] = [answer for _, _, answer in retained]
         slots.append({
@@ -799,6 +798,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "If Leftovers favors the opponent, avoid Protect plus Protect or Protect plus Pass unless waiting has a concrete payoff. "
                     "Keep pressure on the recovering target or let one partner attack while the threatened partner protects. "
                     "Check friendly fire after switches. "
+                    "Target only opponents with Parting Shot. Switch directly if no opponent is a good target. "
                     "Guide notes describe typical play. The live fields and listed legal moves decide this turn. "
                     if matchup_facts else "Use the active Pokémon, HP and field effects shown in the state. "
                 ) + "Choose different reserves if both slots switch."

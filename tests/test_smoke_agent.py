@@ -348,6 +348,29 @@ def _status(name):
     return {**_move(name, []), "category": "status", "base_power": 0}
 
 
+@pytest.mark.parametrize("slot,ally_target", [(0, -2), (1, -1)])
+def test_numbered_parting_shot_excludes_ally_targets(slot, ally_target):
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    parting_shot = {**_status("partingshot"), "targets": [ally_target, 1], "target_options": [
+        {"target": ally_target, "side": "ally", "species": "Grimmsnarl"},
+        {"target": 1, "side": "foe", "species": "Tyranitar"},
+    ]}
+    options = [[_status("protect")], [_status("protect")]]
+    options[slot] = [parting_shot]
+    state = _state(_doubles(*options))
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0)
+    assert [option["target_position"] for option in choice.prompt["slots"][slot]["options"]] == [1]
+    assert choice.build({"slot_0": 0, "slot_1": 0})[f"slot_{slot}"]["target"] == 1
+    assert choice.fallback()[f"slot_{slot}"]["target"] == 1
+
+    ally_only = {**parting_shot, "targets": [ally_target], "target_options": parting_shot["target_options"][:1]}
+    options[slot] = [ally_only, _switch("milotic")]
+    state = _state(_doubles(*options))
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0)
+    assert choice.fallback()[f"slot_{slot}"] == _switch("milotic")
+
+
 @pytest.mark.parametrize("lost_item", [False, True])
 @pytest.mark.parametrize("solo", [False, True])
 def test_protect_stall_accounts_for_revealed_leftovers(lost_item, solo):
