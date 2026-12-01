@@ -12,7 +12,7 @@ from examples.llm import pokemon
 from examples.llm.pokemon_projection import combatant, prepare_projection
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_lineup import DRAFT_DATA, card_role, card_types, draft_attacks, draft_rosters
-from examples.llm.pokemon_learning import BOOST_STAT, train_battle_policy
+from examples.llm.pokemon_learning import BOOST_STAT, matchup_key, train_battle_policy
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
@@ -501,6 +501,18 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         return choice.fallback()
 
     learned = battle_policy.adjustments if matchup_facts and battle_policy else {}
+    if matchup_facts and battle_policy and battle_policy.matchup_adjustments:
+        for slot in slots:
+            user = (slot.get("active") or {}).get("species")
+            for option in slot["options"]:
+                pos = option.get("target_position")
+                if pos not in (1, 2) or pos > len(foes) or not foes[pos - 1]:
+                    continue
+                key = matchup_key(user, option.get("move_id"), foes[pos - 1].get("species"))
+                if key in battle_policy.matchup_adjustments:
+                    points, samples = battle_policy.matchup_adjustments[key]
+                    option["matchup_adjustment"] = points
+                    option["matchup_samples"] = samples
     projection = None
     if project_replies and matchup_facts:
         projected_speeds = [speed_for(foe, foe.get("stat_stages", {}), foe_wind) if foe else None for foe in foes]

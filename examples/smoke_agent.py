@@ -131,6 +131,8 @@ def _practice_reasons(choice, decision):
                      for target in targets if target.get("type_multiplier") is not None]
             if option.get("stab_multiplier"):
                 facts.append(f"{option['stab_multiplier']:g}× STAB")
+            if option.get("matchup_samples"):
+                facts.append(f"{option['matchup_adjustment']:+.1f} points from {option['matchup_samples']} prior seat outcomes")
             if option.get("estimated_recoil_hp_fraction"):
                 facts.append(f"estimated recoil {option['estimated_recoil_hp_fraction']:.0%} of maximum HP")
             if move == "grassyglide" and any((t.get("rough_damage_hp_fraction") or [0])[0] >= t["hp_fraction"]
@@ -154,13 +156,15 @@ def _practice_reasons(choice, decision):
 def create_practice_agent(*, memory_directory=None, evaluation_label=None, project_replies=True):
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
     from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
-    from examples.llm.pokemon_learning import chosen_features, train_battle_policy
+    from examples.llm.pokemon_learning import chosen_features, completed_records, train_battle_policy
     from examples.llm.pokemon_lineup import PracticeLineup, species_id
 
-    lineup = PracticeLineup(os.getenv("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces",
-                            memory_directory=memory_directory,
-                            learn_opening_pick=os.getenv("ALLSPARK_LEARN_OPENING_PICK") == "1")
-    battle_policy = train_battle_policy(memory_directory if memory_directory is not None else lineup.directory)
+    directory = os.getenv("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces"
+    live = evaluation_label is None and memory_directory is None
+    records = list(completed_records(memory_directory or directory, include_experiments=live))
+    lineup = PracticeLineup(directory, memory_directory=memory_directory, records=records,
+                            learn_opening_pick=os.getenv("ALLSPARK_LEARN_OPENING_PICK", "1" if live else "0") == "1")
+    battle_policy = train_battle_policy(None, records=records)
 
     def guarded_draft(state, context):
         if state.legal_actions and all(action.action_id.startswith("draft_pick:") for action in state.legal_actions):
@@ -180,7 +184,8 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
             template = _template(action, "select_lineup")
             _select_lineup(template)
             decision = lineup.choose(template["roster"], observation, context.seat_position, context.agent_id)
-            decisions.append({"phase": "team_preview", "action": decision})
+            decisions.append({"phase": "team_preview", "action": decision, "lead_evidence": lineup.lead_reason,
+                              "training_seat_records": battle_policy.sample_count})
             print(f"[practice] leads: {', '.join(decision['leads'])}", flush=True)
             return decision
         if action is None or action.action_id != "doubles_turn":
@@ -220,8 +225,7 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
             lineup.record_result(outcome, context, decisions, termination_reason, policy=evaluation_label)
             return
         lineup.record_result(outcome, context, decisions, termination_reason)
-        trained = train_battle_policy(lineup.directory)
-        print(f"[learning] Refitted battle policy on {trained.sample_count} completed seat records.", flush=True)
+        print("[learning] Saved result for the next match to learn from.", flush=True)
 
     play.on_match_end = on_match_end
     return play

@@ -1,7 +1,7 @@
 """Train small, bounded battle-policy adjustments from completed matches."""
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 from pathlib import Path
 
@@ -17,27 +17,64 @@ TRAINING_OUTCOMES = {"won": 1, "lost": 0, "drew": 0.5}
 class BattlePolicy:
     adjustments: dict[str, float]
     sample_count: int
+    matchup_adjustments: dict[tuple[str, str, str], tuple[float, int]] = field(default_factory=dict)
 
 
-def train_battle_policy(directory):
+def completed_records(directory, *, include_experiments=False):
+    """Read each finished seat once. Frozen checkpoints are always read directly."""
     if directory is None:
-        return BattlePolicy({}, 0)
-    observations = defaultdict(list)
-    outcomes = []
-    directory = Path(directory)
-    paths = sorted(directory.glob("practice-result-*.json"), key=lambda path: path.stat().st_mtime, reverse=True)
-    for path in paths[:200]:
-        try:
-            row = json.loads(path.read_text(encoding="utf-8"))
-            if row.get("termination_reason") != "completed":
+        return
+    root = Path(directory)
+    folders = [root]
+    if include_experiments and root.is_dir():
+        folders.extend(sorted(d for d in root.iterdir() if d.is_dir() and
+                              (d.name.startswith("evaluation-") or "-diagnostic-" in d.name)))
+    seen = set()
+    for folder in folders:
+        for path in sorted(folder.glob("practice-result-*.json")):
+            try:
+                row = json.loads(path.read_text(encoding="utf-8"))
+                identity = (row["match"], row["seat"])
+                if (identity in seen or row.get("termination_reason") != "completed"
+                        or row["outcome"] not in TRAINING_OUTCOMES or not isinstance(row["decisions"], list)):
+                    continue
+                seen.add(identity)
+                yield row
+            except (KeyError, OSError, ValueError, TypeError):
                 continue
-            outcome = TRAINING_OUTCOMES[row["outcome"]]
-            features = {
-                feature for decision in row["decisions"] for feature in decision.get("features", ())
-                if isinstance(feature, str)
-            }
-        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+
+
+def matchup_key(user, move, target):
+    if not all(isinstance(x, str) and x for x in (user, move, target)):
+        return None
+    return tuple("".join(c for c in x.lower() if c.isalnum()) for x in (user, move, target))
+
+
+def observed_matchups(decision):
+    board = (decision.get("comparison") or {}).get("observed_board")
+    if not board or len(board) != 2:
+        return
+    allies, foes = board
+    for i, ally in enumerate(allies):
+        action = decision.get("action", {}).get(f"slot_{i}", {})
+        target = action.get("target")
+        if not ally or target not in (1, 2) or target > len(foes) or not foes[target - 1]:
             continue
+        key = matchup_key(ally.get("species"), action.get("move_id"), foes[target - 1].get("species"))
+        if key:
+            yield key
+
+
+def train_battle_policy(directory, *, records=None):
+    observations = defaultdict(list)
+    matchups = defaultdict(list)
+    outcomes = []
+    for row in completed_records(directory) if records is None else records:
+        outcome = TRAINING_OUTCOMES[row["outcome"]]
+        features = {feature for decision in row["decisions"] for feature in decision.get("features", ())
+                    if isinstance(feature, str)}
+        for key in {key for d in row["decisions"] if d.get("phase") == "moving" for key in observed_matchups(d)}:
+            matchups[key].append(outcome)
         if not features:
             continue
         outcomes.append(outcome)
@@ -51,7 +88,11 @@ def train_battle_policy(directory):
         feature: round(max(-25, min(25, 60 * (sum(results) - baseline * len(results)) / (len(results) + 6))), 2)
         for feature, results in observations.items() if len(results) >= 4
     }
-    return BattlePolicy(adjustments, len(outcomes))
+    matchup_adjustments = {
+        key: (round(30 * (sum(results) - baseline * len(results)) / (len(results) + 10), 2), len(results))
+        for key, results in matchups.items() if len(results) >= 4
+    }
+    return BattlePolicy(adjustments, len(outcomes), matchup_adjustments)
 
 
 def battle_feature(option, slot):

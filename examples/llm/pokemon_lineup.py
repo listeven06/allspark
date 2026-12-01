@@ -6,6 +6,7 @@ from itertools import combinations
 import json
 from pathlib import Path
 
+from examples.llm.pokemon_learning import completed_records
 from examples.llm.pokemon_matchups import type_multiplier
 
 
@@ -124,7 +125,7 @@ def _load_observations(directory, prefix, size):
 
 
 class PracticeLineup:
-    def __init__(self, directory, *, memory_directory=None, learn_opening_pick=False):
+    def __init__(self, directory, *, memory_directory=None, learn_opening_pick=False, records=None):
         self.cards = {}
         self.directory = Path(directory) if directory else None
         memory = Path(memory_directory) if memory_directory is not None else self.directory
@@ -141,20 +142,23 @@ class PracticeLineup:
         self.learn_opening_pick = learn_opening_pick
         self.drafted_results = defaultdict(list)
         self.first_pick_results = defaultdict(list)
-        if memory is not None:
-            for path in sorted(memory.glob("practice-result-*.json")):
-                try:
-                    row = json.loads(path.read_text(encoding="utf-8"))
-                    outcome = OUTCOME_POINTS[row["outcome"]]
-                    theirs = tuple(sorted(map(species_id, row["opponent_leads"])))
-                    ours = tuple(sorted(map(species_id, row["our_leads"])))
-                    if (row["policy"] == PRACTICE_POLICY and row.get("termination_reason") == "completed"
-                            and len(theirs) == len(ours) == 2):
-                        self.results.setdefault((theirs, ours), []).append(outcome)
-                    if self.learn_opening_pick and row["policy"] == PRACTICE_POLICY and row.get("termination_reason") == "completed":
-                        self._observe_draft_result(row.get("decisions", ()), outcome)
-                except (KeyError, OSError, TypeError, ValueError, AttributeError):
-                    continue
+        self.lead_matchups = defaultdict(list)
+        self.lead_reason = {}
+        historical_openings = Counter()
+        for row in completed_records(memory) if records is None else records:
+            outcome = OUTCOME_POINTS[row["outcome"]]
+            theirs = tuple(sorted(map(species_id, row.get("opponent_leads") or ())))
+            ours = tuple(sorted(map(species_id, row.get("our_leads") or ())))
+            if len(theirs) == len(ours) == 2:
+                historical_openings[theirs] += 1
+                self.results.setdefault((theirs, ours), []).append(outcome)
+                for ally in set(ours):
+                    for foe in set(theirs):
+                        self.lead_matchups[ally, foe].append(outcome)
+            if self.learn_opening_pick:
+                self._observe_draft_result(row["decisions"], outcome)
+        # Each completed result may also have a standalone opening trace.
+        self.openings |= historical_openings
 
     def _observe_draft_result(self, decisions, outcome):
         picks = [row for row in decisions if row["phase"] == "draft" and isinstance(row.get("action"), str)
@@ -350,13 +354,19 @@ class PracticeLineup:
             first, second = map(roles, pair)
             record = self.results.get((predicted, tuple(sorted(map(species_id, pair)))), ())
             # Require repeat evidence and shrink small samples toward an even matchup.
-            learned = (sum(record) + 2) / (len(record) + 4) if len(record) >= 2 else 0.5
+            partial = [self.lead_matchups.get((species_id(ally), foe), ()) for ally in pair for foe in threats]
+            estimates = [(sum(v) + 5) / (len(v) + 10) for v in partial if len(v) >= 4]
+            prior = sum(estimates) / len(estimates) if estimates else 0.5
+            learned = (sum(record) + 4 * prior) / (len(record) + 4) if len(record) >= 2 else prior
             return max(
                 (main[0], bool(support[2]), learned, main[3], main[1] + support[2], main[1])
                 for main, support in ((first, second), (second, first))
             )
 
         leads = list(max(combinations(roster, 2), key=score))
+        self.lead_reason = {"predicted_opposing_leads": list(predicted or ()),
+                            "historical_score": round(score(leads)[2], 3),
+                            "exact_samples": len(self.results.get((predicted, tuple(sorted(map(species_id, leads)))), ()))}
         reserves = [name for name in roster if name not in leads]
         if self._defense_threat(opponent_ids):
             reserves.sort(key=lambda name: -self._counter_value(self.cards.get(species_id(name), {})))

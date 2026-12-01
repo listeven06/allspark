@@ -446,3 +446,33 @@ def test_sucker_punch_can_still_hit_the_attacking_partner():
     assert forecast["sucker_punch_avoided_slots"][1] == [0]
     first, second = forecast["estimated_remaining_hp"]
     assert first == 1 and second < 1
+
+
+
+def test_recurring_memory_counts_each_completed_seat_once(tmp_path):
+    import json
+    from examples.llm.pokemon_learning import completed_records, train_battle_policy
+    from examples.llm.pokemon_lineup import PracticeLineup
+
+    archive = tmp_path / "evaluation-test"
+    archive.mkdir()
+    decision = {"phase": "moving", "features": ["direct_attack"],
+                "comparison": {"observed_board": [[{"species": "Iron Hands"}], [{"species": "Incineroar"}]]},
+                "action": {"slot_0": {"type": "move", "move_id": "closecombat", "target": 1}}}
+    row = {"seat": 0, "termination_reason": "completed", "outcome": "won",
+           "our_leads": ["Iron Hands", "Sylveon"], "opponent_leads": ["Incineroar", "Klefki"],
+           "decisions": [decision, decision]}
+    for i in range(4):
+        (archive / f"practice-result-{i}.json").write_text(json.dumps({**row, "match": str(i)}))
+    (tmp_path / "practice-result-copy.json").write_text(json.dumps({**row, "match": "0"}))
+    (archive / "practice-result-incomplete.json").write_text(json.dumps({**row, "match": "x", "termination_reason": "timeout"}))
+    (archive / "practice-result-loss.json").write_text(json.dumps({**row, "match": "loss", "outcome": "lost",
+                                                                 "decisions": [{"features": ["ordinary_switch"]}]}))
+    rows = list(completed_records(tmp_path, include_experiments=True))
+    assert len(rows) == 5
+    assert len(list(completed_records(tmp_path))) == 1
+    policy = train_battle_policy(None, records=rows)
+    points, samples = policy.matchup_adjustments["ironhands", "closecombat", "incineroar"]
+    assert samples == 4 and points > 0
+    lineup = PracticeLineup(None, records=rows)
+    assert len(lineup.results[(("incineroar", "klefki"), ("ironhands", "sylveon"))]) == 5

@@ -696,6 +696,8 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
         score -= friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity, terrain)
         score -= friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity, terrain)
         if score > 0 or all_pairs:
+            if score > 0:
+                score += sum(o.get("matchup_adjustment", 0) for o in (first, second))
             if learned and score > 0:
                 score += sum(learned.get(feature, 0) for option, slot in zip((first, second), slots)
                              if (feature := battle_feature(option, slot)))
