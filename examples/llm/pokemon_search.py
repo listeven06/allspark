@@ -12,6 +12,7 @@ from examples.llm.pokemon_matchups import (ALLY_SPREAD, FOE_SPREAD, estimated_sp
                                           positive_priority, priority_blocked, stage_multiplier, status_blocked)
 from examples.llm.pokemon_presets import preset_card, preset_move_names, species_id
 from examples.llm.pokemon_projection import combatant
+from examples.llm.pokemon_replay_priors import replay_weight
 
 
 PROTECT = {"protect", "detect"}
@@ -19,6 +20,7 @@ REDIRECT = {"followme", "ragepowder"}
 PRIORITY = {"helpinghand": 5, "protect": 4, "detect": 4, "fakeout": 3, "wideguard": 3,
             "followme": 2, "ragepowder": 2, "extremespeed": 2, "suckerpunch": 1, "trickroom": -7}
 DISABLE = {"spore", "sleeppowder", "hypnosis", "thunderwave", "willowisp"}
+REPLAY_REPLIES = set(DRAFT_DATA["moves"]) | PROTECT | REDIRECT | DISABLE | {"wideguard", "tailwind", "trickroom"}
 PASS = {"type": "pass"}
 MAX_CANDIDATES = 10
 
@@ -80,7 +82,7 @@ def _damage(action, mon, targets, target, terrain, gravity, wide_guard=False):
     return hits
 
 
-def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_success, last_move):
+def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_success, last_move, priors=None, phase="later"):
     if not _health(foe):
         return [PASS]
     by_target = {}
@@ -96,6 +98,9 @@ def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_su
                 damage = sum(hit for _, hit, _ in _damage(action, foe, allies, target, terrain, gravity))
                 # Retain tied targeted alternatives so coordinated double-targets remain possible.
                 weight = damage + .12 * (move == "fakeout") + .02 * (move == last_move)
+                if priors:
+                    opponent = _identity(allies[target - 1], "species") if target else ""
+                    weight += .12 * replay_weight(priors, phase, _identity(foe, "species"), move, opponent)
                 candidate = (weight, {**action, "target_position": target})
                 if not target:
                     spread.append(candidate)
@@ -331,7 +336,8 @@ def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, s
 
 
 def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=False, room=False,
-                  screens=(), wide_guard=False, foe_moves=None, foe_last=None, foe_protection=None, reserves=()):
+                  screens=(), wide_guard=False, foe_moves=None, foe_last=None, foe_protection=None, reserves=(),
+                  replay_priors=None, phase="later", hypothetical_moves=None):
     """Compare a bounded set of legal pairs against coordinated foe replies."""
     if any(slot.get("force_switch") for slot in slots) or not ranked or not any(foes):
         return []
@@ -342,13 +348,27 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
     lines = []
     for i, mon in enumerate(enemies):
         name = _identity(mon, "species")
-        known = set(map(species_id, preset_card(name, cards)["moves"])) | (foe_moves or {}).get(name, set())
+        known = (set(map(species_id, preset_card(name, cards)["moves"])) | (foe_moves or {}).get(name, set())
+                 | set(map(species_id, preset_move_names(mon))) | set((hypothetical_moves or {}).get(name, ())))
         lines.append(_opponent_options(mon, allies, known, reserves, terrain, gravity,
-                                       (foe_protection or {}).get(i, 1.), (foe_last or {}).get(i)))
+                                       (foe_protection or {}).get(i, 1.), (foe_last or {}).get(i), replay_priors, phase))
     branches = [pair for pair in product(*lines) if not (pair[0]["type"] == pair[1]["type"] == "switch"
                 and pair[0]["species"] == pair[1]["species"])]
     if not branches or all(a["type"] == "pass" for pair in branches for a in pair):
         return []
+
+    def likelihood(branch):
+        weight = 1.
+        if replay_priors:
+            for foe, action in zip(enemies, branch):
+                move = action.get("move_id") or action["type"]
+                target = action.get("target_position")
+                rival = _identity(allies[target - 1], "species") if target in (1, 2) else ""
+                weight *= replay_weight(replay_priors, phase, _identity(foe, "species"), move, rival)
+        return weight
+
+    reply_weights = list(map(likelihood, branches))
+    weight_total = sum(reply_weights)
     beam = list(ranked[:MAX_CANDIDATES - 3])
     for category in ("attack", "switch", "setup"):
         for row in ranked:
@@ -374,7 +394,7 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
             continuation = max(-.65, min(.65, .4 * future)) if future is not None else 0.
             continuations.append((forecast[0] + continuation, forecast, branch, future))
         worst, forecast, reply, future = min(continuations, key=lambda item: item[0])
-        average = sum(branch[0][0] for branch in forecasts) / len(forecasts)
+        average = sum(branch[0][0] * weight for branch, weight in zip(forecasts, reply_weights)) / weight_total
         table.append({"slot_0": row["slot_0"], "slot_1": row["slot_1"], "worst": round(worst, 3), "average": round(average, 3),
                       **({"next_turn_value": round(future, 3)} if future is not None else {}),
                       "reply_count": len(forecasts), "worst_reply": [

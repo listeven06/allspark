@@ -24,9 +24,28 @@ TEAM_SHEET = {
 }
 
 
+class LivePresetCards(dict):
+    """Remember whether the live server contradicts the reference roster."""
+
+    use_team_sheet = True
+
+    def check(self, card):
+        stored = TEAM_SHEET.get(species_id(card["species"]), {})
+        if card.get("card_id") and card["card_id"] != stored.get("card_id"):
+            self.use_team_sheet = False
+            return
+        if len(preset_move_names(card)) != 4:
+            return
+        if not stored or any(card.get(key) is not None and card[key] != stored.get(key)
+                             for key in ("nature", "ability", "item", "level", "evs", "ivs")):
+            self.use_team_sheet = False
+        elif set(map(species_id, preset_move_names(card))) != set(map(species_id, stored["moves"])):
+            self.use_team_sheet = False
+
+
 def preset_card(name, live_cards=None):
     key = species_id(name)
-    stored = TEAM_SHEET.get(key, {})
+    stored = TEAM_SHEET.get(key, {}) if getattr(live_cards, "use_team_sheet", True) else {}
     live = (live_cards or {}).get(key, {})
     if live.get("card_id") and live["card_id"] != stored.get("card_id"):
         stored = {}

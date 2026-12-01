@@ -16,8 +16,9 @@ from examples.llm.pokemon_lineup import DRAFT_DATA, PracticeLineup, card_role, c
 from examples.llm.pokemon_guide import composition_context, execution_comp, guide_context, viable_comps
 from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, completed_records, matchup_key, train_battle_policy
-from examples.llm.pokemon_presets import preset_card
-from examples.llm.pokemon_search import battle_search
+from examples.llm.pokemon_presets import preset_card, preset_move_names
+from examples.llm.pokemon_replay_priors import inferred_replies, load_replay_priors, replay_context
+from examples.llm.pokemon_search import REPLAY_REPLIES, battle_search
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
@@ -238,7 +239,8 @@ def _leftovers_recovery(mon, item):
 
 
 def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None,
-                            audit=None, project_replies=True, battle_lookahead=False, team=(), opponent_roster=()):
+                            audit=None, project_replies=True, battle_lookahead=False, replay_priors=None,
+                            team=(), opponent_roster=()):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -262,8 +264,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             own_side = matching_sides.pop()
     foes = observation.get("opponent_active_pokemon")
     foes = foes if isinstance(foes, list) else []
-    cards = cards or {}
-    if battle_lookahead:
+    cards = cards if cards is not None else {}
+    use_team_sheet = getattr(cards, "use_team_sheet", True)
+    if battle_lookahead and use_team_sheet:
         active_names = {_species_id(mon["species"]) for mon in [*foes, *(slot.get("active") for slot in choice.prompt["slots"])]
                         if mon and isinstance(mon.get("species"), str)}
         visible = active_names | set(opponent_roster) | {_species_id(name) for name in team}
@@ -693,6 +696,20 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                                        recovery_gap=recovery_gap) if matchup_facts else []
     ranked_pairs = [pair for pair in scored_pairs if projection or pair["pressure"] > 0][:4]
     search_results = []
+    replay_phase = "opening" if current_turn == 1 else "later"
+    replay_evidence = {}
+    hypothetical_moves = {}
+    if replay_priors:
+        verified = {}
+        for foe in foes:
+            if foe and foe.get("species"):
+                name = _species_id(foe["species"])
+                verified[name] = {_species_id(move) for move in preset_card(name, cards)["moves"] + preset_move_names(foe)}
+                verified[name].update(shown_moves.get(name, ()))
+        if not use_team_sheet:
+            hypothetical_moves = {name: inferred_replies(replay_priors, replay_phase, name, moves, REPLAY_REPLIES)
+                                  for name, moves in verified.items()}
+        replay_evidence = replay_context(replay_priors, replay_phase, foes, verified, hypothetical_moves)
     if matchup_facts and project_replies and battle_lookahead:
         foe_positions = [(opponent_side or "") + letter for letter in "ab"]
         protect_chance = {i: 1 / 3 ** min(count, 6) for i, position in enumerate(foe_positions)
@@ -705,9 +722,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             terrain=terrain, gravity=gravity, room=trick_room, screens=active_setup, wide_guard=wide_guard,
             foe_moves=shown_moves, foe_last={i: last_moves.get(p) for i, p in enumerate(foe_positions)},
             foe_protection=protect_chance, reserves=hypothetical_reserves,
+            replay_priors=replay_priors, phase=replay_phase,
+            hypothetical_moves=hypothetical_moves,
         )
 
     if audit is not None:
+        if replay_evidence:
+            audit["replay_opponent_tendencies"] = replay_evidence
         if search_results:
             audit["battle_lookahead"] = search_results[:6]
         if any(recovery.values()):
@@ -814,11 +835,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             **({"ranked_attack_pairs": ranked_pairs} if ranked_pairs else {}),
             **({"battle_lookahead": search_results[:6], "recent_opponent_moves": observed_moves[-8:]}
                if search_results else {}),
+            **({"replay_opponent_tendencies": replay_evidence} if replay_evidence else {}),
             "instructions": (
                 "Return one id from each slot's list. Each id already includes its target. " + (
                     "Use speed_order for same-priority actions. Equal speeds are ties. "
                     "When battle_lookahead is available, compare the worst replies and the resulting ally/foe HP. "
                     "Opponent replies and switches are hypotheses. Pick the legal pair that best advances your plan. "
+                    "Replay tendencies and unconfirmed replies estimate opponent behavior. Use live cards and options for legal moves, items, and stats. "
                     "Check KO and survival estimates, priority blockers, and the strongest opposing reply. "
                     "A support_adjustment comes from confirmed flinches, sleep turns, or blocked attacks. "
                     "Use it when denying that action advances this board. "
@@ -844,7 +867,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
 
 
 def create_agent(
-    *, strategy_path: Path | None = None, record: bool = True, matchup_facts: bool = True, battle_lookahead: bool = True
+    *, strategy_path: Path | None = None, record: bool = True, matchup_facts: bool = True,
+    battle_lookahead: bool = True, use_replay_priors: bool = True
 ) -> LLMAgent:
     load_dotenv()
     strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
@@ -852,7 +876,9 @@ def create_agent(
     directory = os.environ.get("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces"
     records = list(completed_records(directory, include_experiments=True)) if matchup_facts else []
     battle_policy = train_battle_policy(None, records=records) if matchup_facts else None
-    lineup = PracticeLineup(None, memory_directory=directory, records=records, learn_opening_pick=True) if matchup_facts else None
+    replay_priors = load_replay_priors() if matchup_facts and use_replay_priors else {}
+    lineup = PracticeLineup(None, memory_directory=directory, records=records, learn_opening_pick=True,
+                            replay_priors=replay_priors) if matchup_facts else None
     history = {
         "completed_matches": len({row["match"] for row in records}),
         "completed_seat_records": len(records),
@@ -863,6 +889,7 @@ def create_agent(
     } if battle_policy else {}
     adapters = {**pokemon.ADAPTERS, "doubles_turn": partial(
         numbered_doubles_choice, matchup_facts=matchup_facts, battle_policy=battle_policy, battle_lookahead=battle_lookahead,
+        replay_priors=replay_priors,
     )}
     if matchup_facts:
         adapters["draft_pick"] = paired_draft_actions

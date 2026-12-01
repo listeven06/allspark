@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 
 from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, TRICK_ROOM_COMPS, counter_situation, execution_comp, scripted_leads, viable_comps
-from examples.llm.pokemon_presets import preset_card, preset_move_names, species_id, trick_room_setters
+from examples.llm.pokemon_presets import LivePresetCards, preset_card, preset_move_names, species_id, trick_room_setters
+from examples.llm.pokemon_replay_priors import replay_leads
 from examples.llm.pokemon_turn_outcomes import support_outcomes
 from examples.llm.pokemon_learning import completed_records, match_learning_report
 from examples.llm.pokemon_matchups import ally_hit_multiplier
@@ -153,8 +154,8 @@ def _load_observations(directory, prefix, size):
 
 class PracticeLineup:
     def __init__(self, directory, *, memory_directory=None, learn_opening_pick=False, records=None,
-                 guard_psyspam_leads=True, guard_opening_pressure=True):
-        self.cards = {}
+                 guard_psyspam_leads=True, guard_opening_pressure=True, replay_priors=None):
+        self.cards = LivePresetCards()
         self.directory = Path(directory) if directory else None
         memory = Path(memory_directory) if memory_directory is not None else self.directory
         self.openings = _load_observations(memory, "openings", 2)
@@ -173,6 +174,7 @@ class PracticeLineup:
         self.learn_opening_pick = learn_opening_pick
         self.guard_psyspam_leads = guard_psyspam_leads
         self.guard_opening_pressure = guard_opening_pressure
+        self.replay_priors = replay_priors or {}
         self.drafted_results = defaultdict(list)
         self.first_pick_results = defaultdict(list)
         self.lead_matchups = defaultdict(list)
@@ -214,6 +216,7 @@ class PracticeLineup:
     def _remember_card(self, card):
         if not isinstance(card, dict) or not isinstance(card.get("species"), str):
             return
+        self.cards.check(card)
         key = species_id(card["species"])
         previous = self.cards.get(key, {})
         merged = {**previous, **{key: value for key, value in card.items() if value is not None}}
@@ -257,6 +260,8 @@ class PracticeLineup:
             (pair for pair in self.openings if set(pair) <= opponent_ids),
             key=self.openings.get, default=(),
         )
+        if predicted is None:
+            predicted = next(iter(replay_leads(self.replay_priors, opponent_ids, limit=1)), None)
         return sorted(opponent_ids, key=lambda name: (
             -int(name in predicted),
             -self.defense_threats.get((name,), 0),
@@ -487,6 +492,11 @@ class PracticeLineup:
             (pair for pair in self.openings if set(pair) <= opponent_ids),
             key=self.openings.get, default=None,
         )
+        forecast_source = "allspark_history" if predicted else "unknown"
+        if predicted is None:
+            predicted = next(iter(replay_leads(self.replay_priors, opponent_ids, limit=1)), None)
+            if predicted:
+                forecast_source = "pokechamp_vgc_replays"
         threats = predicted or opponent_ids
         team = {species_id(name) for name in roster}
         comp = execution_comp(team, self.cards)
@@ -532,6 +542,8 @@ class PracticeLineup:
         if self.guard_opening_pressure and opponent_ids and all(species_id(name) in self.cards for name in initial):
             scenarios = [pair for pair, _ in self.openings.most_common() if set(pair) <= opponent_ids][:3]
             if not scenarios:
+                scenarios = replay_leads(self.replay_priors, opponent_ids)
+            if not scenarios:
                 likely = self._likely_threats(opponent_ids)
                 scenarios = list(combinations(likely, 2)) or [tuple(likely)]
 
@@ -559,7 +571,7 @@ class PracticeLineup:
                                  "changed_leads": leads != list(initial)}
 
         lead_score = scores[tuple(leads)]
-        self.lead_reason = {"predicted_opposing_leads": list(predicted or ()),
+        self.lead_reason = {"predicted_opposing_leads": list(predicted or ()), "prediction_source": forecast_source,
                             "historical_score": round(lead_score[3], 3),
                             "composition": comp, "scripted_leads": lead_score[1],
                             "exact_samples": len(self.results.get((predicted, tuple(sorted(map(species_id, leads)))), ()))}

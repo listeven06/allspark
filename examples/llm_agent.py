@@ -350,6 +350,9 @@ class LLMAgent:
                               "In reasoning_summary mention the specific past-match evidence if it changes your choice.")
         if self._pokemon_lineup and (context.game_type or "").startswith("pokemon"):
             system_prompt += "\n\n" + _FIXED_PRESET_PROMPT
+            if not self._pokemon_lineup.cards.use_team_sheet:
+                system_prompt += ("\nThe live cards differ from the saved team sheet. Use the new live cards and options. "
+                                  "Use VGC replay tendencies to estimate opposing choices with unconfirmed sets.")
         if state.phase == "draft" and budget is not None:
             system_prompt += (
                 f"\n\nDraft deadline: return the required JSON within {budget:g} seconds. "

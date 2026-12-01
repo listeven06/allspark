@@ -87,9 +87,10 @@ def create_learning_benchmark():
     compare_opening = os.getenv("ALLSPARK_COMPARE_OPENING_PRESSURE") == "1"
     compare_psyspam = os.getenv("ALLSPARK_COMPARE_PSYSPAM_LEADS") == "1"
     compare_search = os.getenv("ALLSPARK_COMPARE_BATTLE_SEARCH") == "1"
-    if sum((compare_tactics, compare_psyspam, compare_opening, compare_search)) > 1:
+    compare_replays = os.getenv("ALLSPARK_COMPARE_REPLAY_PRIORS") == "1"
+    if sum((compare_tactics, compare_psyspam, compare_opening, compare_search, compare_replays)) > 1:
         raise ValueError("Choose one policy change to evaluate at a time.")
-    compare_policy = compare_tactics or compare_psyspam or compare_opening or compare_search
+    compare_policy = compare_tactics or compare_psyspam or compare_opening or compare_search or compare_replays
     if compare_policy and baseline_dir != trained_dir:
         raise ValueError("Use the same frozen memory for both tactical policies.")
     if results_dir in {baseline_dir, trained_dir} or (baseline_dir == trained_dir and not compare_policy):
@@ -126,12 +127,15 @@ def create_learning_benchmark():
                 label = "opening-pressure-guard" if use_trained else "opening-pressure-baseline"
             elif compare_search:
                 label = "battle-search-candidate" if use_trained else "battle-search-baseline"
+            elif compare_replays:
+                label = "replay-priors-candidate" if use_trained else "replay-priors-baseline"
             selected["agent"] = smoke_agent.create_practice_agent(
                 memory_directory=trained_dir if use_trained else baseline_dir, evaluation_label=label,
-                project_replies=compare_psyspam or compare_opening or compare_search or (compare_tactics and use_trained),
+                project_replies=compare_psyspam or compare_opening or compare_search or compare_replays or (compare_tactics and use_trained),
                 guard_psyspam_leads=use_trained if compare_psyspam else True,
                 guard_opening_pressure=use_trained if compare_opening else not compare_psyspam,
-                battle_lookahead=compare_search and use_trained,
+                battle_lookahead=compare_replays or (compare_search and use_trained),
+                use_replay_priors=compare_replays and use_trained,
             )
             print(f"[learning benchmark] Player {context.seat_position + 1}: {label}", flush=True)
         return selected["agent"](state, context)

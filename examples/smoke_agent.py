@@ -198,16 +198,19 @@ def _move_predictions(slots, decision):
 
 
 def create_practice_agent(*, memory_directory=None, evaluation_label=None, project_replies=True,
-                          guard_psyspam_leads=True, guard_opening_pressure=True, battle_lookahead=False):
+                          guard_psyspam_leads=True, guard_opening_pressure=True, battle_lookahead=False,
+                          use_replay_priors=True, choose_override=None):
     """Play Pokémon Testing with the guarded battle fallback and no model key."""
     from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
     from examples.llm.pokemon_learning import chosen_features, completed_records, train_battle_policy
     from examples.llm.pokemon_lineup import PracticeLineup, species_id
+    from examples.llm.pokemon_replay_priors import load_replay_priors
 
     directory = os.getenv("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces"
     live = evaluation_label is None and memory_directory is None
     records = list(completed_records(memory_directory or directory, include_experiments=live))
-    lineup = PracticeLineup(directory, memory_directory=memory_directory, records=records,
+    replay_priors = load_replay_priors() if use_replay_priors else {}
+    lineup = PracticeLineup(directory, memory_directory=memory_directory, records=records, replay_priors=replay_priors,
                             learn_opening_pick=os.getenv("ALLSPARK_LEARN_OPENING_PICK", "1" if live else "0") == "1",
                             guard_psyspam_leads=guard_psyspam_leads, guard_opening_pressure=guard_opening_pressure)
     battle_policy = train_battle_policy(None, records=records)
@@ -224,6 +227,9 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
     terminal_events = []
     selected_team = []
 
+    def select(state, context, default, choice=None):
+        return choose_override(state, context, default, choice) if choose_override else (default, None)
+
     def play(state, context):
         action = state.legal_actions[0] if state.legal_actions else None
         observation = state.raw.get("observation")
@@ -232,14 +238,19 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
             template = _template(action, "select_lineup")
             _select_lineup(template)
             decision = lineup.choose(template["roster"], observation, context.seat_position, context.agent_id)
+            decision, source = select(state, context, decision)
+            if source:
+                lineup.drafted = {species_id(name) for name in template["roster"]}
             selected_team[:] = decision["bring"]
             decisions.append({"phase": "team_preview", "action": decision, "lead_evidence": lineup.lead_reason,
+                              **({"decision_source": source} if source else {}),
                               "training_seat_records": battle_policy.sample_count})
             print(f"[practice] leads: {', '.join(decision['leads'])}", flush=True)
             return WithReasoning(decision, lineup.lead_reason["reason"]) if live else decision
         if action is None or action.action_id != "doubles_turn":
             decision = draft_or_preview(state, context)
             if state.phase == "draft" and isinstance(decision, LegalAction):
+                decision, source = select(state, context, decision)
                 reason = lineup.draft_reason or "Select a legal pick from the revealed pool."
                 visibility = lineup.draft_visibility
                 ranks = lineup.draft_rankings
@@ -247,8 +258,11 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
                     gap = ranks[0]["score"] - ranks[1]["score"]
                     runner_up = ranks[1]["action_id"].removeprefix("draft_pick:vgc-")
                     reason += f" Scored {gap:.1f} points above {runner_up}."
+                if source == "human":
+                    reason = "Selected by the human practice player."
 
                 decisions.append({"phase": "draft", "action": decision.action_id, "reason": reason,
+                                  **({"decision_source": source} if source else {}),
                                   "draft_visibility": visibility, "draft_rankings": lineup.draft_rankings})
                 opponents = ", ".join(visibility.get("opponent_revealed", ())) or "none visible"
                 print(f"[practice] draft {decision.label or decision.action_id}: {reason} "
@@ -260,20 +274,21 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
         audit = {}
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards,
                                          battle_policy=battle_policy, audit=audit, project_replies=project_replies,
-                                         battle_lookahead=battle_lookahead, team=selected_team,
+                                         battle_lookahead=battle_lookahead, replay_priors=replay_priors, team=selected_team,
                                          opponent_roster=lineup.seen_opponent)
         for slot in choice.prompt["slots"]:
             active = slot.get("active") or {}
             if active.get("species") and active.get("types") and not active.get("is_terastallized"):
                 lineup.cards.setdefault(species_id(active["species"]), {})["types"] = active["types"]
         lineup.record_defense_threats(choice.prompt["opponent_active"], opening_name)
-        decision = choice.fallback()
+        decision, source = select(state, context, choice.fallback(), choice)
         reasons = _practice_reasons(choice, decision)
         avoided = (audit.get("projection") or {}).get("sucker_punch_avoided_slots", {})
         for index in {index for indices in avoided.values() for index in indices}:
             reasons[f"slot_{index}"] += " This choice can make an opposing Sucker Punch on this slot fail."
         turn = observation.get("turn") if isinstance(observation, dict) else None
         decisions.append({"phase": "moving", "turn": turn, "action": decision, "reasons": reasons,
+                          **({"decision_source": source} if source else {}),
                           "comparison": audit, "move_predictions": _move_predictions(choice.prompt["slots"], decision),
                           "features": chosen_features(choice.prompt["slots"], decision)})
         print(f"[practice] Player {context.seat_position + 1} turn {turn}: "
@@ -296,7 +311,8 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
         from examples.llm.pokemon_turn_outcomes import attach_turn_outcomes
         attach_turn_outcomes(decisions, context.seat_position, terminal_events)
         report = lineup.record_result(outcome, context, decisions, termination_reason,
-                                      **({"policy": evaluation_label} if evaluation_label is not None else {}),
+                                      **({"policy": evaluation_label or "human-practice"}
+                                         if evaluation_label is not None or choose_override else {}),
                                       terminal_events=terminal_events, frozen=not live)
         if report:
             print(f"[learning] Player {context.seat_position + 1}: {report['summary']}", flush=True)

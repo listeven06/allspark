@@ -732,7 +732,7 @@ def test_opening_pressure_changes_the_replacement_for_an_unsafe_psyspam_lead():
     assert evidence["opening_pressure"]["chosen_ko_risk_openers"] == 1
 
 
-@pytest.mark.parametrize("mode", ["PSYSPAM_LEADS", "OPENING_PRESSURE", "BATTLE_SEARCH"])
+@pytest.mark.parametrize("mode", ["PSYSPAM_LEADS", "OPENING_PRESSURE", "BATTLE_SEARCH", "REPLAY_PRIORS"])
 def test_lead_benchmarks_use_same_snapshot_and_swap_seats(tmp_path, monkeypatch, mode):
     from examples import pokemon_benchmark_agent
 
@@ -744,6 +744,7 @@ def test_lead_benchmarks_use_same_snapshot_and_swap_seats(tmp_path, monkeypatch,
     monkeypatch.delenv("ALLSPARK_COMPARE_PSYSPAM_LEADS", raising=False)
     monkeypatch.delenv("ALLSPARK_COMPARE_OPENING_PRESSURE", raising=False)
     monkeypatch.delenv("ALLSPARK_COMPARE_BATTLE_SEARCH", raising=False)
+    monkeypatch.delenv("ALLSPARK_COMPARE_REPLAY_PRIORS", raising=False)
     monkeypatch.setenv(f"ALLSPARK_COMPARE_{mode}", "1")
     monkeypatch.setenv("ALLSPARK_MATCHUP_SEAT", "1")
     monkeypatch.delenv("ALLSPARK_COMPARE_REPLY_POLICY", raising=False)
@@ -762,9 +763,95 @@ def test_lead_benchmarks_use_same_snapshot_and_swap_seats(tmp_path, monkeypatch,
     alternating = [True, False, False, True]
     assert [entry["guard_psyspam_leads"] for entry in created] == (alternating if mode == "PSYSPAM_LEADS" else [True] * 4)
     assert [entry["guard_opening_pressure"] for entry in created] == (
-        alternating if mode == "OPENING_PRESSURE" else [mode == "BATTLE_SEARCH"] * 4)
-    assert [entry["battle_lookahead"] for entry in created] == (alternating if mode == "BATTLE_SEARCH" else [False] * 4)
+        alternating if mode == "OPENING_PRESSURE" else [mode in {"BATTLE_SEARCH", "REPLAY_PRIORS"}] * 4)
+    assert [entry["battle_lookahead"] for entry in created] == (
+        alternating if mode == "BATTLE_SEARCH" else [mode == "REPLAY_PRIORS"] * 4)
+    assert [entry["use_replay_priors"] for entry in created] == (alternating if mode == "REPLAY_PRIORS" else [False] * 4)
     assert all(entry["memory_directory"] == checkpoint and entry["project_replies"] for entry in created)
+
+
+def test_replay_prior_falls_back_to_doubles_tendencies_for_new_presets():
+    from examples.llm.pokemon_replay_priors import load_replay_priors, replay_context
+
+    priors = load_replay_priors()
+    assert sum(priors["matches_by_format"].values()) >= 500
+    context = replay_context(priors, "opening", [{"species": "Not in the old pool"}, {"species": "Incineroar"}],
+                             {"incineroar": {"fakeout"}})
+    assert context["opponent_moves"]["Not in the old pool"] == {"use_general_doubles_tendencies": True}
+    assert set(context["opponent_moves"]["Incineroar"]) == {"fakeout"}
+    assert context["general_action_counts"]["protect"] > 0
+
+
+def test_changed_live_team_sheet_keeps_moves_separate_from_replay_guesses():
+    from examples.llm.pokemon_lineup import PracticeLineup, fixed_presets
+    from examples.llm.pokemon_replay_priors import inferred_replies, load_replay_priors
+
+    lineup = PracticeLineup(None)
+    moves = ["Fake Out", "Parting Shot", "Flare Blitz", "Protect"]
+    lineup.observe({"available_cards": [{"species": "Incineroar", "card_id": "vgc-incineroar", "moves": moves}]})
+    assert not lineup.cards.use_team_sheet
+    assert fixed_presets(lineup.cards, {"incineroar", "hatterene"}) == [{"species": "Incineroar", "moves": moves}]
+    priors = load_replay_priors()
+    assert not inferred_replies(priors, "opening", "incineroar", {"fakeout", "partingshot", "flareblitz", "protect"},
+                                {"fakeout", "partingshot", "flareblitz", "knockoff"})
+    assert inferred_replies(priors, "opening", "incineroar", set(), {"fakeout"}) == ["fakeout"]
+
+
+def test_pokechamp_import_rejects_singles_low_rating_and_duplicate_replays():
+    from scripts.build_pokechamp_priors import collect
+
+    log = '\n'.join(("|gametype|doubles", "|switch|p1a: a|Tornadus, L50|100/100",
+                     "|switch|p1b: b|Incineroar, L50|100/100", "|switch|p2a: c|Iron Hands, L50|100/100",
+                     "|switch|p2b: d|Amoonguss, L50|100/100", "|turn|1", "|move|p1a: a|Tailwind|p1a: a",
+                     "|move|p1b: b|Fake Out|p2a: c", "|faint|p2a: c", "|switch|p2a: e|Rillaboom, L50|100/100",
+                     "|turn|2", "|switch|p1b: f|Gholdengo, L50|100/100"))
+    battle = {"text": log, "battle_id": "one", "gamemode": "gen9vgc2024regg", "elo": "1600-1799"}
+    rows = [battle, battle, dict(battle, battle_id="two", elo="1400-1599"),
+            dict(battle, battle_id="three", text=log.replace("doubles", "singles"))]
+    result = collect(rows, 1600)
+    assert result["matches_by_format"] == {"gen9vgc2024regg": 1}
+    assert result["action_kinds"] == {"opening": {"disruption": 1, "speed_control": 1}, "later": {"switch": 1}}
+
+
+def test_human_practice_records_the_manual_pick_for_learning(tmp_path, monkeypatch):
+    import json
+
+    from examples import pokemon_human_practice
+
+    monkeypatch.setenv("ALLSPARK_DECISION_LOG_DIR", str(tmp_path))
+    monkeypatch.setenv("ALLSPARK_HUMAN_SEAT", "1")
+    write = pokemon_human_practice._write
+
+    def respond(path, data):
+        write(path, data)
+        if path.name.startswith("request-"):
+            write(path.with_name(path.name.replace("request-", "answer-", 1)), "2")
+
+    monkeypatch.setattr(pokemon_human_practice, "_write", respond)
+    state = _state({"action_id": "draft_pick:vgc-cresselia", "label": "Cresselia"},
+                   {"action_id": "draft_pick:vgc-porygon2", "label": "Porygon2"})
+    state.phase = "draft"
+    context = DecisionContext("human-test", None, "pokemon_vgc_doubles_draft", "human", 0)
+    player = pokemon_human_practice.create_agent()
+    assert player(state, context).action.action_id == "draft_pick:vgc-porygon2"
+    player.on_match_end("won", context, "completed")
+    result = json.loads(next(tmp_path.glob("practice-result-*.json")).read_text(encoding="utf-8"))
+    assert result["policy"] == "human-practice" and result["learning_summary"]["training_status"] == "eligible"
+    assert result["decisions"][0]["decision_source"] == "human"
+
+
+def test_human_controller_builds_two_numbered_battle_actions():
+    from examples.pokemon_human_practice import _manual_request
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    state = _state(_doubles([_attack("thunderbolt", 90, "special", "electric"), _status("protect")], [PASS]))
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0)
+    display, build = _manual_request(state, choice)
+    assert display["slots"][1]["options"] == ["Pass"]
+    decision = build(["2", "1"])
+    assert decision["slot_0"]["move_id"] == "protect" and decision["slot_1"] == PASS
+    with pytest.raises(ValueError):
+        build(["21", "1"])
 
 
 def test_earthquake_filters_all_immune_but_keeps_a_forced_choice():
