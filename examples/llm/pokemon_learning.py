@@ -136,6 +136,94 @@ def train_battle_policy(directory, *, records=None, include_experiments=False):
     return BattlePolicy(adjustments, len(outcomes), matchup_adjustments, turn_adjustments, support_adjustments)
 
 
+
+def match_learning_report(record, previous_records, *, frozen=False):
+    """Explain this seat's evidence and isolate its impact on the next fit."""
+    decisions = record["decisions"]
+    attacks = [effect for decision in decisions for effect in decision.get("turn_outcomes", {}).values()]
+    support = record.get("support_outcomes", ())
+    evidence = {
+        "attacks_with_outcomes": len(attacks),
+        "knockouts": sum(effect["ko"] for effect in attacks),
+        "recoil_events": sum(effect["recoil"] > 0 for effect in attacks),
+        "opposing_actions_denied": sum(effect.get("actions_denied", 0) or 0 for effect in support),
+        "attacks_blocked": sum(effect.get("attacks_blocked", 0) for effect in support),
+        "review_flags": sorted({tag for decision in decisions for tag in decision.get("error_tags", ())}),
+    }
+    support_highlights = [
+        {"turn": item.get("turn"), "move": item["move"], "target": item.get("target"),
+         "actions_denied": item.get("actions_denied", 0), "attacks_blocked": item.get("attacks_blocked", 0)}
+        for item in support if item.get("actions_denied") or item.get("attacks_blocked")
+    ]
+    report = {"evidence": evidence, "score_changes": [], "support_highlights": support_highlights}
+    status = "frozen" if frozen else "eligible" if record["termination_reason"] == "completed" else "incomplete"
+    report["training_status"] = status
+    if status == "eligible":
+        # Exclude this seat before fitting so retries and the other worker do not get credit here.
+        identity = record["match"], record["seat"]
+        previous = [row for row in previous_records if (row["match"], row["seat"]) != identity]
+        before = train_battle_policy(None, records=previous)
+        after = train_battle_policy(None, records=[*previous, record])
+        report["training_seats_before"] = before.sample_count
+        report["training_seats_after"] = after.sample_count
+        changes = []
+        for field in ("adjustments", "matchup_adjustments", "turn_adjustments", "support_adjustments"):
+            old, new = getattr(before, field), getattr(after, field)
+            for key in sorted(old.keys() | new.keys(), key=str):
+                old_value, new_value = old.get(key, 0), new.get(key, 0)
+                old_score = old_value[0] if isinstance(old_value, tuple) else old_value
+                new_score = new_value[0] if isinstance(new_value, tuple) else new_value
+                if old_score != new_score:
+                    label = list(key) if isinstance(key, tuple) else [key]
+                    changes.append({"type": field, "decision": label, "before": old_score, "after": new_score})
+        report["score_changes"] = sorted(changes, key=lambda row: -abs(row["after"] - row["before"]))
+        comp = record.get("composition_pool") or {}
+        if comp.get("composition") and comp.get("band"):
+            samples = sum((row.get("composition_pool") or {}).get("composition") == comp["composition"]
+                          and (row.get("composition_pool") or {}).get("band") == comp["band"] for row in previous)
+            report["composition_evidence"] = {"composition": comp["composition"], "counter_situation": comp["band"],
+                                              "previous_seats": samples, "seats_after": samples + 1}
+
+    counters = (
+        ("attacks_with_outcomes", "attack outcome", "attack outcomes"),
+        ("knockouts", "KO", "KOs"),
+        ("recoil_events", "recoil event", "recoil events"),
+        ("opposing_actions_denied", "opposing action denied", "opposing actions denied"),
+        ("attacks_blocked", "attack blocked", "attacks blocked"),
+    )
+    counts = [f"{evidence[key]} {singular if evidence[key] == 1 else plural}" for key, singular, plural in counters]
+    text = "Observed " + ", ".join(counts[:-1]) + ", and " + counts[-1] + "."
+    if support_highlights:
+        item = support_highlights[0]
+        move = {"fakeout": "Fake Out", "spore": "Spore", "sleeppowder": "Sleep Powder"}.get(item["move"], item["move"].capitalize())
+        if item["actions_denied"]:
+            target = (item["target"] or "the target").capitalize()
+            if item["move"] == "fakeout":
+                text += f" {move} denied {target} an action on turn {item['turn']}."
+            else:
+                text += f" {move} on turn {item['turn']} caused {target} to miss {item['actions_denied']} action(s)."
+        else:
+            text += f" {move} blocked {item['attacks_blocked']} attack(s) on turn {item['turn']}."
+    if status == "frozen":
+        text += " This evaluation used frozen training data."
+    elif status == "incomplete":
+        text += " The match ended early, so this seat is excluded from learning."
+    elif report["score_changes"]:
+        top = report["score_changes"][0]
+        label = " / ".join(part.replace("_", " ") for part in top["decision"] if part)
+        text += (f" Updated {len(report['score_changes'])} battle scores. Biggest change: "
+                 f"{label} from {top['before']:+.2f} to {top['after']:+.2f}.")
+    else:
+        text += " Battle scores stayed the same after refitting with this seat."
+    if "composition_evidence" in report:
+        comp = report["composition_evidence"]
+        text += (f" {comp['composition']} now has {comp['seats_after']} seat records for "
+                 f"{comp['counter_situation'].replace('_', ' ')}.")
+    if evidence["review_flags"]:
+        text += " Review " + ", ".join(tag.replace("_", " ") for tag in evidence["review_flags"]) + "."
+    report["summary"] = text
+    return report
+
 def battle_feature(option, slot):
     """Describe an action in the context where the score can reuse it."""
     stages = slot.get("stat_stages", {})

@@ -987,3 +987,51 @@ def test_roster_model_uses_scored_draft_and_compact_turn_context():
     assert prompt["state"] == {"turn": 2}
     assert {r["species"]: r["speed"] for r in prompt["speed_order"]["normal_priority"]}["Rillaboom"] == 124
     assert set(prompt["strategy_guide"]) == {"Incineroar", "Rillaboom", "Kingambit"}
+
+
+def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_path, monkeypatch):
+    from examples import pokemon_llm_agent
+
+    diagnostics = tmp_path / "internal-diagnostic-example"
+    diagnostics.mkdir()
+    for i, folder in enumerate((tmp_path, diagnostics)):
+        row = {
+            "match": f"test-{i}", "seat": 0, "outcome": "won", "termination_reason": "completed",
+            "our_leads": ["Incineroar", "Rillaboom"], "opponent_leads": ["Tornadus", "Milotic"],
+            "support_outcomes": [{"turn": 1, "move": "fakeout", "target": "tornadus", "actions_denied": 1}],
+            "decisions": [
+                {"phase": "draft", "action": "draft_pick:vgc-incineroar", "draft_visibility": {"pick_number": 1}},
+                {"phase": "moving", "features": ["direct_attack"]},
+            ],
+        }
+        (folder / f"practice-result-test-{i}-0.json").write_text(json.dumps(row), encoding="utf-8")
+    monkeypatch.setenv("ALLSPARK_DECISION_LOG_DIR", str(tmp_path))
+    provider = FakeProvider(
+        _answer(action_id="draft_pick:vgc-incineroar"),
+        _answer(bring=ROSTER[:4], leads=ROSTER[:2]),
+        _answer(slot_0=0, slot_1=0),
+    )
+    monkeypatch.setattr(pokemon_llm_agent, "provider_from_env", lambda: provider)
+    agent = pokemon_llm_agent.create_agent(record=False)
+    context = DecisionContext(session_id="s", tournament_id=None, game_type="pokemon_vgc_doubles_draft",
+                              agent_id="a1", seat_position=0)
+    cards = [{"species": "Incineroar", "card_id": "vgc-incineroar", "moves": ["Fake Out"]}]
+    agent.choose_action(_state(*_draft("vgc-incineroar"), phase="draft",
+                              observation={"available_cards": cards, "pick_number": 1}), context)
+    agent.choose_action(_state(_lineup(), phase="team_preview",
+                              observation={"opponent_roster": ["Tornadus", "Milotic"],
+                                           "your_roster": [
+                                               {"species": "Incineroar", "moves": ["Fake Out", "Flare Blitz"],
+                                                "evs": {"atk": 252}},
+                                               {"species": "Rillaboom", "moves": ["Fake Out", "Wood Hammer"],
+                                                "evs": {"atk": 252}},
+                                           ]}), context)
+    agent.choose_action(_state(_doubles([_move("fakeout", [1])], [_move("tackle", [1])]),
+                              observation={"turn": 1, "opponent_active_pokemon": [{"species": "Tornadus"}]}), context)
+    for i in range(3):
+        assert provider.prompt(i)["shared_training_history"]["completed_seat_records"] == 2
+    assert provider.prompt(0)["draft_scoring"][0]["confirmed_first_picks"] == 2
+    history = provider.prompt(1)["lead_evidence"]["historical_lead_options"]
+    assert history == [{"leads": ["Incineroar", "Rillaboom"], "samples": 2, "average_result": 1.0}]
+    option = provider.prompt(2)["slots"][0]["options"][0]
+    assert option["support_adjustment"] > 0 and option["support_samples"] == 2

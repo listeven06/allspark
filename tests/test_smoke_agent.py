@@ -663,3 +663,28 @@ def test_support_learning_credits_denials_and_protect_without_guessing():
     assert policy.support_adjustments["fakeout", "tornadus"][0] > 0
     assert policy.support_adjustments["spore", "milotic"][0] > 0
     assert policy.support_adjustments["protect", None][0] > 0
+
+
+def test_match_end_saves_and_prints_evidence_and_actual_score_changes(tmp_path, monkeypatch, capsys):
+    import json
+    from examples.llm.pokemon_learning import match_learning_report
+
+    monkeypatch.setenv("ALLSPARK_DECISION_LOG_DIR", str(tmp_path))
+    agent = smoke_agent.create_practice_agent()
+    context = DecisionContext(session_id="summary", tournament_id=None, game_type="pokemon_vgc_doubles_draft",
+                              agent_id="a", seat_position=0)
+    agent.on_match_end("won", context, "completed")
+    row = json.loads(next(tmp_path.glob("practice-result-*.json")).read_text(encoding="utf-8"))
+    assert row["learning_summary"]["score_changes"] == []
+    assert "Battle scores stayed the same" in capsys.readouterr().out
+
+    previous = {**row, "match": "previous", "support_outcomes": [
+        {"turn": 1, "move": "fakeout", "target": "tornadus", "actions_denied": 1},
+    ]}
+    record = {**previous, "match": "new"}
+    report = match_learning_report(record, [previous, record])
+    assert report["evidence"]["opposing_actions_denied"] == 1
+    assert any(c["decision"] == ["fakeout", "tornadus"] and c["after"] > c["before"]
+               for c in report["score_changes"])
+    assert "Fake Out denied Tornadus" in report["summary"]
+    assert match_learning_report(record, [previous], frozen=True)["score_changes"] == []

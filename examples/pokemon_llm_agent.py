@@ -15,7 +15,7 @@ from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_lineup import DRAFT_DATA, PracticeLineup, card_role, card_types, draft_attacks, draft_rosters
 from examples.llm.pokemon_guide import composition_context, execution_comp, guide_context, viable_comps
 from examples.llm.pokemon_items import ITEM_EFFECTS
-from examples.llm.pokemon_learning import BOOST_STAT, matchup_key, train_battle_policy
+from examples.llm.pokemon_learning import BOOST_STAT, completed_records, matchup_key, train_battle_policy
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
@@ -786,14 +786,24 @@ def create_agent(
     strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
     strategy = strategy_path.read_text(encoding="utf-8")
     directory = os.environ.get("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces"
-    battle_policy = train_battle_policy(directory, include_experiments=True) if matchup_facts else None
+    records = list(completed_records(directory, include_experiments=True)) if matchup_facts else []
+    battle_policy = train_battle_policy(None, records=records) if matchup_facts else None
+    lineup = PracticeLineup(None, memory_directory=directory, records=records, learn_opening_pick=True) if matchup_facts else None
+    history = {
+        "completed_matches": len({row["match"] for row in records}),
+        "completed_seat_records": len(records),
+        "battle_training_seats": battle_policy.sample_count,
+        "targeted_matchup_adjustments": len(battle_policy.matchup_adjustments),
+        "observed_turn_adjustments": len(battle_policy.turn_adjustments),
+        "support_adjustments": len(battle_policy.support_adjustments),
+    } if battle_policy else {}
     adapters = {**pokemon.ADAPTERS, "doubles_turn": partial(
         numbered_doubles_choice, matchup_facts=matchup_facts, battle_policy=battle_policy,
     )}
     if matchup_facts:
         adapters["draft_pick"] = paired_draft_actions
     options = {"adapters": adapters, "pokemon_strategy": strategy,
-               "pokemon_lineup": PracticeLineup(None, memory_directory=directory, learn_opening_pick=True) if matchup_facts else None}
+               "pokemon_lineup": lineup, "pokemon_history": history}
     if record:
         return RecordingPokemonAgent(
             provider_from_env(), Path(directory), matchup_facts=matchup_facts, **options

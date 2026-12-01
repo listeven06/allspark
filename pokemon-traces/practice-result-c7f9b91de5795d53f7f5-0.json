@@ -1,0 +1,2432 @@
+{
+  "composition_pool": {},
+  "match": "c7f9b91de5795d53f7f5",
+  "seat": 0,
+  "policy": "guarded-v2",
+  "support_outcomes": [],
+  "outcome": "won",
+  "termination_reason": "completed",
+  "our_leads": [
+    "lucario",
+    "salamence"
+  ],
+  "opponent_leads": [
+    "gyarados",
+    "tinglu"
+  ],
+  "decisions": [
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-lucario",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar. Scored 9.3 points above iron-hands.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 2,
+        "evaluated_threats": [
+          "Incineroar"
+        ],
+        "viable_compositions": [],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-lucario",
+          "score": 244.1,
+          "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 234.8,
+          "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-ting-lu",
+          "score": 163.8,
+          "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-gyarados",
+          "score": 150.7,
+          "reason": "Waterfall has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-salamence",
+          "score": 114.0,
+          "reason": "Draco Meteor has 1× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-thundurus",
+          "score": 111.0,
+          "reason": "Thunderbolt has 1× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-iron-hands",
+      "reason": "Close Combat has 2× type effectiveness into revealed Incineroar. Scored 70.9 points above ting-lu.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Incineroar"
+        ],
+        "pick_number": 3,
+        "evaluated_threats": [
+          "Incineroar"
+        ],
+        "viable_compositions": [
+          "COMP-11"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-iron-hands",
+          "score": 125.0,
+          "reason": "Close Combat has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-ting-lu",
+          "score": 54.1,
+          "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-gyarados",
+          "score": 40.9,
+          "reason": "Waterfall has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-indeedee-f",
+          "score": 24,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-hatterene",
+          "score": 22,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-salamence",
+          "score": 20,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-kingambit",
+      "reason": "Kowtow Cleave has 1× type effectiveness into revealed Thundurus. Fits a viable composition. Scored 3.1 points above salamence.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Gyarados",
+          "Incineroar",
+          "Thundurus"
+        ],
+        "pick_number": 6,
+        "evaluated_threats": [
+          "Gyarados",
+          "Incineroar",
+          "Thundurus"
+        ],
+        "viable_compositions": [
+          "COMP-01",
+          "COMP-04"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-kingambit",
+          "score": 88.3,
+          "reason": "Kowtow Cleave has 1× type effectiveness into revealed Thundurus. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-salamence",
+          "score": 85.2,
+          "reason": "Draco Meteor has 1× type effectiveness into revealed Thundurus.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-indeedee-f",
+          "score": 84.4,
+          "reason": "Psychic has 1× type effectiveness into revealed Thundurus. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-hatterene",
+          "score": 69.5,
+          "reason": "Psychic has 1× type effectiveness into revealed Gyarados. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-amoonguss",
+          "score": 52.5,
+          "reason": "Sludge Bomb has 1× type effectiveness into revealed Thundurus. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-ting-lu",
+          "score": 46.1,
+          "reason": "Earthquake has 2× type effectiveness into revealed Incineroar.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-salamence",
+      "reason": "Draco Meteor has 1× type effectiveness into revealed Thundurus. Scored 24.3 points above toxapex.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Gyarados",
+          "Incineroar",
+          "Thundurus"
+        ],
+        "pick_number": 7,
+        "evaluated_threats": [
+          "Gyarados",
+          "Incineroar",
+          "Thundurus"
+        ],
+        "viable_compositions": [
+          "COMP-01",
+          "COMP-10"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-salamence",
+          "score": 80.3,
+          "reason": "Draco Meteor has 1× type effectiveness into revealed Thundurus.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-toxapex",
+          "score": 56,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-ting-lu",
+          "score": 54.1,
+          "reason": "Earthquake has 2× type effectiveness into revealed Incineroar. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-amoonguss",
+          "score": 47.5,
+          "reason": "Sludge Bomb has 1× type effectiveness into revealed Thundurus. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-indeedee-f",
+          "score": 41.5,
+          "reason": "Psychic has 1× type effectiveness into revealed Thundurus.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-scream-tail",
+          "score": 32,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Fits a viable composition.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-amoonguss",
+      "reason": "Sludge Bomb has 2× type effectiveness into revealed Grimmsnarl. Completes part of the composition core; fits a viable composition. Scored 6.2 points above hatterene.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Grimmsnarl",
+          "Gyarados",
+          "Incineroar",
+          "Thundurus",
+          "Ting-Lu"
+        ],
+        "pick_number": 10,
+        "evaluated_threats": [
+          "Grimmsnarl",
+          "Incineroar",
+          "Gyarados"
+        ],
+        "viable_compositions": [
+          "COMP-01",
+          "COMP-03"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-amoonguss",
+          "score": 101.2,
+          "reason": "Sludge Bomb has 2× type effectiveness into revealed Grimmsnarl. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-hatterene",
+          "score": 95.0,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Grimmsnarl.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-scream-tail",
+          "score": 25.9,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Grimmsnarl.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-klefki",
+          "score": 25.0,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Grimmsnarl.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-indeedee-f",
+          "score": 24,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-toxapex",
+          "score": 18,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "draft",
+      "action": "draft_pick:vgc-hatterene",
+      "reason": "Dazzling Gleam has 2× type effectiveness into revealed Grimmsnarl. Scored 39.0 points above toxapex.",
+      "draft_visibility": {
+        "source": "agent_id_rosters",
+        "opponent_revealed": [
+          "Grimmsnarl",
+          "Gyarados",
+          "Incineroar",
+          "Thundurus",
+          "Ting-Lu"
+        ],
+        "pick_number": 11,
+        "evaluated_threats": [
+          "Grimmsnarl",
+          "Incineroar",
+          "Gyarados"
+        ],
+        "viable_compositions": [
+          "COMP-01",
+          "COMP-10"
+        ],
+        "counter_availability": {}
+      },
+      "draft_rankings": [
+        {
+          "action_id": "draft_pick:vgc-hatterene",
+          "score": 95.0,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Grimmsnarl.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-toxapex",
+          "score": 56,
+          "reason": "Adds an attacker to the roster. No strong direct counter was identified for the evaluated threats. Completes part of the composition core; fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-scream-tail",
+          "score": 41.9,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Grimmsnarl. Fits a viable composition.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-klefki",
+          "score": 25.0,
+          "reason": "Dazzling Gleam has 2× type effectiveness into revealed Grimmsnarl.",
+          "counter_availability": {}
+        },
+        {
+          "action_id": "draft_pick:vgc-wo-chien",
+          "score": 22.7,
+          "reason": "Foul Play has 1× type effectiveness into revealed Gyarados. Completes part of the composition core; fits a viable composition; ruin ability weakens allied offense.",
+          "counter_availability": {}
+        }
+      ]
+    },
+    {
+      "phase": "team_preview",
+      "action": {
+        "type": "select_lineup",
+        "bring": [
+          "lucario",
+          "salamence",
+          "kingambit",
+          "ironhands"
+        ],
+        "leads": [
+          "lucario",
+          "salamence"
+        ]
+      },
+      "lead_evidence": {
+        "predicted_opposing_leads": [
+          "incineroar",
+          "indeedeef"
+        ],
+        "historical_score": 0.533,
+        "composition": null,
+        "scripted_leads": false,
+        "exact_samples": 0,
+        "required_reserves": [],
+        "reason": "Lead with the best available pressure and support pair. Expected leads: incineroar and indeedeef."
+      },
+      "training_seat_records": 274
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (1× into gyarados, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "lucario",
+              "hp": 1.0
+            },
+            {
+              "species": "salamence",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "gyarados",
+              "hp": 1.0
+            },
+            {
+              "species": "tinglu",
+              "hp": 1.0
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Lucario|Lucario, L50, M|146/146",
+          "|switch|p1b: Salamence|Salamence, L50, M|171/171",
+          "|switch|p2a: Gyarados|Gyarados, L50, M|100/100",
+          "|switch|p2b: Ting-Lu|Ting-Lu, L50|100/100",
+          "|-fail|p1a: Lucario|unboost|Attack|[from] ability: Inner Focus|[of] p1a: Lucario",
+          "|turn|1"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": 299.4,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.38,
+            1.0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "earthquake",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 914.2,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              }
+            },
+            "score": 914.2,
+            "projection": {
+              "score": 299.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.38,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 914.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 299.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.38,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 753.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 299.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.38,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 161.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 737.6,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 299.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.38,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 176.6
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "ironhands"
+              }
+            },
+            "score": 706.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 267.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.38,
+                0.751
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 208.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical"
+            }
+          },
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          156,
+          167
+        ],
+        "estimated_opponent_speeds": [
+          102,
+          65
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "lucario",
+          "move": "closecombat",
+          "foe": "tinglu",
+          "target": 2,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "salamence",
+          "move": "dracometeor",
+          "foe": "gyarados",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.43000000000000005,
+          "recoil": 0.0,
+          "ko": false
+        },
+        "slot_0": {
+          "damage": 0.77,
+          "recoil": 0.0,
+          "ko": false
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 1,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "switch",
+          "species": "ironhands"
+        },
+        "slot_1": {
+          "type": "pass"
+        }
+      },
+      "reasons": {
+        "slot_0": "Bring in a reserve for this board position.",
+        "slot_1": "This slot has no action in the selected turn."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            null,
+            {
+              "species": "salamence",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "gyarados",
+              "hp": 0.57
+            },
+            {
+              "species": "tinglu",
+              "hp": 0.29
+            }
+          ]
+        ],
+        "recent_events": [
+          "|switch|p1a: Lucario|Lucario, L50, M|146/146",
+          "|switch|p1b: Salamence|Salamence, L50, M|171/171",
+          "|switch|p2a: Gyarados|Gyarados, L50, M|100/100",
+          "|switch|p2b: Ting-Lu|Ting-Lu, L50|100/100",
+          "|-fail|p1a: Lucario|unboost|Attack|[from] ability: Inner Focus|[of] p1a: Lucario",
+          "|turn|1",
+          "|move|p1b: Salamence|Draco Meteor|p2a: Gyarados",
+          "|-damage|p2a: Gyarados|57/100",
+          "|move|p1a: Lucario|Close Combat|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|23/100",
+          "|-damage|p1a: Lucario|132/146|[from] item: Life Orb",
+          "|move|p2a: Gyarados|Waterfall|p1a: Lucario",
+          "|-damage|p1a: Lucario|26/146",
+          "|move|p2b: Ting-Lu|Earthquake|p1b: Salamence|[spread] p1a",
+          "|-immune|p2a: Gyarados",
+          "|-immune|p1b: Salamence",
+          "|-damage|p1a: Lucario|0 fnt",
+          "|faint|p1a: Lucario",
+          "|-heal|p2b: Ting-Lu|29/100|[from] item: Leftovers"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "opening",
+        "projection": {
+          "score": -40.8,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.494,
+            1.0
+          ],
+          "early_ko_targets": [],
+          "opposing_replies": {
+            "1": "earthquake",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": -40.8,
+        "alternatives": {
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "ironhands"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -40.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -40.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.494,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "kingambit"
+              },
+              "slot_1": {
+                "type": "pass"
+              }
+            },
+            "score": -50.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -50.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.418,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 9.9
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          },
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          null,
+          167
+        ],
+        "estimated_opponent_speeds": [
+          102,
+          65
+        ]
+      },
+      "move_predictions": {},
+      "features": [
+        "ordinary_switch"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 2,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "tailwind",
+          "target": 0
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (4× into gyarados, 1.5× STAB, estimated recoil 5% of maximum HP).",
+        "slot_1": "Change move order (estimated speed-control score 65)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 1.0
+            },
+            {
+              "species": "salamence",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "gyarados",
+              "hp": 0.57
+            },
+            {
+              "species": "tinglu",
+              "hp": 0.29
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|1",
+          "|move|p1b: Salamence|Draco Meteor|p2a: Gyarados",
+          "|-damage|p2a: Gyarados|57/100",
+          "|move|p1a: Lucario|Close Combat|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|23/100",
+          "|-damage|p1a: Lucario|132/146|[from] item: Life Orb",
+          "|move|p2a: Gyarados|Waterfall|p1a: Lucario",
+          "|-damage|p1a: Lucario|26/146",
+          "|move|p2b: Ting-Lu|Earthquake|p1b: Salamence|[spread] p1a",
+          "|-immune|p2a: Gyarados",
+          "|-immune|p1b: Salamence",
+          "|-damage|p1a: Lucario|0 fnt",
+          "|faint|p1a: Lucario",
+          "|-heal|p2b: Ting-Lu|29/100|[from] item: Leftovers",
+          "|switch|p1a: Iron Hands|Iron Hands, L50|259/259",
+          "|turn|2"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 142.4,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.0541,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.689,
+            1.0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "earthquake",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 739.3,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 739.3,
+            "projection": {
+              "score": 142.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0541,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.689,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "tailwind": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "tailwind",
+                "target": 0
+              }
+            },
+            "score": 739.3,
+            "setup_points": [
+              0,
+              65
+            ],
+            "projection": {
+              "score": 142.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0541,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.689,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              }
+            },
+            "score": 605.0,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0541,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.44,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 134.3
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 533.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 0.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0541,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.44,
+                1.0
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 205.8
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "kingambit"
+              }
+            },
+            "score": 475.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": -57.3,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0541,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.44,
+                0.418
+              ],
+              "early_ko_targets": [],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 264.2
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          },
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          73,
+          167
+        ],
+        "estimated_opponent_speeds": [
+          102,
+          65
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironhands",
+          "move": "wildcharge",
+          "foe": "gyarados",
+          "target": 1,
+          "target_hp": 0.57,
+          "safer_ko_moves": [
+            "closecombat"
+          ]
+        }
+      },
+      "features": [
+        "direct_attack",
+        "field_setup"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 3,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "wildcharge",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "dracometeor",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (4× into gyarados, 1.5× STAB, estimated recoil 5% of maximum HP).",
+        "slot_1": "Chosen for pressure (1× into gyarados, 1.5× STAB, attack stat at -2 (50% of normal))."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.7683397683397684
+            },
+            {
+              "species": "salamence",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "gyarados",
+              "hp": 0.57
+            },
+            {
+              "species": "tinglu",
+              "hp": 0.35
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|2",
+          "|move|p2a: Gyarados|Protect|p2a: Gyarados",
+          "|move|p1b: Salamence|Tailwind|p1b: Salamence",
+          "|-sidestart|p1: able-p0-a71797 1|move: Tailwind",
+          "|move|p1a: Iron Hands|Wild Charge|p2a: Gyarados",
+          "|-activate|p2a: Gyarados|move: Protect",
+          "|move|p2b: Ting-Lu|Earthquake|p1a: Iron Hands|[spread] p1a",
+          "|-activate|p2a: Gyarados|move: Protect",
+          "|-immune|p1b: Salamence",
+          "|-damage|p1a: Iron Hands|199/259",
+          "|-heal|p2b: Ting-Lu|35/100|[from] item: Leftovers",
+          "|turn|3"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 142.4,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0.0541,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.457,
+            1.0
+          ],
+          "early_ko_targets": [
+            1
+          ],
+          "opposing_replies": {
+            "1": "earthquake",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 747.4,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              }
+            },
+            "score": 747.4,
+            "projection": {
+              "score": 142.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0541,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.457,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 2
+              }
+            },
+            "score": 747.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 142.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0541,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.457,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 689.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 142.4,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0541,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.457,
+                1.0
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 57.5
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "wildcharge",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "kingambit"
+              }
+            },
+            "score": 667.2,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 134.8,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0.0541,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.457,
+                0.704
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "earthquake",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 80.2
+          }
+        },
+        "active_side_setup": [
+          "tailwind"
+        ],
+        "opposing_attack_categories": [
+          "physical",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "gyarados": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {
+              "Waterfall": "physical",
+              "Earthquake": "physical",
+              "waterfall": "physical"
+            }
+          },
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          146,
+          334
+        ],
+        "estimated_opponent_speeds": [
+          102,
+          65
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironhands",
+          "move": "wildcharge",
+          "foe": "gyarados",
+          "target": 1,
+          "target_hp": 0.57,
+          "safer_ko_moves": [
+            "closecombat"
+          ]
+        },
+        "slot_1": {
+          "user": "salamence",
+          "move": "dracometeor",
+          "foe": "gyarados",
+          "target": 1,
+          "target_hp": 0.57,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "attack_through_drop",
+        "direct_attack"
+      ],
+      "turn_outcomes": {
+        "slot_1": {
+          "damage": 0.21999999999999997,
+          "recoil": 0.0,
+          "ko": false
+        },
+        "slot_0": {
+          "damage": 0.59,
+          "recoil": 0.11583011583011582,
+          "ko": true
+        }
+      },
+      "error_tags": [
+        "recoil_with_estimated_recoil_free_ko"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 4,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "switch",
+          "species": "kingambit"
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Bring in the reserve and clear any stat drops on the outgoing Pokémon."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.41312741312741313
+            },
+            {
+              "species": "salamence",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            },
+            {
+              "species": "tinglu",
+              "hp": 0.41
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|3",
+          "|move|p1b: Salamence|Draco Meteor|p2a: Gyarados",
+          "|-damage|p2a: Gyarados|35/100",
+          "|-heal|p2a: Gyarados|59/100|[from] item: Sitrus Berry",
+          "|move|p1a: Iron Hands|Wild Charge|p2a: Gyarados",
+          "|-damage|p2a: Gyarados|0 fnt",
+          "|faint|p2a: Gyarados",
+          "|-damage|p1a: Iron Hands|169/259|[from] Recoil",
+          "|move|p2b: Ting-Lu|Earthquake|p1a: Iron Hands|[spread] p1a",
+          "|-immune|p1b: Salamence",
+          "|-damage|p1a: Iron Hands|107/259",
+          "|-heal|p2b: Ting-Lu|41/100|[from] item: Leftovers",
+          "|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100",
+          "|turn|4"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 176.0,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0,
+            1.0
+          ],
+          "early_ko_targets": [
+            2
+          ],
+          "opposing_replies": {
+            "1": "psychic",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 506.8,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "kingambit"
+              }
+            },
+            "score": 506.8,
+            "projection": {
+              "score": 176.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "psychic",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "kingambit"
+              }
+            },
+            "score": 506.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 176.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "psychic",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "dracometeor",
+                "target": 1
+              }
+            },
+            "score": 488.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "psychic",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 18.3
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 455.8,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 110.0,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "psychic",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 51.0
+          }
+        },
+        "active_side_setup": [
+          "tailwind"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special"
+            }
+          },
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          146,
+          334
+        ],
+        "estimated_opponent_speeds": [
+          105,
+          65
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironhands",
+          "move": "closecombat",
+          "foe": "tinglu",
+          "target": 2,
+          "target_hp": 0.41,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover",
+        "switch_to_reset_offense"
+      ],
+      "error_tags": [
+        "attack_blocked_by_protect"
+      ]
+    },
+    {
+      "phase": "moving",
+      "turn": 5,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 2
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "kowtowcleave",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into tinglu, 1.5× STAB, Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (2× into indeedeef, 1.5× STAB)."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.019305019305019305
+            },
+            {
+              "species": "kingambit",
+              "hp": 1.0
+            }
+          ],
+          [
+            {
+              "species": "indeedeef",
+              "hp": 1.0
+            },
+            {
+              "species": "tinglu",
+              "hp": 0.47
+            }
+          ]
+        ],
+        "recent_events": [
+          "|turn|4",
+          "|switch|p1b: Kingambit|Kingambit, L50, M|207/207",
+          "|-activate|p1b: Kingambit|ability: Supreme Overlord",
+          "|move|p2b: Ting-Lu|Protect|p2b: Ting-Lu",
+          "|move|p1a: Iron Hands|Close Combat|p2b: Ting-Lu",
+          "|-activate|p2b: Ting-Lu|move: Protect",
+          "|move|p2a: Indeedee|Psychic|p1a: Iron Hands",
+          "|-damage|p1a: Iron Hands|5/259",
+          "|-heal|p2b: Ting-Lu|47/100|[from] item: Leftovers",
+          "|turn|5"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": {
+          "score": 418.7,
+          "sucker_punch_avoided_slots": {},
+          "estimated_recoil_hp_fraction": [
+            0,
+            0
+          ],
+          "new_boosted_ko_targets": [],
+          "estimated_remaining_hp": [
+            0.019,
+            1.0
+          ],
+          "early_ko_targets": [
+            1,
+            2
+          ],
+          "opposing_replies": {
+            "1": "dazzlinggleam",
+            "2": "earthquake"
+          }
+        },
+        "chosen_score": 1056.0,
+        "alternatives": {
+          "early_ko": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "kowtowcleave",
+                "target": 1
+              }
+            },
+            "score": 1056.0,
+            "projection": {
+              "score": 418.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.019,
+                1.0
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 0.0
+          },
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "drainpunch",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "kowtowcleave",
+                "target": 1
+              }
+            },
+            "score": 949.7,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 418.7,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0.019,
+                1.0
+              ],
+              "early_ko_targets": [
+                1,
+                2
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 106.3
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "switch",
+                "species": "salamence"
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "kowtowcleave",
+                "target": 1
+              }
+            },
+            "score": 576.1,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 270.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                1.0,
+                0.704
+              ],
+              "early_ko_targets": [
+                1
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 479.9
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 2
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 539.5,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": {
+              "score": 166.2,
+              "sucker_punch_avoided_slots": {},
+              "estimated_recoil_hp_fraction": [
+                0,
+                0
+              ],
+              "new_boosted_ko_targets": [],
+              "estimated_remaining_hp": [
+                0,
+                1.0
+              ],
+              "early_ko_targets": [
+                2
+              ],
+              "opposing_replies": {
+                "1": "dazzlinggleam",
+                "2": "earthquake"
+              }
+            },
+            "score_gap": 516.5
+          }
+        },
+        "active_side_setup": [
+          "tailwind"
+        ],
+        "opposing_attack_categories": [
+          "special",
+          "physical",
+          "special"
+        ],
+        "opposing_attack_evidence": {
+          "indeedeef": {
+            "source": "revealed_moves",
+            "categories": [
+              "special"
+            ],
+            "attacks": {
+              "Dazzling Gleam": "special",
+              "Psychic": "special",
+              "psychic": "special"
+            }
+          },
+          "tinglu": {
+            "source": "revealed_moves",
+            "categories": [
+              "physical",
+              "special"
+            ],
+            "attacks": {
+              "Ruination": "special",
+              "Earthquake": "physical",
+              "earthquake": "physical"
+            }
+          }
+        },
+        "estimated_ally_speeds": [
+          146,
+          142
+        ],
+        "estimated_opponent_speeds": [
+          105,
+          65
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironhands",
+          "move": "closecombat",
+          "foe": "tinglu",
+          "target": 2,
+          "target_hp": 0.47,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "kingambit",
+          "move": "kowtowcleave",
+          "foe": "indeedeef",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "direct_attack",
+        "risky_attack_without_cover"
+      ],
+      "turn_outcomes": {
+        "slot_0": {
+          "damage": 0.47,
+          "recoil": 0.0,
+          "ko": true
+        },
+        "slot_1": {
+          "damage": 1.0,
+          "recoil": 0.0,
+          "ko": true
+        }
+      }
+    },
+    {
+      "phase": "moving",
+      "turn": 6,
+      "action": {
+        "type": "doubles_turn",
+        "slot_0": {
+          "type": "move",
+          "move_id": "closecombat",
+          "target": 1
+        },
+        "slot_1": {
+          "type": "move",
+          "move_id": "kowtowcleave",
+          "target": 1
+        }
+      },
+      "reasons": {
+        "slot_0": "Chosen for pressure (2× into incineroar, 1.5× STAB, +2.1 points from 18 prior seat outcomes, attack stat at -1 (67% of normal), Drops one or both defenses after the attack).",
+        "slot_1": "Chosen for pressure (0.5× into incineroar, 1.5× STAB, attack stat at -1 (67% of normal))."
+      },
+      "comparison": {
+        "observed_board": [
+          [
+            {
+              "species": "ironhands",
+              "hp": 0.019305019305019305
+            },
+            {
+              "species": "kingambit",
+              "hp": 0.8357487922705314
+            }
+          ],
+          [
+            {
+              "species": "incineroar",
+              "hp": 1.0
+            },
+            null
+          ]
+        ],
+        "recent_events": [
+          "|turn|5",
+          "|move|p1a: Iron Hands|Close Combat|p2b: Ting-Lu",
+          "|-damage|p2b: Ting-Lu|0 fnt",
+          "|faint|p2b: Ting-Lu",
+          "|move|p1b: Kingambit|Kowtow Cleave|p2a: Indeedee",
+          "|-damage|p2a: Indeedee|0 fnt",
+          "|-damage|p1b: Kingambit|173/207|[from] item: Rocky Helmet|[of] p2a: Indeedee",
+          "|faint|p2a: Indeedee",
+          "|switch|p2a: Incineroar|Incineroar, L50, M|100/100",
+          "|turn|6"
+        ],
+        "forced_ineffective_slots": [],
+        "composition": null,
+        "composition_phase": "midgame_or_endgame",
+        "projection": null,
+        "chosen_score": 244.4,
+        "alternatives": {
+          "runner_up": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "ironhead",
+                "target": 1
+              }
+            },
+            "score": 233.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 11.0
+          },
+          "suckerpunch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "suckerpunch",
+                "target": 2
+              }
+            },
+            "score": 197.9,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 46.5
+          },
+          "protect": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "move",
+                "move_id": "protect",
+                "target": 0
+              }
+            },
+            "score": 196.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 48.0
+          },
+          "switch": {
+            "action": {
+              "type": "doubles_turn",
+              "slot_0": {
+                "type": "move",
+                "move_id": "closecombat",
+                "target": 1
+              },
+              "slot_1": {
+                "type": "switch",
+                "species": "salamence"
+              }
+            },
+            "score": 195.4,
+            "setup_points": [
+              0,
+              0
+            ],
+            "projection": null,
+            "score_gap": 49.0
+          }
+        },
+        "active_side_setup": [],
+        "opposing_attack_categories": [
+          "physical"
+        ],
+        "opposing_attack_evidence": {
+          "incineroar": {
+            "source": "historical_preset",
+            "categories": [
+              "physical"
+            ],
+            "attacks": {}
+          }
+        },
+        "estimated_ally_speeds": [
+          73,
+          71
+        ],
+        "estimated_opponent_speeds": [
+          80
+        ]
+      },
+      "move_predictions": {
+        "slot_0": {
+          "user": "ironhands",
+          "move": "closecombat",
+          "foe": "incineroar",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        },
+        "slot_1": {
+          "user": "kingambit",
+          "move": "kowtowcleave",
+          "foe": "incineroar",
+          "target": 1,
+          "target_hp": 1.0,
+          "safer_ko_moves": []
+        }
+      },
+      "features": [
+        "attack_through_drop",
+        "risky_attack_without_cover"
+      ]
+    }
+  ]
+}

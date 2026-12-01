@@ -292,11 +292,11 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
     def on_match_end(outcome, context, termination_reason):
         from examples.llm.pokemon_turn_outcomes import attach_turn_outcomes
         attach_turn_outcomes(decisions, context.seat_position, terminal_events)
-        if evaluation_label is not None:
-            lineup.record_result(outcome, context, decisions, termination_reason, policy=evaluation_label, terminal_events=terminal_events)
-            return
-        lineup.record_result(outcome, context, decisions, termination_reason, terminal_events=terminal_events)
-        print("[learning] Saved result for the next match to learn from.", flush=True)
+        report = lineup.record_result(outcome, context, decisions, termination_reason,
+                                      **({"policy": evaluation_label} if evaluation_label is not None else {}),
+                                      terminal_events=terminal_events, frozen=not live)
+        if report:
+            print(f"[learning] Player {context.seat_position + 1}: {report['summary']}", flush=True)
 
     play.observe_final_state = observe_final_state
     play.on_match_end = on_match_end

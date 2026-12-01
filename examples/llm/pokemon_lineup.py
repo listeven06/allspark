@@ -8,7 +8,7 @@ from pathlib import Path
 
 from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, counter_situation, execution_comp, scripted_leads, viable_comps
 from examples.llm.pokemon_turn_outcomes import support_outcomes
-from examples.llm.pokemon_learning import completed_records
+from examples.llm.pokemon_learning import completed_records, match_learning_report
 from examples.llm.pokemon_matchups import ally_hit_multiplier
 from examples.llm.pokemon_items import offensive_item_multiplier
 
@@ -481,6 +481,13 @@ class PracticeLineup:
                             "historical_score": round(score(leads)[3], 3),
                             "composition": comp, "scripted_leads": score(leads)[1],
                             "exact_samples": len(self.results.get((predicted, tuple(sorted(map(species_id, leads)))), ()))}
+        historical_pairs = []
+        for pair in combinations(roster, 2):
+            exact = self.results.get((predicted, tuple(sorted(map(species_id, pair)))), ())
+            if exact:
+                historical_pairs.append({"leads": list(pair), "samples": len(exact),
+                                         "average_result": round(sum(exact) / len(exact), 3)})
+        self.lead_reason["historical_lead_options"] = sorted(historical_pairs, key=lambda row: -row["samples"])[:4]
         reserves = [name for name in roster if name not in leads]
         def reserve_score(name):
             card = self.cards.get(species_id(name), {})
@@ -544,7 +551,7 @@ class PracticeLineup:
             return
         self.recorded = True
 
-    def record_result(self, outcome, context, decisions, termination_reason, *, policy=PRACTICE_POLICY, terminal_events=()):
+    def record_result(self, outcome, context, decisions, termination_reason, *, policy=PRACTICE_POLICY, terminal_events=(), frozen=False):
         if self.directory is None or outcome not in OUTCOME_POINTS:
             return
         lineup = next((row["action"] for row in decisions if row["phase"] == "team_preview"), {})
@@ -559,8 +566,11 @@ class PracticeLineup:
             "outcome": outcome, "termination_reason": termination_reason, "our_leads": lineup.get("leads", []),
             "opponent_leads": self.opposing_leads, "decisions": decisions,
         }
+        previous = completed_records(self.directory, include_experiments=True) if not frozen else ()
+        row["learning_summary"] = match_learning_report(row, previous, frozen=frozen)
         self.directory.mkdir(parents=True, exist_ok=True)
         path = self.directory / f"practice-result-{match}-{context.seat_position}.json"
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(row, ensure_ascii=False, indent=2), encoding="utf-8")
         temporary.replace(path)
+        return row["learning_summary"]

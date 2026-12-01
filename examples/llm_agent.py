@@ -148,12 +148,14 @@ class LLMAgent:
         realtime_players: dict[str, Callable[..., Any]] | None = None,
         pokemon_strategy: str = "",
         pokemon_lineup=None,
+        pokemon_history=None,
         log: Callable[[str], None] = print,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._provider = provider
         self._pokemon_strategy = pokemon_strategy.strip()
         self._pokemon_lineup = pokemon_lineup
+        self._pokemon_history = pokemon_history or {}
         self._provider_takes_timeout = _accepts_timeout(provider)
         self._adapters = STRUCTURED_ADAPTERS if adapters is None else adapters
         self._realtime_players = REALTIME_PLAYERS if realtime_players is None else realtime_players
@@ -288,9 +290,14 @@ class LLMAgent:
 
     def _ask(self, choice: Choice, state: GameState, context: DecisionContext, *, counter: str):
         system_prompt = _SYSTEM_PROMPT
+        history = self._pokemon_history if (context.game_type or "").startswith("pokemon") else {}
         use_pokemon_strategy = self._pokemon_strategy and (context.game_type or "").startswith("pokemon")
         if use_pokemon_strategy:
             system_prompt += "\n\nPokémon strategy:\n" + self._pokemon_strategy
+        if history:
+            system_prompt += ("\n\nPast-match scores summarize completed shared battle logs. "
+                              "Use relevant draft, lead, or move evidence alongside the live state. "
+                              "In reasoning_summary mention the specific past-match evidence if it changes your choice.")
         model_state = None
         if self._pokemon_lineup and choice.kind == "doubles_turn":
             model_state = {"turn": (state.raw.get("observation") or {}).get("turn")}
@@ -324,6 +331,7 @@ class LLMAgent:
                         "phase": state.phase,
                         "decision": choice.kind,
                         **choice.prompt,
+                        **({"shared_training_history": history} if history else {}),
                         "recent_messages": self._transcript[-TRANSCRIPT_LIMIT:],
                         "state": model_state if model_state is not None else _state_json(state),
                     },

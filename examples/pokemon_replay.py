@@ -8,7 +8,7 @@ from time import monotonic
 from uuid import uuid4
 
 from altruagent import DecisionContext, GameState, LegalAction
-from examples.llm.pokemon_learning import chosen_features, train_battle_policy
+from examples.llm.pokemon_learning import chosen_features
 from examples.llm.pokemon_lineup import PracticeLineup
 from examples.llm_agent import LLMAgent
 from examples.smoke_agent import _move_predictions
@@ -40,11 +40,17 @@ class RecordingPokemonAgent(LLMAgent):
         self._battle_slots = []
         self._terminal_events = []
         self._turn_audit = {}
+        self._decision_evidence = {}
 
     def _action_choice(self, state, context=None):
         self._turn_audit = {}
         choice = super()._action_choice(state, context)
         self._battle_slots = choice.prompt.get("slots", []) if choice.kind == "doubles_turn" else []
+        self._decision_evidence = {
+            field: choice.prompt[field] for field in
+            ("draft_evidence", "draft_scoring", "lead_evidence", "recommended_lineup", "ranked_attack_pairs")
+            if field in choice.prompt
+        }
         return choice
 
     def choose_action(self, state, context):
@@ -59,6 +65,11 @@ class RecordingPokemonAgent(LLMAgent):
             self._decisions.append({
                 "phase": state.phase, "action": recorded["action"], "reasons": recorded["summary"],
                 "features": chosen_features(self._battle_slots, action),
+                "decision_source": "fallback" if recorded["fallback"] else "model",
+                "shared_training_history": self._pokemon_history,
+                **self._decision_evidence,
+                **({"draft_visibility": self._decision_evidence["draft_evidence"]}
+                   if "draft_evidence" in self._decision_evidence else {}),
                 **({"turn": (observation or {}).get("turn"), "comparison": self._turn_audit,
                     "move_predictions": _move_predictions(self._battle_slots, action)}
                    if self._battle_slots and isinstance(action, dict) and action.get("type") == "doubles_turn" else {}),
@@ -92,11 +103,11 @@ class RecordingPokemonAgent(LLMAgent):
 
     def on_match_end(self, outcome, context, termination_reason):
         attach_turn_outcomes(self._decisions, context.seat_position, self._terminal_events)
-        self._learning.record_result(outcome, context, self._decisions, termination_reason,
+        report = self._learning.record_result(outcome, context, self._decisions, termination_reason,
                                      policy="llm-matchup" if self._matchup_facts else "llm-baseline",
-                                     terminal_events=self._terminal_events)
-        trained = train_battle_policy(self._learning.directory)
-        self._log(f"[learning] Refitted battle policy on {trained.sample_count} completed seat records.")
+                                     terminal_events=self._terminal_events, frozen=not self._matchup_facts)
+        if report:
+            self._log(f"[learning] Player {context.seat_position + 1}: {report['summary']}")
 
 
 def replay_decision(path: Path, number: int, *, strategy_path: Path | None = None) -> dict:
