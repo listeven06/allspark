@@ -1035,3 +1035,25 @@ def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_pat
     assert history == [{"leads": ["Incineroar", "Rillaboom"], "samples": 2, "average_result": 1.0}]
     option = provider.prompt(2)["slots"][0]["options"][0]
     assert option["support_adjustment"] > 0 and option["support_samples"] == 2
+
+
+def test_battle_summary_reports_actual_switch_and_preserves_model_choice():
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    provider = FakeProvider(_answer(slot_0=0, slot_1=1,
+                                    reasoning_summary="Tornadus sets Tailwind while Chi-Yu switches to Flutter Mane."))
+    agent = _agent(provider, adapters={"doubles_turn": numbered_doubles_choice}, pokemon_lineup=PracticeLineup(None))
+    template = _doubles([_move("tailwind", [])], [_switch("fluttermane"), _switch("ironhands")])
+    slots = template["input"]["action"]["slots"]
+    slots[0]["active"] = {"species": "tornadus"}
+    slots[1]["active"] = {"species": "chiyu"}
+    state = _state(template, observation={"turn": 3, "opponent_active_pokemon": [{"species": "milotic"}]})
+    context = DecisionContext(session_id="s", tournament_id=None, game_type="pokemon_vgc_doubles_draft",
+                              agent_id="a", seat_position=0)
+    result = agent.choose_action(state, context)
+    assert result.action["slot_1"] == _switch("ironhands")
+    assert "Chi-Yu switches to Iron Hands" in result.reasoning_summary
+    assert "agreed" in result.reasoning_summary and "Flutter Mane" not in result.reasoning_summary
+    assert "Flutter Mane" in agent._pokemon_model_explanation
+    assert "Best_Clicks" in provider.prompt()["strategy_guide"]["Chi-Yu"]

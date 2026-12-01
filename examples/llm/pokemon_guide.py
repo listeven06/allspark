@@ -14,7 +14,8 @@ with Path(__file__).with_name("vgc_48_roster_battle_draft_guide-v2.csv").open(en
 
 COMP_IDS = {name: set(re.findall(r"COMP-\d+", row["Recommended_Comp_IDs"])) for name, row in GUIDE.items()}
 FIELDS = {
-    "battle": ("Main_Job", "Strong_Against", "Weak_Against_Forces_Out"),
+    "battle": ("Archetype_Role", "Main_Job", "Best_Clicks", "Strong_Against", "Weak_Against_Forces_Out",
+               "Conditional_Judgments_And_Exceptions"),
     "draft": ("Archetype_Role", "Draft_Priority_And_Synergy", "Recommended_Comp_IDs"),
     "preview": ("Archetype_Role", "Main_Job", "Ideal_Partners"),
 }

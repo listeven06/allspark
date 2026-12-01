@@ -66,6 +66,8 @@ class RecordingPokemonAgent(LLMAgent):
                 "phase": state.phase, "action": recorded["action"], "reasons": recorded["summary"],
                 "features": chosen_features(self._battle_slots, action),
                 "decision_source": "fallback" if recorded["fallback"] else "model",
+                **({"original_model_explanation": self._pokemon_model_explanation}
+                   if self._pokemon_model_explanation else {}),
                 "shared_training_history": self._pokemon_history,
                 **self._decision_evidence,
                 **({"draft_visibility": self._decision_evidence["draft_evidence"]}

@@ -761,7 +761,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "Check KO and survival estimates, priority blockers, and the strongest opposing reply. "
                     "A support_adjustment comes from confirmed flinches, sleep turns, or blocked attacks. "
                     "Use it when denying that action advances this board. "
-                    "Use reasoning_summary to state the speed advantage, biggest threat and turn goal in 2 or 3 short lines. "
+                    "Set slot_0 and slot_1 first. In reasoning_summary explain those exact options and targets in two short sentences. "
                     "Use the applicable composition phase plan when its required Pokemon and moves are present. "
                     "Choose the pair that best advances the next turn. Treat unrevealed targets, moves and reserve selections as uncertain. "
                     "Check friendly fire after switches. "

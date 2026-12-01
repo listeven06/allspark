@@ -63,6 +63,7 @@ from __future__ import annotations
 
 import inspect
 from dataclasses import replace
+import re
 import json
 import time
 from typing import Any, Callable
@@ -156,6 +157,7 @@ class LLMAgent:
         self._pokemon_strategy = pokemon_strategy.strip()
         self._pokemon_lineup = pokemon_lineup
         self._pokemon_history = pokemon_history or {}
+        self._pokemon_model_explanation = None
         self._provider_takes_timeout = _accepts_timeout(provider)
         self._adapters = STRUCTURED_ADAPTERS if adapters is None else adapters
         self._realtime_players = REALTIME_PLAYERS if realtime_players is None else realtime_players
@@ -176,6 +178,7 @@ class LLMAgent:
         if _is_realtime(state) or (context.game_type or "") in TEAM_GAMES:
             return self._realtime_player(context).choose_action(state, context)
         self._remember(state)
+        self._pokemon_model_explanation = None
         choice = self._action_choice(state, context)
         value, answer = self._ask(choice, state, context, counter="decision_calls")
         if value is None:
@@ -183,7 +186,11 @@ class LLMAgent:
             return WithReasoning(choice.fallback(), "Fallback: the model gave no valid answer, so a default legal action was played.")
         if choice.kind == "select_lineup" and self._pokemon_lineup:
             self._pokemon_bring = value["bring"]
-        summary = str(answer.get("reasoning_summary") or "").strip()[:REASONING_CHAR_LIMIT]
+        summary = str(answer.get("reasoning_summary") or "").strip()
+        if self._pokemon_lineup and choice.kind == "doubles_turn":
+            self._pokemon_model_explanation = summary[:REASONING_CHAR_LIMIT]
+            summary = _pokemon_battle_summary(choice, value, summary)
+        summary = summary[:REASONING_CHAR_LIMIT]
         self._log(f"[llm] {choice.kind}: {summary or '(no summary)'}")
         return WithReasoning(value, summary)
 
@@ -371,6 +378,50 @@ class LLMAgent:
                 {"from": f"Player{message.sender}", "to": [f"Player{r}" for r in message.recipients] or "everyone",
                  "text": message.content}
             )
+
+
+def _pokemon_battle_summary(choice, action, explanation):
+    """Anchor timeline text to the same targets and switches sent to GameAPI."""
+    from examples.llm.pokemon_guide import GUIDE, guide_id
+
+    def label(species):
+        return GUIDE.get(guide_id(species), {}).get("Pokemon", species)
+
+    selections = []
+    actual_switches = set()
+    possible_switches = {}
+    for slot in choice.prompt.get("slots", ()):
+        current = slot.get("active") or {}
+        actor = label(current.get("species") or f"Slot {slot['slot'] + 1}")
+        selected = action[f"slot_{slot['slot']}"]
+        if selected["type"] == "switch":
+            species = selected["species"]
+            actual_switches.add(guide_id(species))
+            selections.append(f"{actor} switches to {label(species)}")
+        elif selected["type"] == "move":
+            pos = selected.get("target")
+            foes = choice.prompt.get("opponent_active", ())
+            target = foes[pos - 1] if pos in (1, 2) and len(foes) >= pos else None
+            suffix = f" into {label(target['species'])}" if target and target.get("species") else ""
+            selections.append(f"{actor} uses {selected['move_id']}{suffix}")
+        else:
+            selections.append(f"{actor} has no action")
+        for option in slot.get("options", ()):
+            if option.get("type") == "switch":
+                species = option["species"]
+                possible_switches[guide_id(species)] = label(species)
+
+    # A named alternate in a positive switch claim is different from considering
+    # it in a comparison, e.g. "Iron Hands rather than Flutter Mane".
+    named = re.findall(r"\b(?:switch(?:es|ed|ing)?|swap(?:s|ped|ping)?|pivot(?:s|ed|ing)?)"
+                       r"(?:\s+[^.,;!?]{1,36}?)?\s+(?:to|into|in)\s+([^.,;!?]+)",
+                       explanation, flags=re.IGNORECASE)
+    for target in named:
+        compact = guide_id(target)
+        if any(compact.startswith(key) and key not in actual_switches for key in possible_switches):
+            explanation = "Gemini's stated switch disagreed with the submitted action."
+            break
+    return ". ".join([*selections, explanation]).rstrip(". ") + "."
 
 
 def _time_budget(state: GameState, context: DecisionContext) -> float | None:
