@@ -29,3 +29,6 @@ htmlcov/
 .vscode/
 .idea/
 .DS_Store
+
+# New Pokemon decision traces contain private strategy.
+/pokemon-traces/

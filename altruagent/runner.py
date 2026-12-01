@@ -953,11 +953,11 @@ def run_game(
                         return _terminal_game_state(state, result)
                     left_the_game = True
                 else:
-                    # Only passed when the contestant supplied one, so agents
-                    # that never use WithReasoning send exactly what they did before.
+                    # Pokemon analysis is for local traces. GameAPI publishes this
+                    # optional field in the match timeline when it receives it.
                     reasoning = (
                         {"reasoning_summary": decision.reasoning_summary}
-                        if decision.reasoning_summary
+                        if decision.reasoning_summary and not (context.game_type or "").startswith("pokemon")
                         else {}
                     )
                     result = game.play_action(

@@ -35,8 +35,8 @@ one order each, in real time or lockstep) is in ``examples/llm/hok.py``. A
 real-time game with no player raises ``UnsupportedStructuredAction`` rather
 than guessing.
 
-Every move carries the model's short public ``reasoning_summary`` via
-``altruagent.WithReasoning`` (sent as ``play_action``'s ``reasoning_summary``).
+Moves carry the model's short explanation in ``altruagent.WithReasoning``.
+The runner keeps Pokemon explanations local and may forward them in other games.
 In-game chat is separate: in a messaging phase the runtime calls
 ``choose_message``, and the model may send one message or end the round,
 within a small per-round call budget.

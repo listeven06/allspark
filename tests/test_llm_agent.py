@@ -439,7 +439,7 @@ def test_pokemon_malformed_template_raises_before_any_model_call():
     assert provider.calls == []
 
 
-def test_pokemon_full_loop_propagates_reasoning_and_skips_waits():
+def test_pokemon_full_loop_keeps_reasoning_local_and_skips_waits():
     provider = FakeProvider(
         _answer(action_id="draft_pick:b", reasoning_summary="Took Incineroar for Intimidate."),
         _answer(slot_0={"option": 0, "target": 1}, slot_1={"option": 0, "target": None},
@@ -457,14 +457,17 @@ def test_pokemon_full_loop_propagates_reasoning_and_skips_waits():
         RESULT,
     )
 
-    final = run_game(game, POKEMON, _agent(provider))
+    local_log = []
+    final = run_game(game, POKEMON, _agent(provider, log=local_log))
 
     assert final.is_terminal
     assert len(provider.calls) == 2 and game.waits == 3
+    assert any("Took Incineroar for Intimidate." in line for line in local_log)
+    assert any("Fake Out their lead while Rillaboom sets up." in line for line in local_log)
     assert game.play_calls[0]["action_id"] == "draft_pick:b"
-    assert game.play_calls[0]["reasoning_summary"] == "Took Incineroar for Intimidate."
+    assert "reasoning_summary" not in game.play_calls[0]
     assert game.play_calls[1]["action"]["type"] == "doubles_turn"
-    assert game.play_calls[1]["reasoning_summary"] == "Fake Out their lead while Rillaboom sets up."
+    assert "reasoning_summary" not in game.play_calls[1]
 
 
 # -- Werewolf ---------------------------------------------------------------------------------

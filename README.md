@@ -271,18 +271,18 @@ finished), then the runtime prints `Match finished.` and goes back to waiting.
 *each other* (state, crashes). They don't isolate your agent code from your own
 machine: it has whatever file and network access your user account has.
 
-## Share Pokemon self-play history
+## Keep Pokemon match history private
 
-The practice agent reads the completed seat records in `pokemon-traces/` when
-each new match starts. Use the same repository and trace directory on both
-machines to train from the same completed history. Pulling shared `main`
-downloads teammates' records. A match already in progress uses the records
-that were available when it started.
+The Pokemon agents keep decision explanations in local logs. The runner sends
+the chosen action to GameAPI and keeps Pokemon explanations out of the public
+match timeline. This applies to draft, team preview, and battle.
 
-After a batch finishes, pull the latest `main` and commit your new
-`pokemon-traces/` files. Check for new teammate commits before pushing.
-If both teammates committed new traces, rebase your unpublished commit onto
-`origin/main` and keep both sets of files. Never force-push shared `main`.
+The practice and LLM agents load completed seat records from `pokemon-traces/`
+when a match starts. Share new traces with teammates through a private
+channel. Keep the same local trace directory on both machines to learn from
+the same matches. The public Git repository already contains earlier traces.
+Keep new trace files out of public commits, including when following an
+older copy of the PDF guide.
 
 ## Retired: the platform API key and Testing claim codes
 
@@ -544,8 +544,8 @@ python -m agent --tournament --agent examples.llm_agent         # your tournamen
   sends only the changes, one hero per call; each macro keeps playing as that
   hero's standing order meanwhile. Built-in rules play any hero the model leaves
   out, and the whole team while the model is unavailable.
-- **Public reasoning:** each move carries the model's one-sentence public
-  explanation (`WithReasoning`), sent as GameAPI's `reasoning_summary`.
+- **Decision explanations:** Pokemon explanations stay in local logs. Other
+  game modes may send `WithReasoning` to GameAPI as `reasoning_summary`.
 - **In-game chat is separate from reasoning:** in a messaging phase (Werewolf
   discussion) the model may send a message or end the round, with at most 2
   model calls per discussion round.
