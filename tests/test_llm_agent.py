@@ -971,7 +971,8 @@ def test_roster_model_uses_scored_draft_and_compact_turn_context():
     from examples.llm.pokemon_lineup import PracticeLineup
     from examples.pokemon_llm_agent import numbered_doubles_choice, paired_draft_actions
 
-    provider = FakeProvider(_answer(action_id="draft_pick:vgc-rillaboom"), _answer(slot_0=0, slot_1=0))
+    provider = FakeProvider(_answer(action_id="draft_pick:vgc-rillaboom", preset_move="Grassy Glide"),
+                            _answer(slot_0=0, slot_1=0))
     agent = _agent(provider, pokemon_strategy="Use the live preset.", pokemon_lineup=PracticeLineup(None),
                    adapters={**pokemon.ADAPTERS, "draft_pick": paired_draft_actions,
                              "doubles_turn": numbered_doubles_choice})
@@ -990,6 +991,37 @@ def test_roster_model_uses_scored_draft_and_compact_turn_context():
     assert prompt["state"] == {"turn": 2}
     assert {r["species"]: r["speed"] for r in prompt["speed_order"]["normal_priority"]}["Rillaboom"] == 124
     assert set(prompt["strategy_guide"]) == {"Incineroar", "Rillaboom", "Kingambit"}
+    assert prompt["fixed_presets"] == [{"species": "Rillaboom", "evs": {"spe": 148}, "nature": "Adamant",
+                                        "moves": ["Grassy Glide"]}]
+
+
+def test_roster_model_retries_a_draft_move_citation_outside_the_live_preset():
+    from examples.llm import pokemon
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.pokemon_llm_agent import paired_draft_actions
+
+    action_id = "draft_pick:vgc-lucario"
+    card = {"species": "Lucario", "card_id": "vgc-lucario", "level": 50, "nature": "Jolly",
+            "evs": {"atk": 252, "spe": 252}, "ability": "Inner Focus", "item": "Focus Sash",
+            "moves": ["Close Combat", "Bullet Punch", "Poison Jab", "Protect"]}
+    provider = FakeProvider(_answer(action_id=action_id, preset_move="Fake Out"),
+                            _answer(action_id=action_id, preset_move="Bullet Punch",
+                                    reasoning_summary="Adds priority and Steel coverage."))
+    lineup = PracticeLineup(None)
+    agent = _agent(provider, pokemon_lineup=lineup, adapters={**pokemon.ADAPTERS, "draft_pick": paired_draft_actions})
+    draft = _state(*_draft("vgc-lucario"), phase="draft", observation={"available_cards": [card]})
+    decision = agent.choose_action(draft, POKEMON)
+
+    assert "fixed open-roster presets" in provider.calls[0]["messages"][0]["content"]
+    assert provider.prompt()["state"]["available_cards"] == [card]
+    assert "preset_move" in provider.calls[0]["schema"]["required"]
+    assert "preset_move for Draft vgc-lucario must be empty or one of" in provider.calls[1]["messages"][-1]["content"]
+    assert decision.action.action_id == action_id
+    assert decision.reasoning_summary == "Preset move: Bullet Punch. Adds priority and Steel coverage."
+
+    lineup.observe({"your_roster": [{"species": "Lucario", "moves": ["bulletpunch"], "item": None}]})
+    assert lineup.cards["lucario"]["moves"] == card["moves"]
+    assert lineup.cards["lucario"]["item"] == card["item"]
 
 
 def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_path, monkeypatch):
@@ -1010,7 +1042,7 @@ def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_pat
         (folder / f"practice-result-test-{i}-0.json").write_text(json.dumps(row), encoding="utf-8")
     monkeypatch.setenv("ALLSPARK_DECISION_LOG_DIR", str(tmp_path))
     provider = FakeProvider(
-        _answer(action_id="draft_pick:vgc-incineroar"),
+        _answer(action_id="draft_pick:vgc-incineroar", preset_move="Fake Out"),
         _answer(bring=ROSTER[:4], leads=ROSTER[:2]),
         _answer(slot_0=0, slot_1=0),
     )
@@ -1033,6 +1065,8 @@ def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_pat
                               observation={"turn": 1, "opponent_active_pokemon": [{"species": "Tornadus"}]}), context)
     for i in range(3):
         assert provider.prompt(i)["shared_training_history"]["completed_seat_records"] == 2
+        assert "fixed open-roster presets" in provider.calls[i]["messages"][0]["content"]
+    assert {row["species"] for row in provider.prompt(1)["fixed_presets"]} == {"Incineroar", "Rillaboom"}
     assert provider.prompt(0)["draft_scoring"][0]["confirmed_first_picks"] == 2
     history = provider.prompt(1)["lead_evidence"]["historical_lead_options"]
     assert history == [{"leads": ["Incineroar", "Rillaboom"], "samples": 2, "average_result": 1.0}]

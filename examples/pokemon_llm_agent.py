@@ -12,7 +12,7 @@ from examples.llm import pokemon
 from examples.llm.pokemon_turn_outcomes import CONTROL_MOVES, PROTECT_MOVES, hp_band
 from examples.llm.pokemon_projection import acts_first, combatant, prepare_projection
 from examples.llm.base import InvalidChoice, object_schema
-from examples.llm.pokemon_lineup import DRAFT_DATA, PracticeLineup, card_role, card_types, draft_attacks, draft_rosters
+from examples.llm.pokemon_lineup import DRAFT_DATA, PracticeLineup, card_role, card_types, draft_attacks, draft_rosters, fixed_presets
 from examples.llm.pokemon_guide import composition_context, execution_comp, guide_context, viable_comps
 from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, completed_records, matchup_key, train_battle_policy
@@ -742,6 +742,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                            "Check post-switch ally damage, contact chip and Glaive Rush exposure."] if matchup_facts else [],
             "speed_order": {"trick_room": trick_room, "normal_priority": speed_rows, "reserve_on_entry": bench_speeds},
             "strategy_guide": guide_context(visible_names, "battle") if matchup_facts else {},
+            "fixed_presets": fixed_presets(cards, visible_names),
             "composition_phase": "opening" if current_turn == 1 else "midgame_or_endgame",
             "relevant_compositions": composition_context(comp_ids, visible_names) if matchup_facts else [],
             "revealed_opponent_roster_candidates": sorted(opponent_reserves),

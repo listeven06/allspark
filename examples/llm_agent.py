@@ -128,9 +128,19 @@ _SYSTEM_PROMPT = (
     "come from the game server and are authoritative: choose only from the options given, "
     "never invent actions, and don't assume hidden information you weren't shown. You may "
     "use your general strategic knowledge of the game. Answer only in the required JSON "
-    "format. When asked for reasoning_summary, write one or two short sentences that "
-    "spectators will see publicly, e.g. 'I voted for Player4 because their votes contradict "
-    "their claims.' Do not include private deliberation."
+    "format. When asked for reasoning_summary, explain your choice in one or two short sentences, "
+    "e.g. 'I voted for Player4 because their votes contradict their claims.' "
+    "Do not include private deliberation."
+)
+_FIXED_PRESET_PROMPT = (
+    "This Pokémon tournament uses fixed open-roster presets. Each draft card supplies that "
+    "Pokémon's form, level, nature, EVs, IVs, held item, ability, and four moves where revealed. "
+    "Use the server's cards and fixed_presets for those facts. Strategy guides, old matches, "
+    "standard competitive sets, and species learnsets are advice only and cannot supply extra "
+    "moves, items, or abilities. Treat missing facts as unknown. During battle the current state "
+    "and listed legal actions take precedence, including effects that change a Pokémon's item, "
+    "ability, stats, or available moves. Keep each explanation grounded in those facts. "
+    "For this Pokémon agent, reasoning_summary is recorded privately."
 )
 
 
@@ -190,6 +200,8 @@ class LLMAgent:
         if self._pokemon_lineup and choice.kind == "doubles_turn":
             self._pokemon_model_explanation = summary[:REASONING_CHAR_LIMIT]
             summary = _pokemon_battle_summary(choice, value, summary)
+        elif self._pokemon_lineup and (move := answer.get("preset_move")):
+            summary = f"Preset move: {move}. {summary}".strip()
         summary = summary[:REASONING_CHAR_LIMIT]
         self._log(f"[llm] {choice.kind}: {summary or '(no summary)'}")
         return WithReasoning(value, summary)
@@ -210,6 +222,8 @@ class LLMAgent:
                 if lineup and context:
                     fallback = lineup.choose_draft(actions, observation, context.seat_position, context.agent_id)
                     from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
+
+                    choice = _with_draft_move_citation(choice, observation)
                     shortlist = {r["action_id"].removeprefix("draft_pick:vgc-") for r in lineup.draft_rankings}
                     shortlist |= {guide_id(n) for n in lineup.draft_visibility.get("opponent_revealed", [])}
                     return replace(choice, fallback=lambda: fallback, prompt={
@@ -218,7 +232,7 @@ class LLMAgent:
                         "guide": guide_context(shortlist, "draft"),
                         "composition_playbook": composition_context(lineup.draft_visibility.get("viable_compositions", []),
                                                                     shortlist, "draft"),
-                        "instructions": "Select a legal pick. In reasoning_summary name the intended composition or matchup, relevant counter availability, and one tradeoff versus another legal pick.",
+                        "instructions": "Select a legal pick. If a move matters to your pick, put its exact preset name in preset_move. Otherwise use an empty string. Use reasoning_summary for the intended composition or matchup, counter availability, and one tradeoff. Cite named moves only in preset_move.",
                     })
                 return choice
             return _discrete_choice(state.legal_actions)
@@ -236,6 +250,7 @@ class LLMAgent:
         choice = factory(templates[0], state)
         if lineup and context and template_type == "select_lineup":
             from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
+            from examples.llm.pokemon_lineup import fixed_presets
             roster = choice.prompt["roster"]
             recommended = lineup.choose(roster, observation, context.seat_position, context.agent_id)
             names = {guide_id(n) for n in roster} | lineup._opponent_ids(observation, context.seat_position, context.agent_id)
@@ -244,6 +259,7 @@ class LLMAgent:
             self._pokemon_bring = recommended["bring"]
             return replace(choice, fallback=lambda: recommended, prompt={
                 **choice.prompt, "recommended_lineup": recommended, "lead_evidence": lineup.lead_reason,
+                "fixed_presets": fixed_presets(lineup.cards, names),
                 "guide": guide_context(names, "preview"),
                 "composition_playbook": composition_context([lineup.lead_reason.get("composition")], names, "preview"),
                 "instructions": "Choose four to bring and two leads. In reasoning_summary explain the lead matchup and which reserve enables or closes the plan.",
@@ -305,10 +321,12 @@ class LLMAgent:
             system_prompt += ("\n\nPast-match scores summarize completed shared battle logs. "
                               "Use relevant draft, lead, or move evidence alongside the live state. "
                               "In reasoning_summary mention the specific past-match evidence if it changes your choice.")
+        if self._pokemon_lineup and (context.game_type or "").startswith("pokemon"):
+            system_prompt += "\n\n" + _FIXED_PRESET_PROMPT
         model_state = None
         if self._pokemon_lineup and choice.kind == "doubles_turn":
             model_state = {"turn": (state.raw.get("observation") or {}).get("turn")}
-        if use_pokemon_strategy and state.phase in {"draft", "team_preview"}:
+        if (use_pokemon_strategy or self._pokemon_lineup) and state.phase in {"draft", "team_preview"}:
             observation = state.raw.get("observation")
             if isinstance(observation, dict):
                 roster_fields = {
@@ -475,6 +493,30 @@ def _discrete_choice(legal_actions: list[LegalAction]) -> Choice:
         build=build,
         fallback=lambda: legal_actions[0],
     )
+
+
+def _with_draft_move_citation(choice: Choice, observation) -> Choice:
+    from examples.llm.pokemon_lineup import preset_move_names, species_id
+
+    cards = observation.get("available_cards") if isinstance(observation, dict) else None
+    if not isinstance(cards, list):
+        cards = []
+    moves_by_pick = {
+        f"draft_pick:{card['card_id']}": preset_move_names(card)
+        for card in cards if isinstance(card, dict) and "card_id" in card
+    }
+
+    def build(answer: dict) -> LegalAction:
+        action = choice.build(answer)
+        move = answer.get("preset_move")
+        legal_moves = moves_by_pick.get(action.action_id, [])
+        if not isinstance(move, str) or (move and species_id(move) not in set(map(species_id, legal_moves))):
+            raise InvalidChoice(f"preset_move for {action.label} must be empty or one of {legal_moves}")
+        return action
+
+    return replace(choice, build=build, schema=object_schema({
+        **choice.schema["properties"], "preset_move": {"type": "string"},
+    }, reasoning=False))
 
 
 def _message_choice(state: GameState, *, requests_left: int) -> Choice:

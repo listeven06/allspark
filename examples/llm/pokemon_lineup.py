@@ -33,6 +33,22 @@ def species_id(value):
     return "".join(char for char in value.lower() if char.isalnum())
 
 
+def preset_move_names(card):
+    moves = []
+    for move in card.get("moves") or ():
+        if isinstance(move, dict):
+            move = move.get("name") or move.get("move_id") or move.get("id")
+        if isinstance(move, str) and move:
+            moves.append(move)
+    return moves
+
+
+def fixed_presets(cards, species):
+    fields = ("species", "level", "types", "nature", "evs", "ivs", "item", "ability", "moves", "tera_type")
+    return [{key: card[key] for key in fields if key in card and card[key] is not None}
+            for name in sorted(species) if (card := cards.get(name))]
+
+
 def draft_rosters(observation, seat=None, agent_id=None):
     """Return public own and opposing cards, resolving GameAPI agent-ID keys."""
     if not isinstance(observation, dict):
@@ -208,15 +224,11 @@ class PracticeLineup:
             return
         key = species_id(card["species"])
         previous = self.cards.get(key, {})
-        merged = {**previous, **card}
+        merged = {**previous, **{key: value for key, value in card.items() if value is not None}}
         # Roster summaries may show only some moves or return move objects.
-        moves = {}
-        for move in [*(previous.get("moves") or []), *(card.get("moves") or [])]:
-            if isinstance(move, dict):
-                move = move.get("move_id") or move.get("id") or move.get("name")
-            if isinstance(move, str) and move:
-                moves[species_id(move)] = move
-        merged["moves"] = list(moves.values())
+        old_moves, new_moves = preset_move_names(previous), preset_move_names(card)
+        moves = new_moves if len(new_moves) == 4 else old_moves if len(old_moves) == 4 else old_moves + new_moves
+        merged["moves"] = list({species_id(move): move for move in moves}.values())
         self.cards[key] = merged
 
     def observe(self, observation):
