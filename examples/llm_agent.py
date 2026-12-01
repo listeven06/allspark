@@ -232,7 +232,7 @@ class LLMAgent:
                         "guide": guide_context(shortlist, "draft"),
                         "composition_playbook": composition_context(lineup.draft_visibility.get("viable_compositions", []),
                                                                     shortlist, "draft"),
-                        "instructions": "Select a legal pick. If a move matters to your pick, put its exact preset name in preset_move. Otherwise use an empty string. Use reasoning_summary for the intended composition or matchup, counter availability, and one tradeoff. Cite named moves only in preset_move.",
+                        "instructions": "Select a legal pick. If a move matters to your pick, put its exact preset name in preset_move. Otherwise use an empty string. Cite named moves only in preset_move. Give the single most important reason for the pick in reasoning_summary.",
                     })
                 return choice
             return _discrete_choice(state.legal_actions)
@@ -313,6 +313,7 @@ class LLMAgent:
 
     def _ask(self, choice: Choice, state: GameState, context: DecisionContext, *, counter: str):
         system_prompt = _SYSTEM_PROMPT
+        budget = _time_budget(state, context)
         history = self._pokemon_history if (context.game_type or "").startswith("pokemon") else {}
         use_pokemon_strategy = self._pokemon_strategy and (context.game_type or "").startswith("pokemon")
         if use_pokemon_strategy:
@@ -323,6 +324,13 @@ class LLMAgent:
                               "In reasoning_summary mention the specific past-match evidence if it changes your choice.")
         if self._pokemon_lineup and (context.game_type or "").startswith("pokemon"):
             system_prompt += "\n\n" + _FIXED_PRESET_PROMPT
+        if state.phase == "draft" and budget is not None:
+            system_prompt += (
+                f"\n\nDraft deadline: return the required JSON within {budget:g} seconds. "
+                "Decide in one pass. If draft_scoring is available, start with its top picks. "
+                "Choose a different legal pick if the live roster shows a clear advantage. "
+                "Give one short sentence explaining the decisive reason."
+            )
         model_state = None
         if self._pokemon_lineup and choice.kind == "doubles_turn":
             model_state = {"turn": (state.raw.get("observation") or {}).get("turn")}
@@ -365,7 +373,6 @@ class LLMAgent:
                 ),
             },
         ]
-        budget = _time_budget(state, context)
         deadline = None if budget is None else self._clock() + budget
         for attempt in range(1, MAX_ATTEMPTS + 1):
             limit: dict = {}

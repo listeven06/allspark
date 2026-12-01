@@ -983,11 +983,15 @@ def test_roster_model_uses_scored_draft_and_compact_turn_context():
     draft = _state(*_draft("vgc-rillaboom"), phase="draft", observation={"available_cards": cards, "pick_number": 1})
     agent.choose_action(draft, context)
     assert provider.prompt()["draft_scoring"][0]["action_id"] == "draft_pick:vgc-rillaboom"
+    draft_system = provider.calls[0]["messages"][0]["content"]
+    assert f"Draft deadline: return the required JSON within {llm_agent.POKEMON_DRAFT_SECONDS:g} seconds" in draft_system
+    assert "start with its top picks" in draft_system
     turn = _state(_doubles([_move("tackle", [1])], [_move("tackle", [1])]),
                   observation={"turn": 2, "opponent_active_pokemon": [{"species": "Kingambit"}],
                                "protocol_log": ["|turn|2", "UNRELATED LOG CONTENT"]})
     agent.choose_action(turn, context)
     prompt = provider.prompt(1)
+    assert "Draft deadline" not in provider.calls[1]["messages"][0]["content"]
     assert prompt["state"] == {"turn": 2}
     assert {r["species"]: r["speed"] for r in prompt["speed_order"]["normal_priority"]}["Rillaboom"] == 124
     assert set(prompt["strategy_guide"]) == {"Incineroar", "Rillaboom", "Kingambit"}
