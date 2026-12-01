@@ -758,8 +758,13 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
         score += _status_value(first, second, second_score) + _status_value(second, first, first_score)
         score += _support_value(first, second_score)
         score += _support_value(second, first_score)
-        score += _defensive_value(first, slots[0], slots[1], second_score)
-        score += _defensive_value(second, slots[1], slots[0], first_score)
+        for option, own, ally, ally_score in ((first, slots[0], slots[1], second_score),
+                                               (second, slots[1], slots[0], first_score)):
+            defense = _defensive_value(option, own, ally, ally_score)
+            score += defense
+            # Support memory should break close decisions with an actual defensive payoff.
+            if option.get("move_id") not in {"protect", "detect"} or defense > 0 or (reply and reply["score"] > 0):
+                score += option.get("support_adjustment", 0)
         score -= risky_move_cost(first, second, slots[0]) + risky_move_cost(second, first, slots[1])
         score -= friendly_fire_cost(first, second, slots[1].get("active"), slots[0].get("active"), gravity, terrain)
         score -= friendly_fire_cost(second, first, slots[0].get("active"), slots[1].get("active"), gravity, terrain)

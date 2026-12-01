@@ -630,3 +630,36 @@ def test_rain_preview_requires_and_brings_pelipper():
     result = planner.choose(["Archaludon", "Basculegion", "Tornadus", "Whimsicott", "Pelipper", "Incineroar"], {})
     assert "Pelipper" in result["bring"]
     assert planner.lead_reason["composition"] == "COMP-03"
+
+
+def test_support_learning_credits_denials_and_protect_without_guessing():
+    from examples.llm.pokemon_learning import train_battle_policy
+    from examples.llm.pokemon_turn_outcomes import support_outcomes
+
+    board = [[{"species": "incineroar"}, {"species": "amoonguss"}],
+             [{"species": "tornadus"}, {"species": "milotic"}]]
+    first = {"phase": "moving", "turn": 1, "comparison": {"observed_board": board},
+             "action": {"slot_0": {"move_id": "fakeout", "target": 1},
+                        "slot_1": {"move_id": "spore", "target": 2}},
+             "move_predictions": {"slot_0": {"user": "incineroar", "move": "fakeout", "foe": "tornadus",
+                                             "target_hp": 1, "safer_ko_moves": []}},
+             "turn_outcomes": {"slot_0": {"damage": .1, "ko": False, "recoil": 0}}}
+    second = {"phase": "moving", "turn": 2, "comparison": {"observed_board": board},
+              "action": {"slot_0": {"move_id": "protect", "target": 0}}}
+    protocol = ["|turn|1", "|move|p1a: Incineroar|Fake Out|p2a: Tornadus", "|cant|p2a: Tornadus|flinch",
+                "|move|p1b: Amoonguss|Spore|p2b: Milotic", "|-status|p2b: Milotic|slp", "|cant|p2b: Milotic|slp",
+                "|turn|2", "|move|p1a: Incineroar|Protect|p1a: Incineroar", "|cant|p2b: Milotic|slp",
+                "|move|p2a: Tornadus|Hurricane|p1a: Incineroar", "|-activate|p1a: Incineroar|move: Protect",
+                "|turn|3", "|switch|p2b: Rillaboom|Rillaboom, L50|100/100",
+                "|cant|p2b: Rillaboom|slp"]
+    samples = {row["move"]: row for row in support_outcomes([first, second], 0, protocol)}
+    assert samples["fakeout"]["actions_denied"] == 1
+    assert samples["spore"]["actions_denied"] == 2
+    assert samples["protect"]["attacks_blocked"] == 1
+    assert support_outcomes([first], 0, protocol[:2]) == []
+    saved = {"outcome": "won", "decisions": [first, second], "support_outcomes": list(samples.values())}
+    policy = train_battle_policy(None, records=[saved, saved])
+    assert not policy.turn_adjustments
+    assert policy.support_adjustments["fakeout", "tornadus"][0] > 0
+    assert policy.support_adjustments["spore", "milotic"][0] > 0
+    assert policy.support_adjustments["protect", None][0] > 0

@@ -93,7 +93,8 @@ class RecordingPokemonAgent(LLMAgent):
     def on_match_end(self, outcome, context, termination_reason):
         attach_turn_outcomes(self._decisions, context.seat_position, self._terminal_events)
         self._learning.record_result(outcome, context, self._decisions, termination_reason,
-                                     policy="llm-matchup" if self._matchup_facts else "llm-baseline")
+                                     policy="llm-matchup" if self._matchup_facts else "llm-baseline",
+                                     terminal_events=self._terminal_events)
         trained = train_battle_policy(self._learning.directory)
         self._log(f"[learning] Refitted battle policy on {trained.sample_count} completed seat records.")
 

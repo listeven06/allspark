@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, counter_situation, execution_comp, scripted_leads, viable_comps
+from examples.llm.pokemon_turn_outcomes import support_outcomes
 from examples.llm.pokemon_learning import completed_records
 from examples.llm.pokemon_matchups import ally_hit_multiplier
 from examples.llm.pokemon_items import offensive_item_multiplier
@@ -543,7 +544,7 @@ class PracticeLineup:
             return
         self.recorded = True
 
-    def record_result(self, outcome, context, decisions, termination_reason, *, policy=PRACTICE_POLICY):
+    def record_result(self, outcome, context, decisions, termination_reason, *, policy=PRACTICE_POLICY, terminal_events=()):
         if self.directory is None or outcome not in OUTCOME_POINTS:
             return
         lineup = next((row["action"] for row in decisions if row["phase"] == "team_preview"), {})
@@ -554,6 +555,7 @@ class PracticeLineup:
             if comp and self.draft_pool_names else {})
         row = {
             "composition_pool": composition_pool, "match": match, "seat": context.seat_position, "policy": policy,
+            "support_outcomes": support_outcomes(decisions, context.seat_position, terminal_events),
             "outcome": outcome, "termination_reason": termination_reason, "our_leads": lineup.get("leads", []),
             "opponent_leads": self.opposing_leads, "decisions": decisions,
         }

@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 import json
 from pathlib import Path
 
-from examples.llm.pokemon_turn_outcomes import hp_band
+from examples.llm.pokemon_turn_outcomes import CONTROL_MOVES, hp_band, support_outcomes
 
 
 BOOST_STAT = {"calmmind": "spa", "nastyplot": "spa", "swordsdance": "atk", "dragondance": "atk",
@@ -21,6 +21,7 @@ class BattlePolicy:
     sample_count: int
     matchup_adjustments: dict[tuple[str, str, str], tuple[float, int]] = field(default_factory=dict)
     turn_adjustments: dict = field(default_factory=dict)
+    support_adjustments: dict[tuple[str, str | None], tuple[float, int]] = field(default_factory=dict)
 
 
 def completed_records(directory, *, include_experiments=False):
@@ -68,21 +69,36 @@ def observed_matchups(decision):
             yield key
 
 
-def train_battle_policy(directory, *, records=None):
+def train_battle_policy(directory, *, records=None, include_experiments=False):
     observations = defaultdict(list)
     matchups = defaultdict(list)
     outcomes = []
     turn_samples = defaultdict(list)
-    for row in completed_records(directory) if records is None else records:
+    support_samples = defaultdict(list)
+    for row in completed_records(directory, include_experiments=include_experiments) if records is None else records:
         outcome = TRAINING_OUTCOMES[row["outcome"]]
         features = {feature for decision in row["decisions"] for feature in decision.get("features", ())
                     if isinstance(feature, str)}
         for key in {key for d in row["decisions"] if d.get("phase") == "moving" for key in observed_matchups(d)}:
             matchups[key].append(outcome)
+        per_seat_support = defaultdict(list)
+        samples = row.get("support_outcomes")
+        if samples is None:
+            samples = support_outcomes(row["decisions"], row.get("seat"))
+        for sample in samples:
+            value = min(2, sample.get("actions_denied", sample.get("attacks_blocked", 0)))
+            move, species = sample["move"], sample["target"]
+            per_seat_support[move, None].append(value)
+            if species:
+                per_seat_support[move, species.lower().replace("-", "").replace(" ", "")].append(value)
+        for key, values in per_seat_support.items():
+            support_samples[key].append(sum(values) / len(values))
         per_seat = defaultdict(list)
         for decision in row["decisions"]:
             for slot, observed in decision.get("turn_outcomes", {}).items():
                 pick = decision["move_predictions"][slot]
+                if pick["move"] in CONTROL_MOVES:
+                    continue
                 key = (*matchup_key(pick["user"], pick["move"], pick["foe"]), hp_band(pick["target_hp"]))
                 utility = observed["damage"] + 0.35 * observed["ko"] - observed["recoil"]
                 if pick["safer_ko_moves"] and observed["recoil"] > 0:
@@ -102,8 +118,12 @@ def train_battle_policy(directory, *, records=None):
         key: (round(max(-10, min(10, 32 * (sum(v) - .35 * len(v)) / (len(v) + 6))), 2), len(v))
         for key, v in turn_samples.items() if len(v) >= 2
     }
+    support_adjustments = {
+        key: (round(max(-8, min(14, 40 * (sum(v) - .35 * len(v)) / (len(v) + 8))), 2), len(v))
+        for key, v in support_samples.items() if len(v) >= 2
+    }
     if not outcomes or min(outcomes) == max(outcomes):
-        return BattlePolicy({}, len(outcomes), turn_adjustments=turn_adjustments)
+        return BattlePolicy({}, len(outcomes), turn_adjustments=turn_adjustments, support_adjustments=support_adjustments)
     baseline = sum(outcomes) / len(outcomes)
     adjustments = {
         feature: round(max(-25, min(25, 60 * (sum(results) - baseline * len(results)) / (len(results) + 6))), 2)
@@ -113,7 +133,7 @@ def train_battle_policy(directory, *, records=None):
         key: (round(30 * (sum(results) - baseline * len(results)) / (len(results) + 10), 2), len(results))
         for key, results in matchups.items() if len(results) >= 4
     }
-    return BattlePolicy(adjustments, len(outcomes), matchup_adjustments, turn_adjustments)
+    return BattlePolicy(adjustments, len(outcomes), matchup_adjustments, turn_adjustments, support_adjustments)
 
 
 def battle_feature(option, slot):

@@ -161,6 +161,14 @@ def _practice_reasons(choice, decision):
                     facts.append(f"{support} may cover one reply")
                 facts.append(option["risk_after_move"].rstrip("."))
             reasons[key] = "Chosen for pressure" + (f" ({', '.join(facts)})." if facts else " in the selected pair.")
+    for slot in choice.prompt["slots"]:
+        key = f"slot_{slot['slot']}"
+        action = decision[key]
+        option = next((o for o in slot["options"] if o.get("move_id") == action.get("move_id")
+                       and (o.get("target_position") or 0) == action.get("target", 0)), {})
+        if option.get("support_samples"):
+            reasons[key] += (f" Similar support plays scored {option['support_adjustment']:+.1f} points "
+                             f"from {option['support_samples']} seat records.")
     return reasons
 
 
@@ -285,9 +293,9 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
         from examples.llm.pokemon_turn_outcomes import attach_turn_outcomes
         attach_turn_outcomes(decisions, context.seat_position, terminal_events)
         if evaluation_label is not None:
-            lineup.record_result(outcome, context, decisions, termination_reason, policy=evaluation_label)
+            lineup.record_result(outcome, context, decisions, termination_reason, policy=evaluation_label, terminal_events=terminal_events)
             return
-        lineup.record_result(outcome, context, decisions, termination_reason)
+        lineup.record_result(outcome, context, decisions, termination_reason, terminal_events=terminal_events)
         print("[learning] Saved result for the next match to learn from.", flush=True)
 
     play.observe_final_state = observe_final_state

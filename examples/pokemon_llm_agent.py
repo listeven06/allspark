@@ -9,7 +9,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from examples.llm import pokemon
-from examples.llm.pokemon_turn_outcomes import hp_band
+from examples.llm.pokemon_turn_outcomes import CONTROL_MOVES, PROTECT_MOVES, hp_band
 from examples.llm.pokemon_projection import acts_first, combatant, prepare_projection
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_lineup import DRAFT_DATA, PracticeLineup, card_role, card_types, draft_attacks, draft_rosters
@@ -620,10 +620,15 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         return choice.fallback()
 
     learned = battle_policy.adjustments if matchup_facts and battle_policy else {}
-    if matchup_facts and battle_policy and (battle_policy.matchup_adjustments or battle_policy.turn_adjustments):
+    if matchup_facts and battle_policy and (battle_policy.matchup_adjustments or battle_policy.turn_adjustments or battle_policy.support_adjustments):
         for slot in slots:
             user = (slot.get("active") or {}).get("species")
             for option in slot["options"]:
+                move = option.get("move_id")
+                if move in PROTECT_MOVES and "consecutive_protection_success_at_most" not in option:
+                    support = battle_policy.support_adjustments.get((move, None))
+                    if support:
+                        option["support_adjustment"], option["support_samples"] = support
                 pos = option.get("target_position")
                 if pos not in (1, 2) or pos > len(foes) or not foes[pos - 1]:
                     continue
@@ -632,6 +637,12 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 immediate = battle_policy.turn_adjustments.get((*key, hp_band(hp))) if key and isinstance(hp, (float, int)) else None
                 if immediate:
                     option["turn_adjustment"], option["turn_samples"] = immediate
+                if move in CONTROL_MOVES and key and (
+                        option.get("status_target") or any(hit.get("can_flinch") for hit in option.get("foe_matchups", ()))):
+                    support = battle_policy.support_adjustments.get((move, key[2]),
+                                                                     battle_policy.support_adjustments.get((move, None)))
+                    if support:
+                        option["support_adjustment"], option["support_samples"] = support
                 if key in battle_policy.matchup_adjustments:
                     points, samples = battle_policy.matchup_adjustments[key]
                     option["matchup_adjustment"] = points
@@ -691,7 +702,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             audit["recent_events"] = [line for line in events[start:] if isinstance(line, str)
                                       and line.startswith(("|turn|", "|move|", "|faint|", "|-activate|", "|-block|", "|switch|", "|drag|", "|replace|", "|-sidestart|",
                                                            "|-damage|", "|-heal|", "|-sethp|", "|-immune|", "|-miss|",
-                                                           "|-fail|", "|cant|", "|upkeep|", "|-weather|", "|-status|"))]
+                                                           "|-fail|", "|cant|", "|-curestatus|", "|-cureteam|", "|upkeep|", "|-weather|", "|-status|"))]
         audit["forced_ineffective_slots"] = [slot["slot"] for slot in slots if slot["options"] and
                                               all(o.get("no_damage_to_visible_foes") for o in slot["options"])]
         audit.update(composition=comp, composition_phase="opening" if current_turn == 1 else "midgame_or_endgame",
@@ -747,7 +758,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "instructions": (
                 "Return one id from each slot's list. Each id already includes its target. " + (
                     "Use speed_order for same-priority actions. Equal speeds are ties. "
-                    "Check the damage labels, Protect, redirection, priority blockers and the strongest opposing reply. "
+                    "Check KO and survival estimates, priority blockers, and the strongest opposing reply. "
+                    "A support_adjustment comes from confirmed flinches, sleep turns, or blocked attacks. "
+                    "Use it when denying that action advances this board. "
                     "Use reasoning_summary to state the speed advantage, biggest threat and turn goal in 2 or 3 short lines. "
                     "Use the applicable composition phase plan when its required Pokemon and moves are present. "
                     "Choose the pair that best advances the next turn. Treat unrevealed targets, moves and reserve selections as uncertain. "
@@ -773,7 +786,7 @@ def create_agent(
     strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
     strategy = strategy_path.read_text(encoding="utf-8")
     directory = os.environ.get("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces"
-    battle_policy = train_battle_policy(directory) if matchup_facts else None
+    battle_policy = train_battle_policy(directory, include_experiments=True) if matchup_facts else None
     adapters = {**pokemon.ADAPTERS, "doubles_turn": partial(
         numbered_doubles_choice, matchup_facts=matchup_facts, battle_policy=battle_policy,
     )}
