@@ -224,6 +224,17 @@ def _current_stages(pokemon, logged):
     }
 
 
+def _leftovers_recovery(mon, item):
+    hp = mon.get("current_hp_fraction")
+    if (mon.get("fainted") or not isinstance(hp, (int, float)) or not 0 < hp < 1
+            or _species_id(str(item or "")) != "leftovers"
+            or _species_id(str(mon.get("ability") or "")) == "klutz"):
+        return 0
+    max_hp = (mon.get("stats") or {}).get("hp")
+    heal = max(1, max_hp // 16) / max_hp if isinstance(max_hp, int) and max_hp > 0 else 1 / 16
+    return min(1 - hp, heal)
+
+
 def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None, audit=None, project_replies=True, team=(), opponent_roster=()):
     choice = pokemon.doubles_choice(action, state)
     slots = []
@@ -273,6 +284,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             paradox_speed.discard(position)
         elif event[1] in {"-item", "-enditem"} and position in occupants:
             item_overrides[(position[:2], occupants[position])] = event[3] if event[1] == "-item" else ""
+        elif (event[1] == "-heal" and "[from] item: Leftovers" in event[4:] and position in occupants):
+            item_overrides[(position[:2], occupants[position])] = "Leftovers"
         elif event[1] in {"-start", "-end"}:
             effect = _species_id(event[3].removeprefix("move: "))
             if effect in {"protosynthesisspe", "quarkdrivespe"}:
@@ -344,6 +357,20 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     if terrain_name is None:
         terrain = next(iter(sorted((field_conditions & TERRAINS) or (logged_fields & TERRAINS))), None)
     trick_room = "trickroom" in field_conditions
+    recovery = {}
+    if matchup_facts and "magicroom" not in (field_conditions | logged_fields):
+        for side, mons in (("ally", [slot.get("active") for slot in choice.prompt["slots"]]), ("opponent", foes)):
+            seat = own_side if side == "ally" else opponent_side
+            recovery[side] = []
+            for mon in mons:
+                if not mon or not mon.get("species"):
+                    continue
+                species = _species_id(mon["species"])
+                item = item_overrides.get((seat, species), mon.get("item") or cards.get(species, {}).get("item"))
+                if heal := _leftovers_recovery(mon, item):
+                    recovery[side].append({"species": mon["species"], "hp_fraction": heal})
+    recovery_gap = sum(mon["hp_fraction"] for mon in recovery.get("opponent", ())) - sum(
+        mon["hp_fraction"] for mon in recovery.get("ally", ()))
     weather_id = _species_id(str(observation.get("weather") or ""))
     weather = {"raindance": "rain", "sunnyday": "sun", "snowscape": "snow"}.get(weather_id, weather_id)
 
@@ -653,10 +680,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         projection = prepare_projection(slots, foes, threat_evidence, cards, own_speeds, projected_speeds,
                                         active_setup, trick_room, gravity, terrain)
     scored_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats,
-                                       learned=learned, all_pairs=True, projection=projection) if matchup_facts else []
+                                       learned=learned, all_pairs=True, projection=projection,
+                                       recovery_gap=recovery_gap) if matchup_facts else []
     ranked_pairs = [pair for pair in scored_pairs if projection or pair["pressure"] > 0][:4]
 
     if audit is not None:
+        if any(recovery.values()):
+            audit["end_of_turn_leftovers"] = recovery
         chosen = fallback()
         alternatives = {}
         selected_score = None
@@ -738,6 +768,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "weather": observation.get("weather"),
             "active_side_setup": sorted(active_setup),
             "opponent_wide_guard": wide_guard,
+            **({"end_of_turn_leftovers": recovery} if any(recovery.values()) else {}),
             "guardrails": ["Check priority immunity and redirection before committing.",
                            "Check post-switch ally damage, contact chip and Glaive Rush exposure."] if matchup_facts else [],
             "speed_order": {"trick_room": trick_room, "normal_priority": speed_rows, "reserve_on_entry": bench_speeds},
@@ -765,6 +796,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "Set slot_0 and slot_1 first. In reasoning_summary explain those exact options and targets in two short sentences. "
                     "Use the applicable composition phase plan when its required Pokemon and moves are present. "
                     "Choose the pair that best advances the next turn. Treat unrevealed targets, moves and reserve selections as uncertain. "
+                    "If Leftovers favors the opponent, avoid Protect plus Protect or Protect plus Pass unless waiting has a concrete payoff. "
+                    "Keep pressure on the recovering target or let one partner attack while the threatened partner protects. "
                     "Check friendly fire after switches. "
                     "Guide notes describe typical play. The live fields and listed legal moves decide this turn. "
                     if matchup_facts else "Use the active Pokémon, HP and field effects shown in the state. "

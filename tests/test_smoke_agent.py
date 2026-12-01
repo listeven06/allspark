@@ -348,6 +348,36 @@ def _status(name):
     return {**_move(name, []), "category": "status", "base_power": 0}
 
 
+@pytest.mark.parametrize("lost_item", [False, True])
+@pytest.mark.parametrize("solo", [False, True])
+def test_protect_stall_accounts_for_revealed_leftovers(lost_item, solo):
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    template = _doubles([_status("protect"), _attack("bravebird", 120, "physical", "flying")],
+                        [PASS] if solo else [_status("protect"), _attack("bleakwindstorm", 100, "special", "flying")])
+    slots = template["input"]["action"]["slots"]
+    slots[0]["active"] = {"species": "talonflame", "current_hp_fraction": .28}
+    slots[1]["active"] = None if solo else {"species": "tornadus", "current_hp_fraction": .28}
+    events = ["|turn|12", "|switch|p2a: Archaludon|Archaludon, L50|10/100",
+              "|-heal|p2a: Archaludon|16/100|[from] item: Leftovers"]
+    if lost_item:
+        events.append("|-enditem|p2a: Archaludon|Leftovers|[from] move: Knock Off")
+    state = _state(template)
+    state.raw["observation"] = {
+        "turn": 13, "opponent_active_pokemon": [{"species": "archaludon", "current_hp_fraction": .16}],
+        "protocol_log": events + ["|turn|13"],
+    }
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0,
+                                     cards={"archaludon": {"moves": ["Body Press", "Draco Meteor", "Protect"]}})
+
+    if lost_item:
+        assert "end_of_turn_leftovers" not in choice.prompt
+        return
+    assert choice.prompt["end_of_turn_leftovers"]["opponent"][0]["species"] == "archaludon"
+    assert {choice.fallback()[slot].get("move_id") for slot in ("slot_0", "slot_1")} & {"bravebird", "bleakwindstorm"}
+    assert any(pair.get("opponent_free_recovery") for pair in choice.prompt["ranked_attack_pairs"])
+
+
 def test_eruption_screen_value_and_early_ko():
     allies = [{"species": "klefki", "ability": "Prankster"}, {"species": "rillaboom"}]
     cards = {"torkoal": {"moves": ["Eruption"]}}
