@@ -2,6 +2,7 @@
 
 from itertools import product
 
+from examples.llm.pokemon_items import offensive_item_multiplier
 from examples.llm.pokemon_learning import BOOST_STAT, battle_feature, risky_move_plan
 
 # Attack type -> super-effective, resisted, and immune defending types.
@@ -172,6 +173,10 @@ def positive_priority(option, attacker, terrain, gravity=False):
     priority = option.get("priority")
     if option.get("move_id") == "grassyglide":
         return terrain == "grassyterrain" and grounded(attacker, gravity) is True
+    if (str(option.get("move_type") or "").lower() == "flying"
+            and _id(str(attacker.get("ability") or "")) == "galewings"
+            and attacker.get("current_hp_fraction") == 1):
+        return True
     return priority > 0 if type(priority) is int else option.get("move_id") in POSITIVE_PRIORITY
 
 
@@ -203,6 +208,13 @@ def status_blocked(move, target, foes, terrain, gravity, attacker):
     if isinstance(types, str):
         types = [types]
     types = {_id(element) for element in types or () if isinstance(element, str)}
+    if move in {"taunt", "encore"}:
+        return (target.get("fainted") or item == "mentalherb" or ability in {"goodasgold", "magicbounce"}
+                or (move == "taunt" and ability in {"oblivious", "aromaveil"})
+                or any(isinstance(foe, dict) and not foe.get("fainted")
+                       and _id(str(foe.get("ability") or "")) == "aromaveil" for foe in foes)
+                or (_id(str(attacker.get("ability") or "")) == "prankster" and (
+                    "dark" in types or priority_blocked({"priority": 1}, target, foes, terrain, gravity, attacker))))
     if target.get("fainted") or status not in {"", "none", "healthy", "nostatus"}:
         return True
     if grounded(target, gravity) is True and (terrain == "mistyterrain" or (terrain == "electricterrain" and sleep)):
@@ -255,7 +267,13 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
     spread = hits_ally or move in FOE_SPREAD or option.get("target_type") == "allAdjacentFoes" or (
         move == "expandingforce" and terrain == "psychicterrain" and grounded(attacker or {}, gravity) is True
     )
-    facts = {}
+    attacker = attacker or {}
+    if move == "hypervoice" and _id(str(attacker.get("ability") or "")) == "pixilate":
+        move_type = "fairy"
+        option = {**option, "base_power": option.get("base_power", 90) * 1.2}
+    item = _id(str(attacker.get("item") or ""))
+    item_multiplier = offensive_item_multiplier(item, move_type, option.get("damage_stat"))
+    facts = {"item_damage_multiplier": item_multiplier} if item_multiplier != 1 else {}
     stab = stab_multiplier(move_type, attacker or {})
     if stab != 1:
         facts["stab_multiplier"] = stab
@@ -282,6 +300,7 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
             "position": position,
             "species": target.get("species"),
             "hp_fraction": target.get("current_hp_fraction"),
+            "has_protect": any(_id(m) == "protect" for m in target.get("moves", ()) if isinstance(m, str)),
             "type_multiplier": ally_hit_multiplier(move, move_type, target, gravity=gravity, attacker=attacker),
         }
         target_grounded = grounded(target, gravity) is True
@@ -328,7 +347,8 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
         if not (gravity and move_type == "ground") and (move, _id(target.get("species") or "")) in immunities:
             matchup.pop("type_multiplier")
             matchup["last_turn"] = "Immune to this move. Prefer another move or target."
-        damage_option = {**option, "stab_multiplier": stab}
+        damage_option = {**option, "stab_multiplier": stab, "move_type": move_type,
+                         "item_damage_multiplier": item_multiplier}
         spread_damage = spread and sum(isinstance(foe, dict) and not foe.get("fainted") for foe in foes) > 1
         hp_range = estimated_damage_range(damage_option, matchup, attacker or {}, target, spread=spread_damage)
         if hp_range is not None:
@@ -382,10 +402,18 @@ def estimated_damage_range(option, target, attacker, defender, *, spread=False):
         return None
     attack *= option.get("attack_stage_multiplier", 1) * target.get("borrowed_attack_multiplier", 1)
     defense *= target.get("defense_stage_multiplier", 1)
+    item = _id(str(defender.get("item") or ""))
+    if (item == "assaultvest" and defense_stat == "spd") or (item == "eviolite" and _id(str(defender.get("species") or "")) == "porygon2"):
+        defense *= 1.5
     damage = ((2 * level / 5 + 2) * power * attack / defense / 50 + 2)
     damage *= effectiveness * option.get("stab_multiplier", 1) * target.get("terrain_multiplier", 1)
     if spread:
         damage *= 0.75
+    damage *= option.get("item_damage_multiplier", 1)
+    if item == "chopleberry" and option.get("move_type") == "fighting" and effectiveness > 1:
+        damage *= .5
+    if item == "focussash" and defender.get("current_hp_fraction") == 1 and move not in {"surgingstrikes", "iciclespear", "scaleshot"}:
+        damage = min(damage, max_hp - 1)
     return [round(0.85 * damage / max_hp, 3), round(damage / max_hp, 3)]
 
 
@@ -404,7 +432,7 @@ def _pressure(option):
         elif 1 < accuracy <= 100:
             hit_chance = accuracy / 100
     spread_factor = 0.75 if len(matchups) > 1 else 1
-    score = power * hit_chance * spread_factor * option.get("stab_multiplier", 1) * option.get("attack_stage_multiplier", 1) * sum(
+    score = power * option.get("item_damage_multiplier", 1) * hit_chance * spread_factor * option.get("stab_multiplier", 1) * option.get("attack_stage_multiplier", 1) * sum(
         target.get("type_multiplier", 0) * target.get("terrain_multiplier", 1)
         * target.get("borrowed_attack_multiplier", 1)
         * (0.85 if target.get("raises_foe_defense") and (target.get("hp_fraction") or 1) >= 0.4 else 1)
@@ -536,7 +564,8 @@ def _setup_value(option, own, partner, threats):
     category = {"lightscreen": "special", "reflect": "physical"}.get(move)
     if category:
         count = threats.count(category)
-        return (75 + 45 * (count - 1)) if count else 0
+        item = _id(str((own.get("active") or {}).get("item") or ""))
+        return (75 + 45 * (count - 1)) * (1.2 if item == "lightclay" else 1) if count else 0
     if move in {"tailwind", "trickroom"}:
         return option.get("speed_control_value", 0)
     stat = BOOST_STAT.get(move)
@@ -619,6 +648,8 @@ def _defensive_value(option, own, ally, ally_score):
         # Prefer redirection if the support can take the likely hits better.
         return 45 * max(0, ally_pressure - max(2, own_pressure))
     if option["type"] == "switch":
+        if own.get("unproductive_encore"):
+            return 125
         incoming = option.get("incoming_foe_type_matchups", ())
         known_foes = {row["foe"] for row in incoming if row.get("foe") and row["into_active"] is not None}
         if not known_foes or len(known_foes) < own.get("visible_foes", 0):
@@ -685,7 +716,7 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
             setup_scores = tuple(value * 0.35 if option.get("move_id") in {"reflect", "lightscreen"} else value
                                  for option, value in zip((first, second), setup_scores))
             score += reply["score"]
-        score += sum(setup_scores)
+        score += sum(setup_scores) + first.get("disruption_value", 0) + second.get("disruption_value", 0)
         score += _priority_value(first, first_score) + _priority_value(second, second_score)
         score += _status_value(first, second, second_score) + _status_value(second, first, first_score)
         score += _support_value(first, second_score)

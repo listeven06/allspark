@@ -511,3 +511,41 @@ def test_switched_target_and_missing_final_turn_get_no_outcome_label():
                      "|move|p1a: Boom|Grassy Glide|p2a: Fire", "|-damage|p2a: Fire|78/100"]):
         attach_turn_outcomes([decision], 0, log)
         assert "turn_outcomes" not in decision
+
+
+
+def test_preset_item_and_nature_change_damage_estimates():
+    from examples.llm.pokemon_projection import combatant
+    from examples.llm.pokemon_matchups import move_facts, status_blocked
+
+    target = combatant({"species": "gholdengo"}, {})
+    attack = {**_attack("kowtowcleave", 85, "physical", "dark"), "damage_stat": "atk"}
+    def damage(nature, item):
+        attacker = combatant({"species": "kingambit"}, {"kingambit": {"nature": nature, "item": item}})
+        return move_facts(attack, 1, None, [target], False, attacker=attacker)["foe_matchups"][0]["rough_damage_hp_fraction"][0]
+    assert damage("Adamant", "Black Glasses") > damage("Adamant", "") > damage("Timid", "")
+    assert status_blocked("spore", {"types": ["fire"], "item": "Safety Goggles"}, [], None, False, {})
+
+
+def test_prankster_taunt_and_encore_lock():
+    allies = [{"species": "whimsicott", "ability": "Prankster", "speed": 100}, None]
+    foe = {"species": "tornadus", "speed": 150}
+    taunt = {**_status("taunt"), "targets": [1]}
+    attack = _attack("tackle", 20, "physical", "normal")
+    decision, _ = _projection_board([taunt, attack], [PASS], allies, foe, {"tornadus": {"moves": ["Tailwind"]}})
+    assert decision["slot_0"]["move_id"] == "taunt"
+    decision, _ = _projection_board([taunt, attack], [PASS], [{"species": "whimsicott", "speed": 100}, None],
+                                    foe, {"tornadus": {"moves": ["Tailwind"]}})
+    assert decision["slot_0"]["move_id"] == "tackle"
+
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+    template = _doubles([_status("reflect"), _switch("milotic")], [PASS])
+    template["input"]["action"]["slots"][0]["active"] = {"species": "klefki"}
+    state = _state(template)
+    state.raw["observation"] = {
+        "turn": 2, "your_side_conditions": ["Reflect"],
+        "protocol_log": ["|turn|1", "|move|p1a: Klefki|Reflect|p1a: Klefki",
+                         "|-start|p1a: Klefki|Encore", "|turn|2"],
+    }
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0)
+    assert choice.fallback()["slot_0"] == _switch("milotic")

@@ -10,9 +10,10 @@ from dotenv import load_dotenv
 
 from examples.llm import pokemon
 from examples.llm.pokemon_turn_outcomes import hp_band
-from examples.llm.pokemon_projection import combatant, prepare_projection
+from examples.llm.pokemon_projection import acts_first, combatant, prepare_projection
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_lineup import DRAFT_DATA, card_role, card_types, draft_attacks, draft_rosters
+from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, matchup_key, train_battle_policy
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
@@ -48,6 +49,7 @@ TARGET_POSITIONS = {
 }
 ALLY_HEALING_ATTACKS = {"pollenpuff"}
 FOE_STATUS_MOVES = {"leechseed"}
+DISRUPTION = {"taunt", "encore"}
 SETUP_CONDITIONS = {"tailwind", "reflect", "lightscreen", "auroraveil"}
 PAIRED_SPECIES = ("dondozo", "tatsugiri")
 PROTECTION_MOVES = {
@@ -249,17 +251,31 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     opponent_side = {"p1": "p2", "p2": "p1"}.get(own_side)
     shown_moves = {}
     occupants = {}
+    last_moves = {}
+    volatiles = {}
+    item_overrides = {}
     for line in observation.get("protocol_log") or ():
         event = line.split("|") if isinstance(line, str) else []
         if len(event) < 4:
             continue
         position = event[2].split(":", 1)[0]
-        if position[:2] != opponent_side:
-            continue
         if event[1] in {"switch", "drag", "replace"}:
             occupants[position] = _species_id(event[3].split(",", 1)[0])
-        elif event[1] == "move" and position in occupants:
-            shown_moves.setdefault(occupants[position], set()).add(_species_id(event[3]))
+            last_moves.pop(position, None)
+            volatiles.pop(position, None)
+        elif event[1] in {"-item", "-enditem"} and position in occupants:
+            item_overrides[(position[:2], occupants[position])] = event[3] if event[1] == "-item" else ""
+        elif event[1] in {"-start", "-end"}:
+            effect = _species_id(event[3].removeprefix("move: "))
+            if effect in DISRUPTION:
+                if event[1] == "-start":
+                    volatiles.setdefault(position, {})[effect] = last_moves.get(position)
+                else:
+                    volatiles.get(position, {}).pop(effect, None)
+        elif event[1] == "move":
+            last_moves[position] = _species_id(event[3])
+            if position[:2] == opponent_side and position in occupants:
+                shown_moves.setdefault(occupants[position], set()).add(last_moves[position])
     threats = []
     threat_evidence = {}
     for foe in foes:
@@ -287,7 +303,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             for letter, foe in zip("ab", foes)
         ]
     if project_replies and matchup_facts:
-        foes = [combatant(foe, cards) if foe else foe for foe in foes]
+        def revealed_combatant(mon, side):
+            species = _species_id(mon.get("species") or "")
+            if (side, species) in item_overrides:
+                mon = {**mon, "item": item_overrides[side, species]}
+            return combatant(mon, cards)
+
+        foes = [revealed_combatant(foe, opponent_side) if foe else foe for foe in foes]
         for letter, foe in zip("ab", foes):
             if foe:
                 entered = entries.get((opponent_side or "") + letter, (None, None))[1]
@@ -296,7 +318,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 )
         for slot in choice.prompt["slots"]:
             if slot.get("active"):
-                slot["active"] = combatant(slot["active"], cards)
+                slot["active"] = revealed_combatant(slot["active"], own_side)
     wide_guard = "wideguard" in _condition_ids(observation.get("opponent_side_conditions"))
     active_setup = SETUP_CONDITIONS & _condition_ids(observation.get("side_conditions"))
     active_setup |= SETUP_CONDITIONS & _condition_ids(observation.get("your_side_conditions"))
@@ -360,6 +382,11 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         if role_card.get("moves") and any(_species_id(move) == "bodypress" for move in role_card["moves"] if isinstance(move, str)):
             main_stat = "def"
         protect_turn, protect_count = protection.get(matching_positions[0], (None, 0)) if len(matching_positions) == 1 else (None, 0)
+        effects = volatiles.get((own_side or "") + position, {})
+        lock = effects.get("encore")
+        unproductive_encore = "encore" in effects and (
+            lock in active_setup or lock == "trickroom" and trick_room or lock == "fakeout" and not fresh_entry
+        )
         protection_repeat = turn is not None and protect_turn == turn - 1
         for option in slot["options"]:
             if option.get("type") == "switch" and isinstance(option.get("species"), str):
@@ -397,6 +424,25 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                         ):
                             spread_threat = name
                             break
+                disruption = 0
+                if move in DISRUPTION and isinstance(foe, dict):
+                    foe_pos = (opponent_side or "") + "ab"[target_id - 1]
+                    foe_card = cards.get(_species_id(foe.get("species") or ""), {})
+                    foe_moves = {_species_id(m) for m in foe_card.get("moves", ()) if isinstance(m, str)}
+                    setup = SETUP_CONDITIONS | BOOST_STAT.keys() | {"trickroom", "spore", "followme", "ragepowder"}
+                    prankster = _species_id(str(active.get("ability") or "")) == "prankster"
+                    foe_prankster = _species_id(str(foe.get("ability") or "")) == "prankster"
+                    last = last_moves.get(foe_pos)
+                    threats_to_stop = foe_moves & setup if move == "taunt" else {last}
+                    if move == "encore" and last not in active_setup | {"fakeout", "protect", "detect", "reflect", "lightscreen", "tailwind", "trickroom"}:
+                        threats_to_stop = set()
+                    if move not in volatiles.get(foe_pos, {}) and not status_blocked(move, foe, foes, terrain, gravity, active):
+                        enemy_speed = speed_for(foe, foe.get("stat_stages", {}), foe_wind)
+                        before = any(acts_first(own_speeds[slot["slot"]], int(prankster), enemy_speed,
+                                                -7 if m == "trickroom" else int(foe_prankster), trick_room)
+                                     for m in threats_to_stop)
+                        if before:
+                            disruption = 115 if move == "encore" else 95
                 status_move = move in STATUS_MOVES and isinstance(foe, dict)
                 status_fails = status_move and status_blocked(move, foe, foes, terrain, gravity, active)
                 blocked = isinstance(foe, dict) and (
@@ -413,10 +459,16 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     )
                 )
                 candidates.append((
-                    hits_partner or blocked or (move == "fakeout" and not fresh_entry) or move in active_setup,
+                    hits_partner or blocked or (move in DISRUPTION and not disruption)
+                    or (move and "taunt" in effects and option.get("category", "").lower() == "status")
+                    or (move and "encore" in effects and (unproductive_encore or lock and move != lock))
+                    or (move == "fakeout" and not fresh_entry) or move in active_setup,
                     {
                         **details,
                         "target": label,
+                        **({"bypasses_protect": True} if move in DRAFT_DATA["contact_moves"]
+                           and _species_id(str(active.get("ability") or "")) == "unseenfist" else {}),
+                        **({"disruption_value": disruption} if disruption else {}),
                         "target_position": target_id,
                         **({"fresh_entry": fresh_entry} if move == "fakeout" else {}),
                         **({"fake_out_spread_threat": spread_threat} if spread_threat else {}),
@@ -447,7 +499,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         answers[key] = [answer for _, _, answer in retained]
         slots.append({
             **slot, "stat_stages": stages, "options": available,
-            "primary_attacker": attacker, "support_tools": utility,
+            "primary_attacker": attacker, "unproductive_encore": unproductive_encore, "support_tools": utility,
             "incoming_type_pressure": incoming_type_pressure(active, foes, gravity),
             "main_attack_stat": main_stat,
             "visible_foes": sum(isinstance(foe, dict) and not foe.get("fainted") for foe in foes),
@@ -586,6 +638,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "opponent_active": foes,
             "terrain": terrain,
             "threat_categories": threats,
+            "held_item_effects": {item: ITEM_EFFECTS[item] for mon in [*foes, *(s.get("active") for s in slots)]
+                                  if mon and (item := _species_id(str(mon.get("item") or ""))) in ITEM_EFFECTS},
             **({"historical_policy_adjustments": learned} if learned else {}),
             **({"type_chart": {
                 attack: {"2x": strong.split(), "0.5x": weak.split(), "0x": immune.split()}
@@ -603,6 +657,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "Check Wide Guard before choosing spread moves. "
                     "Start with ranked_attack_pairs when shown. Immune targets add zero pressure. "
                     "The score measures likely offensive pressure, not damage or knockout odds. "
+                    "Check opposing Protect access and Unseen Fist contact attacks. "
                     "Choose unlisted pairs when a switch, support move, or knockout plan is better. "
                     if matchup_facts else "Use the active Pokémon, HP and field effects shown in the state. "
                 ) + "Choose different reserves if both slots switch."

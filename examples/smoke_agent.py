@@ -99,6 +99,9 @@ def _practice_reasons(choice, decision):
             reasons[key] = "This slot has no action in the selected turn."
             continue
         if action["type"] == "switch":
+            if slot.get("unproductive_encore"):
+                reasons[key] = "Switch to clear Encore and regain usable moves."
+                continue
             reasons[key] = ("Bring in the reserve and clear any stat drops on the outgoing Pokémon."
                             if any(stage < 0 for stage in slot["stat_stages"].values())
                             else "Bring in a reserve for this board position.")
@@ -111,6 +114,8 @@ def _practice_reasons(choice, decision):
             reasons[key] = f"Change move order (estimated speed-control score {option.get('speed_control_value', 0)})."
         elif move in BOOST_STAT:
             reasons[key] = f"Raise {BOOST_STAT[move]} to strengthen later attacks."
+        elif move in {"taunt", "encore"}:
+            reasons[key] = "Disrupt the target before it can use its expected setup or escape the move lock."
         elif move == "helpinghand":
             reasons[key] = "Boost the partner’s attack instead of attacking from this slot."
         elif move == "fakeout":
@@ -140,6 +145,8 @@ def _practice_reasons(choice, decision):
             if move == "grassyglide" and any((t.get("rough_damage_hp_fraction") or [0])[0] >= t["hp_fraction"]
                                              for t in targets if t.get("hp_fraction")):
                 facts.append("estimated KO without recoil")
+            if option.get("bypasses_protect") and any(t.get("has_protect") for t in targets):
+                facts.append("Unseen Fist can hit this target through Protect")
             if option.get("has_priority"):
                 facts.append("priority can act before normal attacks")
             if option.get("attack_stat_stage", 0) < 0:

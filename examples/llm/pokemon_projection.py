@@ -129,7 +129,7 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
                         value *= 0.75
                     if screened:
                         value *= 2 / 3
-                    if moves[i] in {"protect", "detect"} and not (name == "surgingstrikes" and
+                    if moves[i] in {"protect", "detect"} and not (name in DRAFT_DATA["contact_moves"] and
                             species_id(str(foes[pos - 1].get("ability") or "")) == "unseenfist"):
                         value *= 1 - pair[i].get("consecutive_protection_success_at_most", 1)
                     hit[i] = value

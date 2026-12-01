@@ -40,6 +40,7 @@
     "sylveon": ["fairy"],
     "thundurus": ["electric", "flying"],
     "tinglu": ["dark", "ground"],
+    "talonflame": ["fire", "flying"],
     "torkoal": ["fire"],
     "tornadus": ["flying"],
     "toxapex": ["poison", "water"],
@@ -138,6 +139,7 @@
     "sylveon": {"hp": 95, "atk": 65, "def": 65, "spa": 110, "spd": 130},
     "thundurus": {"hp": 79, "atk": 115, "def": 70, "spa": 125, "spd": 80},
     "tinglu": {"hp": 155, "atk": 110, "def": 125, "spa": 55, "spd": 80},
+    "talonflame": {"hp": 78, "atk": 81, "def": 71, "spa": 74, "spd": 69},
     "torkoal": {"hp": 70, "atk": 85, "def": 140, "spa": 85, "spd": 70},
     "tornadus": {"hp": 79, "atk": 115, "def": 70, "spa": 125, "spd": 80},
     "toxapex": {"hp": 50, "atk": 63, "def": 152, "spa": 53, "spd": 142},
@@ -187,6 +189,7 @@
     "sylveon": 60,
     "thundurus": 111,
     "tinglu": 45,
+    "talonflame": 126,
     "torkoal": 20,
     "tornadus": 111,
     "toxapex": 35,
@@ -196,7 +199,9 @@
     "whimsicott": 116,
     "wochien": 70
   },
+  "contact_moves": ["aquajet", "bodypress", "bravebird", "bulletpunch", "closecombat", "direclaw", "drainpunch", "extremespeed", "facade", "fakeout", "flareblitz", "foulplay", "glaiverush", "grassyglide", "headlongrush", "highhorsepower", "ironhead", "knockoff", "kowtowcleave", "liquidation", "lowkick", "poisonjab", "sacredsword", "spiritbreak", "suckerpunch", "surgingstrikes", "uturn", "waterfall", "wavecrash", "wildcharge", "woodhammer"],
   "moves": {
+    "bravebird": {"type": "flying", "category": "physical", "power": 120, "spread": false},
     "aurasphere": {"type": "fighting", "category": "special", "power": 80, "spread": false},
     "earthpower": {"type": "ground", "category": "special", "power": 90, "spread": false},
     "focusblast": {"type": "fighting", "category": "special", "power": 120, "spread": false},

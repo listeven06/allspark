@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 
 from examples.llm.pokemon_learning import completed_records
-from examples.llm.pokemon_matchups import type_multiplier
+from examples.llm.pokemon_matchups import ally_hit_multiplier
+from examples.llm.pokemon_items import offensive_item_multiplier
 
 
 DRAFT_DATA = json.loads(Path(__file__).with_name("pokemon_draft_data.json").read_text(encoding="utf-8"))
@@ -73,15 +74,33 @@ def draft_attacks(card):
 
 
 def draft_counter(card, threat):
-    target = {"types": card_types(threat)}
+    from examples.llm.pokemon_projection import combatant
+    from examples.llm.pokemon_matchups import move_facts
+
+    target = combatant({**threat, "types": card_types(threat), "current_hp_fraction": 1}, {})
+    attacker = combatant(card, {})
     types = card_types(card)
     ability = species_id(str(threat.get("ability") or ""))
     best = (0, "", 0)
     for move, attack in draft_attacks(card):
-        factor = type_multiplier(attack["type"], target)
+        element = "fairy" if species_id(move) == "hypervoice" and species_id(str(card.get("ability") or "")) == "pixilate" else attack["type"]
+        factor = ally_hit_multiplier(species_id(move), element, target, attacker=card)
         if factor is None:
             continue
-        score = attack["power"] * factor * (1.5 if attack["type"] in types else 1)
+        score = attack["power"] * factor * (1.5 if element in types else 1)
+        if species_id(move) == "surgingstrikes":
+            score *= 4.5
+        score *= offensive_item_multiplier(species_id(str(card.get("item") or "")), element,
+                                          "spa" if attack["category"] == "special" else "atk")
+        category = attack["category"]
+        stat = "def" if species_id(move) == "bodypress" else "spa" if category == "special" else "atk"
+        power = attack["power"] * (4.5 if species_id(move) == "surgingstrikes" else 1)
+        move_option = {"type": "move", "move_id": species_id(move), "move_type": attack["type"],
+                       "base_power": power, "category": category, "damage_stat": stat}
+        facts = move_facts(move_option, 1, None, [target], False, attacker=attacker)
+        damage = next(iter(facts.get("foe_matchups", ())), {}).get("rough_damage_hp_fraction")
+        if damage:
+            score = 180 * min(damage[0], 1.5)
         if ability == "stamina" and (
             attack["category"] == "physical" or species_id(move) in {"psyshock", "psystrike", "secretsword"}
         ):
@@ -89,8 +108,9 @@ def draft_counter(card, threat):
         if score > best[0]:
             best = score, move, factor
     incoming = max((
-        (type_multiplier(attack["type"], {"types": types}) or 0) * (1.2 if attack["spread"] else 1)
-        for _, attack in draft_attacks(threat)
+        (ally_hit_multiplier(species_id(move), attack["type"], {**card, "types": types}, attacker=threat) or 0)
+        * (1.2 if attack["spread"] else 1)
+        for move, attack in draft_attacks(threat)
     ), default=1)
     return best[0] / max(1, incoming), best[1], best[2]
 
@@ -285,6 +305,12 @@ class PracticeLineup:
             f"draft_pick:{card['card_id']}": card for card in observation.get("available_cards") or ()
             if isinstance(card, dict) and "card_id" in card
         }
+        urshifu = next((action for action in actions if
+                        species_id(str(legal_cards.get(action.action_id, {}).get("ability") or "")) == "unseenfist"), None)
+        if urshifu is not None:
+            self.drafted.add(species_id(legal_cards[urshifu.action_id]["species"]))
+            self.draft_reason = "Prioritize Urshifu for strong contact attacks that bypass Protect."
+            return urshifu
         first_pick = observation.get("pick_number") == 1 or (
             observation.get("pick_number") is None and source != "unavailable" and not ours and not known_opponents
         )
