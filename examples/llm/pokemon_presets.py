@@ -57,6 +57,27 @@ def preset_card(name, live_cards=None):
     return {**stored, **{key: value for key, value in live.items() if value is not None}, "moves": stored_moves}
 
 
+SPEED_SETUP = {"trickroom", "tailwind"}
+TRICK_ROOM_ATTACKERS = {"torkoal", "ursaluna"}
+
+
+def speed_setup(moves):
+    return SPEED_SETUP.intersection(map(species_id, moves))
+
+
+def fits_speed_plan(name, moves, mode):
+    modes = speed_setup(moves)
+    return (not modes or mode in modes) and not (mode == "tailwind" and species_id(name) in TRICK_ROOM_ATTACKERS)
+
+
+def speed_plan(team, cards=None):
+    """Preserve the first verified single-mode setter in the roster order."""
+    for name in team:
+        modes = speed_setup(preset_card(name, cards)["moves"])
+        if len(modes) == 1:
+            return next(iter(modes))
+    return None
+
+
 def trick_room_setters(team, live_cards=None):
-    return [name for name in team if any(species_id(move) == "trickroom"
-                                         for move in preset_card(name, live_cards)["moves"])]
+    return [name for name in team if "trickroom" in speed_setup(preset_card(name, live_cards)["moves"])]

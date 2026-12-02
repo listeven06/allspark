@@ -32,12 +32,17 @@ DENIAL_CORES = [
 TRICK_ROOM_COMPS = {"COMP-04", "COMP-08"}
 
 
-def viable_comps(owned, remaining, cards=None):
+def speed_compatible_comp(comp, mode):
+    return not (mode == "tailwind" and comp in TRICK_ROOM_COMPS or mode == "trickroom" and comp == "COMP-02")
+
+
+def viable_comps(owned, remaining, cards=None, *, speed_mode=None):
     support = Counter(comp for name in owned for comp in COMP_IDS.get(name, ()))
     available = Counter(comp for name in remaining for comp in COMP_IDS.get(name, ()))
     ranked = sorted(support, key=lambda comp: (-support[comp], -available[comp], comp))
     room_available = trick_room_setters(owned | remaining, cards)
-    return [comp for comp in ranked if available[comp] and (comp not in TRICK_ROOM_COMPS or room_available)][:2]
+    return [comp for comp in ranked if available[comp] and (comp not in TRICK_ROOM_COMPS or room_available)
+            and speed_compatible_comp(comp, speed_mode)][:2]
 
 
 def guide_context(names, phase):
@@ -90,11 +95,12 @@ REQUIRED_MEMBERS = {
 }
 
 
-def execution_comp(team, cards=None):
+def execution_comp(team, cards=None, *, speed_mode=None):
     """Prefer a core that the current roster can actually field."""
     room_available = trick_room_setters(team, cards)
     eligible = [key for key in COMPOSITIONS if len(team & CORES[key]) >= 2
-                and REQUIRED_MEMBERS.get(key, set()) <= team and (key not in TRICK_ROOM_COMPS or room_available)]
+                and REQUIRED_MEMBERS.get(key, set()) <= team and (key not in TRICK_ROOM_COMPS or room_available)
+                and speed_compatible_comp(key, speed_mode)]
     return max(eligible, key=lambda key: (len(team & CORES[key]), len(team & FLEX[key])), default=None)
 
 

@@ -16,7 +16,7 @@ from examples.llm.pokemon_lineup import DRAFT_DATA, PracticeLineup, card_role, c
 from examples.llm.pokemon_guide import composition_context, execution_comp, guide_context, viable_comps
 from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, completed_records, matchup_key, train_battle_policy
-from examples.llm.pokemon_presets import preset_card, preset_move_names
+from examples.llm.pokemon_presets import SPEED_SETUP, fits_speed_plan, preset_card, preset_move_names, speed_plan
 from examples.llm.pokemon_replay_priors import inferred_replies, load_replay_priors, replay_context
 from examples.llm.pokemon_search import REPLAY_REPLIES, battle_search
 from examples.llm.pokemon_matchups import (
@@ -82,20 +82,20 @@ def _species_id(name):
     return "".join(c for c in name.lower() if c.isalnum())
 
 
-def paired_draft_actions(state, agent_id=None):
-    """Skip combo starters when the opponent can take the other half."""
+def paired_draft_actions(state, agent_id=None, *, seat_position=None, live_cards=None):
+    """Preserve known draft synergies when the live pool offers a choice."""
     observation = state.raw.get("observation")
     cards = observation.get("available_cards") if isinstance(observation, dict) else None
     if not isinstance(cards, list):
         return state.legal_actions
-    roster, _, _ = draft_rosters(observation, agent_id=agent_id)
+    roster, _, _ = draft_rosters(observation, seat_position, agent_id)
     if isinstance(observation.get("your_roster"), list):
         roster = observation["your_roster"]
-    owned = set()
+    owned = []
     for entry in roster if isinstance(roster, list) else ():
         species = entry.get("species") if isinstance(entry, dict) else entry
         if isinstance(species, str):
-            owned.add(_species_id(species))
+            owned.append(_species_id(species))
     combo_ids = {
         f"draft_pick:{card['card_id']}"
         for card in cards
@@ -107,8 +107,17 @@ def paired_draft_actions(state, agent_id=None):
             for species, partner in (PAIRED_SPECIES, PAIRED_SPECIES[::-1])
         )
     }
-    alternatives = [action for action in state.legal_actions if action.action_id not in combo_ids]
-    return alternatives or state.legal_actions
+    alternatives = [action for action in state.legal_actions if action.action_id not in combo_ids] or state.legal_actions
+    mode = speed_plan(owned, live_cards)
+    if mode is None:
+        return alternatives
+    conflicting = set()
+    for card in cards:
+        if isinstance(card, dict) and card.get("card_id") and isinstance(card.get("species"), str):
+            moves = preset_move_names(card) or preset_card(card["species"], live_cards)["moves"]
+            if not fits_speed_plan(card["species"], moves, mode):
+                conflicting.add(f"draft_pick:{card['card_id']}")
+    return [action for action in alternatives if action.action_id not in conflicting] or alternatives
 
 
 def _condition_ids(conditions):
@@ -240,7 +249,7 @@ def _leftovers_recovery(mon, item):
 
 def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None,
                             audit=None, project_replies=True, battle_lookahead=False, replay_priors=None,
-                            team=(), opponent_roster=()):
+                            team=(), opponent_roster=(), committed_speed=None):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -265,6 +274,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     foes = observation.get("opponent_active_pokemon")
     foes = foes if isinstance(foes, list) else []
     cards = cards if cards is not None else {}
+    committed_speed = committed_speed or speed_plan(team, cards)
     use_team_sheet = getattr(cards, "use_team_sheet", True)
     if battle_lookahead and use_team_sheet:
         active_names = {_species_id(mon["species"]) for mon in [*foes, *(slot.get("active") for slot in choice.prompt["slots"])]
@@ -413,7 +423,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     reserve_names = set(opponent_roster) - visible_foe_names - defeated_opponents
     reserve_cards = [cards[name] for name in sorted(reserve_names) if cards.get(name, {}).get("species")]
     team_names = {_species_id(name) for name in team}
-    comp = execution_comp(team_names, cards)
+    comp = execution_comp(team_names, cards, speed_mode=committed_speed)
     room_team = {"ursaluna", "torkoal", "ironhands", "hatterene", "porygon2", "amoonguss"}
     slow_reserves = [speed_for({"species": name}, {}, False) for name in sorted(team_names & room_team)]
     useful_room = not trick_room and any(speed and any(foe and foe > speed for foe in foe_speeds)
@@ -537,7 +547,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     hits_partner or blocked or (move in DISRUPTION and not disruption)
                     or (move and "taunt" in effects and option.get("category", "").lower() == "status")
                     or (move and "encore" in effects and (unproductive_encore or lock and move != lock))
-                    or (move == "fakeout" and not fresh_entry) or move in active_setup,
+                    or (move == "fakeout" and not fresh_entry) or move in active_setup
+                    or (move == "tailwind" and (trick_room or committed_speed == "trickroom"))
+                    or (move == "trickroom" and not trick_room
+                        and (committed_speed == "tailwind" or "tailwind" in active_setup)),
                     {
                         **details,
                         "target": label,
@@ -613,17 +626,27 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                                  for foe in option.get("foe_matchups", ())),
         })
 
+    def conflicting_speed(first, second):
+        return {first.get("move_id"), second.get("move_id")} == SPEED_SETUP
+
+    speed_alternative = any(not conflicting_speed(first, second)
+                            for first, second in product(*(slot["options"] for slot in slots)))
+
     def build(answer):
         selected = {}
         setup_moves = []
+        moves = []
         for key, options in answers.items():
             index = answer.get(key)
             if type(index) is not int or not 0 <= index < len(options):
                 raise InvalidChoice(f"{key} must be a listed id from 0 to {len(options) - 1}")
             selected[key] = options[index]
             move = slots[int(key[-1])]["options"][index].get("move_id")
-            if move in SETUP_CONDITIONS:
+            moves.append(move)
+            if move in SETUP_CONDITIONS | SPEED_SETUP:
                 setup_moves.append(move)
+        if speed_alternative and set(moves) == SPEED_SETUP:
+            raise InvalidChoice("Tailwind and Trick Room cannot be selected together. Choose one speed plan and use the other slot to attack, protect, or support it.")
         if len(setup_moves) == 2 and setup_moves[0] == setup_moves[1]:
             raise InvalidChoice("Both slots selected the same side-wide setup move.")
         return choice.build(selected)
@@ -694,6 +717,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     scored_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats,
                                        learned=learned, all_pairs=True, projection=projection,
                                        recovery_gap=recovery_gap) if matchup_facts else []
+    if speed_alternative:
+        scored_pairs = [pair for pair in scored_pairs if not conflicting_speed(
+            slots[0]["options"][pair["slot_0"]], slots[1]["options"][pair["slot_1"]],
+        )]
     ranked_pairs = [pair for pair in scored_pairs if projection or pair["pressure"] > 0][:4]
     search_results = []
     replay_phase = "opening" if current_turn == 1 else "later"
@@ -797,7 +824,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                          if isinstance(mon, str) or isinstance(mon, dict) and isinstance(mon.get("species"), str)}
     opponent_reserves -= foe_names
     visible_names = own_names | foe_names | own_bench_names | opponent_reserves
-    comp_ids = [comp] if comp else viable_comps(own_names, own_bench_names, cards)
+    comp_ids = [comp] if comp else viable_comps(own_names, own_bench_names, cards, speed_mode=committed_speed)
     speed_rows = [{"species": (slot.get("active") or {}).get("species"), "side": "ally", "speed": speed}
                   for slot, speed in zip(slots, own_speeds) if speed is not None]
     speed_rows += [{"species": foe.get("species"), "side": "foe", "speed": speed}
@@ -817,7 +844,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             **({"end_of_turn_leftovers": recovery} if any(recovery.values()) else {}),
             "guardrails": ["Check priority immunity and redirection before committing.",
                            "Check post-switch ally damage, contact chip and Glaive Rush exposure."] if matchup_facts else [],
-            "speed_order": {"trick_room": trick_room, "normal_priority": speed_rows, "reserve_on_entry": bench_speeds},
+            "speed_order": {"plan": committed_speed, "trick_room": trick_room,
+                            "normal_priority": speed_rows, "reserve_on_entry": bench_speeds},
             "strategy_guide": guide_context(visible_names, "battle") if matchup_facts else {},
             "fixed_presets": fixed_presets(cards, visible_names),
             "composition_phase": "opening" if current_turn == 1 else "midgame_or_endgame",
@@ -837,7 +865,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                if search_results else {}),
             **({"replay_opponent_tendencies": replay_evidence} if replay_evidence else {}),
             "instructions": (
-                "Return one id from each slot's list. Each id already includes its target. " + (
+                "Return one id from each slot's list. Each id already includes its target. "
+                "Commit to the speed plan. Never pair Tailwind and Trick Room. " + (
                     "Use speed_order for same-priority actions. Equal speeds are ties. "
                     "When battle_lookahead is available, compare the worst replies and the resulting ally/foe HP. "
                     "Opponent replies and switches are hypotheses. Pick the legal pair that best advances your plan. "

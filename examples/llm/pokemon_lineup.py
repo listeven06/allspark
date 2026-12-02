@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, TRICK_ROOM_COMPS, counter_situation, execution_comp, scripted_leads, viable_comps
-from examples.llm.pokemon_presets import LivePresetCards, preset_card, preset_move_names, species_id, trick_room_setters
+from examples.llm.pokemon_presets import LivePresetCards, preset_card, preset_move_names, species_id, speed_plan, trick_room_setters
 from examples.llm.pokemon_replay_priors import replay_leads
 from examples.llm.pokemon_turn_outcomes import support_outcomes
 from examples.llm.pokemon_learning import completed_records, match_learning_report
@@ -353,6 +353,10 @@ class PracticeLineup:
         }
         drafted = self._roster_ids(ours) if source != "unavailable" else self.drafted
         candidate_ids = self._roster_ids(list(legal_cards.values()))
+        mode = speed_plan([entry.get("species") if isinstance(entry, dict) else entry for entry in ours
+                           if isinstance(entry, str) or isinstance(entry, dict) and isinstance(entry.get("species"), str)],
+                          self.cards)
+        self.draft_visibility["speed_plan"] = mode
         self.draft_visibility["trick_room_setters"] = {
             "drafted": trick_room_setters(sorted(drafted), self.cards),
             "available": trick_room_setters(sorted(candidate_ids), self.cards),
@@ -379,7 +383,7 @@ class PracticeLineup:
         self.draft_visibility["evaluated_threats"] = [entry["species"] for entry in threats]
         defense_threat = self._defense_threat(self.seen_opponent)
         roster = [self.cards[name] for name in drafted if name in self.cards]
-        comps = viable_comps(drafted, candidate_ids, self.cards)
+        comps = viable_comps(drafted, candidate_ids, self.cards, speed_mode=mode)
         self.draft_visibility["viable_compositions"] = comps
         existing_counters = {t["species"]: max((draft_counter(owned, t)[0] for owned in roster), default=0)
                              for t in threats}
@@ -486,7 +490,7 @@ class PracticeLineup:
         return {"counters": sorted(threats & PSYSPAM_LEAD_COUNTERS), "unsafe_setup": unsafe_setup,
                 "hatterene_damage_upper": round(setter, 2), "indeedee_damage_upper": round(redirector, 2)}
 
-    def choose(self, roster, observation, seat=None, agent_id=None):
+    def choose(self, roster, observation, seat=None, agent_id=None, *, lead_pool=None, speed_mode=None):
         opponent_ids = self._opponent_ids(observation, seat, agent_id) or self.seen_opponent
         predicted = max(
             (pair for pair in self.openings if set(pair) <= opponent_ids),
@@ -499,7 +503,7 @@ class PracticeLineup:
                 forecast_source = "pokechamp_vgc_replays"
         threats = predicted or opponent_ids
         team = {species_id(name) for name in roster}
-        comp = execution_comp(team, self.cards)
+        comp = execution_comp(team, self.cards, speed_mode=speed_mode)
         scripts = list(scripted_leads(comp))
         required = REQUIRED_MEMBERS.get(comp, set())
         risk = self._psyspam_lead_risk(set(threats)) if self.guard_psyspam_leads and comp == "COMP-04" and threats else {}
@@ -534,7 +538,7 @@ class PracticeLineup:
                 for main, support in ((first, second), (second, first))
             )
 
-        pairs = list(combinations(roster, 2))
+        pairs = list(combinations(lead_pool if lead_pool is not None else roster, 2))
         scores = {pair: score(pair) for pair in pairs}
         initial = max(pairs, key=scores.__getitem__)
         leads = list(initial)
@@ -601,7 +605,7 @@ class PracticeLineup:
         reserves.sort(key=lambda name: (species_id(name) in required, needs_setter and name in setters,
                                         reserve_score(name)), reverse=True)
         bring = leads + reserves[:2]
-        comp = execution_comp({species_id(name) for name in bring}, self.cards)
+        comp = execution_comp({species_id(name) for name in bring}, self.cards, speed_mode=speed_mode)
         self.lead_reason["composition"] = comp
         self.lead_reason["trick_room_setters"] = trick_room_setters(bring, self.cards)
         self.lead_reason["required_reserves"] = [name for name in reserves[:2] if species_id(name) in required]

@@ -1051,6 +1051,55 @@ def test_pokemon_preview_rejects_a_false_or_benched_trick_room_setter(wrong_sett
     assert decision.reasoning_summary.startswith("Trick Room setter: Porygon2.")
 
 
+@pytest.mark.parametrize(("owned", "opposite"), [
+    ("Hatterene", "Whimsicott"), ("Whimsicott", "Hatterene"), ("Whimsicott", "Torkoal"),
+])
+def test_draft_keeps_committed_speed_plan_when_other_picks_exist(owned, opposite):
+    from examples.pokemon_llm_agent import paired_draft_actions
+
+    opposite_id = f"vgc-{opposite.lower()}"
+    cards = [{"card_id": opposite_id, "species": opposite}, {"card_id": "vgc-iron-hands", "species": "Iron Hands"}]
+    observation = {"your_roster": [owned], "available_cards": cards}
+    state = _state(*_draft(opposite_id, "vgc-iron-hands"), phase="draft", observation=observation)
+    assert [action.action_id for action in paired_draft_actions(state)] == ["draft_pick:vgc-iron-hands"]
+
+    forced = _state(*_draft(opposite_id), phase="draft", observation=observation)
+    assert paired_draft_actions(forced) == forced.legal_actions
+
+
+def test_preview_retries_a_lineup_with_opposing_speed_setup():
+    from examples.llm.pokemon_lineup import PracticeLineup
+
+    roster = ["Hatterene", "Whimsicott", "Iron Hands", "Amoonguss", "Flutter Mane", "Dragonite"]
+    template = _lineup()
+    template["input"]["action"]["roster"] = roster
+    provider = FakeProvider(
+        _answer(bring=roster[:4], leads=roster[:2], trick_room_setter="Hatterene"),
+        _answer(bring=[roster[0], *roster[2:5]], leads=["Hatterene", "Iron Hands"], trick_room_setter="Hatterene"),
+    )
+    decision = _agent(provider, pokemon_lineup=PracticeLineup(None)).choose_action(
+        _state(template, phase="team_preview"), POKEMON,
+    )
+    assert provider.prompt()["speed_plan"] == "trickroom"
+    assert "Whimsicott" not in provider.prompt()["roster"]
+    assert decision.action["leads"] == ["Hatterene", "Iron Hands"]
+    assert "preserve the trickroom speed plan" in provider.calls[1]["messages"][-1]["content"]
+
+
+def test_joint_turn_rejects_conflicting_speed_setup_and_keeps_a_legal_fallback():
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    state = _state(_doubles([_move("trickroom", []), _move("protect", [])],
+                            [_move("tailwind", []), _move("protect", [])]))
+    choice = numbered_doubles_choice(state.legal_actions[0], state)
+    with pytest.raises(InvalidChoice, match="cannot be selected together"):
+        choice.build({"slot_0": 0, "slot_1": 0})
+    assert {choice.fallback()[slot]["move_id"] for slot in ("slot_0", "slot_1")} != {"trickroom", "tailwind"}
+
+    committed = numbered_doubles_choice(state.legal_actions[0], state, committed_speed="trickroom")
+    assert [option["move_id"] for option in committed.prompt["slots"][1]["options"]] == ["protect"]
+
+
 def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_path, monkeypatch):
     from examples import pokemon_llm_agent
 
