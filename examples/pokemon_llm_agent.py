@@ -1110,8 +1110,9 @@ def create_tournament_agent() -> LLMAgent:
         raise RuntimeError("Set the tournament trace directory to a different folder from tournament memory.")
     provider = OpenAIProvider(
         api_key,
-        "gemini-3.1-flash-lite",
+        os.environ.get("OPENAI_MODEL") or "gemini-3.1-flash-lite",
         base_url="https://generativelanguage.googleapis.com/v1beta/openai",
+        reasoning_effort=os.environ.get("OPENAI_REASONING_EFFORT") or None,
     )
     agent = create_agent(
         memory_directory=memory, log_directory=directory, provider=provider,

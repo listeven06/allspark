@@ -56,8 +56,10 @@ class OpenAIProvider:
         base_url: str = DEFAULT_OPENAI_BASE_URL,
         timeout: float = REQUEST_TIMEOUT_SECONDS,
         transport: httpx.BaseTransport | None = None,
+        reasoning_effort: str | None = None,
     ) -> None:
         self.model = model
+        self._reasoning_effort = reasoning_effort
         self._http = httpx.Client(
             base_url=base_url.rstrip("/"),
             headers={"Authorization": f"Bearer {api_key}"},
@@ -79,6 +81,8 @@ class OpenAIProvider:
                 "json_schema": {"name": schema_name, "strict": True, "schema": schema},
             },
         }
+        if self._reasoning_effort is not None:
+            body["reasoning_effort"] = self._reasoning_effort
         # Only a game with a clock passes a timeout; otherwise the client's own applies.
         extra = {"timeout": timeout} if timeout is not None else {}
         try:
@@ -103,7 +107,7 @@ class OpenAIProvider:
 
 
 def provider_from_env() -> LLMProvider:
-    """``OPENAI_API_KEY`` (required), ``OPENAI_MODEL``, ``OPENAI_BASE_URL``."""
+    """Read the API key, model, base URL, and optional reasoning effort."""
     api_key = os.environ.get("OPENAI_API_KEY")
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY is not set — add it to your environment or the starter's .env.")
@@ -111,4 +115,5 @@ def provider_from_env() -> LLMProvider:
         api_key,
         os.environ.get("OPENAI_MODEL") or DEFAULT_OPENAI_MODEL,
         base_url=os.environ.get("OPENAI_BASE_URL") or DEFAULT_OPENAI_BASE_URL,
+        reasoning_effort=os.environ.get("OPENAI_REASONING_EFFORT") or None,
     )
