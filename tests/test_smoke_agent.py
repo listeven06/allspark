@@ -615,6 +615,60 @@ def test_retarget_risk_requires_an_earlier_reliable_ko():
     assert retarget_immunity([first, second], allies, foes, [150, 80], False, None, False) is None
 
 
+@pytest.mark.parametrize("opponent_hp,coverage,blocks_pair", [
+    (.1, True, True),
+    (.65, True, False),
+    (.1, False, False),
+])
+def test_post_ko_guard_preserves_the_finisher_and_only_requires_available_coverage(opponent_hp, coverage, blocks_pair):
+    from examples.llm.base import InvalidChoice
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    jet = {**_attack("aquajet", 40, "physical", "water"), "priority": 1}
+    options = [_attack("bodypress", 80, "physical", "fighting")]
+    if coverage:
+        options.append({**_attack("flashcannon", 80, "special", "steel"), "targets": [2]})
+    template = _doubles([jet], options)
+    slots = template["input"]["action"]["slots"]
+    slots[0]["active"] = {"species": "urshifurapidstrike", "speed": 70}
+    slots[1]["active"] = {"species": "archaludon", "speed": 110}
+    state = _state(template)
+    state.raw["observation"] = {"turn": 3, "opponent_active_pokemon": [
+        {"species": "incineroar", "current_hp_fraction": opponent_hp},
+        {"species": "fluttermane", "current_hp_fraction": .8},
+    ]}
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0, battle_lookahead=True)
+    ids = {"slot_0": 0, "slot_1": 0}
+    if blocks_pair:
+        with pytest.raises(InvalidChoice, match="immune fluttermane"):
+            choice.build(ids)
+        assert choice.fallback()["slot_1"] == {"type": "move", "move_id": "flashcannon", "target": 2}
+        assert choice.fallback()["slot_0"]["move_id"] == "aquajet"
+    else:
+        assert choice.build(ids)["slot_1"]["move_id"] == "bodypress"
+
+
+def test_spread_ko_can_retarget_a_later_attack_into_an_immune_switch():
+    from examples.llm.pokemon_search import PASS, _targeted_switch_replies, retarget_immunity
+
+    allies = [{"species": "garchomp"}, {"species": "ursaluna"}]
+    foes = [{"species": "chiyu", "types": ["dark", "fire"], "current_hp_fraction": .2},
+            {"species": "incineroar", "types": ["fire", "dark"], "current_hp_fraction": .8}]
+    switch = {"species": "dragonite", "types": ["dragon", "flying"]}
+    first = {**_attack("earthquake", 100, "physical", "ground"), "target_position": None,
+             "foe_matchups": [{"position": 1, "rough_damage_hp_fraction": [.3, .4]},
+                              {"position": 2, "rough_damage_hp_fraction": [.3, .4]}]}
+    later = {**_attack("headlongrush", 120, "physical", "ground"), "target_position": 1}
+    speeds = [150, 80]
+    assert retarget_immunity([first, later], allies, [foes[0], switch], speeds, False, None, False) == {
+        "first_slot": 0, "retargeted_slot": 1, "immune_foe": "dragonite",
+    }
+    replies = list(_targeted_switch_replies([first, later], allies, foes, [switch],
+                                            [[PASS], [PASS]], None, False, {}, speeds=speeds))
+    assert any(left == PASS and right["species"] == "dragonite" for left, right in replies)
+    assert retarget_immunity([first, later], allies, [foes[0], switch], speeds, True, None, False) is None
+
+
 def test_switch_replies_include_an_immunity_into_the_attacked_slot():
     from examples.llm.pokemon_search import PASS, _targeted_switch_replies
 

@@ -90,37 +90,54 @@ def _immune_target(action, attacker, foes, position, terrain, gravity):
                                      terrain=terrain, gravity=gravity).get("foe_matchups", ()))
 
 
-def retarget_immunity(options, allies, foes, speeds, room, terrain, gravity):
-    """Check whether one attack can finish a target before its partner can hit it."""
-    target = options[0].get("target_position")
-    if target not in (1, 2) or options[1].get("target_position") != target or any(
-        _spread(action) or action.get("category") not in {"physical", "special"} for action in options
-    ):
-        return None
-    other = 3 - target
+def _early_ko_target(options, allies, foes, speeds, room, terrain, gravity):
+    """Find an exposed target a fast attack can reliably KO before a second attack."""
     if len(foes) < 2 or not all(foe and _health(foe) for foe in foes):
+        return None
+    if any(action.get("category") not in {"physical", "special"} for action in options):
         return None
     priorities = [move_priority(action, ally, terrain, gravity) for action, ally in zip(options, allies)]
     for i, j in ((0, 1), (1, 0)):
+        first, second = options[i], options[j]
+        target = second.get("target_position")
+        if target not in (1, 2) or _spread(second):
+            continue
+        if first.get("target_position") != target and not _spread(first):
+            continue
         if not acts_first(speeds[i], priorities[i], speeds[j], priorities[j], room):
             continue
-        if options[i].get("accuracy") not in (None, True, 1, 100) or options[i].get("move_id") == "suckerpunch":
+        if _chance(first) < 1 or first.get("move_id") == "suckerpunch" or first.get("opponent_wide_guard"):
             continue
-        if any(hit["position"] == target and (hit.get("rough_damage_hp_fraction") or [0])[0] >= _health(foes[target - 1])
-               for hit in options[i].get("foe_matchups", ())) and _immune_target(
-                   options[j], allies[j], foes, other, terrain, gravity):
-            return {"first_slot": i, "retargeted_slot": j, "immune_foe": foes[other - 1]["species"]}
+        ko_targets = {hit["position"] for hit in first.get("foe_matchups", ())
+                      if "last_turn" not in hit and (hit.get("rough_damage_hp_fraction") or [0])[0]
+                      >= _health(foes[hit["position"] - 1])}
+        if ko_targets == {target}:
+            return i, j, 3 - target
     return None
 
 
-def _targeted_switch_replies(actions, allies, enemies, reserves, lines, terrain, gravity, immunity_cache):
-    """Test a plausible immune pivot into each targeted slot alongside ordinary replies."""
+def retarget_immunity(options, allies, foes, speeds, room, terrain, gravity):
+    early_ko = _early_ko_target(options, allies, foes, speeds, room, terrain, gravity)
+    if early_ko:
+        first, later, other = early_ko
+        if _immune_target(options[later], allies[later], foes, other, terrain, gravity):
+            return {"first_slot": first, "retargeted_slot": later, "immune_foe": foes[other - 1]["species"]}
+    return None
+
+
+def _targeted_switch_replies(actions, allies, enemies, reserves, lines, terrain, gravity, immunity_cache,
+                             *, speeds=None, room=False):
+    """Test immune pivots into attacked slots, including the destination after a KO."""
+    early_ko = _early_ko_target(actions, allies, enemies, speeds, room, terrain, gravity) if speeds else None
     for i, foe in enumerate(enemies):
         if not _health(foe):
             continue
         attacks = [(action, ally) for action, ally in zip(actions, allies)
                    if action.get("target_position") == i + 1 and not _spread(action)
                    and action.get("category") in {"physical", "special"}]
+        if early_ko and early_ko[2] == i + 1:
+            later = early_ko[1]
+            attacks.append((actions[later], allies[later]))
         if not attacks:
             continue
         candidates = []
@@ -488,7 +505,8 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
         our_actions = [{**action, "combatant": combatant(action, cards)} if action["type"] == "switch" else action
                        for action in options]
         tested_branches = list(branches)
-        for reply in _targeted_switch_replies(options, allies, enemies, reserves, lines, terrain, gravity, immunity_cache):
+        for reply in _targeted_switch_replies(options, allies, enemies, reserves, lines, terrain, gravity,
+                                               immunity_cache, speeds=speeds, room=room):
             if reply not in tested_branches:
                 tested_branches.append(reply)
         reply_weights = list(map(likelihood, tested_branches))

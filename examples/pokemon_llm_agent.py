@@ -952,6 +952,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     waiting_evidence = {"passive_hp_edge": round(passive_hp_edge, 4), "payoffs": wait_payoffs,
                         "can_make_progress": progress_alternative} if wait_payoffs or progress_alternative else {}
 
+    blocked_retargets = {}
+
     def build(answer):
         action = build_legal_pair(answer)
         if safe_spread_alternative and (ally := endangered_partner(answer)):
@@ -963,6 +965,12 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             raise InvalidChoice("Waiting gives up pressure this turn. Protect only the threatened slot and attack, disrupt, or pivot with the other slot if possible.")
         if choice_protect_slots and (actor := avoid_choice_protect(answer)):
             raise InvalidChoice(f"Protect can lock {actor} into a defensive move. Use a productive attack or a safe switch in that slot.")
+        if risk := blocked_retargets.get((answer["slot_0"], answer["slot_1"])):
+            other = f"slot_{risk['retargeted_slot']}"
+            raise InvalidChoice(
+                f"An earlier KO can send {other}'s attack into immune {risk['immune_foe']}. "
+                f"Keep the first attack and use coverage option {risk['coverage_id']} for {other}."
+            )
         return action
 
     def fallback_pair():
@@ -1052,6 +1060,38 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         scored_pairs = [pair for pair in scored_pairs if not unproductive_wait(pair)]
     if choice_protect_slots:
         scored_pairs = [pair for pair in scored_pairs if not avoid_choice_protect(pair)]
+
+    for row in scored_pairs:
+        risk = row.get("retarget_immunity")
+        if not risk:
+            continue
+        first, later = risk["first_slot"], risk["retargeted_slot"]
+        first_key, later_key = f"slot_{first}", f"slot_{later}"
+        original = slots[later]["options"][row[later_key]]
+        other = 3 - original["target_position"]
+        survivor = foes[other - 1]
+        for alternate in scored_pairs:
+            if (alternate[first_key] != row[first_key] or alternate[later_key] == row[later_key]
+                    or alternate.get("retarget_immunity")):
+                continue
+            pick = slots[later]["options"][alternate[later_key]]
+            if (pick.get("opponent_wide_guard") or pick.get("no_damage_to_visible_foes")
+                    or pick.get("move_id") == "suckerpunch"
+                    or (original.get("bypasses_protect") and not pick.get("bypasses_protect"))
+                    or priority_blocked(pick, survivor, foes, terrain, gravity, allies[later])):
+                continue
+            if not any(hit["position"] == other and (hit.get("type_multiplier") or 0) > 0 and "last_turn" not in hit
+                       for hit in pick.get("foe_matchups", ())):
+                continue
+            ids = {key: alternate[key] for key in answers}
+            try:
+                build_legal_pair(ids)
+            except InvalidChoice:
+                continue
+            blocked_retargets[row["slot_0"], row["slot_1"]] = {**risk, "coverage_id": pick["id"]}
+            break
+    scored_pairs = [row for row in scored_pairs if (row["slot_0"], row["slot_1"]) not in blocked_retargets]
+
     ranked_pairs = [pair for pair in scored_pairs if projection or pair["pressure"] > 0][:4]
     search_results = []
     replay_phase = "opening" if current_turn == 1 else "later"
@@ -1247,6 +1287,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             **({"end_of_turn_leftovers": recovery} if any(recovery.values()) else {}),
             **({"waiting_evidence": waiting_evidence} if waiting_evidence else {}),
             **({"choice_protect_risk": choice_protect_slots} if choice_protect_slots else {}),
+            **({"blocked_retarget_pairs": [
+                {"slot_0": first, "slot_1": second, **risk}
+                for (first, second), risk in list(blocked_retargets.items())[:4]
+            ]} if blocked_retargets else {}),
             "guardrails": ["Check priority immunity and redirection before committing.",
                            "Check post-switch ally damage, contact chip and Glaive Rush exposure."] if matchup_facts else [],
             "speed_order": {"plan": committed_speed, "trick_room": trick_room,
