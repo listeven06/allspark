@@ -473,6 +473,7 @@ def test_spread_ko_guard_accounts_for_earlier_opposing_damage():
 @pytest.mark.parametrize("lost_item", [False, True])
 @pytest.mark.parametrize("solo", [False, True])
 def test_protect_stall_accounts_for_revealed_leftovers(lost_item, solo):
+    from examples.llm.base import InvalidChoice
     from examples.pokemon_llm_agent import numbered_doubles_choice
 
     template = _doubles([_status("protect"), _attack("bravebird", 120, "physical", "flying")],
@@ -497,7 +498,64 @@ def test_protect_stall_accounts_for_revealed_leftovers(lost_item, solo):
         return
     assert choice.prompt["end_of_turn_leftovers"]["opponent"][0]["species"] == "archaludon"
     assert {choice.fallback()[slot].get("move_id") for slot in ("slot_0", "slot_1")} & {"bravebird", "bleakwindstorm"}
-    assert any(pair.get("opponent_free_recovery") for pair in choice.prompt["ranked_attack_pairs"])
+    assert choice.prompt["waiting_evidence"]["passive_hp_edge"] < 0
+    with pytest.raises(InvalidChoice, match="Waiting gives up pressure"):
+        choice.build({"slot_0": 0, "slot_1": 0})
+
+
+@pytest.mark.parametrize("payoff", [None, "poison", "tailwind", "forced"])
+def test_repeated_double_protect_requires_a_waiting_payoff_or_a_forced_pair(payoff):
+    from examples.llm.base import InvalidChoice
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    attack = _attack("moonblast", 95, "special", "fairy")
+    options = [_status("protect")] + ([] if payoff == "forced" else [attack])
+    template = _doubles(options, options[:])
+    slots = template["input"]["action"]["slots"]
+    slots[0]["active"] = {"species": "fluttermane", "types": ["fairy", "ghost"], "speed": 170, "current_hp_fraction": .7}
+    slots[1]["active"] = {"species": "sylveon", "types": ["fairy"], "speed": 90, "current_hp_fraction": .7}
+    foe = {"species": "ironhands", "types": ["fighting", "electric"], "speed": 105, "current_hp_fraction": .6}
+    if payoff == "poison":
+        foe["status"] = "psn"
+    state = _state(template)
+    events = ["|turn|2", "|-sidestart|p2: Other|move: Tailwind"] if payoff == "tailwind" else []
+    state.raw["observation"] = {"turn": 5, "opponent_active_pokemon": [foe], "protocol_log": events + [
+        "|turn|4", "|move|p1a: Flutter Mane|Protect|p1a: Flutter Mane",
+        "|move|p1b: Sylveon|Protect|p1b: Sylveon", "|turn|5",
+    ]}
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0)
+    ids = {"slot_0": 0, "slot_1": 0}
+    if payoff is None:
+        with pytest.raises(InvalidChoice, match="Waiting gives up pressure"):
+            choice.build(ids)
+        assert "moonblast" in {choice.fallback()[slot].get("move_id") for slot in ("slot_0", "slot_1")}
+    else:
+        assert choice.build(ids)["slot_0"]["move_id"] == "protect"
+        if payoff != "forced":
+            assert choice.prompt["waiting_evidence"]["payoffs"]
+
+
+@pytest.mark.parametrize("forced", [False, True])
+def test_choice_scarf_protect_requires_the_absence_of_a_productive_alternative(forced):
+    from examples.llm.base import InvalidChoice
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    options = [_status("protect")] + ([] if forced else [_attack("uturn", 70, "physical", "bug")])
+    template = _doubles(options, [PASS])
+    template["input"]["action"]["slots"][0]["active"] = {
+        "species": "landorustherian", "item": "Choice Scarf", "current_hp_fraction": .5,
+    }
+    state = _state(template)
+    state.raw["observation"] = {"turn": 3, "opponent_active_pokemon": [
+        {"species": "rillaboom", "types": ["grass"], "current_hp_fraction": .5},
+    ]}
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0)
+    if forced:
+        assert choice.build({"slot_0": 0, "slot_1": 0})["slot_0"]["move_id"] == "protect"
+    else:
+        with pytest.raises(InvalidChoice, match="Protect can lock landorustherian"):
+            choice.build({"slot_0": 0, "slot_1": 0})
+        assert choice.fallback()["slot_0"]["move_id"] == "uturn"
 
 
 def test_eruption_screen_value_and_early_ko():

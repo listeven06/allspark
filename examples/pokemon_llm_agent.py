@@ -18,7 +18,7 @@ from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, completed_records, matchup_key, train_battle_policy
 from examples.llm.pokemon_presets import SPEED_SETUP, fits_speed_plan, preset_card, preset_move_names, speed_plan
 from examples.llm.pokemon_replay_priors import inferred_replies, load_replay_priors, replay_context
-from examples.llm.pokemon_search import REPLAY_REPLIES, battle_search, move_priority, retarget_immunity
+from examples.llm.pokemon_search import CHOICE_ITEMS, REPLAY_REPLIES, battle_search, move_priority, retarget_immunity
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
@@ -289,6 +289,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     shown_moves = {}
     occupants = {}
     last_moves = {}
+    last_move_turns = {}
+    speed_setup_started = {}
+    log_turn = None
     observed_moves = []
     volatiles = {}
     item_overrides = {}
@@ -299,6 +302,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         event = line.split("|") if isinstance(line, str) else []
         if len(event) < 3:
             continue
+        if event[1] == "turn" and event[2].isdigit():
+            log_turn = int(event[2])
         position = event[2].split(":", 1)[0]
         if event[1] == "faint" and position[:2] == opponent_side and position in occupants:
             defeated_opponents.add(occupants[position])
@@ -309,6 +314,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             if position[:2] == opponent_side:
                 seen_opponents.add(occupants[position])
             last_moves.pop(position, None)
+            last_move_turns.pop(position, None)
             volatiles.pop(position, None)
             paradox_speed.discard(position)
         elif event[1] in {"-item", "-enditem"} and position in occupants:
@@ -326,9 +332,14 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     volatiles.get(position, {}).pop(effect, None)
         elif event[1] == "move":
             last_moves[position] = _species_id(event[3])
+            last_move_turns[position] = log_turn
             if position[:2] == opponent_side and position in occupants:
                 shown_moves.setdefault(occupants[position], set()).add(last_moves[position])
                 observed_moves.append((occupants[position], last_moves[position]))
+        elif event[1] == "-sidestart" and event[3] == "move: Tailwind":
+            speed_setup_started[position, "tailwind"] = log_turn
+        elif event[1] == "-fieldstart" and event[2] == "move: Trick Room":
+            speed_setup_started["field", "trickroom"] = log_turn
     threats = []
     threat_evidence = {}
     for foe in foes:
@@ -429,6 +440,41 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     ]
     foe_speed_details = [speed_details(foe, foe.get("stat_stages", {}), foe_wind) if foe else {} for foe in foes]
     foe_speeds = [detail.get("speed") for detail in foe_speed_details]
+    wait_payoffs = []
+    passive_hp_edge = -recovery_gap
+    if matchup_facts:
+        for sign, mons in ((1, foes), (-1, [slot.get("active") for slot in choice.prompt["slots"]])):
+            for mon in mons:
+                hp = (mon or {}).get("current_hp_fraction")
+                if not isinstance(hp, (int, float)) or hp <= 0 or mon.get("fainted"):
+                    continue
+                ability = _species_id(str(mon.get("ability") or ""))
+                status = _species_id(str(mon.get("status") or mon.get("status_condition") or ""))
+                chip = {"brn": 1 / 16, "burn": 1 / 16, "psn": 1 / 8, "poison": 1 / 8,
+                        "tox": 1 / 16, "toxic": 1 / 16}.get(status, 0)
+                if ability == "poisonheal" and status in {"psn", "poison", "tox", "toxic"}:
+                    passive_hp_edge -= sign * min(1 - hp, 1 / 8)
+                elif ability != "magicguard":
+                    passive_hp_edge += sign * min(hp, chip)
+        if passive_hp_edge > .001:
+            wait_payoffs.append("Passive HP changes favor our side.")
+        if type(turn) is int:
+            tailwind_start = speed_setup_started.get((opponent_side, "tailwind"))
+            room_start = speed_setup_started.get(("field", "trickroom"))
+            if trick_room and room_start == turn - 4:
+                change = speed_control_changes(own_speed_details, foe_speed_details, True, "trickroom")
+                if change["gains"] > change["losses"]:
+                    wait_payoffs.append("Trick Room expires this turn and normal speed order improves our matchup.")
+            if foe_wind and tailwind_start == turn - 3:
+                unboosted = [speed_for(foe, foe.get("stat_stages", {}), False) if foe else None for foe in foes]
+                gain = sum(acts_first(ally, 0, after, 0, trick_room) and not acts_first(ally, 0, before, 0, trick_room)
+                           for ally in own_speeds for before, after in zip(foe_speeds, unboosted))
+                if gain:
+                    wait_payoffs.append("Opposing Tailwind expires this turn and we gain speed order.")
+    previously_protected = {i for i, letter in enumerate("ab") if type(turn) is int
+                            and (protection.get((own_side or "") + letter, (None, 0))[0] == turn - 1
+                                 or (last_move_turns.get((own_side or "") + letter) == turn - 1
+                                     and last_moves.get((own_side or "") + letter) in PROTECTION_MOVES))}
     gravity = "gravity" in field_conditions
     immunities = recent_immunities(observation.get("protocol_log"), observation.get("turn")) if matchup_facts else ()
     known_types = {
@@ -838,6 +884,74 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             safe_spread_alternative = True
             break
 
+    def unproductive_wait(ids):
+        if not matchup_facts or wait_payoffs:
+            return False
+        picks = [slot["options"][ids[f"slot_{i}"]] for i, slot in enumerate(slots)]
+        protecting = {i for i, pick in enumerate(picks) if pick.get("move_id") in PROTECTION_MOVES}
+        return bool(protecting and all(i in protecting or pick["type"] == "pass" for i, pick in enumerate(picks))
+                    and (passive_hp_edge < -.001 or protecting & previously_protected
+                         or any("consecutive_protection_success_at_most" in picks[i] for i in protecting)))
+
+    def makes_progress(picks, i, *, attacks_or_switches_only=False):
+        pick = picks[i]
+        if pick["type"] == "switch":
+            return not pick.get("fainted") and (not projection or projection(picks)["estimated_remaining_hp"][i] > 0)
+        if (not pick.get("opponent_wide_guard") and not pick.get("no_damage_to_visible_foes")
+                and any(hit.get("type_multiplier", 1) > 0 and "last_turn" not in hit
+                        for hit in pick.get("foe_matchups", ()))):
+            return True
+        return not attacks_or_switches_only and bool(
+            pick.get("status_target") or pick.get("disruption_value") or pick.get("speed_control_value", 0) > 0
+            or pick.get("composition_setup")
+        )
+
+    choice_protect_slots = {}
+    if matchup_facts:
+        for i, slot in enumerate(slots):
+            mon = slot.get("active") or {}
+            species = _species_id(str(mon.get("species") or ""))
+            held = item_overrides.get((own_side, species), mon.get("item"))
+            if held is None:
+                held = preset_card(species, cards).get("item")
+            if _species_id(str(held or "")) in CHOICE_ITEMS and any(
+                pick.get("move_id") in PROTECTION_MOVES for pick in slot["options"]
+            ):
+                choice_protect_slots[i] = mon["species"]
+
+    def avoid_choice_protect(ids):
+        for i, name in choice_protect_slots.items():
+            key = f"slot_{i}"
+            if slots[i]["options"][ids[key]].get("move_id") not in PROTECTION_MOVES:
+                continue
+            for pick in slots[i]["options"]:
+                alternate = {**ids, key: pick["id"]}
+                picks = [slot["options"][alternate[f"slot_{j}"]] for j, slot in enumerate(slots)]
+                if not makes_progress(picks, i, attacks_or_switches_only=True) or endangered_partner(alternate):
+                    continue
+                try:
+                    build_legal_pair(alternate)
+                except InvalidChoice:
+                    continue
+                return name
+        return None
+
+    progress_alternative = False
+    if matchup_facts and not wait_payoffs and (passive_hp_edge < -.001 or previously_protected):
+        for first, second in product(range(len(answers["slot_0"])), range(len(answers["slot_1"]))):
+            ids = {"slot_0": first, "slot_1": second}
+            picks = [slots[0]["options"][first], slots[1]["options"][second]]
+            if not any(makes_progress(picks, i) for i in range(2)) or (safe_spread_alternative and endangered_partner(ids)):
+                continue
+            try:
+                build_legal_pair(ids)
+            except InvalidChoice:
+                continue
+            progress_alternative = True
+            break
+    waiting_evidence = {"passive_hp_edge": round(passive_hp_edge, 4), "payoffs": wait_payoffs,
+                        "can_make_progress": progress_alternative} if wait_payoffs or progress_alternative else {}
+
     def build(answer):
         action = build_legal_pair(answer)
         if safe_spread_alternative and (ally := endangered_partner(answer)):
@@ -845,6 +959,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 f"The spread move can knock out {ally} this turn. "
                 "Choose a safer pair, such as a different attack, reliable partner protection, or an immune switch-in."
             )
+        if progress_alternative and unproductive_wait(answer):
+            raise InvalidChoice("Waiting gives up pressure this turn. Protect only the threatened slot and attack, disrupt, or pivot with the other slot if possible.")
+        if choice_protect_slots and (actor := avoid_choice_protect(answer)):
+            raise InvalidChoice(f"Protect can lock {actor} into a defensive move. Use a productive attack or a safe switch in that slot.")
         return action
 
     def fallback_pair():
@@ -915,7 +1033,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     option["matchup_samples"] = samples
     scored_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats,
                                        learned=learned, all_pairs=True, projection=projection,
-                                       recovery_gap=recovery_gap) if matchup_facts else []
+                                       recovery_gap=0 if wait_payoffs else recovery_gap) if matchup_facts else []
     allies = [slot.get("active") or {} for slot in slots]
     for row in scored_pairs:
         pair = [slots[i]["options"][row[f"slot_{i}"]] for i in range(2)]
@@ -930,6 +1048,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         )]
     if safe_spread_alternative:
         scored_pairs = [pair for pair in scored_pairs if not endangered_partner(pair)]
+    if progress_alternative:
+        scored_pairs = [pair for pair in scored_pairs if not unproductive_wait(pair)]
+    if choice_protect_slots:
+        scored_pairs = [pair for pair in scored_pairs if not avoid_choice_protect(pair)]
     ranked_pairs = [pair for pair in scored_pairs if projection or pair["pressure"] > 0][:4]
     search_results = []
     replay_phase = "opening" if current_turn == 1 else "later"
@@ -1033,6 +1155,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             audit["battle_lookahead"] = search_results[:6]
         if any(recovery.values()):
             audit["end_of_turn_leftovers"] = recovery
+        if waiting_evidence:
+            audit["waiting_evidence"] = waiting_evidence
         chosen = fallback()
         alternatives = {}
         selected_score = None
@@ -1121,6 +1245,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "active_side_setup": sorted(active_setup),
             "opponent_wide_guard": wide_guard,
             **({"end_of_turn_leftovers": recovery} if any(recovery.values()) else {}),
+            **({"waiting_evidence": waiting_evidence} if waiting_evidence else {}),
+            **({"choice_protect_risk": choice_protect_slots} if choice_protect_slots else {}),
             "guardrails": ["Check priority immunity and redirection before committing.",
                            "Check post-switch ally damage, contact chip and Glaive Rush exposure."] if matchup_facts else [],
             "speed_order": {"plan": committed_speed, "trick_room": trick_room,
@@ -1170,7 +1296,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "Set slot_0 and slot_1 first. In reasoning_summary explain those exact options and targets in two short sentences. "
                     "Use the applicable composition phase plan when its required Pokemon and moves are present. "
                     "Choose the pair that best advances the next turn. Treat unrevealed targets, moves and reserve selections as uncertain. "
-                    "If Leftovers favors the opponent, avoid Protect plus Protect or Protect plus Pass unless waiting has a concrete payoff. "
+                    "Use waiting_evidence to check whether a full turn of Protect has a concrete payoff. "
+                    "Check choice_protect_risk before selecting Protect. A Choice item can leave that slot locked into protection. "
                     "Keep pressure on the recovering target or let one partner attack while the threatened partner protects. "
                     "Check ally_spread_risk for the current ally and ally_switch_spread_risk for the incoming ally. "
                     "Preserve your partner after it acts. When a spread move can knock it out, choose a safer pair if one is available. "
