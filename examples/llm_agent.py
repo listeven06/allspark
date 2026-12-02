@@ -254,7 +254,7 @@ class LLMAgent:
                         "speed_plan": lineup.draft_visibility.get("speed_plan"),
                         "composition": lineup.draft_composition,
                     }
-                    from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
+                    from examples.llm.pokemon_guide import composition_context, guide_context, guide_id, hybrid_draft_advice
                     from examples.llm.pokemon_hybrids import draft_role_options
                     from examples.llm.pokemon_lineup import draft_rosters, fixed_presets
 
@@ -270,6 +270,7 @@ class LLMAgent:
                     role_options = draft_role_options(
                         lineup.draft_composition, lineup._roster_ids(ours), available, lineup.cards,
                     )
+                    hybrid_advice = hybrid_draft_advice(lineup.draft_composition, lineup._roster_ids(ours))
                     return replace(choice, fallback=lambda: fallback, prompt={
                         **choice.prompt, "draft_scoring": lineup.draft_rankings,
                         "draft_evidence": lineup.draft_visibility,
@@ -277,6 +278,7 @@ class LLMAgent:
                         "guide": guide_context(shortlist, "draft"),
                         "composition_playbook": composition_context(lineup.draft_visibility.get("viable_compositions", []),
                                                                     shortlist, "draft"),
+                        **({"hybrid_draft_reference": hybrid_advice} if hybrid_advice else {}),
                         **({"verified_role_options": role_options} if role_options else {}),
                         "instructions": "Select a legal pick that advances the team's committed archetype and speed plan, when present. Draft its remaining core, partners that enable it, or an answer to a threat that would stop it. Use verified_role_options to fill an open role with a live set. Use draft_evidence.trick_room_setters to verify a Trick Room plan. If a move on your pick matters, put its exact preset name in preset_move. Otherwise use an empty string. Cite named moves only in preset_move. Give the single most important reason for the pick in reasoning_summary.",
                     })
@@ -423,6 +425,12 @@ class LLMAgent:
                               "In reasoning_summary mention the specific past-match evidence if it changes your choice.")
         if self._pokemon_lineup and (context.game_type or "").startswith("pokemon"):
             system_prompt += "\n\n" + _FIXED_PRESET_PROMPT
+            system_prompt += (
+                "\nThe game-day guide describes strategic examples. Use a tactic only when the live or verified fixed sets "
+                "and current legal options support it. If a guide example names an unavailable move or a different ability, "
+                "keep the verified role and choose a legal action that serves it. Current matchup calculations and the "
+                "selected hybrid execution rule take precedence over the guide's examples and benchmark stats."
+            )
             if not self._pokemon_lineup.cards.use_team_sheet:
                 system_prompt += ("\nThe live cards differ from the saved team sheet. Use the new live cards and options. "
                                   "Use VGC replay tendencies to estimate opposing choices with unconfirmed sets.")

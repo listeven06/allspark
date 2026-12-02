@@ -1210,6 +1210,36 @@ def test_hybrid_weather_exception_keeps_torkoal_in_reserve():
     assert "Torkoal" not in neutral["bring"]
 
 
+def test_unified_guide_sends_current_composition_phase_and_relevant_micro_strats():
+    from examples.llm.pokemon_guide import COMPOSITIONS, GUIDE, composition_context
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    provider = FakeProvider(_answer(slot_0=0, slot_1=0), _answer(slot_0=0, slot_1=0))
+    agent = _agent(provider, pokemon_lineup=PracticeLineup(None),
+                   adapters={"doubles_turn": numbered_doubles_choice})
+    agent._pokemon_team_plan = {"composition": "COMP-03"}
+    agent._pokemon_bring = ["Pelipper", "Archaludon", "Amoonguss", "Basculegion"]
+    template = _doubles([_switch("pelipper")], [_move("protect", [])])
+    slots = template["input"]["action"]["slots"]
+    slots[0]["active"] = {"species": "Amoonguss", "ability": "Regenerator"}
+    slots[1]["active"] = {"species": "Archaludon"}
+    for turn in (2, 6):
+        state = _state(template, observation={"turn": turn, "opponent_active_pokemon": [{"species": "Kingambit"}]})
+        agent.choose_action(state, POKEMON)
+
+    early, late = (provider.prompt(i) for i in range(2))
+    assert early["relevant_compositions"][0]["phase_plan"]["current_phase"] == "Phase_Early_Turns_1_2"
+    assert late["relevant_compositions"][0]["phase_plan"]["current_phase"] == "Phase_Late_Turns_6_Plus"
+    assert "when_behind" in late["relevant_compositions"][0]["phase_plan"]
+    assert "Micro_Strats_And_Edge_Cases" in late["strategy_guide"]["Amoonguss"]
+    assert "Micro_Strats_And_Edge_Cases" not in late["strategy_guide"]["Pelipper"]
+    assert set(late["relevant_edge_cases"]) == {"EDGE-01", "EDGE-09"}
+    assert "current legal options support it" in provider.calls[0]["messages"][0]["content"]
+    assert len(GUIDE) == 48 and len(COMPOSITIONS) == 12
+    assert "Trick Room" in composition_context(["COMP-08"], {"ursaluna"}, "battle")[0]["Turn1_Execution_Protocol"]
+
+
 def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_path, monkeypatch):
     from examples import pokemon_llm_agent
 

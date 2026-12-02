@@ -13,7 +13,7 @@ from examples.llm.pokemon_turn_outcomes import CONTROL_MOVES, PROTECT_MOVES, hp_
 from examples.llm.pokemon_projection import acts_first, combatant, prepare_projection
 from examples.llm.base import InvalidChoice, object_schema
 from examples.llm.pokemon_lineup import DRAFT_DATA, PracticeLineup, card_role, card_types, draft_attacks, draft_rosters, fixed_presets
-from examples.llm.pokemon_guide import composition_context, execution_comp, guide_context
+from examples.llm.pokemon_guide import battle_edge_context, composition_context, execution_comp, guide_context
 from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, completed_records, matchup_key, train_battle_policy
 from examples.llm.pokemon_presets import SPEED_SETUP, fits_speed_plan, preset_card, preset_move_names, speed_plan
@@ -969,6 +969,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                          if isinstance(mon, str) or isinstance(mon, dict) and isinstance(mon.get("species"), str)}
     opponent_reserves -= foe_names
     visible_names = own_names | foe_names | own_bench_names | opponent_reserves
+    active_mons = [*(slot.get("active") for slot in slots), *foes]
+    board_moves = {option["move_id"] for slot in slots for option in slot["options"] if option.get("move_id")}
+    board_moves.update(_species_id(move) for foe in foes if foe for move in preset_move_names(foe))
+    edges = battle_edge_context(active_mons, board_moves, field_conditions | active_setup | {terrain}) if matchup_facts else {}
     speed_rows = [{"species": (slot.get("active") or {}).get("species"), "side": "ally", "speed": speed}
                   for slot, speed in zip(slots, own_speeds) if speed is not None]
     speed_rows += [{"species": foe.get("species"), "side": "foe", "speed": speed}
@@ -991,10 +995,12 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                            "Check post-switch ally damage, contact chip and Glaive Rush exposure."] if matchup_facts else [],
             "speed_order": {"plan": committed_speed, "trick_room": trick_room,
                             "normal_priority": speed_rows, "reserve_on_entry": bench_speeds},
-            "strategy_guide": guide_context(visible_names, "battle") if matchup_facts else {},
+            "strategy_guide": guide_context(visible_names, "battle", active=own_names | foe_names) if matchup_facts else {},
+            **({"relevant_edge_cases": edges} if edges else {}),
             "fixed_presets": fixed_presets(cards, visible_names),
             "composition_phase": "opening" if current_turn == 1 else "midgame_or_endgame",
-            "relevant_compositions": composition_context([comp], visible_names) if matchup_facts and not hybrid_plan else [],
+            "relevant_compositions": composition_context([comp], visible_names, turn=current_turn)
+            if matchup_facts and not hybrid_plan else [],
             "revealed_opponent_roster_candidates": sorted(opponent_reserves),
 
             "threat_categories": threats,
