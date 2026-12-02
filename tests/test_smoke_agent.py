@@ -371,6 +371,27 @@ def test_numbered_parting_shot_excludes_ally_targets(slot, ally_target):
     assert choice.fallback()[f"slot_{slot}"] == _switch("milotic")
 
 
+@pytest.mark.parametrize("foe_target", [1, 2])
+def test_numbered_endgame_targets_the_occupied_foe_slot(foe_target):
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    targets = [-1, 1, 2]
+    spore = {**_status("spore"), "targets": targets}
+    pollen_puff = {**_attack("pollenpuff", 90, "special", "bug"), "targets": targets}
+    template = _doubles([_status("protect")], [spore, pollen_puff])
+    slots = template["input"]["action"]["slots"]
+    slots[0]["active"] = {"species": "kingambit", "current_hp_fraction": 0.5}
+    slots[1]["active"] = {"species": "amoonguss", "current_hp_fraction": 0.5}
+    state = _state(template)
+    foes = [None, None]
+    foes[foe_target - 1] = {"species": "archaludon", "current_hp_fraction": 0.75, "status": "SLP"}
+    state.raw["observation"] = {"turn": 9, "opponent_active_pokemon": foes}
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0, battle_lookahead=True)
+    retained = {(option["move_id"], option["target_position"]) for option in choice.prompt["slots"][1]["options"]}
+    assert retained == {("pollenpuff", -1), ("pollenpuff", foe_target)}
+    assert choice.fallback() == choice.prompt["battle_choice_comparison"]["recommended_play"]["action"]
+
+
 @pytest.mark.parametrize("lost_item", [False, True])
 @pytest.mark.parametrize("solo", [False, True])
 def test_protect_stall_accounts_for_revealed_leftovers(lost_item, solo):

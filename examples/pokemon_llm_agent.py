@@ -52,8 +52,8 @@ TARGET_POSITIONS = {
     0: "No selected target",
 }
 ALLY_HEALING_ATTACKS = {"pollenpuff"}
-FOE_STATUS_MOVES = {"leechseed", "partingshot"}
 DISRUPTION = {"taunt", "encore"}
+FOE_STATUS_MOVES = STATUS_MOVES | DISRUPTION | {"leechseed", "partingshot"}
 SETUP_CONDITIONS = {"tailwind", "reflect", "lightscreen", "auroraveil"}
 PAIRED_SPECIES = ("dondozo", "tatsugiri")
 PROTECTION_MOVES = {
@@ -253,6 +253,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
+    forced_target_slots = []
     turn, entries, protection, logged_fields, logged_sides, logged_boosts, glaive_exposed = _active_history(state)
     observation = state.raw.get("observation")
     observation = observation if isinstance(observation, dict) else {}
@@ -431,6 +432,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     for slot in choice.prompt["slots"]:
         key = f"slot_{slot['slot']}"
         candidates = []
+        unproductive_targets = set()
         partner_target = -2 if slot["slot"] == 0 else -1
         species = _species_id((slot.get("active") or {}).get("species") or "")
         position = "ab"[slot["slot"]]
@@ -527,6 +529,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     and option.get("category", "").lower() in {"physical", "special"}
                     and move not in ALLY_HEALING_ATTACKS
                 )
+                empty_foe = target_id in (1, 2) and (
+                    isinstance(label, str) and "(empty position)" in label
+                    or target_id <= len(foes) and (foe is None or isinstance(foe, dict) and foe.get("fainted"))
+                )
+                ally_debuff = move in FOE_STATUS_MOVES and target_id in (-1, -2)
+                if empty_foe or ally_debuff or hits_partner:
+                    unproductive_targets.add((option["option"], target_id))
                 composition_positioning = 0
                 if option.get("type") == "switch":
                     weather_setter = {"COMP-03": ("drizzle", "rain"), "COMP-06": ("drought", "sun"),
@@ -608,10 +617,12 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 if immune_reserves:
                     details["choice_lock_risk"] = 22
                     details["immune_opponent_reserves"] = immune_reserves
-        # Keep ally debuffs out even when all remaining actions have soft warnings.
-        without_ally_debuffs = [item for item in candidates
-                                if item[1].get("move_id") not in FOE_STATUS_MOVES or item[2]["target"] not in (-1, -2)]
-        allowed = without_ally_debuffs or candidates
+        # Preserve a server-legal choice if every offered target is unproductive.
+        allowed = [item for item in candidates
+                   if (item[2]["option"], item[2]["target"]) not in unproductive_targets]
+        if not allowed:
+            forced_target_slots.append(slot["slot"])
+            allowed = candidates
         retained = [item for item in allowed if not item[0]] or allowed
         available = [{"id": index, **details} for index, (_, details, _) in enumerate(retained)]
         answers[key] = [answer for _, _, answer in retained]
@@ -651,12 +662,14 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             raise InvalidChoice("Both slots selected the same side-wide setup move.")
         return choice.build(selected)
 
-    def fallback():
+    def fallback_pair():
         for pair in (*search_results, *ranked_pairs):
+            ids = {key: pair[key] for key in answers}
             try:
-                return build({key: pair[key] for key in answers})
+                build(ids)
             except InvalidChoice:
                 continue
+            return ids
         ordered_ids = [
             sorted(range(len(slot["options"])), key=lambda index: (
                 slot["options"][index].get("move_id") in SETUP_CONDITIONS,
@@ -675,11 +688,17 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             )
 
         for first, second in sorted(product(*ordered_ids), key=pair_risk):
+            ids = {"slot_0": first, "slot_1": second}
             try:
-                return build({"slot_0": first, "slot_1": second})
+                build(ids)
             except InvalidChoice:
                 continue
-        return choice.fallback()
+            return ids
+        return None
+
+    def fallback():
+        ids = recommendation if matchup_facts else fallback_pair()
+        return build(ids) if ids is not None else choice.fallback()
 
     learned = battle_policy.adjustments if matchup_facts and battle_policy else {}
     if matchup_facts and battle_policy and (battle_policy.matchup_adjustments or battle_policy.turn_adjustments or battle_policy.support_adjustments):
@@ -752,6 +771,69 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             replay_priors=replay_priors, phase=replay_phase,
             hypothetical_moves=hypothetical_moves,
         )
+
+    recommendation = fallback_pair() if matchup_facts else None
+    comparison = {}
+    if recommendation is not None and not forced_target_slots:
+        forecasts = {(row["slot_0"], row["slot_1"]): row for row in search_results}
+        scores = {(row["slot_0"], row["slot_1"]): row["pressure"] for row in scored_pairs}
+
+        def protection_for(key):
+            return [
+                {"slot": i, "move": option["move_id"],
+                 **({"repeat_success_at_most": option["consecutive_protection_success_at_most"]}
+                    if "consecutive_protection_success_at_most" in option else {})}
+                for i, (slot, index) in enumerate(zip(slots, key))
+                if (option := slot["options"][index]).get("move_id") in PROTECTION_MOVES
+            ]
+
+        def describe_play(ids, protection):
+            key = (ids["slot_0"], ids["slot_1"])
+            forecast = forecasts.get(key)
+            return {
+                "ids": ids, "action": build(ids), "protection": protection,
+                **({"policy_score": scores[key]} if key in scores else {}),
+                **({"lookahead": {field: forecast[field] for field in
+                                  ("worst", "worst_reply", "hp_after_worst_reply")}}
+                   if forecast else {}),
+            }
+
+        recommended_key = (recommendation["slot_0"], recommendation["slot_1"])
+        recommended = describe_play(recommendation, protection_for(recommended_key))
+        alternatives = []
+        contrast = None
+        seen = {recommended_key}
+        for pair in (*search_results, *scored_pairs):
+            key = (pair["slot_0"], pair["slot_1"])
+            if key in seen:
+                continue
+            seen.add(key)
+            protection = protection_for(key)
+            contrasts = contrast is None and bool(protection) != bool(recommended["protection"])
+            if len(alternatives) >= 2 and not contrasts:
+                continue
+            try:
+                alternative = describe_play({"slot_0": key[0], "slot_1": key[1]}, protection)
+            except InvalidChoice:
+                continue
+            if contrasts:
+                contrast = alternative
+            else:
+                alternatives.append(alternative)
+            if contrast is not None and len(alternatives) >= 2:
+                break
+        comparison = {
+            "recommended_play": recommended,
+            "alternatives": ([contrast] if contrast is not None else []) + alternatives,
+            "instructions": (
+                "Start with the recommended play and compare the tradeoffs. You choose the final legal pair. "
+                "If you override it, identify the board fact and specific tactical payoff that makes your play better "
+                "in reasoning_summary. Policy scores are heuristics. Lookahead HP is ordered as allies, then foes. "
+                "For repeated protection, use the listed success bound. If Protect is paired with Pass, explain what "
+                "improves by waiting, such as a field effect expiring. Surviving for one turn alone is insufficient. "
+                "Protect can be valuable when it gives your partner time to act."
+            ),
+        }
 
     if audit is not None:
         if replay_evidence:
@@ -836,6 +918,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         prompt={
             "slots": slots,
             "opponent_active": foes,
+            **({"forced_unproductive_target_slots": forced_target_slots} if forced_target_slots else {}),
             "terrain": terrain,
             "weather": observation.get("weather"),
             "active_side_setup": sorted(active_setup),
@@ -860,6 +943,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 for attack, (strong, weak, immune) in TYPE_MATCHUPS.items()
             }} if matchup_facts else {}),
             **({"ranked_attack_pairs": ranked_pairs} if ranked_pairs else {}),
+            **({"battle_choice_comparison": comparison} if comparison else {}),
             **({"battle_lookahead": search_results[:6], "recent_opponent_moves": observed_moves[-8:]}
                if search_results else {}),
             **({"replay_opponent_tendencies": replay_evidence} if replay_evidence else {}),

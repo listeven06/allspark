@@ -51,7 +51,7 @@ class RecordingPokemonAgent(LLMAgent):
         self._decision_evidence = {
             field: choice.prompt[field] for field in
             ("draft_evidence", "draft_scoring", "lead_evidence", "recommended_lineup", "ranked_attack_pairs",
-             "battle_lookahead", "replay_opponent_tendencies")
+             "battle_lookahead", "battle_choice_comparison", "replay_opponent_tendencies")
             if field in choice.prompt
         }
         return choice
