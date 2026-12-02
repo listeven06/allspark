@@ -12,7 +12,7 @@ from examples.llm.pokemon_matchups import (ALLY_SPREAD, FOE_SPREAD, estimated_sp
                                           positive_priority, priority_blocked, speed_control_changes,
                                           stage_multiplier, status_blocked)
 from examples.llm.pokemon_presets import preset_card, preset_move_names, species_id
-from examples.llm.pokemon_projection import combatant
+from examples.llm.pokemon_projection import acts_first, combatant
 from examples.llm.pokemon_replay_priors import replay_weight
 
 
@@ -24,6 +24,7 @@ DISABLE = {"spore", "sleeppowder", "hypnosis", "thunderwave", "willowisp"}
 REPLAY_REPLIES = set(DRAFT_DATA["moves"]) | PROTECT | REDIRECT | DISABLE | {"wideguard", "tailwind", "trickroom"}
 PASS = {"type": "pass"}
 MAX_CANDIDATES = 10
+CHOICE_ITEMS = {"choiceband", "choicespecs", "choicescarf"}
 
 
 def _identity(mon, field):
@@ -83,6 +84,68 @@ def _damage(action, mon, targets, target, terrain, gravity, wide_guard=False):
     return hits
 
 
+def _immune_target(action, attacker, foes, position, terrain, gravity):
+    return any(hit["position"] == position and hit.get("type_multiplier") == 0
+               for hit in move_facts(action, position, None, foes, False, attacker=attacker,
+                                     terrain=terrain, gravity=gravity).get("foe_matchups", ()))
+
+
+def retarget_immunity(options, allies, foes, speeds, room, terrain, gravity):
+    """Check whether one attack can finish a target before its partner can hit it."""
+    target = options[0].get("target_position")
+    if target not in (1, 2) or options[1].get("target_position") != target or any(
+        _spread(action) or action.get("category") not in {"physical", "special"} for action in options
+    ):
+        return None
+    other = 3 - target
+    if len(foes) < 2 or not all(foe and _health(foe) for foe in foes):
+        return None
+    priorities = [move_priority(action, ally, terrain, gravity) for action, ally in zip(options, allies)]
+    for i, j in ((0, 1), (1, 0)):
+        if not acts_first(speeds[i], priorities[i], speeds[j], priorities[j], room):
+            continue
+        if options[i].get("accuracy") not in (None, True, 1, 100) or options[i].get("move_id") == "suckerpunch":
+            continue
+        if any(hit["position"] == target and (hit.get("rough_damage_hp_fraction") or [0])[0] >= _health(foes[target - 1])
+               for hit in options[i].get("foe_matchups", ())) and _immune_target(
+                   options[j], allies[j], foes, other, terrain, gravity):
+            return {"first_slot": i, "retargeted_slot": j, "immune_foe": foes[other - 1]["species"]}
+    return None
+
+
+def _targeted_switch_replies(actions, allies, enemies, reserves, lines, terrain, gravity, immunity_cache):
+    """Test a plausible immune pivot into each targeted slot alongside ordinary replies."""
+    for i, foe in enumerate(enemies):
+        if not _health(foe):
+            continue
+        attacks = [(action, ally) for action, ally in zip(actions, allies)
+                   if action.get("target_position") == i + 1 and not _spread(action)
+                   and action.get("category") in {"physical", "special"}]
+        if not attacks:
+            continue
+        candidates = []
+        for reserve in reserves:
+            if not _health(reserve):
+                continue
+            board = list(enemies)
+            board[i] = reserve
+            count = 0
+            for action, ally in attacks:
+                key = (id(action), i, reserve["species"])
+                if key not in immunity_cache:
+                    immunity_cache[key] = _immune_target(action, ally, board, i + 1, terrain, gravity)
+                if immunity_cache[key]:
+                    count += 1 + (_identity(ally, "item") in CHOICE_ITEMS)
+            if count:
+                candidates.append((count, bool(reserve.get("confirmed_brought")), reserve))
+        if candidates:
+            _, _, reserve = max(candidates, key=lambda row: row[:2])
+            switch = {"type": "switch", "species": reserve["species"], "combatant": reserve}
+            for partner in lines[1 - i][:2]:
+                if partner["type"] != "switch":
+                    yield (switch, partner) if i == 0 else (partner, switch)
+
+
 def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_success, last_move, priors=None, phase="later"):
     if not _health(foe):
         return [PASS]
@@ -134,7 +197,8 @@ def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_su
     return options or [PASS]
 
 
-def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gravity, screens, foe_wide_guard):
+def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gravity, screens, foe_wide_guard,
+              *, track_targets=False):
     actions = (*our_actions, *foe_actions)
     board = [*ours, *theirs]
     speeds = list(speeds)
@@ -157,6 +221,7 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
     turns = [i for i, action in enumerate(actions) if action["type"] == "move" and hp[i] > 0]
     disabled = set()
     tempo = 0.
+    target_failures = []
     while turns:
         def order(i):
             speed = (speeds[i] or 0) * (2 if field_speed[i // 2] else 1)
@@ -213,6 +278,8 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
             applied_speed.add((side, move))
             continue
         target_index = offset + target - 1 if target in (1, 2) else None
+        original_target = target_index
+        retargeted = False
         if target_index is not None and not _spread(action):
             redirected = redirect.get(1 - side)
             ignores_powder = ("grass" in (mon.get("types") or ()) or _identity(mon, "ability") == "overcoat"
@@ -223,6 +290,7 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
                 target_index = redirected
             elif hp[target_index] <= 0:
                 target_index = next((j for j in foe_indices if hp[j] > 0), target_index)
+                retargeted = target_index != original_target
             target = target_index - offset + 1
         if move in DISABLE:
             if (target_index is not None and hp[target_index] > 0 and protected.get(target_index, 0) < 1
@@ -239,6 +307,12 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
             continue
         if action.get("category") not in {"physical", "special"}:
             continue
+        if (track_targets and side == 0 and target_index is not None and hp[target_index] > 0
+                and not _spread(action) and (retargeted or actions[target_index]["type"] == "switch")
+                and _immune_target(action, mon, targets, target, terrain, gravity)):
+            cause = "retarget" if retargeted else "switch"
+            target_failures.append((cause, i, board[target_index]["species"]))
+            tempo -= .15 + (.15 if _identity(mon, "item") in CHOICE_ITEMS else 0)
         if target in (-1, -2):
             if move == "pollenpuff" and hp[i ^ 1] > 0:
                 hp[i ^ 1] = min(1., hp[i ^ 1] + .5 * (1 - protected.get(i ^ 1, 0)))
@@ -289,11 +363,11 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
     ):
         # Blocking damage has limited value when the turn creates no attack, switch, or setup.
         tempo -= .22
-    return losses[1] - losses[0] + tempo, hp, board, field_room, field_speed, applied_speed
+    return losses[1] - losses[0] + tempo, hp, board, field_room, field_speed, applied_speed, target_failures
 
 
 def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, screens, own_reserves=()):
-    _, hp, board, room, winds, _ = forecast
+    _, hp, board, room, winds, _, _ = forecast
     if (not any(hp[:2]) or not any(hp[2:]) or any(_health(mon) > 0 and after <= 0 for mon, after in zip(board, hp))
             or any(a.get("move_id") in DISABLE | {"reflect", "lightscreen", "auroraveil"} for a in first_actions)):
         # Forced replacements and newly inflicted status require a fresh server observation.
@@ -385,8 +459,6 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
                 weight *= replay_weight(replay_priors, phase, _identity(foe, "species"), move, rival)
         return weight
 
-    reply_weights = list(map(likelihood, branches))
-    weight_total = sum(reply_weights)
     reserve_setup = None
     for row in ranked:
         pair = [slots[i]["options"][row[f"slot_{i}"]] for i in range(2)]
@@ -410,12 +482,19 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
                     beam.append(row)
                 break
     table = []
+    immunity_cache = {}
     for row in beam:
         options = [slots[i]["options"][row[f"slot_{i}"]] for i in range(2)]
         our_actions = [{**action, "combatant": combatant(action, cards)} if action["type"] == "switch" else action
                        for action in options]
-        forecasts = [(_forecast(allies, enemies, our_actions, branch, speeds, room, terrain, gravity, screens, wide_guard), branch)
-                     for branch in branches]
+        tested_branches = list(branches)
+        for reply in _targeted_switch_replies(options, allies, enemies, reserves, lines, terrain, gravity, immunity_cache):
+            if reply not in tested_branches:
+                tested_branches.append(reply)
+        reply_weights = list(map(likelihood, tested_branches))
+        weight_total = sum(reply_weights)
+        forecasts = [(_forecast(allies, enemies, our_actions, branch, speeds, room, terrain, gravity, screens,
+                                wide_guard, track_targets=True), branch) for branch in tested_branches]
         worst_paths = sorted(forecasts, key=lambda item: item[0][0])[:2]
         continuations = []
         for forecast, branch in worst_paths:
@@ -429,9 +508,9 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
             future = _next_turn_value(forecast, (*our_actions, *branch), cards, speeds, terrain, gravity, screens, own_reserves)
             setup_delta = None
             if future is not None and any(side == 0 for side, _ in steps):
-                score, hp, board, next_room, winds, _ = forecast
+                score, hp, board, next_room, winds, _, _ = forecast
                 without = (score, hp, board, not next_room if (0, "trickroom") in steps else next_room,
-                           [False if (0, "tailwind") in steps else winds[0], winds[1]], steps)
+                           [False if (0, "tailwind") in steps else winds[0], winds[1]], steps, [])
                 baseline = _next_turn_value(without, (*our_actions, *branch), cards, speeds, terrain, gravity, screens, own_reserves)
                 if baseline is not None:
                     setup_delta = future - baseline
@@ -440,7 +519,10 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
             continuations.append((forecast[0] + continuation, forecast, branch, future, setup_delta))
         worst, forecast, reply, future, setup_delta = min(continuations, key=lambda item: item[0])
         average = sum(branch[0][0] * weight for branch, weight in zip(forecasts, reply_weights)) / weight_total
+        risks = sorted({failure for forecast_row, _ in forecasts for failure in forecast_row[6]})
         table.append({"slot_0": row["slot_0"], "slot_1": row["slot_1"], "worst": round(worst, 3), "average": round(average, 3),
+                      **({"target_immunity_risks": [{"cause": cause, "slot": slot, "foe": foe}
+                                                   for cause, slot, foe in risks]} if risks else {}),
                       **({"next_turn_value": round(future, 3)} if future is not None else {}),
                       **({"next_turn_speed_setup_delta": round(setup_delta, 3)} if setup_delta is not None else {}),
                       "reply_count": len(forecasts), "worst_reply": [

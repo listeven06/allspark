@@ -18,7 +18,7 @@ from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, completed_records, matchup_key, train_battle_policy
 from examples.llm.pokemon_presets import SPEED_SETUP, fits_speed_plan, preset_card, preset_move_names, speed_plan
 from examples.llm.pokemon_replay_priors import inferred_replies, load_replay_priors, replay_context
-from examples.llm.pokemon_search import REPLAY_REPLIES, battle_search, move_priority
+from examples.llm.pokemon_search import REPLAY_REPLIES, battle_search, move_priority, retarget_immunity
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
@@ -294,6 +294,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     item_overrides = {}
     paradox_speed = set()
     defeated_opponents = set()
+    seen_opponents = set()
     for line in observation.get("protocol_log") or ():
         event = line.split("|") if isinstance(line, str) else []
         if len(event) < 3:
@@ -305,6 +306,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             continue
         if event[1] in {"switch", "drag", "replace"}:
             occupants[position] = _species_id(event[3].split(",", 1)[0])
+            if position[:2] == opponent_side:
+                seen_opponents.add(occupants[position])
             last_moves.pop(position, None)
             volatiles.pop(position, None)
             paradox_speed.discard(position)
@@ -434,7 +437,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         and isinstance(active.get("species"), str) and active.get("types") and not active.get("is_terastallized")
     }
     visible_foe_names = {_species_id(foe.get("species") or "") for foe in foes if foe}
-    reserve_names = set(opponent_roster) - visible_foe_names - defeated_opponents
+    seen_opponents.update(visible_foe_names)
+    plausible_roster = seen_opponents if len(seen_opponents) >= 4 else set(opponent_roster) | seen_opponents
+    reserve_names = plausible_roster - visible_foe_names - defeated_opponents
     reserve_cards = [cards[name] for name in sorted(reserve_names) if cards.get(name, {}).get("species")]
     team_names = {_species_id(name) for name in team}
     comp = committed_composition or execution_comp(team_names, cards, speed_mode=committed_speed)
@@ -698,7 +703,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 element = details["move_type"].lower()
                 immune_reserves = [mon["species"] for mon in reserve_cards
                                    if ally_hit_multiplier(details["move_id"], element,
-                                                          {**mon, "types": card_types(mon)}, attacker=active) == 0]
+                                                          {**mon, "types": card_types(mon)}, gravity=gravity,
+                                                          attacker=active) == 0]
                 if immune_reserves:
                     details["choice_lock_risk"] = 22
                     details["immune_opponent_reserves"] = immune_reserves
@@ -910,6 +916,14 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     scored_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats,
                                        learned=learned, all_pairs=True, projection=projection,
                                        recovery_gap=recovery_gap) if matchup_facts else []
+    allies = [slot.get("active") or {} for slot in slots]
+    for row in scored_pairs:
+        pair = [slots[i]["options"][row[f"slot_{i}"]] for i in range(2)]
+        if risk := retarget_immunity(pair, allies, foes, own_speeds, trick_room, terrain, gravity):
+            row["retarget_immunity"] = risk
+            could_protect = any(hit.get("has_protect") for hit in pair[risk["first_slot"]].get("foe_matchups", ()))
+            row["pressure"] -= 38 if could_protect else 68
+    scored_pairs.sort(key=lambda row: row["pressure"], reverse=True)
     if speed_alternative:
         scored_pairs = [pair for pair in scored_pairs if not conflicting_speed(
             slots[0]["options"][pair["slot_0"]], slots[1]["options"][pair["slot_1"]],
@@ -937,7 +951,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         protect_chance = {i: 1 / 3 ** min(count, 6) for i, position in enumerate(foe_positions)
                           if (protect_turn := protection.get(position)) and turn is not None and protect_turn[0] == turn - 1
                           for count in (protect_turn[1],)}
-        hypothetical_reserves = [{**combatant(card, cards), "speed_on_entry": speed_for(card, {}, foe_wind)}
+        hypothetical_reserves = [{**combatant(card, cards), "speed_on_entry": speed_for(card, {}, foe_wind),
+                                  "confirmed_brought": name in seen_opponents}
                                  for name in sorted(reserve_names) if (card := preset_card(name, cards)).get("species")]
         search_results = battle_search(
             slots, foes, scored_pairs, cards, [*own_speeds, *projected_speeds, None, None][:4],
@@ -1145,6 +1160,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "For Trick Room, check which foes gain priority-bracket order too. If the payoff is in back, identify "
                     "how the reserve enters safely and compare next_turn_speed_setup_delta when lookahead has it. "
                     "When battle_lookahead is available, compare the worst replies and the resulting ally/foe HP. "
+                    "Check target_immunity_risks for a likely immune switch-in or a wasted attack after an earlier KO. "
+                    "Use coverage, split targets, or pivot when that improves the pair. Double up if both hits are needed. "
                     "Opponent replies and switches are hypotheses. Pick the legal pair that best advances your plan. "
                     "Replay tendencies and unconfirmed replies estimate opponent behavior. Use live cards and options for legal moves, items, and stats. "
                     "Check KO and survival estimates, priority blockers, and the strongest opposing reply. "

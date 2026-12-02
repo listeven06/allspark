@@ -540,6 +540,39 @@ def test_battle_search_compares_coordinated_replies_and_keeps_partner_pressure()
     assert any("next_turn_value" in row for row in search)
 
 
+def test_retarget_risk_requires_an_earlier_reliable_ko():
+    from examples.llm.pokemon_search import retarget_immunity
+
+    allies = [{"species": "flutter", "types": ["fairy"]}, {"species": "ironhands", "types": ["fighting"]}]
+    foes = [{"species": "kingambit", "types": ["dark", "steel"], "current_hp_fraction": .2},
+            {"species": "gholdengo", "types": ["ghost", "steel"], "current_hp_fraction": 1}]
+    first = {**_attack("moonblast", 95, "special", "fairy"), "target_position": 1,
+             "foe_matchups": [{"position": 1, "rough_damage_hp_fraction": [.3, .4]}]}
+    second = {**_attack("closecombat", 120, "physical", "fighting"), "target_position": 1}
+    assert retarget_immunity([first, second], allies, foes, [150, 80], False, None, False) == {
+        "first_slot": 0, "retargeted_slot": 1, "immune_foe": "gholdengo",
+    }
+    assert retarget_immunity([first, second], allies, foes, [150, 80], True, None, False) is None
+    first["foe_matchups"][0]["rough_damage_hp_fraction"] = [.1, .3]
+    assert retarget_immunity([first, second], allies, foes, [150, 80], False, None, False) is None
+
+
+def test_switch_replies_include_an_immunity_into_the_attacked_slot():
+    from examples.llm.pokemon_search import PASS, _targeted_switch_replies
+
+    attack = {**_attack("thunderbolt", 90, "special", "electric"), "target_position": 2}
+    ally = {"species": "ironhands", "types": ["electric"], "item": "Choice Specs"}
+    foes = [{"species": "incineroar", "types": ["fire", "dark"]},
+            {"species": "pelipper", "types": ["water", "flying"]}]
+    reserves = [{"species": "garchomp", "types": ["ground", "dragon"]},
+                {"species": "rillaboom", "types": ["grass"]}]
+    replies = list(_targeted_switch_replies([attack, PASS], [ally, {}], foes, reserves,
+                                             [[PASS], [PASS]], None, False, {}))
+    assert len(replies) == 1
+    assert replies[0][0] == PASS
+    assert replies[0][1]["species"] == "garchomp"
+
+
 @pytest.mark.parametrize("enemy_speed,early", [(150, True), (90, True), (210, False)])
 def test_tailwind_ko_window(enemy_speed, early):
     allies = [{"species": "tornadus", "ability": "Prankster"}, {"species": "gholdengo", "speed": 100}]
