@@ -1338,6 +1338,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "Check target_immunity_risks for a likely immune switch-in or a wasted attack after an earlier KO. "
                     "Compare immune_switch_alternatives with the direct KO line. Weigh the visible board more heavily "
                     "when the possible reserve has not been seen in battle. "
+                    "Compare stay and switch projections separately. A preferred_stay_in_ko marks a line that can "
+                    "remove a foe before it acts on low modeled damage rolls if the attacks hit. "
                     "Use coverage, split targets, or pivot when that improves the pair. Double up if both hits are needed. "
                     "Opponent replies and switches are hypotheses. Pick the legal pair that best advances your plan. "
                     "Replay tendencies and unconfirmed replies estimate opponent behavior. Use live cards and options for legal moves, items, and stats. "

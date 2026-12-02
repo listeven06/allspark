@@ -73,14 +73,18 @@ def _spread(action):
     }
 
 
-def _damage(action, mon, targets, target, terrain, gravity, wide_guard=False):
+def _damage(action, mon, targets, target, terrain, gravity, wide_guard=False, *, low_rolls=None):
     facts = move_facts(action, target, None, targets, wide_guard, attacker=mon, terrain=terrain, gravity=gravity)
     if facts.get("opponent_wide_guard"):
         return ()
     hits = []
     for entry in facts.get("foe_matchups", ()):
         lo, hi = entry.get("rough_damage_hp_fraction", (0., 0.))
-        hits.append((entry["position"] - 1, (lo + hi) * .5 * _chance(action), entry.get("can_flinch")))
+        position = entry["position"] - 1
+        accuracy = _chance(action)
+        hits.append((position, (lo + hi) * .5 * accuracy, entry.get("can_flinch")))
+        if low_rolls is not None and accuracy >= .8:
+            low_rolls[position] = lo
     return hits
 
 
@@ -271,7 +275,7 @@ def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_su
 
 
 def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gravity, screens, foe_wide_guard,
-              *, track_targets=False):
+              *, track_targets=False, early_kos=None):
     actions = (*our_actions, *foe_actions)
     board = [*ours, *theirs]
     speeds = list(speeds)
@@ -282,6 +286,7 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
     board = [{**mon, "stat_stages": dict(mon.get("stat_stages", {}))} for mon in board]
     hp = [_health(mon) for mon in board]
     starting_hp = hp.copy()
+    damage_before_action = [0., 0.]
     blocked = set()
     protected = {}
     redirect = {}
@@ -396,13 +401,20 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
         unshielded = move in DRAFT_DATA["contact_moves"] and _identity(mon, "ability") == "unseenfist"
         screen = "reflect" if action["category"] == "physical" else "lightscreen"
         dealt_damage = False
-        for position, damage, flinch in _damage(action, mon, targets, target, terrain, gravity, 1 - side in guarding):
+        low_rolls = {} if early_kos is not None and side == 0 else None
+        for position, damage, flinch in _damage(action, mon, targets, target, terrain, gravity,
+                                               1 - side in guarding, low_rolls=low_rolls):
             j = offset + position
+            multiplier = (1 if unshielded else 1 - protected.get(j, 0)) * (1.5 if i in helping else 1)
             if screen in side_screens[1 - side] or "auroraveil" in side_screens[1 - side]:
-                damage *= 2 / 3
-            damage *= (1 if unshielded else 1 - protected.get(j, 0)) * (1.5 if i in helping else 1)
+                multiplier *= 2 / 3
+            damage *= multiplier
             hp[j] = max(0., hp[j] - damage)
             dealt_damage |= damage > 0
+            if low_rolls is not None and j in turns:
+                damage_before_action[position] += low_rolls.get(position, 0) * multiplier
+                if hp[j] == 0 and damage_before_action[position] >= starting_hp[j]:
+                    early_kos.add(position)
             if damage > 0 and hp[j] > 0 and _identity(board[j], "ability") == "stamina":
                 stages = board[j]["stat_stages"]
                 stages["def"] = min(6, stages.get("def", 0) + (3 if move == "surgingstrikes" else 1))
@@ -498,6 +510,53 @@ def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, s
     own, enemy = options(0), options(1)
     return max(min(_forecast(mons[:2], mons[2:], ours, theirs, future_speeds, room, terrain, gravity,
                              screens, False)[0] for theirs in enemy) for ours in own)
+
+
+def _switch_evidence(forecasts, weights, early_kos, enemies):
+    groups = {"stay": [], "confirmed_switch": [], "unconfirmed_switch": []}
+    for (forecast, branch), weight, kos in zip(forecasts, weights, early_kos):
+        switches = [reply for reply in branch if reply["type"] == "switch"]
+        kind = ("stay" if not switches else "confirmed_switch" if all(
+            a["combatant"].get("confirmed_brought") for a in switches
+        ) else "unconfirmed_switch")
+        groups[kind].append((forecast[0], weight, kos))
+    evidence = {kind: {"worst": round(min(value for value, _, _ in replies), 3)}
+                for kind, replies in groups.items() if replies}
+    if staying := groups["stay"]:
+        total = sum(weight for _, weight, _ in staying)
+        evidence["stay"]["average"] = round(sum(value * weight for value, weight, _ in staying) / total, 3)
+        evidence["stay"]["early_ko_support"] = {
+            foe["species"]: round(sum(weight for _, weight, kos in staying if i in kos) / total, 3)
+            for i, foe in enumerate(enemies) if any(i in kos for _, _, kos in staying)
+        }
+    return evidence
+
+
+def _prefer_stay_in_ko(table):
+    """Keep a strong KO line when its main downside requires an unconfirmed switch."""
+    best = table[0]["switch_projection"]
+    if "stay" not in best:
+        return
+    best_stay = best["stay"]
+    for i, row in enumerate(table[1:], 1):
+        projection = row["switch_projection"]
+        stay = projection.get("stay")
+        hypothetical = projection.get("unconfirmed_switch")
+        if not stay or not hypothetical or hypothetical["worst"] >= stay["worst"] - .1:
+            continue
+        if stay["worst"] < best_stay["worst"] - .1 or stay["average"] < best_stay["average"] + .2:
+            continue
+        confirmed = projection.get("confirmed_switch")
+        if confirmed and confirmed["worst"] < best.get("confirmed_switch", best_stay)["worst"] - .1:
+            continue
+        if row["worst"] < table[0]["worst"] - .65:
+            continue
+        gained = [name for name, support in stay["early_ko_support"].items()
+                  if support >= .5 and support >= best_stay["early_ko_support"].get(name, 0.) + .25]
+        if gained:
+            row["preferred_stay_in_ko"] = gained
+            table.insert(0, table.pop(i))
+            return
 
 
 def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=False, room=False,
@@ -596,8 +655,15 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
                 tested_branches.append(reply)
         reply_weights = list(map(likelihood, tested_branches))
         weight_total = sum(reply_weights)
-        forecasts = [(_forecast(allies, enemies, our_actions, branch, speeds, room, terrain, gravity, screens,
-                                wide_guard, track_targets=True), branch) for branch in tested_branches]
+        forecasts = []
+        early_kos = []
+        for branch in tested_branches:
+            kos = set()
+            score = _forecast(allies, enemies, our_actions, branch, speeds, room, terrain, gravity, screens,
+                              wide_guard, track_targets=True,
+                              early_kos=kos if reserves and all(a["type"] != "switch" for a in branch) else None)
+            forecasts.append((score, branch))
+            early_kos.append(kos)
         worst_paths = sorted(forecasts, key=lambda item: item[0][0])[:2]
         continuations = []
         for forecast, branch in worst_paths:
@@ -625,6 +691,8 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
         risks = sorted({failure for forecast_row, _ in forecasts for failure in forecast_row[6]})
         coverage = coverage_pairs.get((row["slot_0"], row["slot_1"]))
         table.append({"slot_0": row["slot_0"], "slot_1": row["slot_1"], "worst": round(worst, 3), "average": round(average, 3),
+                      **({"switch_projection": _switch_evidence(forecasts, reply_weights, early_kos, enemies)}
+                         if reserves else {}),
                       **({"immune_switch_coverage": coverage} if coverage else {}),
                       **({"target_immunity_risks": [{"cause": cause, "slot": slot, "foe": foe}
                                                    for cause, slot, foe in risks]} if risks else {}),
@@ -635,4 +703,6 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
                           {"move": a["move_id"], "target": a.get("target_position")} if a["type"] == "move" else {"pass": True}
                           for a in reply], "hp_after_worst_reply": [round(h, 2) for h in forecast[1]]})
     table.sort(key=lambda row: (row["worst"], row["average"]), reverse=True)
+    if reserves:
+        _prefer_stay_in_ko(table)
     return table

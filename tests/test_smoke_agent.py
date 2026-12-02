@@ -735,6 +735,42 @@ def test_battle_lookahead_reads_opponent_reserves_from_the_live_roster():
     ]
 
 
+@pytest.mark.parametrize("reply,promotes", [("unconfirmed", True), ("confirmed", False), ("stay", False)])
+def test_stay_in_ko_ranking_preserves_coverage_against_strong_known_replies(reply, promotes):
+    from examples.llm.pokemon_search import _prefer_stay_in_ko
+
+    coverage = {"worst": .2, "switch_projection": {
+        "stay": {"worst": .3, "average": .6, "early_ko_support": {}},
+        "confirmed_switch": {"worst": .2}, "unconfirmed_switch": {"worst": .2},
+    }}
+    ko = {"worst": -.2, "switch_projection": {
+        "stay": {"worst": .8, "average": 1.4, "early_ko_support": {"farigiraf": .75}},
+        "confirmed_switch": {"worst": .4}, "unconfirmed_switch": {"worst": -.2},
+    }}
+    branch = reply if reply == "stay" else f"{reply}_switch"
+    ko["switch_projection"][branch]["worst"] = -.2
+    table = [coverage, ko]
+    _prefer_stay_in_ko(table)
+    assert table[0] is (ko if promotes else coverage)
+    assert ko.get("preferred_stay_in_ko") == (["farigiraf"] if promotes else None)
+
+
+@pytest.mark.parametrize("foe_speed,expected", [(50, {0}), (90, set())])
+def test_stay_in_ko_forecast_only_credits_damage_dealt_before_the_threat_acts(foe_speed, expected):
+    from examples.llm.pokemon_presets import TEAM_SHEET
+    from examples.llm.pokemon_projection import combatant
+    from examples.llm.pokemon_search import _forecast, _move
+
+    hands = combatant({"species": "ironhands"}, TEAM_SHEET)
+    tyranitar = combatant({"species": "tyranitar", "current_hp_fraction": .25}, TEAM_SHEET)
+    attack = {**_move("closecombat", hands), "target_position": 1}
+    reply = {**_move("rockslide", tyranitar), "target_position": 0}
+    kos = set()
+    _forecast([hands, {}], [tyranitar, {}], [attack, PASS], [reply, PASS],
+              [80, None, foe_speed, None], False, None, False, (), False, early_kos=kos)
+    assert kos == expected
+
+
 @pytest.mark.parametrize("enemy_speed,early", [(150, True), (90, True), (210, False)])
 def test_tailwind_ko_window(enemy_speed, early):
     allies = [{"species": "tornadus", "ability": "Prankster"}, {"species": "gholdengo", "speed": 100}]
