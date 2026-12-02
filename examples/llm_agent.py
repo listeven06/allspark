@@ -265,7 +265,7 @@ class LLMAgent:
                         "speed_plan": lineup.draft_visibility.get("speed_plan"),
                         "composition": lineup.draft_composition,
                     }
-                    from examples.llm.pokemon_guide import composition_context, guide_context, guide_id, hybrid_draft_advice
+                    from examples.llm.pokemon_guide import composition_context, draft_rule_context, guide_context, guide_id, hybrid_draft_advice
                     from examples.llm.pokemon_hybrids import draft_role_options
                     from examples.llm.pokemon_lineup import draft_rosters, fixed_presets
 
@@ -278,13 +278,13 @@ class LLMAgent:
                         card for card in (observation or {}).get("available_cards", ())
                         if isinstance(card, dict) and f"draft_pick:{card.get('card_id')}" in action_ids
                     ]) if isinstance(observation, dict) else set()
-                    role_options = draft_role_options(
-                        lineup.draft_composition, lineup._roster_ids(ours), available, lineup.cards,
-                    )
-                    hybrid_advice = hybrid_draft_advice(lineup.draft_composition, lineup._roster_ids(ours))
+                    owned = lineup._roster_ids(ours)
+                    role_options = draft_role_options(lineup.draft_composition, owned, available, lineup.cards)
+                    hybrid_advice = hybrid_draft_advice(lineup.draft_composition, owned)
                     return replace(choice, fallback=lambda: fallback, prompt={
                         **choice.prompt, "draft_scoring": lineup.draft_rankings,
                         "draft_evidence": lineup.draft_visibility,
+                        "draft_fundamentals": draft_rule_context(owned, available, lineup._roster_ids(theirs)),
                         "fixed_presets": fixed_presets(lineup.cards, lineup._roster_ids(ours + theirs)),
                         "guide": guide_context(shortlist, "draft"),
                         "composition_playbook": composition_context(lineup.draft_visibility.get("viable_compositions", []),
@@ -311,7 +311,7 @@ class LLMAgent:
                            hybrid_plan=self._pokemon_team_plan.get("hybrid"))
         choice = factory(templates[0], state)
         if lineup and context and template_type == "select_lineup":
-            from examples.llm.pokemon_guide import can_field_comp, composition_context, guide_context, guide_id
+            from examples.llm.pokemon_guide import can_field_comp, composition_context, draft_rule_context, guide_context, guide_id
             from examples.llm.pokemon_hybrids import select_hybrid
             from examples.llm.pokemon_lineup import fixed_presets
             from examples.llm.pokemon_presets import fits_speed_plan, preset_card, speed_plan, trick_room_setters
@@ -373,6 +373,7 @@ class LLMAgent:
                 "fixed_presets": fixed_presets(lineup.cards, names),
                 "trick_room_setters": setters,
                 "guide": guide_context(names, "preview"),
+                "draft_fundamentals": draft_rule_context(set(), set(), opponent_ids, preview=True),
                 "composition_playbook": [] if hybrid else composition_context([lineup.lead_reason.get("composition")], names, "preview"),
                 "instructions": "Choose four to bring and two leads from the listed roster. Follow the committed speed plan when present. Use the selected hybrid's verified roles and execution rule if one is in team_plan. Treat its reference opening as conditional on the legal moves, and do not attribute the old Pokémon's moves or abilities to a substitute. If your plan uses your own Trick Room, name a verified setter from the bring-four in trick_room_setter. Otherwise use an empty string. Describe which Pokémon will set Trick Room only in that field. Check lead_evidence for unsafe Psyspam openings and possible double targets. In reasoning_summary explain the lead matchup and the reserve plan.",
             })

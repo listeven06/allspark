@@ -85,7 +85,8 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
         for pos, name, category, spread, damage in replies:
             enemy_priority = 3 if name == "fakeout" else 2 if name == "extremespeed" else int(positive_priority({"move_id": name}, foes[pos - 1], terrain, gravity))
             enemy_speed = foe_speeds[pos - 1]
-            speed = list(own_speeds)
+            speed = [option.get("speed_on_entry") if option["type"] == "switch" else own_speeds[i]
+                     for i, option in enumerate(pair)]
             for i, move in enumerate(moves):
                 prankster = species_id(str(targets[i].get("ability") or "")) == "prankster"
                 if move == "tailwind" and acts_first(speed[i], int(prankster), enemy_speed, enemy_priority, room):

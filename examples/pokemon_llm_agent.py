@@ -34,7 +34,7 @@ from examples.llm.pokemon_matchups import (
     ranked_attack_pairs,
     recent_immunities,
     risky_move_cost,
-    speed_control_value,
+    speed_control_changes,
     stage_multiplier,
     status_blocked,
     status_target_facts,
@@ -438,10 +438,49 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     reserve_cards = [cards[name] for name in sorted(reserve_names) if cards.get(name, {}).get("species")]
     team_names = {_species_id(name) for name in team}
     comp = committed_composition or execution_comp(team_names, cards, speed_mode=committed_speed)
-    room_team = {"ursaluna", "torkoal", "ironhands", "hatterene", "porygon2", "amoonguss"}
-    slow_reserves = [speed_for({"species": name}, {}, False) for name in sorted(team_names & room_team)]
-    useful_room = not trick_room and any(speed and any(foe and foe > speed for foe in foe_speeds)
-                                       for speed in slow_reserves)
+    own_wind = "tailwind" in active_setup
+    switch_speeds = {
+        option["species"]: speed_details(option, {}, own_wind)
+        for slot in choice.prompt["slots"] for option in slot["options"]
+        if option["type"] == "switch" and option.get("species") and not option.get("fainted")
+    }
+    opponent_can_tailwind = not foe_wind and any(
+        "tailwind" in set(map(_species_id, preset_card(foe["species"], cards)["moves"] + preset_move_names(foe)))
+        | shown_moves.get(_species_id(foe["species"]), set())
+        for foe in foes if foe and not foe.get("fainted") and foe.get("species")
+    )
+    anticipated_foes = [
+        {**detail, "speed": 2 * detail["speed"],
+         **({"range_with_known_modifiers": [2 * bound for bound in detail["range_with_known_modifiers"]]}
+            if "range_with_known_modifiers" in detail else {})}
+        if detail else {} for detail in foe_speed_details
+    ] if opponent_can_tailwind else []
+
+    def setup_evidence(move):
+        changes = speed_control_changes(own_speed_details, foe_speed_details, trick_room, move)
+        swing = changes["gains"] - changes["losses"]
+        beneficiaries = []
+        for name, detail in switch_speeds.items():
+            reserve = speed_control_changes([detail], foe_speed_details, trick_room, move)
+            if reserve["gains"] > reserve["losses"]:
+                beneficiaries.append({"species": name, **reserve})
+        contingency = speed_control_changes(own_speed_details, anticipated_foes, trick_room, move)
+        hedge = contingency["gains"] > contingency["losses"]
+        useful_later = bool(beneficiaries or hedge)
+        complete = changes["compared_pairs"] == (
+            sum(bool(slot.get("active") and not slot["active"].get("fainted")) for slot in choice.prompt["slots"])
+            * sum(bool(foe and not foe.get("fainted")) for foe in foes)
+        )
+        harmful = swing < 0 and complete and not changes["uncertain_pairs"] and not useful_later
+        value = min(135, 65 * swing) if swing > 0 else (24 if useful_later else -42 if changes["compared_pairs"] else 0)
+        if swing < 0:
+            value -= 25 * abs(swing)
+        return {**changes, "reserve_beneficiaries": beneficiaries[:3], "hedges_foe_tailwind": hedge,
+                "harmful_without_followup": harmful, "value": value}
+
+    speed_setups = {move: setup_evidence(move) for move in SPEED_SETUP
+                    if any(option.get("move_id") == move
+                           for slot in choice.prompt["slots"] for option in slot["options"])}
     for slot in choice.prompt["slots"]:
         key = f"slot_{slot['slot']}"
         candidates = []
@@ -484,6 +523,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 option = {
                     "types": reserve.get("types") or known_types.get(reserve_id),
                     "ability": reserve.get("ability"), "item": reserve.get("item"), **option,
+                    "speed_on_entry": switch_speeds.get(option["species"], {}).get("speed"),
                 }
             move = option.get("move_id")
             attack_stat = {"physical": "atk", "special": "spa"}.get(option.get("category", "").lower())
@@ -494,8 +534,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             attack_stage = stages.get(attack_stat, 0)
             attack_mod = stage_multiplier(attack_stage)
             option = {**option, "attack_stage_multiplier": attack_mod, "damage_stat": attack_stat}
-            if move in {"tailwind", "trickroom"}:
-                option["speed_control_value"] = speed_control_value(own_speeds, foe_speeds, trick_room, move)
+            speed_setup = speed_setups.get(move, {})
+            if speed_setup:
+                option["speed_control_value"] = speed_setup["value"]
+                option["speed_reserve_targets"] = [entry["species"] for entry in speed_setup["reserve_beneficiaries"]]
             details = {k: v for k, v in option.items() if k not in ("option", "targets")}
             for target in option.get("targets") or [None]:
                 target_id = target["target"] if isinstance(target, dict) else target
@@ -575,15 +617,16 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     or (move == "tailwind" and (trick_room or committed_speed == "trickroom"))
                     or (move == "trickroom" and (
                         strict_speed and committed_speed == "tailwind"
-                        or not trick_room and (committed_speed == "tailwind" or "tailwind" in active_setup))),
+                        or not trick_room and (committed_speed == "tailwind" or "tailwind" in active_setup)))
+                    or speed_setup.get("harmful_without_followup"),
                     {
                         **details,
                         "target": label,
                         **({"composition_positioning": composition_positioning} if composition_positioning else {}),
-                        **({"composition_setup": 72} if comp in {"COMP-04", "COMP-08"} and useful_room
-                           and move == "trickroom" else {}),
+                        **({"composition_setup": 35} if comp in {"COMP-04", "COMP-08"} and not trick_room
+                           and move == "trickroom" and speed_setup["gains"] > speed_setup["losses"] else {}),
                         **({"composition_setup": 28} if comp == "COMP-02" and move == "tailwind"
-                           and option.get("speed_control_value", 0) else {}),
+                           and speed_setup["gains"] > speed_setup["losses"] else {}),
                         **({"composition_setup": 30} if comp == "COMP-07" and move in {"reflect", "lightscreen"}
                            and ({"reflect": "physical", "lightscreen": "special"}[move] in threats) else {}),
                         **({"contact_risk": 130 * contact_risk, "contact_hp_cost_fraction": round(contact_risk, 3)}
@@ -834,8 +877,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         protect_chance = {i: 1 / 3 ** min(count, 6) for i, position in enumerate(foe_positions)
                           if (protect_turn := protection.get(position)) and turn is not None and protect_turn[0] == turn - 1
                           for count in (protect_turn[1],)}
-        hypothetical_reserves = [combatant(card, cards) for name in sorted(reserve_names)
-                                 if (card := preset_card(name, cards)).get("species")]
+        hypothetical_reserves = [{**combatant(card, cards), "speed_on_entry": speed_for(card, {}, foe_wind)}
+                                 for name in sorted(reserve_names) if (card := preset_card(name, cards)).get("species")]
         search_results = battle_search(
             slots, foes, scored_pairs, cards, [*own_speeds, *projected_speeds, None, None][:4],
             terrain=terrain, gravity=gravity, room=trick_room, screens=active_setup, wide_guard=wide_guard,
@@ -968,6 +1011,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                      active_side_setup=sorted(active_setup), opposing_attack_categories=threats,
                      opposing_attack_evidence=threat_evidence,
                      estimated_ally_speeds=own_speeds, estimated_opponent_speeds=foe_speeds)
+        if speed_setups:
+            audit["speed_control_comparison"] = speed_setups
 
     own_names = {_species_id((slot.get("active") or {}).get("species") or "") for slot in slots}
     bench = {o["species"]: o for slot in slots for o in slot["options"] if o["type"] == "switch"}
@@ -1005,6 +1050,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                            "Check post-switch ally damage, contact chip and Glaive Rush exposure."] if matchup_facts else [],
             "speed_order": {"plan": committed_speed, "trick_room": trick_room,
                             "normal_priority": speed_rows, "reserve_on_entry": bench_speeds},
+            **({"speed_control_comparison": speed_setups} if speed_setups else {}),
             "strategy_guide": guide_context(visible_names, "battle", active=own_names | foe_names) if matchup_facts else {},
             **({"relevant_edge_cases": edges} if edges else {}),
             "fixed_presets": fixed_presets(cards, visible_names),
@@ -1034,6 +1080,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "Use speed_order for same-priority actions. Equal known speeds are ties. "
                     "A range_with_known_modifiers covers possible EV, IV, and nature builds under shown effects. "
                     "Treat overlapping ranges and unrevealed Speed boosts as uncertain. "
+                    "Compare a speed setup with attacking, protecting, or pivoting. Pass on redundant setup if we already "
+                    "move first unless the foe can flip the order or a healthy reserve gains a clear next-turn benefit. "
+                    "For Trick Room, check which foes gain priority-bracket order too. If the payoff is in back, identify "
+                    "how the reserve enters safely and compare next_turn_speed_setup_delta when lookahead has it. "
                     "When battle_lookahead is available, compare the worst replies and the resulting ally/foe HP. "
                     "Opponent replies and switches are hypotheses. Pick the legal pair that best advances your plan. "
                     "Replay tendencies and unconfirmed replies estimate opponent behavior. Use live cards and options for legal moves, items, and stats. "

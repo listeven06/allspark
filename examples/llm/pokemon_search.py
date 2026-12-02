@@ -9,7 +9,8 @@ from itertools import product
 from examples.llm.pokemon_learning import BOOST_STAT
 from examples.llm.pokemon_lineup import DRAFT_DATA
 from examples.llm.pokemon_matchups import (ALLY_SPREAD, FOE_SPREAD, estimated_speed, move_facts,
-                                          positive_priority, priority_blocked, stage_multiplier, status_blocked)
+                                          positive_priority, priority_blocked, speed_control_changes,
+                                          stage_multiplier, status_blocked)
 from examples.llm.pokemon_presets import preset_card, preset_move_names, species_id
 from examples.llm.pokemon_projection import combatant
 from examples.llm.pokemon_replay_priors import replay_weight
@@ -136,9 +137,11 @@ def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_su
 def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gravity, screens, foe_wide_guard):
     actions = (*our_actions, *foe_actions)
     board = [*ours, *theirs]
+    speeds = list(speeds)
     for i, action in enumerate(actions):
         if action["type"] == "switch":
             board[i] = action["combatant"]
+            speeds[i] = action.get("speed_on_entry") or board[i].get("speed_on_entry")
     board = [{**mon, "stat_stages": dict(mon.get("stat_stages", {}))} for mon in board]
     hp = [_health(mon) for mon in board]
     starting_hp = hp.copy()
@@ -148,6 +151,7 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
     helping = set()
     guarding = {1} if foe_wide_guard else set()
     field_speed = [False, False]
+    applied_speed = set()
     side_screens = [set(screens), set()]
     field_room = room
     turns = [i for i, action in enumerate(actions) if action["type"] == "move" and hp[i] > 0]
@@ -196,16 +200,17 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
                 tempo += sign * .06
             continue
         if move in {"tailwind", "trickroom"}:
+            our_order = [{"speed": (speeds[j] or 0) * (2 if field_speed[side] else 1)}
+                         for j in range(side * 2, side * 2 + 2) if hp[j] > 0]
+            foe_order = [{"speed": (speeds[j] or 0) * (2 if field_speed[1 - side] else 1)}
+                         for j in foe_indices if hp[j] > 0]
+            change = speed_control_changes(our_order, foe_order, field_room, move)
+            tempo += sign * .08 * (change["gains"] - change["losses"])
             if move == "tailwind":
                 field_speed[side] = True
-                tempo += sign * .10
             else:
-                # Trick Room acts at the end of a turn. Evaluate whether the inversion looks useful.
                 field_room = not field_room
-                ours_speed = [speeds[j] for j in range(side * 2, side * 2 + 2) if hp[j] > 0 and speeds[j]]
-                foe_speed = [speeds[j] for j in foe_indices if hp[j] > 0 and speeds[j]]
-                advantage = sum((own < foe) == field_room for own in ours_speed for foe in foe_speed)
-                tempo += sign * .08 * (advantage - len(ours_speed) * len(foe_speed) / 2)
+            applied_speed.add((side, move))
             continue
         target_index = offset + target - 1 if target in (1, 2) else None
         if target_index is not None and not _spread(action):
@@ -284,11 +289,11 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
     ):
         # Blocking damage has limited value when the turn creates no attack, switch, or setup.
         tempo -= .22
-    return losses[1] - losses[0] + tempo, hp, board, field_room, field_speed
+    return losses[1] - losses[0] + tempo, hp, board, field_room, field_speed, applied_speed
 
 
-def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, screens):
-    _, hp, board, room, winds = forecast
+def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, screens, own_reserves=()):
+    _, hp, board, room, winds, _ = forecast
     if (not any(hp[:2]) or not any(hp[2:]) or any(_health(mon) > 0 and after <= 0 for mon, after in zip(board, hp))
             or any(a.get("move_id") in DISABLE | {"reflect", "lightscreen", "auroraveil"} for a in first_actions)):
         # Forced replacements and newly inflicted status require a fresh server observation.
@@ -296,11 +301,13 @@ def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, s
     mons = [{**mon, "current_hp_fraction": hp[i], "fresh_entry": first_actions[i]["type"] == "switch"}
             for i, mon in enumerate(board)]
     future_speeds = [
+        first_actions[i].get("speed_on_entry") or mon.get("speed_on_entry") or
         estimated_speed(mon, preset_card(mon["species"], cards), DRAFT_DATA["base_speed"].get(_identity(mon, "species")), {}, False)
         if first_actions[i]["type"] == "switch" else speeds[i]
         for i, mon in enumerate(mons)
     ]
     future_speeds = [(s or 0) * (2 if winds[i // 2] else 1) for i, s in enumerate(future_speeds)]
+    active_names = {_identity(mon, "species") for mon in mons[:2]}
 
     def options(side):
         offset = 2 * side
@@ -327,8 +334,19 @@ def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, s
                 cover = next((a for a in options if a.get("move_id") in PROTECT), None)
                 if cover is not None and cover not in candidate:
                     candidate[-1] = cover
+            if side == 0 and i < len(own_reserves):
+                # Preserve a line where the setter survives, then the slower
+                # partner enters on the following turn under the new room.
+                pivot = next((action for action in own_reserves[i]
+                              if _identity(action, "species") not in active_names), None)
+                if pivot:
+                    entry = pivot.get("speed_on_entry")
+                    candidate.append({**pivot, "combatant": combatant(pivot, cards),
+                                      "speed_on_entry": entry * (2 if winds[0] else 1) if entry else None})
             choices.append(candidate)
-        return list(product(*choices))
+        return [pair for pair in product(*choices) if not (
+            pair[0]["type"] == pair[1]["type"] == "switch" and pair[0]["species"] == pair[1]["species"]
+        )]
 
     own, enemy = options(0), options(1)
     return max(min(_forecast(mons[:2], mons[2:], ours, theirs, future_speeds, room, terrain, gravity,
@@ -369,7 +387,19 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
 
     reply_weights = list(map(likelihood, branches))
     weight_total = sum(reply_weights)
-    beam = list(ranked[:MAX_CANDIDATES - 3])
+    reserve_setup = None
+    for row in ranked:
+        pair = [slots[i]["options"][row[f"slot_{i}"]] for i in range(2)]
+        if any(action.get("speed_reserve_targets") for action in pair):
+            if reserve_setup is None:
+                reserve_setup = row
+            if any(partner.get("species") in action.get("speed_reserve_targets", ())
+                   for action, partner in (pair, pair[::-1])):
+                reserve_setup = row
+                break
+    beam = list(ranked[:MAX_CANDIDATES - 3 - int(reserve_setup is not None)])
+    if reserve_setup is not None and reserve_setup not in beam:
+        beam.append(reserve_setup)
     for category in ("attack", "switch", "setup"):
         for row in ranked:
             actions = [slots[i]["options"][row[f"slot_{i}"]] for i in range(2)]
@@ -389,14 +419,30 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
         worst_paths = sorted(forecasts, key=lambda item: item[0][0])[:2]
         continuations = []
         for forecast, branch in worst_paths:
-            future = _next_turn_value(forecast, (*our_actions, *branch), cards, speeds, terrain, gravity, screens)
+            steps = forecast[5]
+            beneficiaries = {name for action in our_actions if (0, action.get("move_id")) in steps
+                             for name in action.get("speed_reserve_targets", ())}
+            own_reserves = [
+                [action for action in slot["options"] if action["type"] == "switch" and action.get("species") in beneficiaries]
+                for slot in slots
+            ] if beneficiaries else ()
+            future = _next_turn_value(forecast, (*our_actions, *branch), cards, speeds, terrain, gravity, screens, own_reserves)
+            setup_delta = None
+            if future is not None and any(side == 0 for side, _ in steps):
+                score, hp, board, next_room, winds, _ = forecast
+                without = (score, hp, board, not next_room if (0, "trickroom") in steps else next_room,
+                           [False if (0, "tailwind") in steps else winds[0], winds[1]], steps)
+                baseline = _next_turn_value(without, (*our_actions, *branch), cards, speeds, terrain, gravity, screens, own_reserves)
+                if baseline is not None:
+                    setup_delta = future - baseline
             # Discount uncertainty on the second turn and keep it below the value of an immediate KO.
             continuation = max(-.65, min(.65, .4 * future)) if future is not None else 0.
-            continuations.append((forecast[0] + continuation, forecast, branch, future))
-        worst, forecast, reply, future = min(continuations, key=lambda item: item[0])
+            continuations.append((forecast[0] + continuation, forecast, branch, future, setup_delta))
+        worst, forecast, reply, future, setup_delta = min(continuations, key=lambda item: item[0])
         average = sum(branch[0][0] * weight for branch, weight in zip(forecasts, reply_weights)) / weight_total
         table.append({"slot_0": row["slot_0"], "slot_1": row["slot_1"], "worst": round(worst, 3), "average": round(average, 3),
                       **({"next_turn_value": round(future, 3)} if future is not None else {}),
+                      **({"next_turn_speed_setup_delta": round(setup_delta, 3)} if setup_delta is not None else {}),
                       "reply_count": len(forecasts), "worst_reply": [
                           {"switch": a["species"]} if a["type"] == "switch" else
                           {"move": a["move_id"], "target": a.get("target_position")} if a["type"] == "move" else {"pass": True}

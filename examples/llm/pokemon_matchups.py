@@ -596,16 +596,37 @@ def speed_estimate(active, card, base_speed, stages, tailwind, weather=None):
 
 
 def speed_control_value(allies, foes, trick_room, move):
-    """Compare estimated move order before and after changing the field."""
-    flips = 0
+    changes = speed_control_changes([{"speed": speed} for speed in allies], [{"speed": speed} for speed in foes],
+                                    trick_room, move)
+    return min(135, 65 * max(0, changes["gains"] - changes["losses"]))
+
+
+def speed_control_changes(allies, foes, trick_room, move):
+    """Count same-priority matchups that improve or worsen under this setup."""
+    changes = {"gains": 0, "losses": 0, "uncertain_pairs": 0, "compared_pairs": 0}
+    after_room = not trick_room if move == "trickroom" else trick_room
+    boost = 2 if move == "tailwind" else 1
+
+    def order(own, enemy, room):
+        return ((own > enemy) - (own < enemy)) * (-1 if room else 1)
+
     for own in allies:
         for enemy in foes:
-            if own and enemy:
-                if move == "tailwind":
-                    flips += int(not trick_room and own <= enemy < 2 * own)
-                else:
-                    flips += (1 if own < enemy else -1 if own > enemy else 0) * (-1 if trick_room else 1)
-    return min(135, 65 * max(0, flips))
+            our_speed, foe_speed = own.get("speed"), enemy.get("speed")
+            if not our_speed or not foe_speed:
+                continue
+            changes["compared_pairs"] += 1
+            before = order(our_speed, foe_speed, trick_room)
+            after = order(our_speed * boost, foe_speed, after_room)
+            changes["gains"] += int(after > before)
+            changes["losses"] += int(after < before)
+            our_min, our_max = own.get("range_with_known_modifiers", (our_speed, our_speed))
+            foe_min, foe_max = enemy.get("range_with_known_modifiers", (foe_speed, foe_speed))
+            if our_min != our_max or foe_min != foe_max:
+                overlaps = (our_min <= foe_max and foe_min <= our_max
+                            or our_min * boost <= foe_max and foe_min <= our_max * boost)
+                changes["uncertain_pairs"] += int(overlaps)
+    return changes
 
 
 def _setup_value(option, own, partner, threats):
@@ -621,6 +642,8 @@ def _setup_value(option, own, partner, threats):
         return (75 + 45 * (count - 1)) * (1.2 if item == "lightclay" else 1) + option.get("composition_setup", 0) if count else 0
     if move in {"tailwind", "trickroom"}:
         bonus = option.get("composition_setup", 0)
+        if partner["type"] == "switch" and partner.get("species") in option.get("speed_reserve_targets", ()):
+            bonus += 28
         if move == "trickroom" and bonus:
             covered = partner.get("move_id") in {"followme", "ragepowder"}
             covered |= risky_move_plan({"risk_after_move": True}, partner) == "risky_attack_with_cover"

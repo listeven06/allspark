@@ -11,7 +11,13 @@ def guide_id(name):
 
 
 with Path(__file__).with_name("vgc_48_all_in_one_llm_guide.csv").open(encoding="utf-8-sig", newline="") as source:
-    GUIDE = {guide_id(row["Pokemon"]): row for row in csv.DictReader(source)}
+    GUIDE = {}
+    DRAFT_RULES = {}
+    for row in csv.DictReader(source):
+        if row["Record_Type"] == "POKEMON_PRESET_UNIFIED":
+            GUIDE[guide_id(row["Pokemon"])] = row
+        elif row["Record_Type"] == "DRAFT_FUNDAMENTAL_RULE":
+            DRAFT_RULES[row["Pokemon"]] = row
 
 COMP_IDS = {name: set(re.findall(r"COMP-\d+", row["Recommended_Comp_IDs"])) for name, row in GUIDE.items()}
 FIELDS = {
@@ -42,6 +48,31 @@ def guide_context(names, phase, *, active=()):
                 for key in FIELDS[phase] + (ACTIVE_FIELDS if phase == "battle" and name in active else ())
             }
             for name in sorted(set(names)) if name in GUIDE}
+
+
+def draft_rule_context(owned, available, opponent, *, preview=False):
+    if preview:
+        ids = ["DRAFT-08"]
+    else:
+        ids = ["DRAFT-01" if len(owned) < 2 else "DRAFT-02" if len(owned) < 4 else "DRAFT-03"]
+        if opponent & {"pelipper", "indeedeef", "torkoal", "chienpao", "grimmsnarl"}:
+            ids.append("DRAFT-04")
+        if available - GUIDE.keys():
+            ids.append("DRAFT-05")
+        if len(owned) >= 3:
+            ids.append("DRAFT-07")
+    context = [{
+        "id": key, "name": row["Archetype_Role"],
+        "priority": row["Draft_Priority_And_Synergy"],
+        "check": row["Conditional_Judgments_And_Exceptions"],
+        "avoid": row["Draft_Trap_To_Avoid"],
+    } for key in ids if (row := DRAFT_RULES.get(key))]
+    if "DRAFT-06" in DRAFT_RULES:
+        context.append({
+            "id": "DRAFT-06",
+            "priority": DRAFT_RULES["DRAFT-06"]["Best_Clicks"],
+        })
+    return context
 
 
 def _indexed_notes(column, prefix):

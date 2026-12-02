@@ -506,6 +506,48 @@ def test_tailwind_ko_window(enemy_speed, early):
         assert wind["score_gap"] == 0
 
 
+def test_trick_room_checks_active_speed_and_preserves_a_slow_reserve_line():
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    def choose(with_reserve):
+        reserve = {**_switch("ursaluna"), "speed": 45, "current_hp_fraction": 1}
+        template = _doubles([_status("trickroom"), _status("protect")],
+                            [_status("protect"), reserve] if with_reserve else [_status("protect")])
+        slots = template["input"]["action"]["slots"]
+        slots[0]["active"] = {"species": "hatterene", "speed": 100, "current_hp_fraction": 1}
+        slots[1]["active"] = {"species": "fluttermane", "speed": 160, "current_hp_fraction": 1}
+        state = _state(template)
+        state.raw["observation"] = {"turn": 2, "opponent_active_pokemon": [
+            {"species": "milotic", "speed": 78, "current_hp_fraction": 1},
+            {"species": "toxapex", "speed": 54, "current_hp_fraction": 1},
+        ]}
+        return numbered_doubles_choice(state.legal_actions[0], state, seat_position=0, battle_lookahead=True)
+
+    bad = choose(False)
+    assert bad.prompt["speed_control_comparison"]["trickroom"]["losses"] == 4
+    assert "trickroom" not in {option["move_id"] for option in bad.prompt["slots"][0]["options"]}
+
+    future = choose(True)
+    assert future.prompt["speed_control_comparison"]["trickroom"]["reserve_beneficiaries"][0]["species"] == "ursaluna"
+    room = next(option for option in future.prompt["slots"][0]["options"] if option["move_id"] == "trickroom")
+    switch = next(option for option in future.prompt["slots"][1]["options"] if option["type"] == "switch")
+    assert future.build({"slot_0": room["id"], "slot_1": switch["id"]})["slot_1"]["species"] == "ursaluna"
+    assert any("next_turn_speed_setup_delta" in row for row in future.prompt.get("battle_lookahead", []))
+
+
+def test_draft_fundamentals_are_retrieved_by_own_picks_and_roster():
+    from examples.llm.pokemon_guide import DRAFT_RULES, GUIDE, draft_rule_context
+
+    assert len(GUIDE) == 48 and len(DRAFT_RULES) == 8
+    opening = draft_rule_context({"incineroar"}, {"unfamiliar"}, {"pelipper"})
+    assert {row["id"] for row in opening} == {"DRAFT-01", "DRAFT-04", "DRAFT-05", "DRAFT-06"}
+    middle = draft_rule_context({"incineroar", "rillaboom"}, {"tornadus"}, set())
+    assert middle[0]["id"] == "DRAFT-02"
+    late = draft_rule_context({"a", "b", "c", "d"}, {"tornadus"}, set())
+    assert {row["id"] for row in late} == {"DRAFT-03", "DRAFT-06", "DRAFT-07"}
+    assert draft_rule_context(set(), set(), set(), preview=True)[0]["id"] == "DRAFT-08"
+
+
 def test_switch_reset_competes_with_ko_and_unsafe_reserve():
     allies = [{"species": "gholdengo", "boosts": {"spa": -2}}, {"species": "klefki"}]
     foe = {"species": "torkoal", "current_hp_fraction": 1}
