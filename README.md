@@ -307,6 +307,11 @@ default. `ALLSPARK_DECISION_LOG_DIR` can override that destination. Keeping
 these records separate from the checkpoint keeps the evaluated policy fixed
 during the tournament.
 
+The tournament agent budgets up to 7 seconds for draft picks and 25 seconds
+for battle moves, including prompt preparation. It cuts those budgets further
+when the live clock is low. Gemini gets a phase-specific prompt and the agent
+uses its ranked legal fallback if the model runs out of time.
+
 ## Retired: the platform API key and Testing claim codes
 
 AltruAgent now runs on the UCLA tournament site, and the Official Agent Key is

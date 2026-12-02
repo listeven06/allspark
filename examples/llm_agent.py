@@ -62,10 +62,13 @@ Configuration (environment or the starter's gitignored ``.env``):
 from __future__ import annotations
 
 import inspect
+from concurrent.futures import Future, TimeoutError as FutureTimeout
 from dataclasses import replace
+from datetime import datetime, timezone
 from itertools import combinations
 import re
 import json
+from threading import Thread
 import time
 from typing import Any, Callable
 
@@ -116,6 +119,9 @@ POKEMON_DECISION_SECONDS = 40.0
 POKEMON_DRAFT_SECONDS = 10.0
 POKEMON_REQUEST_SECONDS = 25.0
 MIN_ATTEMPT_SECONDS = 3.0  # less time left than this: play the fallback now
+TOURNAMENT_DRAFT_SECONDS = 7.0
+TOURNAMENT_MOVE_SECONDS = 25.0
+TOURNAMENT_REQUEST_SECONDS = 18.0
 
 # Keys of GameAPI's state payload the model doesn't need (options are sent
 # separately, the rest is transport bookkeeping).
@@ -163,6 +169,7 @@ class LLMAgent:
         pokemon_strategy: str = "",
         pokemon_lineup=None,
         pokemon_history=None,
+        tournament_timing: bool = False,
         log: Callable[[str], None] = print,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
@@ -172,6 +179,8 @@ class LLMAgent:
         self._pokemon_history = pokemon_history or {}
         self._pokemon_model_explanation = None
         self._pokemon_team_plan = {}
+        self._tournament_timing = tournament_timing
+        self._pending_model_request = None
         self._provider_takes_timeout = _accepts_timeout(provider)
         self._adapters = STRUCTURED_ADAPTERS if adapters is None else adapters
         self._realtime_players = REALTIME_PLAYERS if realtime_players is None else realtime_players
@@ -191,10 +200,12 @@ class LLMAgent:
     def choose_action(self, state: GameState, context: DecisionContext):
         if _is_realtime(state) or (context.game_type or "") in TEAM_GAMES:
             return self._realtime_player(context).choose_action(state, context)
+        budget = _tournament_budget(state, context) if self._tournament_timing else None
+        deadline = self._clock() + budget if budget is not None else None
         self._remember(state)
         self._pokemon_model_explanation = None
         choice = self._action_choice(state, context)
-        value, answer = self._ask(choice, state, context, counter="decision_calls")
+        value, answer = self._ask(choice, state, context, counter="decision_calls", deadline=deadline)
         if value is None:
             self._log(f"[llm] {choice.kind}: FALLBACK to a default legal action (no valid model answer in time)")
             value = choice.fallback()
@@ -412,13 +423,20 @@ class LLMAgent:
 
     # -- shared ---------------------------------------------------------------------
 
-    def _ask(self, choice: Choice, state: GameState, context: DecisionContext, *, counter: str):
+    def _ask(self, choice: Choice, state: GameState, context: DecisionContext, *, counter: str, deadline=None):
         system_prompt = _SYSTEM_PROMPT
-        budget = _time_budget(state, context)
+        bounded = deadline is not None
+        budget = max(0, deadline - self._clock()) if bounded else _time_budget(state, context)
+        if bounded and budget < MIN_ATTEMPT_SECONDS:
+            self._log(f"[llm] {choice.kind}: out of time before contacting the model")
+            return None, None
         history = self._pokemon_history if (context.game_type or "").startswith("pokemon") else {}
         use_pokemon_strategy = self._pokemon_strategy and (context.game_type or "").startswith("pokemon")
         if use_pokemon_strategy:
-            system_prompt += "\n\nPokémon strategy:\n" + self._pokemon_strategy
+            strategy = self._pokemon_strategy
+            if bounded:
+                strategy = _phase_strategy(strategy, state.phase)
+            system_prompt += "\n\nPokémon strategy:\n" + strategy
         if history:
             system_prompt += ("\n\nPast-match scores summarize completed shared battle logs. "
                               "Use relevant draft, lead, or move evidence alongside the live state. "
@@ -458,11 +476,21 @@ class LLMAgent:
                     ours, theirs, _ = draft_rosters(observation, context.seat_position, context.agent_id)
                     roster_fields.update(your_roster=ours, opponent_roster=theirs)
                     roster_fields.pop("rosters", None)
+                    if bounded:
+                        roster_fields["available_cards"] = _draft_prompt_cards(
+                            choice.prompt, observation.get("available_cards") or [],
+                        )
                     model_state = roster_fields or None
                 elif roster_fields:
                     model_state = {**roster_fields, "remaining_observation": {
                         key: value for key, value in observation.items() if key not in roster_fields
                     }}
+        prompt = choice.prompt
+        if bounded and choice.kind == "doubles_turn":
+            # The per-target projections already include these inputs. Keep
+            # legal options, plan, matchup notes, and forecast outputs intact.
+            prompt = {key: value for key, value in prompt.items()
+                      if key not in {"type_chart", "historical_policy_adjustments"}}
         messages = [
             {"role": "system", "content": system_prompt},
             {
@@ -473,7 +501,7 @@ class LLMAgent:
                         "your_seat": context.seat_position,
                         "phase": state.phase,
                         "decision": choice.kind,
-                        **choice.prompt,
+                        **prompt,
                         **({"team_plan": self._pokemon_team_plan} if self._pokemon_team_plan else {}),
                         **({"shared_training_history": history} if history else {}),
                         "recent_messages": self._transcript[-TRANSCRIPT_LIMIT:],
@@ -484,26 +512,59 @@ class LLMAgent:
                 ),
             },
         ]
-        deadline = None if budget is None else self._clock() + budget
+        if not bounded and budget is not None:
+            deadline = self._clock() + budget
         for attempt in range(1, MAX_ATTEMPTS + 1):
             limit: dict = {}
+            wait = None
             if deadline is not None:
                 left = deadline - self._clock()
                 if left < MIN_ATTEMPT_SECONDS:
                     self._log(f"[llm] {choice.kind}: out of time for another model call")
                     break
+                request_limit = TOURNAMENT_REQUEST_SECONDS if bounded else POKEMON_REQUEST_SECONDS
                 if self._provider_takes_timeout:
-                    limit["timeout"] = min(POKEMON_REQUEST_SECONDS, left)
+                    limit["timeout"] = min(request_limit, left)
+                if bounded:
+                    wait = min(request_limit, left)
+                    if self._pending_model_request is not None and not self._pending_model_request.done():
+                        self._log(f"[llm] {choice.kind}: previous request still pending")
+                        break
             setattr(self, counter, getattr(self, counter) + 1)
             try:
-                answer = self._provider.complete_structured(messages, choice.kind, choice.schema, **limit)
-                return choice.build(answer), answer
+                answer = (self._complete_in_time(messages, choice, limit, wait) if bounded
+                          else self._provider.complete_structured(messages, choice.kind, choice.schema, **limit))
+                value = choice.build(answer)
+                if bounded and self._clock() >= deadline:
+                    self._log(f"[llm] {choice.kind}: model answer arrived after the local deadline")
+                    break
+                return value, answer
             except (ProviderError, InvalidChoice) as exc:
                 self._log(f"[llm] {choice.kind}: invalid model response (attempt {attempt}/{MAX_ATTEMPTS}): {exc}")
                 messages.append(
                     {"role": "user", "content": f"That answer was invalid: {exc}. Answer again using only the given options."}
                 )
         return None, None
+
+    def _complete_in_time(self, messages, choice, limit, wait):
+        # HTTPX phase timeouts alone do not enforce a wall-clock cutoff.
+        request = Future()
+        self._pending_model_request = request
+        prompt = list(messages)
+
+        def run_request():
+            try:
+                answer = self._provider.complete_structured(prompt, choice.kind, choice.schema, **limit)
+            except Exception as error:
+                request.set_exception(error)
+            else:
+                request.set_result(answer)
+
+        Thread(target=run_request, daemon=True).start()
+        try:
+            return request.result(timeout=wait)
+        except FutureTimeout:
+            raise ProviderError("Model did not answer within the wall-clock limit") from None
 
     def _remember(self, state: GameState) -> None:
         for message in state.new_messages:
@@ -566,6 +627,61 @@ def _time_budget(state: GameState, context: DecisionContext) -> float | None:
     if not (context.game_type or "").startswith("pokemon"):
         return None
     return POKEMON_DRAFT_SECONDS if state.phase == "draft" else POKEMON_DECISION_SECONDS
+
+
+def _tournament_budget(state: GameState, context: DecisionContext) -> float | None:
+    if _time_budget(state, context) is None:
+        return None
+    if state.phase == "draft":
+        budget = TOURNAMENT_DRAFT_SECONDS
+    elif state.phase == "moving":
+        budget = TOURNAMENT_MOVE_SECONDS
+    else:
+        budget = POKEMON_DECISION_SECONDS
+    observation = state.raw.get("observation")
+    if not isinstance(observation, dict):
+        return budget
+    if state.phase == "draft":
+        deadline = observation.get("decision_deadline_at")
+        if isinstance(deadline, str):
+            try:
+                remaining = (datetime.fromisoformat(deadline) - datetime.now(timezone.utc)).total_seconds()
+                budget = min(budget, remaining - 2)
+            except (ValueError, TypeError):
+                pass
+        limit = observation.get("decision_timeout_seconds")
+        if type(limit) in (int, float):
+            budget = min(budget, limit - 2)
+    clock = observation.get("clock")
+    if isinstance(clock, dict):
+        for key in ("decision_seconds_left", "bank_seconds_left"):
+            remaining = clock.get(key)
+            if type(remaining) in (int, float):
+                budget = min(budget, remaining - 2)
+    return max(0, budget)
+
+
+def _phase_strategy(strategy, phase):
+    heading = {"draft": "Draft ", "team_preview": "Bring ", "moving": "Choose "}.get(phase)
+    if heading:
+        intro, *sections = re.split(r"(?m)^## ", strategy)
+        section = next((section for section in sections if section.startswith(heading)), None)
+        if section:
+            return f"{intro}## {section}"
+    return strategy
+
+
+def _draft_prompt_cards(prompt, cards):
+    legal = [entry["action_id"] for entry in prompt.get("legal_actions", ())]
+    by_id = {f"draft_pick:{card['card_id']}": card for card in cards
+             if isinstance(card, dict) and "card_id" in card}
+    roles = {name for names in prompt.get("verified_role_options", {}).values() for name in names}
+    ordered = dict.fromkeys([
+        *(row["action_id"] for row in prompt.get("draft_scoring", ())),
+        *(key for key in legal if by_id.get(key, {}).get("species") in roles),
+        *legal,
+    ])
+    return [by_id[key] for key in ordered if key in legal and key in by_id][:8]
 
 
 def _accepts_timeout(provider: Any) -> bool:

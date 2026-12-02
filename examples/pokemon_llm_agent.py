@@ -1054,7 +1054,7 @@ def create_agent(
     *, strategy_path: Path | None = None, record: bool = True, matchup_facts: bool = True,
     battle_lookahead: bool = True, use_replay_priors: bool = True,
     memory_directory: Path | None = None, evaluation_label: str | None = None,
-    provider: LLMProvider | None = None, log_directory: Path | None = None,
+    provider: LLMProvider | None = None, log_directory: Path | None = None, tournament_timing: bool = False,
 ) -> LLMAgent:
     load_dotenv()
     strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
@@ -1081,7 +1081,7 @@ def create_agent(
     if matchup_facts:
         adapters["draft_pick"] = paired_draft_actions
     options = {"adapters": adapters, "pokemon_strategy": strategy,
-               "pokemon_lineup": lineup, "pokemon_history": history}
+               "pokemon_lineup": lineup, "pokemon_history": history, "tournament_timing": tournament_timing}
     provider = provider if provider is not None else provider_from_env()
     if record:
         return RecordingPokemonAgent(
@@ -1116,6 +1116,7 @@ def create_tournament_agent() -> LLMAgent:
     agent = create_agent(
         memory_directory=memory, log_directory=directory, provider=provider,
         evaluation_label="tournament-gemini-pokechamp",
+        tournament_timing=True,
     )
     print(f"[pokemon tournament] {provider.model} with {agent._pokemon_history['completed_seat_records']} "
           f"completed seat records from {memory}")

@@ -906,6 +906,53 @@ def test_a_draft_pick_fits_its_15_seconds():
     assert provider.timeouts[0] == llm_agent.POKEMON_DRAFT_SECONDS
 
 
+def test_tournament_draft_charges_preparation_to_the_local_budget(monkeypatch):
+    clock = {"t": 0.0}
+    provider = TimedProvider(clock, (999, None))
+    agent = LLMAgent(provider, clock=lambda: clock["t"], tournament_timing=True, log=lambda _: None)
+    build_choice = agent._action_choice
+
+    def slow_preparation(state, context):
+        clock["t"] += 2
+        return build_choice(state, context)
+
+    monkeypatch.setattr(agent, "_action_choice", slow_preparation)
+    result = agent.choose_action(_state(*_draft("a", "b"), phase="draft"), POKEMON)
+    assert provider.timeouts == [llm_agent.TOURNAMENT_DRAFT_SECONDS - 2]
+    assert clock["t"] == llm_agent.TOURNAMENT_DRAFT_SECONDS
+    assert result.action.action_id == "draft_pick:a"
+
+
+def test_tournament_moving_uses_live_clock_and_rejects_late_answer():
+    clock = {"t": 0.0}
+    provider = TimedProvider(clock, (8, _answer(action_id="b")), honors_timeout=False)
+    agent = LLMAgent(provider, clock=lambda: clock["t"], tournament_timing=True, log=lambda _: None)
+    state = _state({"action_id": "a"}, {"action_id": "b"},
+                   observation={"clock": {"decision_seconds_left": 9}})
+    assert agent.choose_action(state, POKEMON).action.action_id == "a"
+    assert provider.timeouts == [7.0]
+
+
+def test_wall_clock_guard_releases_agent_while_provider_is_still_waiting():
+    from threading import Event
+
+    class WaitingProvider:
+        def complete_structured(self, *args, **kwargs):
+            release.wait(2)
+            return _answer(action_id="a")
+
+    release = Event()
+    agent = LLMAgent(WaitingProvider(), tournament_timing=True)
+    choice = agent._action_choice(_state(*_draft("a"), phase="draft"), POKEMON)
+    try:
+        with pytest.raises(ProviderError, match="wall-clock limit"):
+            agent._complete_in_time([], choice, {}, 0.03)
+        assert not agent._pending_model_request.done()
+    finally:
+        release.set()
+    assert agent._pending_model_request.result(timeout=1)["action_id"] == "a"
+
+
 def test_werewolf_keeps_its_old_timing():
     clock = {"t": 0.0}
     provider = TimedProvider(clock, (70, _answer(action_id="1")))
