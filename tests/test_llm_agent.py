@@ -1306,6 +1306,32 @@ def test_gemini_benchmark_result_is_frozen(tmp_path):
     assert result["learning_summary"]["training_status"] == "frozen"
 
 
+def test_battle_override_records_model_reason_and_final_turn_events(tmp_path):
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+    from examples.pokemon_replay import RecordingPokemonAgent
+
+    reason = "Protect stalls the last turn of Trick Room."
+    provider = FakeProvider(_answer(slot_0=1, slot_1=0, reasoning_summary=reason))
+    agent = RecordingPokemonAgent(provider, tmp_path, pokemon_lineup=PracticeLineup(None),
+                                  adapters={"doubles_turn": numbered_doubles_choice}, log=lambda message: None)
+    protect = {**_move("protect", []), "category": "status"}
+    state = _state(_doubles([_move("tackle", [1]), protect], [PASS]),
+                   observation={"turn": 4, "opponent_active_pokemon": [{"species": "milotic"}]})
+    agent.choose_action(state, POKEMON)
+    events = ["|turn|4", "|move|p1a: Incineroar|Protect|p1a: Incineroar",
+              "|move|p2a: Milotic|Scald|p1a: Incineroar", "|-activate|p1a: Incineroar|move: Protect",
+              "|-fieldend|move: Trick Room"]
+    agent.observe_final_state(_state(terminal=True, observation={"protocol_log": events}))
+    agent.on_match_end("won", POKEMON, "completed")
+    result = json.loads(next(tmp_path.glob("practice-result-*.json")).read_text())
+    override = result["decisions"][0]["recommendation_override"]
+    assert override["recommended_action"]["slot_0"]["move_id"] == "tackle"
+    assert override["chosen_action"]["slot_0"]["move_id"] == "protect"
+    assert override["model_reason"] == reason
+    assert override["observed_result"] == {"status": "observed", "turn_events": events[1:]}
+
+
 def test_battle_summary_reports_actual_switch_and_preserves_model_choice():
     from examples.llm.pokemon_lineup import PracticeLineup
     from examples.pokemon_llm_agent import numbered_doubles_choice

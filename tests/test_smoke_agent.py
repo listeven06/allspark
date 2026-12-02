@@ -392,6 +392,37 @@ def test_numbered_endgame_targets_the_occupied_foe_slot(foe_target):
     assert choice.fallback() == choice.prompt["battle_choice_comparison"]["recommended_play"]["action"]
 
 
+@pytest.mark.parametrize("room", [False, True])
+def test_spread_ko_guard_uses_same_turn_move_order(room):
+    from examples.llm.base import InvalidChoice
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    earthquake = {**_attack("earthquake", 100, "physical", "ground"), "targets": []}
+    template = _doubles([earthquake, _status("protect")],
+                        [_attack("icebeam", 90, "special", "ice"), _status("protect")])
+    slots = template["input"]["action"]["slots"]
+    slots[0]["active"] = {"species": "tinglu", "types": ["ground", "dark"], "speed": 60,
+                          "stats": {"atk": 130}, "current_hp_fraction": 1}
+    slots[1]["active"] = {"species": "porygon2", "types": ["normal"], "speed": 90,
+                          "stats": {"def": 120, "hp": 190}, "current_hp_fraction": 0.03}
+    state = _state(template)
+    state.raw["observation"] = {
+        "turn": 3, "opponent_active_pokemon": [{"species": "incineroar"}],
+        "field_conditions": {"trickroom": 3} if room else {},
+    }
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0)
+    quake_and_ice = {"slot_0": 0, "slot_1": 0}
+    if room:
+        with pytest.raises(InvalidChoice, match="knock out porygon2 before its move"):
+            choice.build(quake_and_ice)
+        assert choice.fallback() != {"type": "doubles_turn",
+                                     "slot_0": {"type": "move", "move_id": "earthquake"},
+                                     "slot_1": {"type": "move", "move_id": "icebeam", "target": 1}}
+    else:
+        assert choice.build(quake_and_ice)["slot_1"]["move_id"] == "icebeam"
+    assert choice.build({"slot_0": 0, "slot_1": 1})["slot_0"]["move_id"] == "earthquake"
+
+
 @pytest.mark.parametrize("lost_item", [False, True])
 @pytest.mark.parametrize("solo", [False, True])
 def test_protect_stall_accounts_for_revealed_leftovers(lost_item, solo):

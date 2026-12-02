@@ -36,7 +36,7 @@ def _health(mon):
     return hp if isinstance(hp, (int, float)) else 1.
 
 
-def _priority(action, mon, terrain, gravity):
+def move_priority(action, mon, terrain, gravity):
     move = action.get("move_id")
     if type(action.get("priority")) is int and action["priority"] != 0:
         return action["priority"]
@@ -156,7 +156,7 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
     while turns:
         def order(i):
             speed = (speeds[i] or 0) * (2 if field_speed[i // 2] else 1)
-            return _priority(actions[i], board[i], terrain, gravity), -speed if field_room else speed, i
+            return move_priority(actions[i], board[i], terrain, gravity), -speed if field_room else speed, i
 
         i = max(turns, key=order)
         turns.remove(i)
@@ -222,7 +222,7 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
         if move in DISABLE:
             if (target_index is not None and hp[target_index] > 0 and protected.get(target_index, 0) < 1
                     and target_index not in disabled and not status_blocked(move, board[target_index], targets, terrain, gravity, mon)
-                    and not priority_blocked({**action, "priority": _priority(action, mon, terrain, gravity)},
+                    and not priority_blocked({**action, "priority": move_priority(action, mon, terrain, gravity)},
                                              board[target_index], targets, terrain, gravity, mon)):
                 disabled.add(target_index)
                 sleep = move in {"spore", "sleeppowder", "hypnosis"}

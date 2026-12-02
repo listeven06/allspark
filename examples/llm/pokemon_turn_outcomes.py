@@ -196,3 +196,14 @@ def attach_turn_outcomes(decisions, seat, terminal_events=()):
                 errors.add("recoil_with_estimated_recoil_free_ko")
         if errors:
             decision["error_tags"] = sorted(errors)
+    for decision in decisions:
+        override = decision.get("recommendation_override")
+        if override is None:
+            continue
+        observed = events.get(decision.get("turn"), ())
+        override["observed_result"] = {
+            "status": "observed" if observed else "unavailable",
+            "turn_events": ["|".join(event) for event in observed],
+            **({"move_outcomes": decision["turn_outcomes"]} if "turn_outcomes" in decision else {}),
+            **({"error_tags": decision["error_tags"]} if "error_tags" in decision else {}),
+        }

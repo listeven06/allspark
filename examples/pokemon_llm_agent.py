@@ -18,7 +18,7 @@ from examples.llm.pokemon_items import ITEM_EFFECTS
 from examples.llm.pokemon_learning import BOOST_STAT, completed_records, matchup_key, train_battle_policy
 from examples.llm.pokemon_presets import SPEED_SETUP, fits_speed_plan, preset_card, preset_move_names, speed_plan
 from examples.llm.pokemon_replay_priors import inferred_replies, load_replay_priors, replay_context
-from examples.llm.pokemon_search import REPLAY_REPLIES, battle_search
+from examples.llm.pokemon_search import REPLAY_REPLIES, battle_search, move_priority
 from examples.llm.pokemon_matchups import (
     TYPE_MATCHUPS,
     TERRAINS,
@@ -649,7 +649,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     speed_alternative = any(not conflicting_speed(first, second)
                             for first, second in product(*(slot["options"] for slot in slots)))
 
-    def build(answer):
+    def build_legal_pair(answer):
         selected = {}
         setup_moves = []
         moves = []
@@ -667,6 +667,61 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         if len(setup_moves) == 2 and setup_moves[0] == setup_moves[1]:
             raise InvalidChoice("Both slots selected the same side-wide setup move.")
         return choice.build(selected)
+
+    for i, slot in enumerate(slots):
+        ally = slots[1 - i].get("active") or {}
+        hp = ally.get("current_hp_fraction")
+        if not ally.get("species") or ally.get("fainted") or not isinstance(hp, (int, float)) or hp <= 0:
+            continue
+        for option in slot["options"]:
+            if not option.get("hits_partner"):
+                continue
+            # Include the foes so the damage model applies the same spread modifier as in battle.
+            facts = move_facts(option, 1, None, [ally, *foes], False, gravity=gravity,
+                               attacker=slot.get("active"), terrain=terrain)
+            hits = facts.get("foe_matchups") or [{}]
+            damage = hits[0].get("rough_damage_hp_fraction")
+            if damage and damage[1] > 0:
+                option["ally_spread_risk"] = {"species": ally["species"], "hp_fraction": hp,
+                                             "estimated_damage_hp_fraction": damage}
+
+    def endangered_partner(ids):
+        options = [slot["options"][ids[f"slot_{i}"]] for i, slot in enumerate(slots)]
+        for i, option in enumerate(options):
+            partner = options[1 - i]
+            risk = option.get("ally_spread_risk")
+            if not risk or partner["type"] != "move" or partner.get("move_id") in PROTECTION_MOVES:
+                continue
+            actor = slots[i].get("active") or {}
+            ally = slots[1 - i].get("active") or {}
+            if risk["estimated_damage_hp_fraction"][1] >= risk["hp_fraction"] and acts_first(
+                own_speeds[i], move_priority(option, actor, terrain, gravity),
+                own_speeds[1 - i], move_priority(partner, ally, terrain, gravity), trick_room,
+            ):
+                return risk["species"]
+        return None
+
+    safe_spread_alternative = False
+    if any(option.get("ally_spread_risk") for slot in slots for option in slot["options"]):
+        for first, second in product(range(len(answers["slot_0"])), range(len(answers["slot_1"]))):
+            ids = {"slot_0": first, "slot_1": second}
+            if endangered_partner(ids):
+                continue
+            try:
+                build_legal_pair(ids)
+            except InvalidChoice:
+                continue
+            safe_spread_alternative = True
+            break
+
+    def build(answer):
+        action = build_legal_pair(answer)
+        if safe_spread_alternative and (ally := endangered_partner(answer)):
+            raise InvalidChoice(
+                f"The spread move is projected to act before and can knock out {ally} before its move. "
+                "Choose a safer pair, such as a different attack or partner protection if offered."
+            )
+        return action
 
     def fallback_pair():
         for pair in (*search_results, *ranked_pairs):
@@ -746,6 +801,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         scored_pairs = [pair for pair in scored_pairs if not conflicting_speed(
             slots[0]["options"][pair["slot_0"]], slots[1]["options"][pair["slot_1"]],
         )]
+    if safe_spread_alternative:
+        scored_pairs = [pair for pair in scored_pairs if not endangered_partner(pair)]
     ranked_pairs = [pair for pair in scored_pairs if projection or pair["pressure"] > 0][:4]
     search_results = []
     replay_phase = "opening" if current_turn == 1 else "later"
@@ -970,7 +1027,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "Choose the pair that best advances the next turn. Treat unrevealed targets, moves and reserve selections as uncertain. "
                     "If Leftovers favors the opponent, avoid Protect plus Protect or Protect plus Pass unless waiting has a concrete payoff. "
                     "Keep pressure on the recovering target or let one partner attack while the threatened partner protects. "
-                    "Check friendly fire after switches. "
+                    "For spread moves with ally_spread_risk, compare damage to ally HP and check who acts first. "
+                    "Check friendly fire after switches and whether Protect can fail. "
                     "Target only opponents with Parting Shot. Switch directly if no opponent is a good target. "
                     "Guide notes describe typical play. The live fields and listed legal moves decide this turn. "
                     if matchup_facts else "Use the active Pokémon, HP and field effects shown in the state. "

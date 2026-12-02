@@ -60,15 +60,24 @@ class RecordingPokemonAgent(LLMAgent):
         start = monotonic()
         calls = self.decision_calls
         decision = super().choose_action(state, context)
+        override = None
         if (context.game_type or "").startswith("pokemon"):
             observation = state.raw.get("observation")
             self._learning.record_opening(observation, self._trace_path.stem)
             recorded = _result(decision, monotonic() - start, self.decision_calls - calls)
             action = recorded["action"]
+            recommended = self._decision_evidence.get("battle_choice_comparison", {}).get("recommended_play")
+            if recommended and not recorded["fallback"] and action != recommended["action"]:
+                override = {
+                    "recommended_action": recommended["action"],
+                    "chosen_action": action,
+                    "model_reason": self._pokemon_model_explanation,
+                }
             self._decisions.append({
                 "phase": state.phase, "action": recorded["action"], "reasons": recorded["summary"],
                 "features": chosen_features(self._battle_slots, action),
                 "decision_source": "fallback" if recorded["fallback"] else "model",
+                **({"recommendation_override": override} if override is not None else {}),
                 **({"original_model_explanation": self._pokemon_model_explanation}
                    if self._pokemon_model_explanation else {}),
                 "shared_training_history": self._pokemon_history,
@@ -94,7 +103,7 @@ class RecordingPokemonAgent(LLMAgent):
                     action.raw or {"action_id": action.action_id, "label": action.label, "input": action.input}
                     for action in state.legal_actions
                 ],
-                "result": _result(decision, monotonic() - start, self.decision_calls - calls),
+                "result": {**recorded, **({"recommendation_override": override} if override is not None else {})},
             }
             try:
                 self._trace_path.parent.mkdir(parents=True, exist_ok=True)
