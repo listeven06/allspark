@@ -870,7 +870,27 @@ def test_opening_pressure_changes_the_replacement_for_an_unsafe_psyspam_lead():
     assert candidate["leads"] == ["Talonflame", "Iron Hands"]
     assert set(candidate["bring"][2:]) == {"Hatterene", "Indeedee-F"}
     assert evidence["opening_pressure"]["original_ko_risk_openers"] == 3
-    assert evidence["opening_pressure"]["chosen_ko_risk_openers"] == 1
+    pressure = evidence["opening_pressure"]
+    assert pressure["scenarios_tested"] == 3
+    assert pressure["original_ko_risk_share"] - pressure["chosen_ko_risk_share"] >= .20
+
+
+def test_lead_forecast_assigns_weight_to_unobserved_roster_pairs():
+    from itertools import combinations
+
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.llm.pokemon_presets import TEAM_SHEET
+
+    planner = PracticeLineup(None)
+    opponents = {"pelipper", "basculegion", "incineroar", "ironhands"}
+    planner.observe({"opponent_roster": [TEAM_SHEET[name] for name in opponents]})
+    planner.openings.update({("basculegion", "pelipper"): 5, ("amoonguss", "pelipper"): 100})
+    scenarios = planner._opposing_openings(opponents, ["Torkoal", "Flutter Mane"])
+
+    assert {pair for pair, _ in scenarios} == set(combinations(sorted(opponents), 2))
+    assert all(weight > 0 for _, weight in scenarios)
+    assert sum(weight for _, weight in scenarios) == pytest.approx(1)
+    assert scenarios[0][0] == ("basculegion", "pelipper")
 
 
 @pytest.mark.parametrize("mode", ["PSYSPAM_LEADS", "OPENING_PRESSURE", "BATTLE_SEARCH", "REPLAY_PRIORS"])
