@@ -1161,13 +1161,42 @@ def test_draft_keeps_one_archetype_until_required_partner_is_taken():
         lineup.observe(state.raw["observation"])
         return lineup.choose_draft(state.legal_actions, state.raw["observation"], 0)
 
-    draft(("archaludon", "basculegion"))
+    draft(("basculegion", "tornadus"))
     assert lineup.draft_composition == "COMP-03"
     ours.extend(TEAM_SHEET[name] for name in ("fluttermane", "incineroar"))
     draft(("archaludon", "basculegion", "rillaboom", "urshifurapidstrike"))
     assert lineup.draft_visibility["viable_compositions"] == ["COMP-03"]
-    draft(("basculegion", "rillaboom", "urshifurapidstrike"))
+    draft(("archaludon", "rillaboom", "gholdengo"))
     assert lineup.draft_visibility["viable_compositions"] == ["COMP-01"]
+
+
+def test_master_guide_applies_rankings_to_fixed_cards_only():
+    from examples.llm.pokemon_guide import draft_tier, guide_context
+    from examples.llm.pokemon_presets import TEAM_SHEET
+
+    assert draft_tier(TEAM_SHEET["farigiraf"]) == "S+"
+    assert draft_tier(TEAM_SHEET["cresselia"]) == "C"
+    assert draft_tier({**TEAM_SHEET["farigiraf"], "ability": "Sap Sipper"}) is None
+    assert "S+ Tier" in guide_context({"farigiraf"}, "draft")["Farigiraf"]["Draft_Priority_And_Synergy"]
+
+
+@pytest.mark.parametrize(("foe", "targets", "punishers"), [
+    ("urshifurapidstrike", ["Urshifu-Rapid-Strike"], []),
+    ("thundurus", [], ["Thundurus"]),
+])
+def test_turn_prompt_exposes_regenerator_recovery_and_intimidate_matchup(foe, targets, punishers):
+    from examples.llm.pokemon_presets import TEAM_SHEET
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    template = _doubles([_switch("Incineroar")], [_move("protect", [])])
+    template["input"]["action"]["slots"][0]["active"] = {
+        "species": "Amoonguss", "ability": "Regenerator", "current_hp_fraction": 0.4,
+    }
+    state = _state(template, observation={"turn": 3, "opponent_active_pokemon": [TEAM_SHEET[foe]]})
+    choice = numbered_doubles_choice(state.legal_actions[0], state, cards=TEAM_SHEET, project_replies=True)
+    option = choice.prompt["slots"][0]["options"][0]
+    assert option["regenerator_on_switch"] == pytest.approx(1 / 3, abs=0.0001)
+    assert option["intimidate_entry"] == {"physical_targets": targets, "drop_punishers": punishers}
 
 
 @pytest.mark.parametrize(("foe", "opponent_picks_left", "deny"), [

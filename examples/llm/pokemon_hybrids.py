@@ -5,6 +5,7 @@ from itertools import product
 from pathlib import Path
 import re
 
+from examples.llm.pokemon_guide import HYBRID_ROWS
 from examples.llm.pokemon_lineup import card_role, card_types
 from examples.llm.pokemon_presets import preset_card, preset_move_names, species_id, speed_setup
 
@@ -162,11 +163,15 @@ def select_hybrid(roster, opponents, live_cards, committed_comp=None):
             if best_score is not None and score <= best_score:
                 continue
             best_score = score
+            master = HYBRID_ROWS[key]
             best = {
                 "id": key, "name": script["name"], "mode": mode, "composition": comp, "speed_plan": speed,
                 "leads": list(ordered[:2]), "bring": list(ordered),
                 "roles": dict(zip(ordered, required)), "opponent_signals": sorted(target & signals),
                 "reference_opening": script["opening"], "execution_rule": script["rule"],
+                "master_strategy": {"opening": master["Comp_Turn1_Protocol"][:400],
+                                    "follow_up": master["Comp_Turn2_Plus_Loop"][:400],
+                                    "mode_check": master["Conditional_Judgments_And_Exceptions"][:400]},
                 "substitutes": {original: name for original, name in zip(reference, ordered)
                                 if species_id(name) != species_id(original)},
             }

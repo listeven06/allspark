@@ -741,6 +741,14 @@ def _defensive_value(option, own, ally, ally_score):
         current_hp = option.get("current_hp_fraction")
         if isinstance(current_hp, (float, int)) and current_hp < 0.35:
             return 0
+        recovery = option.get("regenerator_on_switch", 0)
+        intimidate = option.get("intimidate_entry", {})
+        cycle = 0
+        if ally_score > 0 and recovery >= 0.2 and not intimidate.get("drop_punishers"):
+            better_entry = any(row["into_reserve"] < row["into_active"] for row in incoming
+                               if row["into_active"] is not None)
+            if better_entry or intimidate.get("physical_targets"):
+                cycle = 80 * recovery + 18 * len(intimidate.get("physical_targets", ()))
         stages = own.get("stat_stages", {})
         main_stat = own.get("main_attack_stat")
         reset_value = -min(0, stages.get(main_stat, 0))
@@ -752,7 +760,8 @@ def _defensive_value(option, own, ally, ally_score):
         lost_ko = own.get("drop_costs_ko") and reset_value >= 1
         exposed = own.get("glaive_rush_exposed")
         if (reset_value >= 2 or lost_ko or exposed) and (ally_score > 0 or improves_matchup):
-            return 45 * max(0, reset_value) + 20 * improves_matchup + (25 if lost_ko else 0) + (55 if exposed else 0)
+            return cycle + 45 * max(0, reset_value) + 20 * improves_matchup + (25 if lost_ko else 0) + (55 if exposed else 0)
+        return cycle
     return 0
 
 
@@ -812,6 +821,8 @@ def ranked_attack_pairs(slots, *, gravity=False, terrain=None, threats=(), learn
         for option, own, ally, ally_score in ((first, slots[0], slots[1], second_score),
                                                (second, slots[1], slots[0], first_score)):
             defense = _defensive_value(option, own, ally, ally_score)
+            if reply and option.get("regenerator_on_switch") and reply["estimated_remaining_hp"][own["slot"]] < 0.25:
+                defense = min(0, defense)
             score += defense
             # Support memory should break close decisions with an actual defensive payoff.
             if option.get("move_id") not in {"protect", "detect"} or defense > 0 or (reply and reply["score"] > 0):

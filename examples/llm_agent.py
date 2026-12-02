@@ -270,7 +270,12 @@ class LLMAgent:
                     from examples.llm.pokemon_lineup import draft_rosters, fixed_presets
 
                     choice = _with_draft_move_citation(choice, observation)
-                    shortlist = {r["action_id"].removeprefix("draft_pick:vgc-") for r in lineup.draft_rankings}
+                    ranked_ids = {r["action_id"] for r in lineup.draft_rankings}
+                    shortlist = {
+                        guide_id(card["species"]) for card in (observation.get("available_cards") or ())
+                        if isinstance(card, dict) and isinstance(card.get("species"), str)
+                        and f"draft_pick:{card.get('card_id')}" in ranked_ids
+                    } if isinstance(observation, dict) else set()
                     shortlist |= {guide_id(n) for n in lineup.draft_visibility.get("opponent_revealed", [])}
                     ours, theirs, _ = draft_rosters(observation, context.seat_position, context.agent_id)
                     action_ids = {action.action_id for action in actions}
@@ -375,7 +380,7 @@ class LLMAgent:
                 "guide": guide_context(names, "preview"),
                 "draft_fundamentals": draft_rule_context(set(), set(), opponent_ids, preview=True),
                 "composition_playbook": [] if hybrid else composition_context([lineup.lead_reason.get("composition")], names, "preview"),
-                "instructions": "Choose four to bring and two leads from the listed roster. Follow the committed speed plan when present. Use the selected hybrid's verified roles and execution rule if one is in team_plan. Treat its reference opening as conditional on the legal moves, and do not attribute the old Pokémon's moves or abilities to a substitute. If your plan uses your own Trick Room, name a verified setter from the bring-four in trick_room_setter. Otherwise use an empty string. Describe which Pokémon will set Trick Room only in that field. Check lead_evidence for unsafe Psyspam openings and possible double targets. In reasoning_summary explain the lead matchup and the reserve plan.",
+                "instructions": "Choose four to bring and two leads from the listed roster. Follow the committed speed plan when present. Use the selected hybrid's verified roles and execution rule if one is in team_plan. Treat its reference opening as conditional on the legal moves, and do not attribute the old Pokémon's moves or abilities to a substitute. If your plan uses your own Trick Room, name a verified setter from the bring-four in trick_room_setter. Otherwise use an empty string. Describe which Pokémon will set Trick Room only in that field. Check lead_evidence for unsafe Psyspam openings and possible double targets. If a Regenerator and Intimidate pairing fits the matchup, bring it with a damage threat and plan who can switch in safely. In reasoning_summary explain the lead matchup and the reserve plan.",
             })
         return choice
 

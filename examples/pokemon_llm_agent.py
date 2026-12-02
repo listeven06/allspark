@@ -481,6 +481,25 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     speed_setups = {move: setup_evidence(move) for move in SPEED_SETUP
                     if any(option.get("move_id") == move
                            for slot in choice.prompt["slots"] for option in slot["options"])}
+    intimidate_targets = []
+    intimidate_risks = []
+    if matchup_facts:
+        for foe in foes:
+            if not foe or foe.get("fainted") or not foe.get("species"):
+                continue
+            ability = _species_id(str(foe.get("ability") or ""))
+            if ability in {"defiant", "competitive", "contrary", "mirrorarmor", "guarddog"}:
+                intimidate_risks.append(foe["species"])
+                continue
+            if (not ability or ability in {"clearbody", "whitesmoke", "fullmetalbody", "innerfocus",
+                                          "scrappy", "oblivious", "owntempo", "hypercutter"}
+                    or _species_id(str(foe.get("item") or "")) == "clearamulet"
+                    or foe.get("stat_stages", {}).get("atk", 0) <= -6):
+                continue
+            attacks = threat_evidence.get(_species_id(foe["species"]), {}).get("attacks", {})
+            if any(category == "physical" and _species_id(name) not in {"bodypress", "foulplay", "seismictoss"}
+                   for name, category in attacks.items()):
+                intimidate_targets.append(foe["species"])
     for slot in choice.prompt["slots"]:
         key = f"slot_{slot['slot']}"
         candidates = []
@@ -539,6 +558,13 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 option["speed_control_value"] = speed_setup["value"]
                 option["speed_reserve_targets"] = [entry["species"] for entry in speed_setup["reserve_beneficiaries"]]
             details = {k: v for k, v in option.items() if k not in ("option", "targets")}
+            hp = active.get("current_hp_fraction")
+            if (matchup_facts and option["type"] == "switch" and not active.get("fainted")
+                    and _species_id(str(active.get("ability") or role_card.get("ability") or "")) == "regenerator"
+                    and isinstance(hp, (float, int)) and 0 < hp < 1):
+                details["regenerator_on_switch"] = round(min(1 / 3, 1 - hp), 4)
+                if _species_id(str(option.get("ability") or "")) == "intimidate":
+                    details["intimidate_entry"] = {"physical_targets": intimidate_targets, "drop_punishers": intimidate_risks}
             for target in option.get("targets") or [None]:
                 target_id = target["target"] if isinstance(target, dict) else target
                 label = target["is"] if isinstance(target, dict) else TARGET_POSITIONS.get(target, target)
@@ -1097,6 +1123,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "Keep pressure on the recovering target or let one partner attack while the threatened partner protects. "
                     "For spread moves with ally_spread_risk, compare damage to ally HP and check who acts first. "
                     "Check friendly fire after switches and whether Protect can fail. "
+                    "For regenerator_on_switch, compare healing the outgoing Pokémon and the incoming reserve's survival with the best stay-in line. "
+                    "Use an Intimidate entry against useful physical targets when it is safe and no drop punisher benefits. "
+                    "Plan the return switch or slow pivot only if the healed reserve can safely re-enter and create pressure or support. "
                     "Target only opponents with Parting Shot. Switch directly if no opponent is a good target. "
                     "Guide notes describe typical play. The live fields and listed legal moves decide this turn. "
                     if matchup_facts else "Use the active Pokémon, HP and field effects shown in the state. "
