@@ -79,6 +79,8 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
         hp = [(t.get("current_hp_fraction", 1) or 0) if t.get("species") and not t.get("fainted") else 0
               for t in targets]
         threatened = [0., 0.]
+        possible_early_hits = [[{0.}, {0.}] for _ in range(2)]
+        spread_attackers = [i for i, option in enumerate(pair) if option.get("hits_partner")]
         chosen = {}
         sucker_punch_avoided = {}
         moves = [o.get("move_id") for o in pair]
@@ -132,6 +134,9 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
                             species_id(str(foes[pos - 1].get("ability") or "")) == "unseenfist"):
                         value *= 1 - pair[i].get("consecutive_protection_success_at_most", 1)
                     hit[i] = value
+                for i in spread_attackers:
+                    if acts_first(enemy_speed, enemy_priority, speed[i], int(bool(pair[i].get("has_priority"))), room):
+                        possible_early_hits[1 - i][pos - 1].add(hit[1 - i])
                 if not spread:
                     preferred = max(range(2), key=lambda i: min(hit[i], hp[i]) + int(0 < hp[i] <= hit[i]))
                     hit[1 - preferred] = 0
@@ -141,6 +146,11 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
         kos = {pos for pos, row in chosen.items() if row[3]}
         for _, _, hit, _ in chosen.values():
             threatened = [a + b for a, b in zip(threatened, hit)]
+        # Look for a surviving ally that could be chipped into its partner's KO range.
+        before_friendly_spread = [
+            max((first + second for first in left for second in right if first + second < health), default=0.)
+            for (left, right), health in zip(possible_early_hits, hp)
+        ]
         remaining = [round(max(0, h - v - o.get("estimated_recoil_hp_fraction", 0)), 3) for h, v, o in zip(hp, threatened, pair)]
         score = 110 * len(kos)
         followup_kos = set()
@@ -181,11 +191,17 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
         score += 50 * len(followup_kos)
         return {"score": round(score, 1), "sucker_punch_avoided_slots": sucker_punch_avoided,
                 "estimated_recoil_hp_fraction": [round(o.get("estimated_recoil_hp_fraction", 0), 4) for o in pair], "new_boosted_ko_targets": sorted(followup_kos), "estimated_remaining_hp": remaining, "early_ko_targets": sorted(kos),
-                "opposing_replies": {p: name for p, (_, name, _, _) in chosen.items()}}
+                **({"damage_before_friendly_spread": before_friendly_spread} if any(before_friendly_spread) else {}),
+                "opposing_replies": {p: row[1] for p, row in chosen.items()}}
     idle = evaluate(({"type": "pass"}, {"type": "pass"}))["score"]
 
+    comparisons = {}
+
     def compare(pair):
-        result = evaluate(pair)
-        result["score"] = round(result["score"] - idle, 1)
-        return result
+        key = tuple(option["id"] for option in pair)
+        if key not in comparisons:
+            result = evaluate(pair)
+            result["score"] = round(result["score"] - idle, 1)
+            comparisons[key] = result
+        return comparisons[key]
     return compare if any(row[-1] for row in replies) else None

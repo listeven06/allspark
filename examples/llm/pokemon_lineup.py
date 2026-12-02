@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from examples.llm.pokemon_guide import COMP_IDS, CORES, COUNTERS, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, TRICK_ROOM_COMPS, can_field_comp, counter_situation, execution_comp, scripted_leads, viable_comps
-from examples.llm.pokemon_guide import TIER_POINTS, draft_tier
+from examples.llm.pokemon_guide import RAIN_PAYOFFS, TIER_POINTS, draft_tier
 from examples.llm.pokemon_presets import LivePresetCards, TRICK_ROOM_ATTACKERS, fits_speed_plan, preset_card, preset_move_names, species_id, speed_plan, speed_setup, trick_room_setters
 from examples.llm.pokemon_replay_priors import replay_leads
 from examples.llm.pokemon_turn_outcomes import support_outcomes
@@ -460,6 +460,29 @@ class PracticeLineup:
                     **preset, **card, "moves": preset_move_names(card) or preset["moves"],
                 }
         opponent_can_pick = len(known_opponents) < 6 and observation.get("picks_remaining") != 1
+        rain_points = {}
+        verified_payoffs = {species_id(card["species"]) for card in (*roster, *foe_cards, *open_cards.values())
+                            if species_id(card["species"]) in RAIN_PAYOFFS and any(
+                                info["type"] == "water" and info["category"] in {"physical", "special"}
+                                for _, info in draft_attacks(card))}
+        our_rain = any(species_id(card["species"]) == "pelipper" and
+                       species_id(str(card.get("ability") or "")) == "drizzle" for card in roster)
+        opposing_rain = any(species_id(card["species"]) == "pelipper" and
+                            species_id(str(card.get("ability") or "")) == "drizzle" for card in foe_cards)
+        if our_rain and not drafted & verified_payoffs and comp in {None, "COMP-03"}:
+            for name in verified_payoffs & candidate_ids:
+                rain_points[name] = (26, "gives our Pelipper a verified Rain attacker")
+        if opposing_rain:
+            for name in {"ironbundle", "rillaboom", "thundurus"} & candidate_ids:
+                rain_points[name] = (12, "answers opposing Rain")
+            if opponent_can_pick and not known_opponents & verified_payoffs:
+                for name in verified_payoffs & candidate_ids:
+                    rain_points[name] = (22, "takes a Rain attacker away from opposing Pelipper")
+        if (opponent_can_pick and known_opponents & verified_payoffs and "pelipper" in open_cards
+                and species_id(str(open_cards["pelipper"].get("ability") or "")) == "drizzle"):
+            rain_points["pelipper"] = (22, "denies the Drizzle setter to the opponent's Rain attacker")
+        if rain_points:
+            self.draft_visibility["rain_draft_evidence"] = {name: reason for name, (_, reason) in rain_points.items()}
         brought, denials = self._counter_denials(roster, foe_cards, open_cards, comp, mode) if opponent_can_pick else ([], {})
         candidates = {name: open_cards[name] for name in candidate_ids if name in open_cards}
         defer = self._deferrable_roles(drafted, candidates, foe_cards, comp, denials)
@@ -473,8 +496,11 @@ class PracticeLineup:
                         and (not comp or species_id(card["species"]) in CORES[comp] | FLEX[comp])), None)
         urgent_denial = any(denials[name]["points"] >= 75 for name in denials.keys() & candidate_ids)
         if urshifu is not None and not urgent_denial:
-            self.drafted.add(species_id(legal_cards[urshifu.action_id]["species"]))
+            name = species_id(legal_cards[urshifu.action_id]["species"])
+            self.drafted.add(name)
             self.draft_reason = "Prioritize Urshifu for strong contact attacks that bypass Protect."
+            if name in rain_points:
+                self.draft_reason += f" This pick {rain_points[name][1]}."
             self.draft_rankings = [{"action_id": urshifu.action_id, "reason": self.draft_reason,
                                     "preset_tier": draft_tier(legal_cards[urshifu.action_id])}]
             return urshifu
@@ -509,6 +535,10 @@ class PracticeLineup:
             bonus, opportunity = self._pool_value(name, drafted, candidate_ids, composition=comp)
             score += bonus
             synergy = []
+            if rain_evidence := rain_points.get(name):
+                points, reason = rain_evidence
+                score += points
+                synergy.append(reason)
             tier = draft_tier(card)
             score += TIER_POINTS.get(tier, 0)
             ability = species_id(str(open_cards.get(name, card).get("ability") or ""))

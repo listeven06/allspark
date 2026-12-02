@@ -393,7 +393,7 @@ def test_numbered_endgame_targets_the_occupied_foe_slot(foe_target):
 
 
 @pytest.mark.parametrize("room", [False, True])
-def test_spread_ko_guard_uses_same_turn_move_order(room):
+def test_spread_ko_guard_preserves_the_ally_regardless_of_move_order(room):
     from examples.llm.base import InvalidChoice
     from examples.pokemon_llm_agent import numbered_doubles_choice
 
@@ -412,15 +412,62 @@ def test_spread_ko_guard_uses_same_turn_move_order(room):
     }
     choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0)
     quake_and_ice = {"slot_0": 0, "slot_1": 0}
-    if room:
-        with pytest.raises(InvalidChoice, match="knock out porygon2 before its move"):
-            choice.build(quake_and_ice)
-        assert choice.fallback() != {"type": "doubles_turn",
-                                     "slot_0": {"type": "move", "move_id": "earthquake"},
-                                     "slot_1": {"type": "move", "move_id": "icebeam", "target": 1}}
-    else:
-        assert choice.build(quake_and_ice)["slot_1"]["move_id"] == "icebeam"
+    with pytest.raises(InvalidChoice, match="knock out porygon2 this turn"):
+        choice.build(quake_and_ice)
+    assert choice.fallback() != {"type": "doubles_turn",
+                                 "slot_0": {"type": "move", "move_id": "earthquake"},
+                                 "slot_1": {"type": "move", "move_id": "icebeam", "target": 1}}
     assert choice.build({"slot_0": 0, "slot_1": 1})["slot_0"]["move_id"] == "earthquake"
+    slots[0]["options"] = [earthquake]
+    slots[1]["options"] = [_attack("icebeam", 90, "special", "ice")]
+    forced = _state(template)
+    forced.raw["observation"] = state.raw["observation"]
+    choice = numbered_doubles_choice(forced.legal_actions[0], forced, seat_position=0)
+    assert choice.fallback()["slot_0"]["move_id"] == "earthquake"
+
+
+def test_spread_ko_guard_checks_the_actual_switch_in():
+    from examples.llm.base import InvalidChoice
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    earthquake = {**_attack("earthquake", 100, "physical", "ground"), "targets": []}
+    template = _doubles([earthquake], [
+        {**_switch("sylveon"), "current_hp_fraction": 0.02},
+        {**_switch("salamence"), "current_hp_fraction": 0.02},
+    ])
+    slots = template["input"]["action"]["slots"]
+    slots[0]["active"] = {"species": "tinglu", "types": ["ground", "dark"], "stats": {"atk": 130}}
+    slots[1]["active"] = {"species": "pelipper", "types": ["water", "flying"], "current_hp_fraction": 1}
+    state = _state(template)
+    state.raw["observation"] = {"turn": 3, "opponent_active_pokemon": [{"species": "incineroar"}]}
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0)
+    with pytest.raises(InvalidChoice, match="knock out sylveon"):
+        choice.build({"slot_0": 0, "slot_1": 0})
+    assert choice.fallback()["slot_1"]["species"] == "salamence"
+
+
+def test_spread_ko_guard_accounts_for_earlier_opposing_damage():
+    from examples.llm.base import InvalidChoice
+    from examples.llm.pokemon_presets import TEAM_SHEET
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    earthquake = {**_attack("earthquake", 100, "physical", "ground"), "targets": []}
+    template = _doubles([earthquake, _attack("headlongrush", 120, "physical", "ground")],
+                        [{**_attack("hypervoice", 90, "special", "normal"), "targets": []}])
+    slots = template["input"]["action"]["slots"]
+    slots[0]["active"] = {"species": "ursaluna", "speed": 70, "current_hp_fraction": 1}
+    slots[1]["active"] = {"species": "sylveon", "speed": 80, "current_hp_fraction": 1}
+    state = _state(template)
+    state.raw["observation"] = {"turn": 1, "opponent_active_pokemon": [
+        {"species": "urshifurapidstrike", "speed": 149, "current_hp_fraction": 1},
+        {"species": "indeedeef", "speed": 105, "current_hp_fraction": 1},
+    ]}
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0, cards=TEAM_SHEET)
+    quake = next(o for o in choice.prompt["slots"][0]["options"] if o["move_id"] == "earthquake")
+    assert quake["ally_spread_risk"]["estimated_damage_hp_fraction"][1] < 1
+    with pytest.raises(InvalidChoice, match="knock out sylveon"):
+        choice.build({"slot_0": quake["id"], "slot_1": 0})
+    assert choice.fallback()["slot_0"]["move_id"] == "headlongrush"
 
 
 @pytest.mark.parametrize("lost_item", [False, True])

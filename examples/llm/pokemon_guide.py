@@ -44,8 +44,8 @@ FIELDS = {
 }
 ACTIVE_FIELDS = ("Best_Clicks", "Strong_Against", "Weak_Against_Forces_Out",
                  "Conditional_Judgments_And_Exceptions", "Micro_Strats_And_Edge_Cases")
+RAIN_PAYOFFS = {"basculegion", "urshifurapidstrike"}
 DENIAL_CORES = [
-    ({"pelipper", "archaludon"}, {"ironbundle", "thundurus"}),
     ({"indeedeef", "hatterene"}, {"rillaboom", "gholdengo"}),
     ({"chienpao", "dragonite"}, {"incineroar", "ironhands", "sableye"}),
     ({"kingambit", "tyranitar"}, {"urshifurapidstrike", "greattusk", "ironhands", "sneasler"}),
@@ -72,7 +72,7 @@ def draft_rule_context(owned, available, opponent, *, preview=False):
         ids = ["DRAFT-08"]
     else:
         ids = ["DRAFT-01" if len(owned) < 2 else "DRAFT-02" if len(owned) < 4 else "DRAFT-03"]
-        if opponent & {"pelipper", "indeedeef", "torkoal", "chienpao", "grimmsnarl"}:
+        if opponent & ({"pelipper", "indeedeef", "torkoal", "chienpao", "grimmsnarl"} | RAIN_PAYOFFS):
             ids.append("DRAFT-04")
         if available - GUIDE.keys():
             ids.append("DRAFT-05")
@@ -212,9 +212,6 @@ REQUIRED_MEMBERS = {
     "COMP-10": {"wochien"},
     "COMP-12": {"tyranitar"},
 }
-RAIN_PAYOFFS = {"basculegion", "urshifurapidstrike"}
-
-
 def can_field_comp(comp, team, cards=None, *, speed_mode=None):
     return (comp in CORES and len(team & CORES[comp]) >= 2
             and REQUIRED_MEMBERS.get(comp, set()) <= team

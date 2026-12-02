@@ -1194,6 +1194,29 @@ def test_draft_keeps_one_archetype_until_required_partner_is_taken():
     assert lineup.draft_visibility["viable_compositions"] == ["COMP-01"]
 
 
+@pytest.mark.parametrize(("ours", "opponents", "expected"), [
+    (("pelipper",), ("gholdengo",), "gives our Pelipper a verified Rain attacker"),
+    (("gholdengo",), ("pelipper",), "takes a Rain attacker away from opposing Pelipper"),
+    (("gholdengo",), ("pelipper", "urshifurapidstrike"), None),
+])
+def test_draft_rain_bonus_targets_water_attackers(ours, opponents, expected):
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.llm.pokemon_presets import TEAM_SHEET
+
+    cards = [TEAM_SHEET[name] for name in ("basculegion", "archaludon")]
+    observation = {"your_roster": [TEAM_SHEET[name] for name in ours],
+                   "opponent_roster": [TEAM_SHEET[name] for name in opponents],
+                   "available_cards": cards, "pick_number": 4}
+    state = _state(*_draft(*(card["card_id"] for card in cards)), phase="draft", observation=observation)
+    lineup = PracticeLineup(None)
+    lineup.observe(observation)
+    lineup.choose_draft(state.legal_actions, observation, 0)
+
+    evidence = lineup.draft_visibility.get("rain_draft_evidence", {})
+    assert evidence.get("basculegion") == expected
+    assert "archaludon" not in evidence
+
+
 def test_master_guide_applies_rankings_to_fixed_cards_only():
     from examples.llm.pokemon_guide import draft_tier, guide_context
     from examples.llm.pokemon_presets import TEAM_SHEET

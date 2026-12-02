@@ -747,41 +747,80 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             raise InvalidChoice("Both slots selected the same side-wide setup move.")
         return choice.build(selected)
 
-    for i, slot in enumerate(slots):
-        ally = slots[1 - i].get("active") or {}
+    def spread_damage_to_partner(option, attacker, ally):
         hp = ally.get("current_hp_fraction")
         if not ally.get("species") or ally.get("fainted") or not isinstance(hp, (int, float)) or hp <= 0:
-            continue
-        for option in slot["options"]:
-            if not option.get("hits_partner"):
-                continue
-            # Include the foes so the damage model applies the same spread modifier as in battle.
-            facts = move_facts(option, 1, None, [ally, *foes], False, gravity=gravity,
-                               attacker=slot.get("active"), terrain=terrain)
-            hits = facts.get("foe_matchups") or [{}]
+            return None
+        # Keep the foes in the estimate so the spread damage modifier matches this board.
+        facts = move_facts(option, 1, None, [ally, *foes], False, gravity=gravity, attacker=attacker, terrain=terrain)
+        if (hits := facts.get("foe_matchups")) and hits[0]["position"] == 1:
             damage = hits[0].get("rough_damage_hp_fraction")
             if damage and damage[1] > 0:
-                option["ally_spread_risk"] = {"species": ally["species"], "hp_fraction": hp,
-                                             "estimated_damage_hp_fraction": damage}
+                return {"species": ally["species"], "hp_fraction": hp, "estimated_damage_hp_fraction": damage}
+        return None
+
+    for i, slot in enumerate(slots):
+        spread_moves = [option for option in slot["options"] if option.get("hits_partner")]
+        if not spread_moves:
+            continue
+        other = slots[1 - i]
+        attacker = combatant(slot.get("active"), cards)
+        ally = combatant(other.get("active"), cards)
+        reserves = [combatant(pick, cards) for pick in other["options"] if pick["type"] == "switch"]
+        for option in spread_moves:
+            if risk := spread_damage_to_partner(option, attacker, ally):
+                option["ally_spread_risk"] = risk
+            reserve_risks = {reserve["species"]: risk for reserve in reserves
+                             if (risk := spread_damage_to_partner(option, attacker, reserve))}
+            if reserve_risks:
+                option["ally_switch_spread_risk"] = reserve_risks
+
+    projected_speeds = foe_speeds
+    projection = (prepare_projection(slots, foes, threat_evidence, cards, own_speeds, projected_speeds,
+                                     active_setup, trick_room, gravity, terrain)
+                  if project_replies and matchup_facts else None)
 
     def endangered_partner(ids):
         options = [slot["options"][ids[f"slot_{i}"]] for i, slot in enumerate(slots)]
         for i, option in enumerate(options):
             partner = options[1 - i]
-            risk = option.get("ally_spread_risk")
-            if not risk or partner["type"] != "move" or partner.get("move_id") in PROTECTION_MOVES:
+            risk = (option.get("ally_switch_spread_risk", {}).get(partner["species"])
+                    if partner["type"] == "switch" else option.get("ally_spread_risk"))
+            if not risk:
                 continue
             actor = slots[i].get("active") or {}
             ally = slots[1 - i].get("active") or {}
-            if risk["estimated_damage_hp_fraction"][1] >= risk["hp_fraction"] and acts_first(
-                own_speeds[i], move_priority(option, actor, terrain, gravity),
-                own_speeds[1 - i], move_priority(partner, ally, terrain, gravity), trick_room,
-            ):
+            spread_priority = move_priority(option, actor, terrain, gravity)
+            partner_priority = move_priority(partner, ally, terrain, gravity)
+            reliable_protection = (
+                partner.get("move_id") in PROTECTION_MOVES
+                and "consecutive_protection_success_at_most" not in partner
+                and _species_id(str(ally.get("status") or "")) not in {"par", "frz", "slp", "paralysis", "freeze", "sleep"}
+                and acts_first(own_speeds[1 - i], max(4, partner_priority), own_speeds[i], spread_priority, trick_room)
+            )
+            if reliable_protection:
+                continue
+            upper_damage = risk["estimated_damage_hp_fraction"][1]
+            if partner["type"] != "switch":
+                spread_first = acts_first(own_speeds[i], spread_priority, own_speeds[1 - i], partner_priority, trick_room)
+                partner_first = partner["type"] == "move" and acts_first(
+                    own_speeds[1 - i], partner_priority, own_speeds[i], spread_priority, trick_room,
+                )
+                if ((slots[1 - i]["glaive_rush_exposed"] and not partner_first)
+                        or (partner.get("move_id") == "glaiverush" and not spread_first)):
+                    upper_damage *= 2
+            hp = risk["hp_fraction"]
+            if upper_damage >= hp:
                 return risk["species"]
+            if projection:
+                incoming = projection(options).get("damage_before_friendly_spread", (0, 0))[1 - i]
+                if 0 < incoming < hp <= incoming + upper_damage:
+                    return risk["species"]
         return None
 
     safe_spread_alternative = False
-    if any(option.get("ally_spread_risk") for slot in slots for option in slot["options"]):
+    if any(option.get("ally_spread_risk") or option.get("ally_switch_spread_risk")
+           for slot in slots for option in slot["options"]):
         for first, second in product(range(len(answers["slot_0"])), range(len(answers["slot_1"]))):
             ids = {"slot_0": first, "slot_1": second}
             if endangered_partner(ids):
@@ -797,8 +836,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         action = build_legal_pair(answer)
         if safe_spread_alternative and (ally := endangered_partner(answer)):
             raise InvalidChoice(
-                f"The spread move is projected to act before and can knock out {ally} before its move. "
-                "Choose a safer pair, such as a different attack or partner protection if offered."
+                f"The spread move can knock out {ally} this turn. "
+                "Choose a safer pair, such as a different attack, reliable partner protection, or an immune switch-in."
             )
         return action
 
@@ -868,11 +907,6 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     points, samples = battle_policy.matchup_adjustments[key]
                     option["matchup_adjustment"] = points
                     option["matchup_samples"] = samples
-    projection = None
-    if project_replies and matchup_facts:
-        projected_speeds = foe_speeds
-        projection = prepare_projection(slots, foes, threat_evidence, cards, own_speeds, projected_speeds,
-                                        active_setup, trick_room, gravity, terrain)
     scored_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats,
                                        learned=learned, all_pairs=True, projection=projection,
                                        recovery_gap=recovery_gap) if matchup_facts else []
@@ -1121,8 +1155,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "Choose the pair that best advances the next turn. Treat unrevealed targets, moves and reserve selections as uncertain. "
                     "If Leftovers favors the opponent, avoid Protect plus Protect or Protect plus Pass unless waiting has a concrete payoff. "
                     "Keep pressure on the recovering target or let one partner attack while the threatened partner protects. "
-                    "For spread moves with ally_spread_risk, compare damage to ally HP and check who acts first. "
-                    "Check friendly fire after switches and whether Protect can fail. "
+                    "Check ally_spread_risk for the current ally and ally_switch_spread_risk for the incoming ally. "
+                    "Preserve your partner after it acts. When a spread move can knock it out, choose a safer pair if one is available. "
                     "For regenerator_on_switch, compare healing the outgoing Pokémon and the incoming reserve's survival with the best stay-in line. "
                     "Use an Intimidate entry against useful physical targets when it is safe and no drop punisher benefits. "
                     "Plan the return switch or slow pivot only if the healed reserve can safely re-enter and create pressure or support. "
