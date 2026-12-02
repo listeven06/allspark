@@ -6,8 +6,8 @@ from itertools import combinations
 import json
 from pathlib import Path
 
-from examples.llm.pokemon_guide import COMP_IDS, CORES, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, TRICK_ROOM_COMPS, counter_situation, execution_comp, scripted_leads, viable_comps
-from examples.llm.pokemon_presets import LivePresetCards, preset_card, preset_move_names, species_id, speed_plan, trick_room_setters
+from examples.llm.pokemon_guide import COMP_IDS, CORES, COUNTERS, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, TRICK_ROOM_COMPS, can_field_comp, counter_situation, execution_comp, scripted_leads, viable_comps
+from examples.llm.pokemon_presets import LivePresetCards, fits_speed_plan, preset_card, preset_move_names, species_id, speed_plan, trick_room_setters
 from examples.llm.pokemon_replay_priors import replay_leads
 from examples.llm.pokemon_turn_outcomes import support_outcomes
 from examples.llm.pokemon_learning import completed_records, match_learning_report
@@ -334,6 +334,82 @@ class PracticeLineup:
         self.draft_visibility["opening_pick"] = True
         return action
 
+    def _counter_denials(self, roster, foe_cards, cards, comp, mode):
+        """Score available counters against the four we could already field."""
+        if len(roster) < 4:
+            return [], {}
+        ready = [card for card in roster if not mode or fits_speed_plan(card["species"], card["moves"], mode)]
+        core = CORES.get(comp, ())
+        fours = (four for four in combinations(ready, 4)
+                 if any(card_role(card)[0] for card in four)
+                 and (not comp or can_field_comp(comp, self._roster_ids(four), self.cards, speed_mode=mode)))
+        four = max(fours, key=lambda squad: (len(self._roster_ids(squad) & set(core)),
+                                            sum(card_role(card)[0] for card in squad)), default=())
+        if not four:
+            return [], {}
+        busy_items = {species_id(str(card.get("item") or "")) for card in foe_cards} - {""}
+        listed = COUNTERS.get(comp, ())
+
+        def threat(card):
+            hits = []
+            for ours in four:
+                value, move, factor = draft_counter(card, ours)
+                if value >= 135 or (value >= 95 and factor >= 2):
+                    hits.append((value, ours["species"], move))
+            hits.sort(reverse=True)
+            if hits:
+                value, species, move = hits[0]
+                return value + 15 * (len(hits) - 1), species, move
+            if species_id(card["species"]) in listed:
+                return 75, None, None
+            return 0, None, None
+
+        owned_pressure = max((threat(card)[0] for card in foe_cards), default=0)
+        available = [(name, threat(card)) for name, card in cards.items()
+                     if species_id(str(card.get("item") or "")) not in busy_items]
+        denials = {}
+        for name, (value, target, move) in available:
+            if not value:
+                continue
+            alternatives = [other for other, (score, _, _) in available if other != name and score >= value * .75]
+            already_countered = owned_pressure >= value * .75
+            bonus = (26 + min(50, value / 5) + (18 if not alternatives else 0)) * (.6 if already_countered else 1)
+            denials[name] = {
+                "points": round(bonus, 1), "threatens": target, "example_move": move,
+                "listed_composition_counter": name in listed, "comparable_counters_open": len(alternatives),
+                "opponent_already_has_comparable_counter": already_countered,
+            }
+        return [card["species"] for card in four], denials
+
+    def _deferrable_roles(self, drafted, candidates, opponents, comp, denials):
+        """Find composition roles with backups and evidence of low urgency."""
+        if not comp or len(drafted) >= 5:
+            return {}
+        from examples.llm.pokemon_hybrids import ROLES, capabilities
+
+        busy_items = {species_id(str(card.get("item") or "")) for card in opponents} - {""}
+        opposing_roles = set().union(*(capabilities(card) for card in opponents))
+        opposing_comp = execution_comp(self._roster_ids(opponents), self.cards)
+        opposing_fit = CORES.get(opposing_comp, set()) | FLEX.get(opposing_comp, set())
+        candidate_roles = {name: capabilities(card) for name, card in candidates.items()}
+        fit = CORES[comp] | FLEX[comp]
+        defer = {}
+        for name in sorted(fit & (candidates.keys() - REQUIRED_MEMBERS.get(comp, set()))):
+            role = ROLES.get(name)
+            if not role or role not in candidate_roles[name] or name in denials:
+                continue
+            item = species_id(str(candidates[name].get("item") or ""))
+            backups = [candidates[other]["species"] for other in sorted(candidates.keys() - {name})
+                       if role in candidate_roles[other]
+                       and (not item or item != species_id(str(candidates[other].get("item") or "")))]
+            if not backups:
+                continue
+            blocked = item in busy_items
+            if blocked or (role in opposing_roles and name not in opposing_fit):
+                defer[name] = {"role": role, "backups": backups[:3],
+                               "opponent_pick_risk": "item_clause" if blocked else "role_already_covered"}
+        return defer
+
     def choose_draft(self, actions, observation, seat, agent_id=None):
         ours, theirs, source = draft_rosters(observation, seat, agent_id)
         known_opponents = self._roster_ids(theirs)
@@ -371,11 +447,31 @@ class PracticeLineup:
         }
         self.draft_rankings = []
         self.draft_pool_names.update(self._roster_ids(list(legal_cards.values()) + ours + theirs))
+        roster = [preset_card(name, self.cards) for name in sorted(drafted)]
+        roster = [card for card in roster if card.get("species")]
+        foe_cards = [preset_card(name, self.cards) for name in sorted(known_opponents)]
+        foe_cards = [card for card in foe_cards if card.get("species")]
+        open_cards = {}
+        for card in legal_cards.values():
+            if isinstance(card.get("species"), str):
+                preset = preset_card(card["species"], self.cards)
+                open_cards[species_id(card["species"])] = {
+                    **preset, **card, "moves": preset_move_names(card) or preset["moves"],
+                }
+        opponent_can_pick = len(known_opponents) < 6 and observation.get("picks_remaining") != 1
+        brought, denials = self._counter_denials(roster, foe_cards, open_cards, comp, mode) if opponent_can_pick else ([], {})
+        candidates = {name: open_cards[name] for name in candidate_ids if name in open_cards}
+        defer = self._deferrable_roles(drafted, candidates, foe_cards, comp, denials)
+        if brought:
+            self.draft_visibility["denial_bring_four"] = brought
+        if defer:
+            self.draft_visibility["deferrable_roles"] = {candidates[name]["species"]: evidence for name, evidence in defer.items()}
         urshifu = next((action for action in actions
                         if (card := legal_cards.get(action.action_id))
                         and species_id(str(card.get("ability") or "")) == "unseenfist"
                         and (not comp or species_id(card["species"]) in CORES[comp] | FLEX[comp])), None)
-        if urshifu is not None:
+        urgent_denial = any(denials[name]["points"] >= 75 for name in denials.keys() & candidate_ids)
+        if urshifu is not None and not urgent_denial:
             self.drafted.add(species_id(legal_cards[urshifu.action_id]["species"]))
             self.draft_reason = "Prioritize Urshifu for strong contact attacks that bypass Protect."
             self.draft_rankings = [{"action_id": urshifu.action_id, "reason": self.draft_reason}]
@@ -392,7 +488,6 @@ class PracticeLineup:
         threats = [self.cards[name] for name in self._likely_threats(self.seen_opponent) if name in self.cards]
         self.draft_visibility["evaluated_threats"] = [entry["species"] for entry in threats]
         defense_threat = self._defense_threat(self.seen_opponent)
-        roster = [self.cards[name] for name in drafted if name in self.cards]
         existing_counters = {t["species"]: max((draft_counter(owned, t)[0] for owned in roster), default=0)
                              for t in threats}
 
@@ -411,6 +506,15 @@ class PracticeLineup:
             bonus, opportunity = self._pool_value(name, drafted, candidate_ids, composition=comp)
             score += bonus
             synergy = []
+            if denial := denials.get(name):
+                score += denial["points"]
+                if denial["threatens"]:
+                    synergy.append(f"denies {denial['example_move']} pressure into {denial['threatens']} on our bring-four")
+                else:
+                    synergy.append("denies a listed counter to our bring-four")
+            if delay := defer.get(name):
+                score -= 22 if delay["opponent_pick_risk"] == "item_clause" else 12
+                synergy.append("this role has verified alternatives and lower draft urgency")
             if name in REQUIRED_MEMBERS.get(comp, ()):
                 score += 55
                 synergy.append("adds a required member of the committed composition")
@@ -452,13 +556,15 @@ class PracticeLineup:
                 synergy.append(f"{opportunity['composition']} has few available counters")
             if synergy:
                 reason += " " + "; ".join(dict.fromkeys(synergy)).capitalize() + "."
-            return score, reason, opportunity
+            return score, reason, opportunity, denials.get(name), defer.get(name)
 
         scored = [(action, *evaluate(legal_cards.get(action.action_id, {}))) for action in actions]
         scored.sort(key=lambda entry: -entry[1])
-        self.draft_rankings = [{"action_id": pick.action_id, "score": round(score, 1), "reason": reason, "counter_availability": opportunity}
-                               for pick, score, reason, opportunity in scored[:6]]
-        action, _, self.draft_reason, opportunity = scored[0]
+        self.draft_rankings = [{"action_id": pick.action_id, "score": round(score, 1), "reason": reason,
+                                "counter_availability": opportunity, **({"denial": denial} if denial else {}),
+                                **({"can_defer": delay} if delay else {})}
+                               for pick, score, reason, opportunity, denial, delay in scored[:6]]
+        action, _, self.draft_reason, opportunity, _, _ = scored[0]
         self.draft_visibility["counter_availability"] = opportunity
         card = legal_cards.get(action.action_id)
         if card and isinstance(card.get("species"), str):

@@ -1170,6 +1170,49 @@ def test_draft_keeps_one_archetype_until_required_partner_is_taken():
     assert lineup.draft_visibility["viable_compositions"] == ["COMP-01"]
 
 
+@pytest.mark.parametrize(("foe", "opponent_picks_left", "deny"), [
+    ("milotic", 2, True), ("lucario", 2, False), ("milotic", 0, False),
+])
+def test_draft_denial_checks_if_the_opponent_can_still_take_the_counter(foe, opponent_picks_left, deny):
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.llm.pokemon_presets import TEAM_SHEET
+
+    lineup = PracticeLineup(None)
+    ours = [TEAM_SHEET[name] for name in ("pelipper", "archaludon", "amoonguss", "ironhands")]
+    cards = [TEAM_SHEET[name] for name in ("thundurus", "sylveon", "whimsicott")]
+    observation = {"your_roster": ours, "opponent_roster": [TEAM_SHEET[foe]], "available_cards": cards,
+                   "picks_remaining": opponent_picks_left + 1}
+    state = _state(*_draft(*(card["card_id"] for card in cards)), phase="draft", observation=observation)
+    lineup.observe(observation)
+    pick = lineup.choose_draft(state.legal_actions, observation, 0)
+    ranked = next(entry for entry in lineup.draft_rankings if entry["action_id"] == "draft_pick:vgc-thundurus")
+    assert ("denial" in ranked) is deny
+    if deny:
+        assert pick.action_id == "draft_pick:vgc-thundurus"
+        assert ranked["denial"]["threatens"] == "Pelipper"
+        assert ranked["denial"]["comparable_counters_open"] == 0
+
+
+def test_draft_can_defer_a_role_with_a_substitute_and_an_opposing_item_conflict():
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.llm.pokemon_presets import TEAM_SHEET
+
+    lineup = PracticeLineup(None)
+    ours = [TEAM_SHEET[name] for name in ("incineroar", "rillaboom")]
+    cards = [TEAM_SHEET[name] for name in ("fluttermane", "gholdengo", "urshifurapidstrike")]
+    observation = {"your_roster": ours, "opponent_roster": [TEAM_SHEET["ironvaliant"]], "available_cards": cards}
+    state = _state(*_draft(*(card["card_id"] for card in cards)), phase="draft", observation=observation)
+    lineup.observe(observation)
+    lineup.choose_draft(state.legal_actions, observation, 0)
+    assert lineup.draft_visibility["deferrable_roles"]["Flutter Mane"] == {
+        "role": "special_attacker", "backups": ["Gholdengo"], "opponent_pick_risk": "item_clause",
+    }
+    observation["available_cards"] = without_backup = [cards[0], cards[2]]
+    state = _state(*_draft(*(card["card_id"] for card in without_backup)), phase="draft", observation=observation)
+    lineup.choose_draft(state.legal_actions, observation, 0)
+    assert "Flutter Mane" not in lineup.draft_visibility.get("deferrable_roles", {})
+
+
 def test_committed_lineup_and_playbook_are_refed_on_consecutive_turns():
     from examples.llm import pokemon
     from examples.llm.pokemon_lineup import PracticeLineup
