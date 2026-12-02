@@ -284,6 +284,29 @@ the same matches. The public Git repository already contains earlier traces.
 Keep new trace files out of public commits, including when following an
 older copy of the PDF guide.
 
+## Pokémon tournament agent
+
+Run these commands from the repository root after setting
+`ALTRUAGENT_OFFICIAL_AGENT_KEY` and the Gemini `OPENAI_API_KEY` in `.env`.
+
+```sh
+python -m agent --check-tournament --agent examples.pokemon_llm_agent:create_tournament_agent
+python -m agent --tournament --agent examples.pokemon_llm_agent:create_tournament_agent
+```
+
+The tournament factory selects Gemini 3.1 Flash-Lite and enables the doubles
+search and VGC replay priors. It loads the local
+`pokemon-traces/checkpoints/pre-gemini-pokechamp-20261201/` checkpoint when
+present, or the completed records at the root of `pokemon-traces/` on a fresh
+checkout. Set `ALLSPARK_TOURNAMENT_MEMORY` to a privately shared copy of the
+checkpoint to use the same learned policy on another machine. The startup line
+prints the memory path and number of completed seat records.
+
+Tournament decisions and outcomes go to `pokemon-traces/tournament/` by
+default. `ALLSPARK_DECISION_LOG_DIR` can override that destination. Keeping
+these records separate from the checkpoint keeps the evaluated policy fixed
+during the tournament.
+
 ## Retired: the platform API key and Testing claim codes
 
 AltruAgent now runs on the UCLA tournament site, and the Official Agent Key is

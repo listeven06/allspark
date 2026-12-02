@@ -39,7 +39,7 @@ from examples.llm.pokemon_matchups import (
     status_blocked,
     status_target_facts,
 )
-from examples.llm.providers import provider_from_env
+from examples.llm.providers import LLMProvider, OpenAIProvider, provider_from_env
 from examples.llm_agent import LLMAgent
 from examples.pokemon_replay import RecordingPokemonAgent
 
@@ -870,11 +870,12 @@ def create_agent(
     *, strategy_path: Path | None = None, record: bool = True, matchup_facts: bool = True,
     battle_lookahead: bool = True, use_replay_priors: bool = True,
     memory_directory: Path | None = None, evaluation_label: str | None = None,
+    provider: LLMProvider | None = None, log_directory: Path | None = None,
 ) -> LLMAgent:
     load_dotenv()
     strategy_path = strategy_path or Path(__file__).with_name("pokemon_strategy.md")
     strategy = strategy_path.read_text(encoding="utf-8")
-    directory = os.environ.get("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces"
+    directory = log_directory or Path(os.environ.get("ALLSPARK_DECISION_LOG_DIR") or "pokemon-traces")
     memory = memory_directory if memory_directory is not None else directory
     records = list(completed_records(memory, include_experiments=memory_directory is None)) if matchup_facts else []
     battle_policy = train_battle_policy(None, records=records) if matchup_facts else None
@@ -897,8 +898,41 @@ def create_agent(
         adapters["draft_pick"] = paired_draft_actions
     options = {"adapters": adapters, "pokemon_strategy": strategy,
                "pokemon_lineup": lineup, "pokemon_history": history}
+    provider = provider if provider is not None else provider_from_env()
     if record:
         return RecordingPokemonAgent(
-            provider_from_env(), Path(directory), matchup_facts=matchup_facts, evaluation_label=evaluation_label, **options
+            provider, directory, matchup_facts=matchup_facts, evaluation_label=evaluation_label, **options
         )
-    return LLMAgent(provider_from_env(), **options)
+    return LLMAgent(provider, **options)
+
+
+def create_tournament_agent() -> LLMAgent:
+    """Run the evaluated Gemini configuration with a separate local trace directory."""
+    root = Path(__file__).resolve().parents[1]
+    load_dotenv(root / ".env")
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key:
+        raise RuntimeError("Set OPENAI_API_KEY to the Gemini API key in .env.")
+    traces = root / "pokemon-traces"
+    checkpoint = traces / "checkpoints" / "pre-gemini-pokechamp-20261201"
+    configured_memory = os.environ.get("ALLSPARK_TOURNAMENT_MEMORY")
+    memory = Path(configured_memory).resolve() if configured_memory else (
+        checkpoint if checkpoint.is_dir() else traces
+    )
+    if not memory.is_dir():
+        raise RuntimeError(f"Tournament memory directory does not exist: {memory}")
+    directory = Path(os.environ.get("ALLSPARK_DECISION_LOG_DIR") or traces / "tournament").resolve()
+    if directory == memory:
+        raise RuntimeError("Set the tournament trace directory to a different folder from tournament memory.")
+    provider = OpenAIProvider(
+        api_key,
+        "gemini-3.1-flash-lite",
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai",
+    )
+    agent = create_agent(
+        memory_directory=memory, log_directory=directory, provider=provider,
+        evaluation_label="tournament-gemini-pokechamp",
+    )
+    print(f"[pokemon tournament] {provider.model} with {agent._pokemon_history['completed_seat_records']} "
+          f"completed seat records from {memory}")
+    return agent
