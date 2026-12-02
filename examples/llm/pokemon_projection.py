@@ -40,7 +40,7 @@ def acts_first(speed, priority, enemy_speed, enemy_priority, room):
     return bool(speed and enemy_speed and (speed < enemy_speed if room else speed > enemy_speed))
 
 
-def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, screens, room, gravity, terrain):
+def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, screens, room, gravity, terrain, weather=None):
     # Damage ranges depend on the target on the field after switches. Cache them per target.
     replies = []
     for pos, foe in enumerate(foes, 1):
@@ -67,7 +67,8 @@ def prepare_projection(slots, foes, evidence, cards, own_speeds, foe_speeds, scr
                     if key in damage or not target.get("species") or target.get("fainted"):
                         continue
                     defender = combatant(target, cards)
-                    facts = move_facts(attack, 1, None, [defender], False, (), gravity=gravity, attacker=foe, terrain=terrain)
+                    facts = move_facts(attack, 1, None, [defender], False, (), gravity=gravity, attacker=foe,
+                                       terrain=terrain, weather=weather)
                     hits = facts.get("foe_matchups") or [{}]
                     rng = hits[0].get("rough_damage_hp_fraction")
                     if rng:

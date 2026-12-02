@@ -28,6 +28,9 @@ TYPE_MATCHUPS = {
 }
 RECOIL = {**dict.fromkeys(("woodhammer", "flareblitz", "wavecrash", "bravebird", "doubleedge", "volttackle"), 1 / 3),
           "headsmash": 0.5, "wildcharge": 0.25, "takedown": 0.25}
+WEATHER_SPEED = {"swiftswim": "rain", "chlorophyll": "sun", "sandrush": "sandstorm", "slushrush": "snow"}
+PUNCH_MOVES = {"bulletpunch", "drainpunch", "firepunch", "icepunch", "thunderpunch", "machpunch",
+               "surgingstrikes", "focuspunch", "poweruppunch", "shadowpunch"}
 
 ALLY_SPREAD = {
     "earthquake", "discharge", "surf", "bulldoze", "sludgewave", "explosion",
@@ -257,7 +260,18 @@ def status_target_facts(target, attacker, attack_category):
     }
 
 
-def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, gravity=False, attacker=None, terrain=None):
+def contact_hp_fraction(move, attacker, defender):
+    ability = _id(str(attacker.get("ability") or ""))
+    item = _id(str(attacker.get("item") or ""))
+    if (ability in {"magicguard", "longreach"} or item == "protectivepads"
+            or (item == "punchingglove" and move in PUNCH_MOVES)):
+        return 0.
+    return ((1 / 6 if _id(str(defender.get("item") or "")) == "rockyhelmet" else 0.)
+            + (1 / 8 if _id(str(defender.get("ability") or "")) in {"roughskin", "ironbarbs"} else 0.))
+
+
+def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, gravity=False, attacker=None,
+               terrain=None, weather=None):
     """Describe visible matchup facts without estimating unobserved stats."""
     move = option.get("move_id")
     move_type = str(option.get("move_type") or "").lower()
@@ -284,6 +298,10 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
     stab = stab_multiplier(move_type, attacker or {})
     if stab != 1:
         facts["stab_multiplier"] = stab
+    weather_power = 1.
+    if weather in {"rain", "sun"} and move_type in {"fire", "water"}:
+        weather_power = 1.5 if (weather, move_type) in {("rain", "water"), ("sun", "fire")} else .5
+        facts["weather_damage_multiplier"] = weather_power
     if hits_ally:
         facts["hits_partner"] = True
         if partner and not partner.get("fainted"):
@@ -347,6 +365,10 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
             stage = min(0, stage)
         if stage:
             matchup["defense_stage_multiplier"] = stage_multiplier(stage)
+        types = (target.get("tera_type"),) if target.get("is_terastallized") else target.get("types") or ()
+        if ((weather, defense_stat) == ("sandstorm", "spd") and any(_id(t) == "rock" for t in types if isinstance(t, str))
+                or (weather, defense_stat) == ("snow", "def") and any(_id(t) == "ice" for t in types if isinstance(t, str))):
+            matchup["weather_defense_multiplier"] = 1.5
         if move == "foulplay":
             matchup["borrowed_attack_multiplier"] = stage_multiplier(target_stages.get("atk", 0))
         if defense_stat == "def" and _id(str(target.get("ability") or "")) == "stamina":
@@ -357,7 +379,7 @@ def move_facts(option, target_id, partner, foes, wide_guard, immunities=(), *, g
             matchup.pop("type_multiplier")
             matchup["last_turn"] = "Immune to this move. Prefer another move or target."
         damage_option = {**option, "stab_multiplier": stab, "move_type": move_type,
-                         "item_damage_multiplier": item_multiplier}
+                         "item_damage_multiplier": item_multiplier, "weather_damage_multiplier": weather_power}
         spread_damage = spread and sum(isinstance(foe, dict) and not foe.get("fainted") for foe in foes) > 1
         hp_range = estimated_damage_range(damage_option, matchup, attacker or {}, target, spread=spread_damage)
         if hp_range is not None:
@@ -421,7 +443,7 @@ def estimated_damage_range(option, target, attacker, defender, *, spread=False):
     if effectiveness is None:
         return None
     attack *= option.get("attack_stage_multiplier", 1) * target.get("borrowed_attack_multiplier", 1)
-    defense *= target.get("defense_stage_multiplier", 1)
+    defense *= target.get("defense_stage_multiplier", 1) * target.get("weather_defense_multiplier", 1)
     item = _id(str(defender.get("item") or ""))
     if (item == "assaultvest" and defense_stat == "spd") or (item == "eviolite" and _id(str(defender.get("species") or "")) == "porygon2"):
         defense *= 1.5
@@ -429,7 +451,7 @@ def estimated_damage_range(option, target, attacker, defender, *, spread=False):
     damage *= effectiveness * option.get("stab_multiplier", 1) * target.get("terrain_multiplier", 1)
     if spread:
         damage *= 0.75
-    damage *= option.get("item_damage_multiplier", 1)
+    damage *= option.get("item_damage_multiplier", 1) * option.get("weather_damage_multiplier", 1)
     if item == "chopleberry" and option.get("move_type") == "fighting" and effectiveness > 1:
         damage *= .5
     if item == "focussash" and defender.get("current_hp_fraction") == 1 and move not in {"surgingstrikes", "iciclespear", "scaleshot"}:
@@ -452,12 +474,12 @@ def _pressure(option):
         elif 1 < accuracy <= 100:
             hit_chance = accuracy / 100
     spread_factor = 0.75 if len(matchups) > 1 else 1
-    score = power * option.get("item_damage_multiplier", 1) * hit_chance * spread_factor * option.get("stab_multiplier", 1) * option.get("attack_stage_multiplier", 1) * sum(
+    score = power * option.get("item_damage_multiplier", 1) * option.get("weather_damage_multiplier", 1) * hit_chance * spread_factor * option.get("stab_multiplier", 1) * option.get("attack_stage_multiplier", 1) * sum(
         target.get("type_multiplier", 0) * target.get("terrain_multiplier", 1)
         * target.get("borrowed_attack_multiplier", 1)
         * (0.85 if target.get("raises_foe_defense") and (target.get("hp_fraction") or 1) >= 0.4 else 1)
         * (1.25 if target.get("boosted_defense_threat") else 1)
-        / target.get("defense_stage_multiplier", 1) for target in matchups
+        / (target.get("defense_stage_multiplier", 1) * target.get("weather_defense_multiplier", 1)) for target in matchups
     )
     if option.get("usual_self_drops") and option.get("attack_stage_multiplier", 1) < 1:
         score *= 0.85
@@ -574,8 +596,7 @@ def speed_estimate(active, card, base_speed, stages, tailwind, weather=None):
                 stat(iv if iv is not None else 31, ev if ev is not None else 252, nature_mod if nature else 110),
             )
     ability = _id(str(active.get("ability", card.get("ability")) or ""))
-    doubled = (ability, weather) in {("swiftswim", "rain"), ("chlorophyll", "sun"), ("sandrush", "sandstorm"),
-                                   ("slushrush", "snow")}
+    doubled = bool(weather and WEATHER_SPEED.get(ability) == weather)
     scarf = _id(str(active.get("item", card.get("item")) or "")) == "choicescarf"
     paralyzed = _id(str(active.get("status") or "")) in {"par", "paralyzed"}
 

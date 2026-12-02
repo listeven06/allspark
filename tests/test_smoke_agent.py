@@ -771,6 +771,105 @@ def test_stay_in_ko_forecast_only_credits_damage_dealt_before_the_threat_acts(fo
     assert kos == expected
 
 
+def test_switch_forecast_applies_intimidate_and_defiant_before_attacks():
+    from examples.llm.pokemon_presets import TEAM_SHEET
+    from examples.llm.pokemon_projection import combatant
+    from examples.llm.pokemon_search import _forecast, _move
+
+    def mon(species, **facts):
+        return combatant({"species": species, **facts}, TEAM_SHEET)
+
+    ours = [mon("rillaboom"), mon("archaludon")]
+    foes = [mon("kingambit", ability="Defiant"), mon("ironhands", ability="Quark Drive")]
+    attack = {**_move("drainpunch", foes[1]), "target_position": 2}
+    def forecast(ability):
+        reserve = mon("incineroar", ability=ability)
+        return _forecast(ours, foes, [{"type": "switch", "combatant": reserve}, PASS], [PASS, attack],
+                         [100, 80, 70, 60], False, None, False, (), False)
+
+    dropped = forecast("Intimidate")
+    neutral = forecast("Blaze")
+    assert dropped[2][2]["stat_stages"]["atk"] == 1
+    assert dropped[2][3]["stat_stages"]["atk"] == -1
+    assert dropped[1][1] > neutral[1][1]
+    assert "stat_stages" not in foes[1]
+
+
+def test_switch_forecast_applies_weather_to_damage_and_speed_on_the_same_turn():
+    from examples.llm.pokemon_presets import TEAM_SHEET
+    from examples.llm.pokemon_projection import combatant
+    from examples.llm.pokemon_search import _forecast, _move
+
+    fish = combatant({"species": "basculegion", "ability": "Swift Swim"}, TEAM_SHEET)
+    foe = combatant({"species": "incineroar"}, TEAM_SHEET)
+    water = {**_move("waterfall", fish), "target_position": 1}
+    def forecast(ability):
+        pelipper = combatant({"species": "pelipper", "ability": ability}, TEAM_SHEET)
+        return _forecast([fish, {}], [foe, {}], [water, {"type": "switch", "combatant": pelipper}], [PASS, PASS],
+                         [72, 80, 120, None], False, None, False, (), False, weather="sun")
+
+    rain = forecast("Drizzle")
+    sun = forecast("Keen Eye")
+    assert rain[7][0] == "rain"
+    assert rain[7][2][0] == 144
+    assert rain[1][2] < sun[1][2]
+
+
+def test_switch_forecast_applies_psychic_terrain_before_fake_out():
+    from examples.llm.pokemon_presets import TEAM_SHEET
+    from examples.llm.pokemon_projection import combatant
+    from examples.llm.pokemon_search import _forecast, _move
+
+    hands = combatant({"species": "ironhands"}, TEAM_SHEET)
+    steel = combatant({"species": "archaludon", "item": ""}, TEAM_SHEET)
+    fake_out = {**_move("fakeout", hands), "target_position": 1}
+    def forecast(ability):
+        reserve = combatant({"species": "indeedeef", "ability": ability}, TEAM_SHEET)
+        return _forecast([hands, {}], [steel, {}], [fake_out, PASS],
+                         [PASS, {"type": "switch", "combatant": reserve}], [70, None, 90, None],
+                         False, None, False, (), False)
+
+    assert forecast("Psychic Surge")[1][2] == 1
+    assert forecast("Own Tempo")[1][2] < 1
+
+
+@pytest.mark.parametrize("ability,item,expected_hp", [
+    ("Unseen Fist", "", 0.),
+    ("Unseen Fist", "Protective Pads", .21),
+    ("Magic Guard", "", .21),
+])
+def test_multi_hit_contact_can_ko_the_attacker_before_the_move_finishes(ability, item, expected_hp):
+    from examples.llm.pokemon_presets import TEAM_SHEET
+    from examples.llm.pokemon_projection import combatant
+    from examples.llm.pokemon_search import _forecast, _move
+
+    user = combatant({"species": "urshifurapidstrike", "ability": ability, "item": item,
+                      "current_hp_fraction": .21}, TEAM_SHEET)
+    foe = combatant({"species": "amoonguss", "item": "Rocky Helmet"}, TEAM_SHEET)
+    move = {**_move("surgingstrikes", user), "target_position": 1}
+    forecast = _forecast([user, {}], [foe, {}], [move, PASS], [PASS, PASS], [130, None, 40, None],
+                         False, None, False, (), False)
+    assert forecast[1][0] == pytest.approx(expected_hp)
+    if expected_hp:
+        assert forecast[1][2] < .78
+    else:
+        assert forecast[1][2] > .78
+
+
+def test_recoil_is_capped_by_the_hp_actually_removed():
+    from examples.llm.pokemon_presets import TEAM_SHEET
+    from examples.llm.pokemon_projection import combatant
+    from examples.llm.pokemon_search import _forecast, _move
+
+    rilla = combatant({"species": "rillaboom", "current_hp_fraction": .2}, TEAM_SHEET)
+    foe = combatant({"species": "gyarados", "current_hp_fraction": .05}, TEAM_SHEET)
+    wood_hammer = {**_move("woodhammer", rilla), "target_position": 1, "estimated_recoil_hp_fraction": .4}
+    forecast = _forecast([rilla, {}], [foe, {}], [wood_hammer, PASS], [PASS, PASS], [100, None, 80, None],
+                         False, None, False, (), False)
+    assert forecast[1][2] == 0.
+    assert .15 < forecast[1][0] < .2
+
+
 @pytest.mark.parametrize("enemy_speed,early", [(150, True), (90, True), (210, False)])
 def test_tailwind_ko_window(enemy_speed, early):
     allies = [{"species": "tornadus", "ability": "Prankster"}, {"species": "gholdengo", "speed": 100}]

@@ -25,6 +25,7 @@ from examples.llm.pokemon_matchups import (
     STATUS_MOVES,
     EXPOSURE_MOVES,
     ally_hit_multiplier,
+    contact_hp_fraction,
     speed_estimate,
     friendly_fire_cost,
     incoming_type_pressure,
@@ -688,8 +689,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     composition_positioning = 18
                 contact_risk = 0
                 if move in DRAFT_DATA["contact_moves"] and isinstance(foe, dict):
-                    contact_risk = (1 / 6 if _species_id(str(foe.get("item") or "")) == "rockyhelmet" else 0)
-                    contact_risk += (1 / 8 if _species_id(str(foe.get("ability") or "")) in {"roughskin", "ironbarbs"} else 0)
+                    contact_risk = contact_hp_fraction(move, active, foe)
                     contact_risk *= 3 if move == "surgingstrikes" else 1
                 candidates.append((
                     hits_partner or blocked or (move in DISRUPTION and not disruption)
@@ -735,7 +735,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                         **({"consecutive_protection_success_at_most": round(1 / 3 ** min(protect_count, 6), 4)}
                            if protection_repeat and move in PROTECTION_MOVES else {}),
                         **(move_facts(option, target_id, partner, foes, wide_guard, immunities,
-                                      gravity=gravity, attacker=active, terrain=terrain)
+                                      gravity=gravity, attacker=active, terrain=terrain, weather=weather)
                            if matchup_facts else {}),
                         **(_switch_facts(option, slot.get("active"), foes, gravity=gravity) if matchup_facts else {}),
                     },
@@ -809,7 +809,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
         if not ally.get("species") or ally.get("fainted") or not isinstance(hp, (int, float)) or hp <= 0:
             return None
         # Keep the foes in the estimate so the spread damage modifier matches this board.
-        facts = move_facts(option, 1, None, [ally, *foes], False, gravity=gravity, attacker=attacker, terrain=terrain)
+        facts = move_facts(option, 1, None, [ally, *foes], False, gravity=gravity, attacker=attacker,
+                           terrain=terrain, weather=weather)
         if (hits := facts.get("foe_matchups")) and hits[0]["position"] == 1:
             damage = hits[0].get("rough_damage_hp_fraction")
             if damage and damage[1] > 0:
@@ -834,7 +835,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
 
     projected_speeds = foe_speeds
     projection = (prepare_projection(slots, foes, threat_evidence, cards, own_speeds, projected_speeds,
-                                     active_setup, trick_room, gravity, terrain)
+                                     active_setup, trick_room, gravity, terrain, weather)
                   if project_replies and matchup_facts else None)
 
     def endangered_partner(ids):
@@ -1123,7 +1124,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                                  for name in sorted(reserve_names) if (card := preset_card(name, cards)).get("species")]
         search_results = battle_search(
             slots, foes, scored_pairs, cards, [*own_speeds, *projected_speeds, None, None][:4],
-            terrain=terrain, gravity=gravity, room=trick_room, screens=active_setup, wide_guard=wide_guard,
+            terrain=terrain, gravity=gravity, room=trick_room, weather=weather, screens=active_setup, wide_guard=wide_guard,
             foe_moves=shown_moves, foe_last={i: last_moves.get(p) for i, p in enumerate(foe_positions)},
             foe_protection=protect_chance, reserves=hypothetical_reserves,
             replay_priors=replay_priors, phase=replay_phase,

@@ -5,12 +5,13 @@ ICML 2025). Transitions use Allspark's damage model and observable battle state.
 """
 
 from itertools import product
+from math import ceil, floor
 
 from examples.llm.pokemon_learning import BOOST_STAT
 from examples.llm.pokemon_lineup import DRAFT_DATA
-from examples.llm.pokemon_matchups import (ALLY_SPREAD, FOE_SPREAD, estimated_speed, move_facts,
-                                          positive_priority, priority_blocked, speed_control_changes,
-                                          stage_multiplier, status_blocked)
+from examples.llm.pokemon_matchups import (ALLY_SPREAD, FOE_SPREAD, RECOIL, WEATHER_SPEED, contact_hp_fraction,
+                                          estimated_speed, grounded, move_facts, positive_priority, priority_blocked,
+                                          speed_control_changes, stage_multiplier, status_blocked)
 from examples.llm.pokemon_presets import preset_card, preset_move_names, species_id
 from examples.llm.pokemon_projection import acts_first, combatant
 from examples.llm.pokemon_replay_priors import replay_weight
@@ -25,6 +26,12 @@ REPLAY_REPLIES = set(DRAFT_DATA["moves"]) | PROTECT | REDIRECT | DISABLE | {"wid
 PASS = {"type": "pass"}
 MAX_CANDIDATES = 10
 CHOICE_ITEMS = {"choiceband", "choicespecs", "choicescarf"}
+CONTACT_MOVES = frozenset(DRAFT_DATA["contact_moves"])
+ENTRY_WEATHER = {"drizzle": "rain", "drought": "sun", "sandstream": "sandstorm", "snowwarning": "snow"}
+ENTRY_TERRAIN = {"electricsurge": "electricterrain", "grassysurge": "grassyterrain",
+                 "mistysurge": "mistyterrain", "psychicsurge": "psychicterrain"}
+INTIMIDATE_IMMUNE = {"clearbody", "fullmetalbody", "hypercutter", "innerfocus", "oblivious", "owntempo",
+                    "scrappy", "whitesmoke"}
 
 
 def _identity(mon, field):
@@ -49,7 +56,15 @@ def move_priority(action, mon, terrain, gravity):
     ))
 
 
-def _chance(action):
+def _chance(action, weather=None):
+    move = action.get("move_id")
+    if move in {"thunder", "hurricane"}:
+        if weather == "rain":
+            return 1.
+        if weather == "sun":
+            return .5
+    if move == "blizzard" and weather == "snow":
+        return 1.
     accuracy = action.get("accuracy")
     if type(accuracy) not in (float, int) or accuracy <= 0:
         return 1.
@@ -73,19 +88,93 @@ def _spread(action):
     }
 
 
-def _damage(action, mon, targets, target, terrain, gravity, wide_guard=False, *, low_rolls=None):
-    facts = move_facts(action, target, None, targets, wide_guard, attacker=mon, terrain=terrain, gravity=gravity)
+def _spread_on_field(action, attacker, terrain, gravity):
+    return _spread(action) or (action.get("move_id") == "expandingforce"
+                               and terrain == "psychicterrain" and grounded(attacker, gravity) is True)
+
+
+def _damage(action, mon, targets, target, terrain, gravity, wide_guard=False, *, low_rolls=None, weather=None):
+    facts = move_facts(action, target, None, targets, wide_guard, attacker=mon, terrain=terrain, gravity=gravity,
+                       weather=weather)
     if facts.get("opponent_wide_guard"):
         return ()
     hits = []
+    accuracy = _chance(action, weather)
     for entry in facts.get("foe_matchups", ()):
         lo, hi = entry.get("rough_damage_hp_fraction", (0., 0.))
         position = entry["position"] - 1
-        accuracy = _chance(action)
         hits.append((position, (lo + hi) * .5 * accuracy, entry.get("can_flinch")))
         if low_rolls is not None and accuracy >= .8:
             low_rolls[position] = lo
     return hits
+
+
+def _max_hp(mon):
+    return mon.get("max_hp") or (mon.get("stats") or {}).get("hp")
+
+
+def _intimidate(board, source):
+    def affect(index, reflecting=False):
+        mon = board[index]
+        ability = _identity(mon, "ability")
+        if (not _health(mon) or ability in INTIMIDATE_IMMUNE or _identity(mon, "item") == "clearamulet"
+                or mon.get("substitute")):
+            return
+        stages = mon["stat_stages"]
+        attack = stages.get("atk", 0)
+        if ability == "mirrorarmor":
+            if not reflecting and attack > -6:
+                affect(source, True)
+        elif ability in {"contrary", "guarddog"}:
+            stages["atk"] = min(6, attack + 1)
+        elif attack > -6:
+            stages["atk"] = max(-6, attack - (2 if ability == "simple" else 1))
+            if ability == "defiant":
+                stages["atk"] = min(6, stages["atk"] + 2)
+            elif ability == "competitive":
+                stages["spa"] = min(6, stages.get("spa", 0) + 2)
+
+    for index in range(2 * (1 - source // 2), 2 * (1 - source // 2) + 2):
+        affect(index)
+
+
+def _switch_board(board, actions, speeds, room, weather, terrain):
+    speeds = list(speeds)
+    order = sorted((i for i, action in enumerate(actions) if action["type"] == "switch"),
+                   key=lambda i: (speeds[i] or 0) * (1 if room else -1))
+    original_weather = weather
+    for i in order:
+        action = actions[i]
+        mon = action["combatant"]
+        board[i] = {**mon, "stat_stages": {}}
+        speeds[i] = action.get("speed_on_entry") or mon.get("speed_on_entry") or estimated_speed(
+            mon, mon, DRAFT_DATA["base_speed"].get(_identity(mon, "species")), {}, False, original_weather,
+        )
+        ability = _identity(mon, "ability")
+        weather = ENTRY_WEATHER.get(ability, weather)
+        terrain = ENTRY_TERRAIN.get(ability, terrain)
+        if ability == "intimidate":
+            _intimidate(board, i)
+    if weather != original_weather or order:
+        if any(_health(mon) and _identity(mon, "ability") in {"cloudnine", "airlock"} for mon in board):
+            weather = None
+        for i, (mon, speed) in enumerate(zip(board, speeds)):
+            if speed and (boost := WEATHER_SPEED.get(_identity(mon, "ability"))):
+                if weather == boost and original_weather != boost:
+                    speeds[i] *= 2
+                elif original_weather == boost and weather != boost:
+                    speeds[i] //= 2
+    return board, speeds, weather, terrain
+
+
+def _contact_loss(move, attacker, target):
+    fraction = contact_hp_fraction(move, attacker, target)
+    max_hp = _max_hp(attacker)
+    if fraction and max_hp:
+        # The item and ability trigger separately, with separate HP rounding.
+        helmet = 1 / 6 if _identity(target, "item") == "rockyhelmet" else 0.
+        return sum(max(1, floor(part * max_hp)) for part in (helmet, fraction - helmet) if part > .001) / max_hp
+    return fraction
 
 
 def _immune_target(action, attacker, foes, position, terrain, gravity):
@@ -167,7 +256,7 @@ def _targeted_switch_replies(actions, allies, enemies, reserves, lines, terrain,
                     yield (switch, partner) if i == 0 else (partner, switch)
 
 
-def _switch_coverage_pair(ranked, primary, slots, allies, enemies, position, reserve, terrain, gravity, wide_guard):
+def _switch_coverage_pair(ranked, primary, slots, allies, enemies, position, reserve, terrain, gravity, wide_guard, weather):
     """Find a pair that pressures the threatened slot whether it stays or switches."""
     targets = list(enemies)
     foe = targets[position]
@@ -191,7 +280,7 @@ def _switch_coverage_pair(ranked, primary, slots, allies, enemies, position, res
                     incoming and action.get("move_id") == "suckerpunch"
                 ):
                     cache[key] = sum(dmg for pos, dmg, _ in _damage(
-                        action, allies[i], board, target, terrain, gravity, wide_guard,
+                        action, allies[i], board, target, terrain, gravity, wide_guard, weather=weather,
                     ) if pos == position)
                 else:
                     cache[key] = 0.
@@ -223,7 +312,8 @@ def _switch_coverage_pair(ranked, primary, slots, allies, enemies, position, res
     return max(candidates, key=lambda entry: entry[0])[1] if candidates else None
 
 
-def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_success, last_move, priors=None, phase="later"):
+def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_success, last_move, priors=None,
+                      phase="later", *, weather=None):
     if not _health(foe):
         return [PASS]
     by_target = {}
@@ -234,9 +324,11 @@ def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_su
         if move == "fakeout" and not foe.get("fresh_entry"):
             continue
         if action["category"] in {"physical", "special"}:
-            targets = [0] if _spread(action) else [i for i, ally in enumerate(allies, 1) if _health(ally)]
+            targets = [0] if _spread_on_field(action, foe, terrain, gravity) else [
+                i for i, ally in enumerate(allies, 1) if _health(ally)
+            ]
             for target in targets:
-                damage = sum(hit for _, hit, _ in _damage(action, foe, allies, target, terrain, gravity))
+                damage = sum(hit for _, hit, _ in _damage(action, foe, allies, target, terrain, gravity, weather=weather))
                 # Retain tied targeted alternatives so coordinated double-targets remain possible.
                 weight = damage + .12 * (move == "fakeout") + .02 * (move == last_move)
                 if priors:
@@ -266,7 +358,7 @@ def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_su
                     for name in map(species_id, preset_move_names(ally)) if name in DRAFT_DATA["moves"]]
 
         def danger(reserve):
-            return max((sum(dmg for _, dmg, _ in _damage(attack, ally, [reserve], 1, terrain, gravity))
+            return max((sum(dmg for _, dmg, _ in _damage(attack, ally, [reserve], 1, terrain, gravity, weather=weather))
                         for attack, ally in incoming), default=0.)
 
         reserve = min(reserves, key=danger)
@@ -275,15 +367,11 @@ def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_su
 
 
 def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gravity, screens, foe_wide_guard,
-              *, track_targets=False, early_kos=None):
+              *, track_targets=False, early_kos=None, weather=None):
     actions = (*our_actions, *foe_actions)
-    board = [*ours, *theirs]
-    speeds = list(speeds)
-    for i, action in enumerate(actions):
-        if action["type"] == "switch":
-            board[i] = action["combatant"]
-            speeds[i] = action.get("speed_on_entry") or board[i].get("speed_on_entry")
-    board = [{**mon, "stat_stages": dict(mon.get("stat_stages", {}))} for mon in board]
+    board = [{**mon, "stat_stages": dict(mon.get("stat_stages", {}))} for mon in (*ours, *theirs)]
+    if any(action["type"] == "switch" for action in actions):
+        board, speeds, weather, terrain = _switch_board(board, actions, speeds, room, weather, terrain)
     hp = [_health(mon) for mon in board]
     starting_hp = hp.copy()
     damage_before_action = [0., 0.]
@@ -358,7 +446,8 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
         target_index = offset + target - 1 if target in (1, 2) else None
         original_target = target_index
         retargeted = False
-        if target_index is not None and not _spread(action):
+        spread = _spread_on_field(action, mon, terrain, gravity)
+        if target_index is not None and not spread:
             redirected = redirect.get(1 - side)
             ignores_powder = ("grass" in (mon.get("types") or ()) or _identity(mon, "ability") == "overcoat"
                               or _identity(mon, "item") == "safetygoggles")
@@ -377,16 +466,16 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
                                              board[target_index], targets, terrain, gravity, mon)):
                 disabled.add(target_index)
                 sleep = move in {"spore", "sleeppowder", "hypnosis"}
-                if sleep and _chance(action) == 1 and target_index not in protected:
+                if sleep and _chance(action, weather) == 1 and target_index not in protected:
                     blocked.add(target_index)
-                tempo += sign * (.22 if sleep else .12) * _chance(action)
+                tempo += sign * (.22 if sleep else .12) * _chance(action, weather)
             continue
         if move == "suckerpunch" and (target_index not in turns or actions[target_index].get("category") not in {"physical", "special"}):
             continue
         if action.get("category") not in {"physical", "special"}:
             continue
         if (track_targets and side == 0 and target_index is not None and hp[target_index] > 0
-                and not _spread(action) and (retargeted or actions[target_index]["type"] == "switch")
+                and not spread and (retargeted or actions[target_index]["type"] == "switch")
                 and _immune_target(action, mon, targets, target, terrain, gravity)):
             cause = "retarget" if retargeted else "switch"
             target_failures.append((cause, i, board[target_index]["species"]))
@@ -398,36 +487,59 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
         if (stat := action.get("damage_stat")) and move != "foulplay":
             # Re-evaluate the relevant stage after any preceding action, including Stamina and Body Press.
             action = {**action, "attack_stage_multiplier": stage_multiplier(mon["stat_stages"].get(stat, 0))}
-        unshielded = move in DRAFT_DATA["contact_moves"] and _identity(mon, "ability") == "unseenfist"
+        contact = move in CONTACT_MOVES or action.get("makes_contact")
+        unshielded = contact and _identity(mon, "ability") == "unseenfist"
         screen = "reflect" if action["category"] == "physical" else "lightscreen"
         dealt_damage = False
+        recoil_damage = 0.
+        recoil = RECOIL.get(move, 0.)
         low_rolls = {} if early_kos is not None and side == 0 else None
         for position, damage, flinch in _damage(action, mon, targets, target, terrain, gravity,
-                                               1 - side in guarding, low_rolls=low_rolls):
+                                               1 - side in guarding, low_rolls=low_rolls, weather=weather):
+            if hp[i] <= 0:
+                break
             j = offset + position
-            multiplier = (1 if unshielded else 1 - protected.get(j, 0)) * (1.5 if i in helping else 1)
+            exposed = 1 if unshielded else 1 - protected.get(j, 0)
+            multiplier = exposed * (1.5 if i in helping else 1)
             if screen in side_screens[1 - side] or "auroraveil" in side_screens[1 - side]:
                 multiplier *= 2 / 3
             damage *= multiplier
-            hp[j] = max(0., hp[j] - damage)
+            landed = 3 if move == "surgingstrikes" else 1
+            if contact and damage > 0 and hp[j] > 0:
+                contact_cost = _contact_loss(move, mon, board[j]) * exposed * _chance(action, weather)
+                landed = min(landed, ceil(hp[j] * landed / damage))
+                if contact_cost > 0:
+                    # A contact KO can end Surging Strikes before all three hits land.
+                    landed = min(landed, max(1, ceil((hp[i] - 1e-12) / contact_cost)))
+                    hp[i] = max(0., hp[i] - landed * contact_cost)
+            landed_fraction = landed / 3 if move == "surgingstrikes" else 1
+            damage *= landed_fraction
+            actual = min(hp[j], damage)
+            if recoil and actual > 0:
+                recoil_damage += actual * (_max_hp(board[j]) or 0)
+            hp[j] -= actual
             dealt_damage |= damage > 0
             if low_rolls is not None and j in turns:
-                damage_before_action[position] += low_rolls.get(position, 0) * multiplier
+                damage_before_action[position] += low_rolls.get(position, 0) * multiplier * landed_fraction
                 if hp[j] == 0 and damage_before_action[position] >= starting_hp[j]:
                     early_kos.add(position)
             if damage > 0 and hp[j] > 0 and _identity(board[j], "ability") == "stamina":
                 stages = board[j]["stat_stages"]
-                stages["def"] = min(6, stages.get("def", 0) + (3 if move == "surgingstrikes" else 1))
+                stages["def"] = min(6, stages.get("def", 0) + landed)
             if flinch and damage > 0 and move == "fakeout":
                 blocked.add(j)
-        if (move in ALLY_SPREAD or action.get("target_type") == "allAdjacent") and hp[i ^ 1] > 0:
+        if (move in ALLY_SPREAD or action.get("target_type") == "allAdjacent") and hp[i ^ 1] > 0 and hp[i] > 0:
             j = i ^ 1
             ally = {**board[j], "current_hp_fraction": hp[j]}
-            hits = _damage(action, mon, [ally, targets[0]], 1, terrain, gravity)
+            hits = _damage(action, mon, [ally, targets[0]], 1, terrain, gravity, weather=weather)
             damage = next((amount for pos, amount, _ in hits if pos == 0), 0.)
             hp[j] = max(0., hp[j] - damage * (1 - protected.get(j, 0)))
         if dealt_damage:
-            hp[i] = max(0., hp[i] - action.get("estimated_recoil_hp_fraction", 0))
+            if recoil and hp[i] > 0 and _identity(mon, "ability") not in {"rockhead", "magicguard"}:
+                if recoil_damage > 0 and (max_hp := _max_hp(mon)):
+                    hp[i] = max(0., hp[i] - max(1, floor(.5 + recoil_damage * recoil)) / max_hp)
+                elif action.get("estimated_recoil_hp_fraction"):
+                    hp[i] = max(0., hp[i] - action["estimated_recoil_hp_fraction"])
             for stat, drop in action.get("usual_self_drops", {}).items():
                 stages = mon["stat_stages"]
                 stages[stat] = max(-6, stages.get(stat, 0) + drop)
@@ -439,6 +551,14 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
                 hp[i] = max(0., hp[i] - 1 / 16)
             elif status in {"psn", "poison", "tox", "toxic"}:
                 hp[i] = max(0., hp[i] - (1 / 8 if status in {"psn", "poison"} else 1 / 16))
+            if weather == "sandstorm" and _identity(mon, "ability") not in {
+                "magicguard", "overcoat", "sandforce", "sandrush", "sandveil",
+            } and _identity(mon, "item") != "safetygoggles":
+                types = (mon.get("tera_type"),) if mon.get("is_terastallized") else mon.get("types") or ()
+                if not {"rock", "ground", "steel"}.intersection(t.lower() for t in types if isinstance(t, str)):
+                    hp[i] = max(0., hp[i] - 1 / 16)
+            if terrain == "grassyterrain" and hp[i] > 0 and grounded(mon, gravity) is True:
+                hp[i] = min(1., hp[i] + 1 / 16)
             if _identity(mon, "item") == "leftovers" and hp[i] > 0:
                 hp[i] = min(1., hp[i] + 1 / 16)
     losses = [sum(starting_hp[i] - hp[i] + 1.25 * (starting_hp[i] > 0 and hp[i] <= 0) for i in slots)
@@ -448,24 +568,18 @@ def _forecast(ours, theirs, our_actions, foe_actions, speeds, room, terrain, gra
     ):
         # Blocking damage has limited value when the turn creates no attack, switch, or setup.
         tempo -= .22
-    return losses[1] - losses[0] + tempo, hp, board, field_room, field_speed, applied_speed, target_failures
+    return losses[1] - losses[0] + tempo, hp, board, field_room, field_speed, applied_speed, target_failures, (weather, terrain, speeds)
 
 
-def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, screens, own_reserves=()):
-    _, hp, board, room, winds, _, _ = forecast
+def _next_turn_value(forecast, first_actions, cards, gravity, screens, own_reserves=()):
+    _, hp, board, room, winds, _, _, (weather, terrain, speeds) = forecast
     if (not any(hp[:2]) or not any(hp[2:]) or any(_health(mon) > 0 and after <= 0 for mon, after in zip(board, hp))
             or any(a.get("move_id") in DISABLE | {"reflect", "lightscreen", "auroraveil"} for a in first_actions)):
         # Forced replacements and newly inflicted status require a fresh server observation.
         return None
     mons = [{**mon, "current_hp_fraction": hp[i], "fresh_entry": first_actions[i]["type"] == "switch"}
             for i, mon in enumerate(board)]
-    future_speeds = [
-        first_actions[i].get("speed_on_entry") or mon.get("speed_on_entry") or
-        estimated_speed(mon, preset_card(mon["species"], cards), DRAFT_DATA["base_speed"].get(_identity(mon, "species")), {}, False)
-        if first_actions[i]["type"] == "switch" else speeds[i]
-        for i, mon in enumerate(mons)
-    ]
-    future_speeds = [(s or 0) * (2 if winds[i // 2] else 1) for i, s in enumerate(future_speeds)]
+    future_speeds = [(s or 0) * (2 if winds[i // 2] else 1) for i, s in enumerate(speeds)]
     active_names = {_identity(mon, "species") for mon in mons[:2]}
 
     def options(side):
@@ -483,9 +597,10 @@ def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, s
             protect_chance = 1. if previous.get("move_id") not in PROTECT else min(
                 1 / 3, previous.get("consecutive_protection_success_at_most", 1.) / 3
             )
-            options = _opponent_options(mon, foes, known, (), terrain, gravity, protect_chance, previous.get("move_id"))
+            options = _opponent_options(mon, foes, known, (), terrain, gravity, protect_chance,
+                                        previous.get("move_id"), weather=weather)
             pressure = [(sum(min(amount, _health(foes[j])) for j, amount, _ in
-                             _damage(action, mon, foes, action.get("target_position"), terrain, gravity)), action)
+                             _damage(action, mon, foes, action.get("target_position"), terrain, gravity, weather=weather)), action)
                         for action in options]
             pressure.sort(key=lambda row: row[0], reverse=True)
             candidate = [row[1] for row in pressure[:2]]
@@ -509,7 +624,7 @@ def _next_turn_value(forecast, first_actions, cards, speeds, terrain, gravity, s
 
     own, enemy = options(0), options(1)
     return max(min(_forecast(mons[:2], mons[2:], ours, theirs, future_speeds, room, terrain, gravity,
-                             screens, False)[0] for theirs in enemy) for ours in own)
+                             screens, False, weather=weather)[0] for theirs in enemy) for ours in own)
 
 
 def _switch_evidence(forecasts, weights, early_kos, enemies):
@@ -559,7 +674,7 @@ def _prefer_stay_in_ko(table):
             return
 
 
-def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=False, room=False,
+def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=False, room=False, weather=None,
                   screens=(), wide_guard=False, foe_moves=None, foe_last=None, foe_protection=None, reserves=(),
                   replay_priors=None, phase="later", hypothetical_moves=None):
     """Compare a bounded set of legal pairs against coordinated foe replies."""
@@ -576,7 +691,8 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
         known = (set(map(species_id, preset_card(name, cards)["moves"])) | (foe_moves or {}).get(name, set())
                  | set(map(species_id, preset_move_names(mon))) | set((hypothetical_moves or {}).get(name, ())))
         lines.append(_opponent_options(mon, allies, known, reserves, terrain, gravity,
-                                       (foe_protection or {}).get(i, 1.), (foe_last or {}).get(i), replay_priors, phase))
+                                       (foe_protection or {}).get(i, 1.), (foe_last or {}).get(i), replay_priors, phase,
+                                       weather=weather))
     branches = [pair for pair in product(*lines) if not (pair[0]["type"] == pair[1]["type"] == "switch"
                 and pair[0]["species"] == pair[1]["species"])]
     if not branches or all(a["type"] == "pass" for pair in branches for a in pair):
@@ -631,7 +747,8 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
             if i in checked_positions:
                 continue
             reserve = replies[0][i]["combatant"]
-            coverage = _switch_coverage_pair(ranked, row, slots, allies, enemies, i, reserve, terrain, gravity, wide_guard)
+            coverage = _switch_coverage_pair(ranked, row, slots, allies, enemies, i, reserve, terrain, gravity,
+                                             wide_guard, weather)
             if coverage is None:
                 continue
             checked_positions.add(i)
@@ -661,7 +778,8 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
             kos = set()
             score = _forecast(allies, enemies, our_actions, branch, speeds, room, terrain, gravity, screens,
                               wide_guard, track_targets=True,
-                              early_kos=kos if reserves and all(a["type"] != "switch" for a in branch) else None)
+                              early_kos=kos if reserves and all(a["type"] != "switch" for a in branch) else None,
+                              weather=weather)
             forecasts.append((score, branch))
             early_kos.append(kos)
         worst_paths = sorted(forecasts, key=lambda item: item[0][0])[:2]
@@ -674,13 +792,13 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
                 [action for action in slot["options"] if action["type"] == "switch" and action.get("species") in beneficiaries]
                 for slot in slots
             ] if beneficiaries else ()
-            future = _next_turn_value(forecast, (*our_actions, *branch), cards, speeds, terrain, gravity, screens, own_reserves)
+            future = _next_turn_value(forecast, (*our_actions, *branch), cards, gravity, screens, own_reserves)
             setup_delta = None
             if future is not None and any(side == 0 for side, _ in steps):
-                score, hp, board, next_room, winds, _, _ = forecast
+                score, hp, board, next_room, winds, _, _, field = forecast
                 without = (score, hp, board, not next_room if (0, "trickroom") in steps else next_room,
-                           [False if (0, "tailwind") in steps else winds[0], winds[1]], steps, [])
-                baseline = _next_turn_value(without, (*our_actions, *branch), cards, speeds, terrain, gravity, screens, own_reserves)
+                           [False if (0, "tailwind") in steps else winds[0], winds[1]], steps, [], field)
+                baseline = _next_turn_value(without, (*our_actions, *branch), cards, gravity, screens, own_reserves)
                 if baseline is not None:
                     setup_delta = future - baseline
             # Discount uncertainty on the second turn and keep it below the value of an immediate KO.
@@ -690,7 +808,10 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
         average = sum(branch[0][0] * weight for branch, weight in zip(forecasts, reply_weights)) / weight_total
         risks = sorted({failure for forecast_row, _ in forecasts for failure in forecast_row[6]})
         coverage = coverage_pairs.get((row["slot_0"], row["slot_1"]))
+        next_weather, next_terrain, _ = forecast[7]
         table.append({"slot_0": row["slot_0"], "slot_1": row["slot_1"], "worst": round(worst, 3), "average": round(average, 3),
+                      **({"field_after_worst_reply": {"weather": next_weather, "terrain": next_terrain}}
+                         if (next_weather, next_terrain) != (weather, terrain) else {}),
                       **({"switch_projection": _switch_evidence(forecasts, reply_weights, early_kos, enemies)}
                          if reserves else {}),
                       **({"immune_switch_coverage": coverage} if coverage else {}),
