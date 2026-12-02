@@ -8,7 +8,7 @@ from pathlib import Path
 
 from examples.llm.pokemon_guide import COMP_IDS, CORES, COUNTERS, FLEX, REQUIRED_MEMBERS, DENIAL_CORES, TRICK_ROOM_COMPS, can_field_comp, counter_situation, execution_comp, scripted_leads, viable_comps
 from examples.llm.pokemon_guide import TIER_POINTS, draft_tier
-from examples.llm.pokemon_presets import LivePresetCards, fits_speed_plan, preset_card, preset_move_names, species_id, speed_plan, trick_room_setters
+from examples.llm.pokemon_presets import LivePresetCards, TRICK_ROOM_ATTACKERS, fits_speed_plan, preset_card, preset_move_names, species_id, speed_plan, speed_setup, trick_room_setters
 from examples.llm.pokemon_replay_priors import replay_leads
 from examples.llm.pokemon_turn_outcomes import support_outcomes
 from examples.llm.pokemon_learning import completed_records, match_learning_report
@@ -617,7 +617,63 @@ class PracticeLineup:
         return {"counters": sorted(threats & PSYSPAM_LEAD_COUNTERS), "unsafe_setup": unsafe_setup,
                 "hatterene_damage_upper": round(setter, 2), "indeedee_damage_upper": round(redirector, 2)}
 
-    def choose(self, roster, observation, seat=None, agent_id=None, *, lead_pool=None, speed_mode=None, composition=None):
+    def choose_preview(self, roster, observation, seat=None, agent_id=None, *, preferred_speed=None):
+        from examples.llm.pokemon_hybrids import select_hybrid
+
+        opponent = self._opponent_ids(observation, seat, agent_id) or self.seen_opponent
+        preferred_speed = preferred_speed or speed_plan(roster, self.cards)
+        presets = {species_id(name): preset_card(name, self.cards) for name in roster}
+        speeds = {name: speed_setup(presets[name]["moves"]) for name in presets}
+        sun_torkoal = species_id(presets.get("torkoal", {}).get("ability") or "") == "drought"
+        fours = list(combinations(roster, 4))
+        speed_fours = defaultdict(list)
+        comp_fours = defaultdict(lambda: defaultdict(list))
+        for four in fours:
+            names = set(map(species_id, four))
+            moves = set.union(set(), *(speeds[name] for name in names))
+            for mode in ("tailwind", "trickroom") if moves else (None,):
+                if mode is not None and (mode not in moves or any(speeds[name] and mode not in speeds[name] for name in names)):
+                    continue
+                blocked = names & TRICK_ROOM_ATTACKERS if mode == "tailwind" else set()
+                if not blocked:
+                    speed_fours[mode].append(four)
+                for comp in CORES:
+                    sun_setter = comp == "COMP-06" and blocked == {"torkoal"} and sun_torkoal
+                    if (not blocked or sun_setter) and can_field_comp(comp, names, self.cards, speed_mode=mode):
+                        comp_fours[comp][mode].append(four)
+
+        committed = self.draft_composition
+        hybrid = select_hybrid(roster, opponent, self.cards, committed)
+        if hybrid and (committed not in comp_fours or (
+            hybrid["composition"] == committed
+            and any(set(four) == set(hybrid["bring"]) for four in comp_fours[committed].get(hybrid["speed_plan"], ()))
+        )):
+            mode = hybrid["speed_plan"] or "balanced"
+            comp = hybrid["composition"]
+            decision = {"type": "select_lineup", "bring": hybrid["bring"], "leads": hybrid["leads"]}
+            self.lead_reason = {"composition": comp, "hybrid": hybrid["id"],
+                                "reason": f"Use {hybrid['id']} mode {hybrid['mode']}."}
+            return decision, [tuple(hybrid["bring"])], mode, comp, hybrid
+
+        roster_ids = set(map(species_id, roster))
+        inferred = [key for key, modes in comp_fours.items()
+                    if preferred_speed in modes or preferred_speed not in speed_fours]
+        comp = committed if committed in comp_fours else max(
+            inferred, key=lambda key: (len(roster_ids & CORES[key]), len(roster_ids & FLEX[key])), default=None,
+        )
+        options = comp_fours[comp] if comp else speed_fours
+        mode = preferred_speed if preferred_speed in options or not options else max(options, key=lambda key: len(options[key]))
+        # A restricted roster can make a mixed four unavoidable. Keep a legal fallback and one speed plan.
+        permitted = options.get(mode) or fours
+        eligible = [name for name in roster if any(name in four for four in permitted)]
+        decision = self.choose(eligible, observation, seat, agent_id, speed_mode=mode, composition=comp,
+                               bring_options=permitted)
+        if comp:
+            self.lead_reason["reason"] += f" Keep a complete bring-four for {comp}."
+        return decision, permitted, mode, comp, None
+
+    def choose(self, roster, observation, seat=None, agent_id=None, *, lead_pool=None, speed_mode=None,
+               composition=None, bring_options=None):
         opponent_ids = self._opponent_ids(observation, seat, agent_id) or self.seen_opponent
         predicted = max(
             (pair for pair in self.openings if set(pair) <= opponent_ids),
@@ -665,7 +721,9 @@ class PracticeLineup:
                 for main, support in ((first, second), (second, first))
             )
 
-        pairs = list(combinations(lead_pool if lead_pool is not None else roster, 2))
+        allowed_fours = [set(four) for four in bring_options] if bring_options is not None else None
+        pairs = [pair for pair in combinations(lead_pool if lead_pool is not None else roster, 2)
+                 if allowed_fours is None or any(set(pair) <= four for four in allowed_fours)]
         scores = {pair: score(pair) for pair in pairs}
         initial = max(pairs, key=scores.__getitem__)
         leads = list(initial)
@@ -729,8 +787,13 @@ class PracticeLineup:
 
         setters = set(trick_room_setters(roster, self.cards)) if comp in TRICK_ROOM_COMPS else set()
         needs_setter = bool(setters) and not setters.intersection(leads)
-        reserves.sort(key=lambda name: (species_id(name) in required, needs_setter and name in setters,
-                                        reserve_score(name)), reverse=True)
+        reserve_ranks = {name: (species_id(name) in required, needs_setter and name in setters, reserve_score(name))
+                         for name in reserves}
+        reserves.sort(key=reserve_ranks.__getitem__, reverse=True)
+        if allowed_fours is not None:
+            lead_set = set(leads)
+            backs = ([name for name in reserves if name in four] for four in allowed_fours if lead_set <= four)
+            reserves = max(backs, key=lambda back: tuple(map(reserve_ranks.__getitem__, back)))
         bring = leads + reserves[:2]
         comp = composition or execution_comp({species_id(name) for name in bring}, self.cards, speed_mode=speed_mode)
         self.lead_reason["composition"] = comp

@@ -226,6 +226,7 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
     decisions = []
     terminal_events = []
     selected_team = []
+    selected_plan = {}
 
     def select(state, context, default, choice=None):
         return choose_override(state, context, default, choice) if choose_override else (default, None)
@@ -237,10 +238,15 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
         if action is not None and action.action_id == "select_lineup":
             template = _template(action, "select_lineup")
             _select_lineup(template)
-            decision = lineup.choose(template["roster"], observation, context.seat_position, context.agent_id)
+            decision, _, mode, comp, hybrid = lineup.choose_preview(
+                template["roster"], observation, context.seat_position, context.agent_id,
+            )
             decision, source = select(state, context, decision)
+            selected_plan.clear()
             if source:
                 lineup.drafted = {species_id(name) for name in template["roster"]}
+            else:
+                selected_plan.update(committed_speed=mode, committed_composition=comp, hybrid_plan=hybrid)
             selected_team[:] = decision["bring"]
             decisions.append({"phase": "team_preview", "action": decision, "lead_evidence": lineup.lead_reason,
                               **({"decision_source": source} if source else {}),
@@ -275,7 +281,7 @@ def create_practice_agent(*, memory_directory=None, evaluation_label=None, proje
         choice = numbered_doubles_choice(action, state, seat_position=context.seat_position, cards=lineup.cards,
                                          battle_policy=battle_policy, audit=audit, project_replies=project_replies,
                                          battle_lookahead=battle_lookahead, replay_priors=replay_priors, team=selected_team,
-                                         opponent_roster=lineup.seen_opponent)
+                                         opponent_roster=lineup.seen_opponent, **selected_plan)
         for slot in choice.prompt["slots"]:
             active = slot.get("active") or {}
             if active.get("species") and active.get("types") and not active.get("is_terastallized"):

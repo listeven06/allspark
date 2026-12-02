@@ -1133,6 +1133,30 @@ def test_preview_retries_a_lineup_with_opposing_speed_setup():
     assert "preserve the trickroom speed plan" in provider.calls[1]["messages"][-1]["content"]
 
 
+@pytest.mark.parametrize(("roster", "commitment", "sun_partner"), [
+    (["Torkoal", "Sneasler", "Rillaboom", "Lucario", "Gholdengo", "Great Tusk"], None, "Great Tusk"),
+    (["Chi-Yu", "Basculegion", "Torkoal", "Incineroar", "Chien-Pao", "Dragonite"], "COMP-06", "Chi-Yu"),
+])
+def test_preview_preserves_a_complete_sun_lineup(roster, commitment, sun_partner):
+    from examples.llm.pokemon_lineup import PracticeLineup
+
+    template = _lineup()
+    template["input"]["action"]["roster"] = roster
+    provider = FakeProvider()
+    lineup = PracticeLineup(None)
+    lineup.draft_composition = commitment
+    agent = _agent(provider, pokemon_lineup=lineup)
+    choice = agent._action_choice(_state(template, phase="team_preview"), POKEMON)
+    bring = choice.fallback()["bring"]
+
+    assert choice.prompt["composition_playbook"][0]["id"] == "COMP-06"
+    assert {"Torkoal", sun_partner} <= set(bring)
+    assert all({"Torkoal", sun_partner} <= set(four) for four in choice.prompt["composition_lineups"])
+    invalid = [name for name in roster if name != sun_partner][:4]
+    with pytest.raises(InvalidChoice, match="playable lineup for COMP-06"):
+        choice.build(_answer(bring=invalid, leads=invalid[:2], trick_room_setter=""))
+
+
 def test_joint_turn_rejects_conflicting_speed_setup_and_keeps_a_legal_fallback():
     from examples.pokemon_llm_agent import numbered_doubles_choice
 
@@ -1400,7 +1424,7 @@ def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_pat
     monkeypatch.setenv("ALLSPARK_DECISION_LOG_DIR", str(tmp_path))
     provider = FakeProvider(
         _answer(action_id="draft_pick:vgc-incineroar", preset_move="Fake Out"),
-        _answer(bring=ROSTER[:4], leads=ROSTER[:2], trick_room_setter=""),
+        _answer(bring=[*ROSTER[:3], "Tornadus"], leads=ROSTER[:2], trick_room_setter=""),
         _answer(slot_0=0, slot_1=0),
     )
     monkeypatch.setattr(pokemon_llm_agent, "provider_from_env", lambda: provider)

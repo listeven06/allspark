@@ -65,7 +65,6 @@ import inspect
 from concurrent.futures import Future, TimeoutError as FutureTimeout
 from dataclasses import replace
 from datetime import datetime, timezone
-from itertools import combinations
 import re
 import json
 from threading import Thread
@@ -316,40 +315,19 @@ class LLMAgent:
                            hybrid_plan=self._pokemon_team_plan.get("hybrid"))
         choice = factory(templates[0], state)
         if lineup and context and template_type == "select_lineup":
-            from examples.llm.pokemon_guide import can_field_comp, composition_context, draft_rule_context, guide_context, guide_id
-            from examples.llm.pokemon_hybrids import select_hybrid
+            from examples.llm.pokemon_guide import composition_context, draft_rule_context, guide_context, guide_id
             from examples.llm.pokemon_lineup import fixed_presets
-            from examples.llm.pokemon_presets import fits_speed_plan, preset_card, speed_plan, trick_room_setters
+            from examples.llm.pokemon_presets import trick_room_setters
             roster = choice.prompt["roster"]
             opponent_ids = lineup._opponent_ids(observation, context.seat_position, context.agent_id) or lineup.seen_opponent
-            hybrid = select_hybrid(roster, opponent_ids, lineup.cards, lineup.draft_composition)
-            mode = self._pokemon_team_plan.get("speed_plan") or speed_plan(roster, lineup.cards)
-            if hybrid:
-                mode = hybrid["speed_plan"] or "balanced"
-                compatible = hybrid["bring"]
-            elif mode:
-                compatible = [name for name in roster
-                              if fits_speed_plan(name, preset_card(name, lineup.cards)["moves"], mode)]
-            else:
-                compatible = roster
-            eligible_roster = compatible if len(compatible) >= 4 else roster
-            eligible_leads = hybrid["leads"] if hybrid else compatible if len(compatible) >= 2 else eligible_roster
-            comp = lineup.draft_composition
-            comp_brings = [
-                four for four in combinations(eligible_roster, 4)
-                if len(set(four) & set(eligible_leads)) >= 2
-                and can_field_comp(comp, set(map(guide_id, four)), lineup.cards, speed_mode=mode)
-            ] if comp else []
-            comp = hybrid["composition"] if hybrid else comp if comp_brings else None
+            recommended, bring_options, mode, comp, hybrid = lineup.choose_preview(
+                roster, observation, context.seat_position, context.agent_id,
+                preferred_speed=self._pokemon_team_plan.get("speed_plan"),
+            )
+            allowed_fours = {frozenset(four) for four in bring_options}
+            eligible_roster = [name for name in roster if any(name in four for four in allowed_fours)]
+            eligible_leads = hybrid["leads"] if hybrid else eligible_roster
             setters = trick_room_setters(eligible_roster, lineup.cards) if mode != "tailwind" else []
-            recommended = ({"type": "select_lineup", "bring": hybrid["bring"], "leads": hybrid["leads"]}
-                           if hybrid else lineup.choose(eligible_roster, observation, context.seat_position, context.agent_id,
-                                                        lead_pool=eligible_leads, speed_mode=mode, composition=comp))
-            if not hybrid and comp and not can_field_comp(comp, set(map(guide_id, recommended["bring"])), lineup.cards, speed_mode=mode):
-                four = max(comp_brings, key=lambda option: len(set(option) & set(recommended["bring"])))
-                recommended = lineup.choose(list(four), observation, context.seat_position, context.agent_id,
-                                            lead_pool=[name for name in four if name in eligible_leads],
-                                            speed_mode=mode, composition=comp)
             names = {guide_id(n) for n in roster} | opponent_ids
             lineup.drafted = {guide_id(name) for name in roster}
             lineup.seen_opponent.update(opponent_ids)
@@ -359,28 +337,28 @@ class LLMAgent:
 
             def build_lineup(answer):
                 value = choice.build(answer)
-                if not set(value["bring"]) <= set(eligible_roster) or not set(value["leads"]) <= set(eligible_leads):
-                    raise InvalidChoice(f"Use the listed bring-four and lead options to preserve the {mode} speed plan.")
-                if not hybrid and comp and not can_field_comp(comp, set(map(guide_id, value["bring"])), lineup.cards, speed_mode=mode):
-                    raise InvalidChoice(f"Bring a playable lineup for {comp}. Use one of composition_lineups.")
-                setter = answer.get("trick_room_setter")
+                setter = answer.get("trick_room_setter", "")
                 if setter != "" and (setter not in setters or setter not in value["bring"]):
                     eligible = [name for name in setters if name in value["bring"]]
                     raise InvalidChoice(f"trick_room_setter must be empty or a verified setter in your bring-four: {eligible}")
+                if frozenset(value["bring"]) not in allowed_fours or not set(value["leads"]) <= set(eligible_leads):
+                    if not hybrid and comp:
+                        raise InvalidChoice(f"Bring a playable lineup for {comp}. Use one of composition_lineups.")
+                    raise InvalidChoice(f"Use the listed bring-four and lead options to preserve the {mode or 'balanced'} speed plan.")
                 return value
 
             schema = object_schema({**choice.schema["properties"],
                                     "trick_room_setter": {"type": "string", "enum": ["", *setters]}}, reasoning=False)
             return replace(choice, build=build_lineup, schema=schema, fallback=lambda: recommended, prompt={
                 **choice.prompt, "roster": eligible_roster, "eligible_leads": eligible_leads, "speed_plan": mode,
-                **({"composition_lineups": comp_brings} if comp_brings and not hybrid else {}),
-                "recommended_lineup": recommended, "lead_evidence": {"hybrid": hybrid["id"]} if hybrid else lineup.lead_reason,
+                "composition_lineups": bring_options,
+                "recommended_lineup": recommended, "lead_evidence": lineup.lead_reason,
                 "fixed_presets": fixed_presets(lineup.cards, names),
                 "trick_room_setters": setters,
                 "guide": guide_context(names, "preview"),
                 "draft_fundamentals": draft_rule_context(set(), set(), opponent_ids, preview=True),
-                "composition_playbook": [] if hybrid else composition_context([lineup.lead_reason.get("composition")], names, "preview"),
-                "instructions": "Choose four to bring and two leads from the listed roster. Follow the committed speed plan when present. Use the selected hybrid's verified roles and execution rule if one is in team_plan. Treat its reference opening as conditional on the legal moves, and do not attribute the old Pokémon's moves or abilities to a substitute. If your plan uses your own Trick Room, name a verified setter from the bring-four in trick_room_setter. Otherwise use an empty string. Describe which Pokémon will set Trick Room only in that field. Check lead_evidence for unsafe Psyspam openings and possible double targets. If a Regenerator and Intimidate pairing fits the matchup, bring it with a damage threat and plan who can switch in safely. In reasoning_summary explain the lead matchup and the reserve plan.",
+                "composition_playbook": [] if hybrid else composition_context([comp], names, "preview"),
+                "instructions": "Choose one complete four from composition_lineups, then choose two leads from it. Follow the committed speed plan when present. Use the selected hybrid's verified roles and execution rule if one is in team_plan. Treat its reference opening as conditional on the legal moves, and do not attribute the old Pokémon's moves or abilities to a substitute. If your plan uses your own Trick Room, name a verified setter from the bring-four in trick_room_setter. Otherwise use an empty string. Describe which Pokémon will set Trick Room only in that field. Check lead_evidence for unsafe Psyspam openings and possible double targets. If a Regenerator and Intimidate pairing fits the matchup, bring it with a damage threat and plan who can switch in safely. In reasoning_summary explain the lead matchup and the reserve plan.",
             })
         return choice
 
