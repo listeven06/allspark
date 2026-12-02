@@ -63,6 +63,7 @@ from __future__ import annotations
 
 import inspect
 from dataclasses import replace
+from itertools import combinations
 import re
 import json
 import time
@@ -196,11 +197,12 @@ class LLMAgent:
         value, answer = self._ask(choice, state, context, counter="decision_calls")
         if value is None:
             self._log(f"[llm] {choice.kind}: FALLBACK to a default legal action (no valid model answer in time)")
-            return WithReasoning(choice.fallback(), "Fallback: the model gave no valid answer, so a default legal action was played.")
+            value = choice.fallback()
+            if choice.kind == "select_lineup" and self._pokemon_lineup:
+                self._remember_pokemon_lineup(value)
+            return WithReasoning(value, "Fallback: the model gave no valid answer, so a default legal action was played.")
         if choice.kind == "select_lineup" and self._pokemon_lineup:
-            self._pokemon_bring = value["bring"]
-            self._pokemon_team_plan = {**self._pokemon_team_plan, "leads": value["leads"], "bring": value["bring"],
-                                       "trick_room_setter": answer["trick_room_setter"] or None}
+            self._remember_pokemon_lineup(value, answer["trick_room_setter"] or None)
         summary = str(answer.get("reasoning_summary") or "").strip()
         if self._pokemon_lineup and choice.kind == "doubles_turn":
             self._pokemon_model_explanation = summary[:REASONING_CHAR_LIMIT]
@@ -208,12 +210,29 @@ class LLMAgent:
         elif self._pokemon_lineup and (move := answer.get("preset_move")):
             summary = f"Preset move: {move}. {summary}".strip()
         elif self._pokemon_lineup and choice.kind == "select_lineup":
-            setter = answer["trick_room_setter"]
+            setter = self._pokemon_team_plan["trick_room_setter"]
             plan = f"Trick Room setter: {setter}." if setter else "No Trick Room setup selected."
             summary = f"{plan} {summary}".strip()
         summary = summary[:REASONING_CHAR_LIMIT]
         self._log(f"[llm] {choice.kind}: {summary or '(no summary)'}")
         return WithReasoning(value, summary)
+
+    def _remember_pokemon_lineup(self, value, setter=None):
+        from examples.llm.pokemon_guide import execution_comp, guide_id
+        from examples.llm.pokemon_presets import trick_room_setters
+
+        bring, leads = value["bring"], value["leads"]
+        self._pokemon_bring = bring
+        plan = self._pokemon_team_plan
+        composition = plan.get("composition")
+        mode = plan.get("speed_plan")
+        if composition is None:
+            composition = execution_comp(set(map(guide_id, bring)), self._pokemon_lineup.cards, speed_mode=mode)
+        if mode == "trickroom" and setter is None:
+            setter = next(iter(trick_room_setters(bring, self._pokemon_lineup.cards)), None)
+        self._pokemon_team_plan = {**plan, "composition": composition, "leads": leads, "bring": bring,
+                                   "reserves": [name for name in bring if name not in leads],
+                                   "trick_room_setter": setter}
 
     def _action_choice(self, state: GameState, context=None) -> Choice:
         if not state.legal_actions:
@@ -231,7 +250,10 @@ class LLMAgent:
                 choice = _discrete_choice(actions)
                 if lineup and context:
                     fallback = lineup.choose_draft(actions, observation, context.seat_position, context.agent_id)
-                    self._pokemon_team_plan["speed_plan"] = lineup.draft_visibility.get("speed_plan")
+                    self._pokemon_team_plan = {
+                        "speed_plan": lineup.draft_visibility.get("speed_plan"),
+                        "composition": lineup.draft_composition,
+                    }
                     from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
                     from examples.llm.pokemon_lineup import draft_rosters, fixed_presets
 
@@ -246,7 +268,7 @@ class LLMAgent:
                         "guide": guide_context(shortlist, "draft"),
                         "composition_playbook": composition_context(lineup.draft_visibility.get("viable_compositions", []),
                                                                     shortlist, "draft"),
-                        "instructions": "Select a legal pick that advances draft_evidence.speed_plan when present. Use draft_evidence.trick_room_setters to verify a Trick Room plan. If a move on your pick matters, put its exact preset name in preset_move. Otherwise use an empty string. Cite named moves only in preset_move. Give the single most important reason for the pick in reasoning_summary.",
+                        "instructions": "Select a legal pick that advances the team's committed archetype and speed plan, when present. Draft its remaining core, partners that enable it, or an answer to a threat that would stop it. Use draft_evidence.trick_room_setters to verify a Trick Room plan. If a move on your pick matters, put its exact preset name in preset_move. Otherwise use an empty string. Cite named moves only in preset_move. Give the single most important reason for the pick in reasoning_summary.",
                     })
                 return choice
             return _discrete_choice(state.legal_actions)
@@ -261,10 +283,11 @@ class LLMAgent:
         if lineup and context and template_type == "doubles_turn":
             return factory(templates[0], state, seat_position=context.seat_position, cards=lineup.cards,
                            audit=getattr(self, "_turn_audit", None), team=getattr(self, "_pokemon_bring", ()),
-                           opponent_roster=lineup.seen_opponent, committed_speed=self._pokemon_team_plan.get("speed_plan"))
+                           opponent_roster=lineup.seen_opponent, committed_speed=self._pokemon_team_plan.get("speed_plan"),
+                           committed_composition=self._pokemon_team_plan.get("composition"))
         choice = factory(templates[0], state)
         if lineup and context and template_type == "select_lineup":
-            from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
+            from examples.llm.pokemon_guide import can_field_comp, composition_context, guide_context, guide_id
             from examples.llm.pokemon_lineup import fixed_presets
             from examples.llm.pokemon_presets import fits_speed_plan, preset_card, speed_plan, trick_room_setters
             roster = choice.prompt["roster"]
@@ -276,19 +299,32 @@ class LLMAgent:
                 compatible = roster
             eligible_roster = compatible if len(compatible) >= 4 else roster
             eligible_leads = compatible if len(compatible) >= 2 else eligible_roster
+            comp = lineup.draft_composition
+            comp_brings = [
+                four for four in combinations(eligible_roster, 4)
+                if len(set(four) & set(eligible_leads)) >= 2
+                and can_field_comp(comp, set(map(guide_id, four)), lineup.cards, speed_mode=mode)
+            ] if comp else []
+            comp = comp if comp_brings else None
             setters = trick_room_setters(eligible_roster, lineup.cards) if mode != "tailwind" else []
             recommended = lineup.choose(eligible_roster, observation, context.seat_position, context.agent_id,
-                                        lead_pool=eligible_leads, speed_mode=mode)
+                                        lead_pool=eligible_leads, speed_mode=mode, composition=comp)
+            if comp and not can_field_comp(comp, set(map(guide_id, recommended["bring"])), lineup.cards, speed_mode=mode):
+                four = max(comp_brings, key=lambda option: len(set(option) & set(recommended["bring"])))
+                recommended = lineup.choose(list(four), observation, context.seat_position, context.agent_id,
+                                            lead_pool=[name for name in four if name in eligible_leads],
+                                            speed_mode=mode, composition=comp)
             names = {guide_id(n) for n in roster} | lineup._opponent_ids(observation, context.seat_position, context.agent_id)
             lineup.drafted = {guide_id(name) for name in roster}
             lineup.seen_opponent.update(lineup._opponent_ids(observation, context.seat_position, context.agent_id))
-            self._pokemon_bring = recommended["bring"]
-            self._pokemon_team_plan = {"speed_plan": mode}
+            self._pokemon_team_plan = {"speed_plan": mode, "composition": comp}
 
             def build_lineup(answer):
                 value = choice.build(answer)
                 if not set(value["bring"]) <= set(eligible_roster) or not set(value["leads"]) <= set(eligible_leads):
                     raise InvalidChoice(f"Use the listed bring-four and lead options to preserve the {mode} speed plan.")
+                if comp and not can_field_comp(comp, set(map(guide_id, value["bring"])), lineup.cards, speed_mode=mode):
+                    raise InvalidChoice(f"Bring a playable lineup for {comp}. Use one of composition_lineups.")
                 setter = answer.get("trick_room_setter")
                 if setter != "" and (setter not in setters or setter not in value["bring"]):
                     eligible = [name for name in setters if name in value["bring"]]
@@ -299,6 +335,7 @@ class LLMAgent:
                                     "trick_room_setter": {"type": "string", "enum": ["", *setters]}}, reasoning=False)
             return replace(choice, build=build_lineup, schema=schema, fallback=lambda: recommended, prompt={
                 **choice.prompt, "roster": eligible_roster, "eligible_leads": eligible_leads, "speed_plan": mode,
+                **({"composition_lineups": comp_brings} if comp else {}),
                 "recommended_lineup": recommended, "lead_evidence": lineup.lead_reason,
                 "fixed_presets": fixed_presets(lineup.cards, names),
                 "trick_room_setters": setters,
@@ -409,7 +446,7 @@ class LLMAgent:
                         "phase": state.phase,
                         "decision": choice.kind,
                         **choice.prompt,
-                        **({"team_plan": self._pokemon_team_plan} if choice.kind == "doubles_turn" and self._pokemon_team_plan else {}),
+                        **({"team_plan": self._pokemon_team_plan} if self._pokemon_team_plan else {}),
                         **({"shared_training_history": history} if history else {}),
                         "recent_messages": self._transcript[-TRANSCRIPT_LIMIT:],
                         "state": model_state if model_state is not None else _state_json(state),

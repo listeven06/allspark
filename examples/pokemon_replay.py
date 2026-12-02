@@ -72,6 +72,7 @@ class RecordingPokemonAgent(LLMAgent):
                 **({"original_model_explanation": self._pokemon_model_explanation}
                    if self._pokemon_model_explanation else {}),
                 "shared_training_history": self._pokemon_history,
+                "team_plan": self._pokemon_team_plan,
                 **self._decision_evidence,
                 **({"draft_visibility": self._decision_evidence["draft_evidence"]}
                    if "draft_evidence" in self._decision_evidence else {}),
@@ -86,6 +87,7 @@ class RecordingPokemonAgent(LLMAgent):
                 "seat": context.seat_position,
                 "model": self._trace_model,
                 "matchup_facts": self._matchup_facts,
+                "team_plan": self._pokemon_team_plan,
                 **({"evaluation_policy": self._evaluation_label} if self._evaluation_label else {}),
                 "state": {key: value for key, value in state.raw.items() if key != "session_id"},
                 "legal_actions": [
@@ -112,7 +114,8 @@ class RecordingPokemonAgent(LLMAgent):
         policy = self._evaluation_label or ("llm-matchup" if self._matchup_facts else "llm-baseline")
         report = self._learning.record_result(outcome, context, self._decisions, termination_reason,
                                              policy=policy, terminal_events=self._terminal_events,
-                                             frozen=bool(self._evaluation_label) or not self._matchup_facts)
+                                             frozen=bool(self._evaluation_label) or not self._matchup_facts,
+                                             composition=self._pokemon_team_plan.get("composition"))
         if report:
             self._log(f"[learning] Player {context.seat_position + 1}: {report['summary']}")
 

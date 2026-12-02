@@ -165,6 +165,7 @@ class PracticeLineup:
         self.drafted = set()
         self.draft_reason = ""
         self.draft_visibility = {}
+        self.draft_composition = None
         self.draft_rankings = []
         self.draft_pool_names = set()
         self.pool_results = defaultdict(list)
@@ -276,12 +277,12 @@ class PracticeLineup:
             attacker and investment == "special"
         )
 
-    def _pool_value(self, candidate, drafted, remaining):
+    def _pool_value(self, candidate, drafted, remaining, *, composition=None):
         plans = []
         buildable = drafted | remaining
         room_available = trick_room_setters(buildable, self.cards)
         for comp, core in CORES.items():
-            if (candidate not in core or len(core & buildable) < 3
+            if ((composition and comp != composition) or candidate not in core or len(core & buildable) < 3
                     or (comp in TRICK_ROOM_COMPS and not room_available)
                     or not REQUIRED_MEMBERS.get(comp, set()) <= buildable):
                 continue
@@ -352,19 +353,28 @@ class PracticeLineup:
             if isinstance(card, dict) and "card_id" in card
         }
         drafted = self._roster_ids(ours) if source != "unavailable" else self.drafted
-        candidate_ids = self._roster_ids(list(legal_cards.values()))
+        candidate_ids = self._roster_ids([legal_cards[a.action_id] for a in actions if a.action_id in legal_cards])
         mode = speed_plan([entry.get("species") if isinstance(entry, dict) else entry for entry in ours
                            if isinstance(entry, str) or isinstance(entry, dict) and isinstance(entry.get("species"), str)],
                           self.cards)
         self.draft_visibility["speed_plan"] = mode
+        if source != "unavailable" and len(drafted) >= 2:
+            viable = viable_comps(drafted, candidate_ids, self.cards, speed_mode=mode, limit=None)
+            if self.draft_composition not in viable:
+                self.draft_composition = viable[0] if viable else None
+        comp = self.draft_composition
+        self.draft_visibility["composition"] = comp
+        self.draft_visibility["viable_compositions"] = [comp] if comp else []
         self.draft_visibility["trick_room_setters"] = {
             "drafted": trick_room_setters(sorted(drafted), self.cards),
             "available": trick_room_setters(sorted(candidate_ids), self.cards),
         }
         self.draft_rankings = []
         self.draft_pool_names.update(self._roster_ids(list(legal_cards.values()) + ours + theirs))
-        urshifu = next((action for action in actions if
-                        species_id(str(legal_cards.get(action.action_id, {}).get("ability") or "")) == "unseenfist"), None)
+        urshifu = next((action for action in actions
+                        if (card := legal_cards.get(action.action_id))
+                        and species_id(str(card.get("ability") or "")) == "unseenfist"
+                        and (not comp or species_id(card["species"]) in CORES[comp] | FLEX[comp])), None)
         if urshifu is not None:
             self.drafted.add(species_id(legal_cards[urshifu.action_id]["species"]))
             self.draft_reason = "Prioritize Urshifu for strong contact attacks that bypass Protect."
@@ -383,8 +393,6 @@ class PracticeLineup:
         self.draft_visibility["evaluated_threats"] = [entry["species"] for entry in threats]
         defense_threat = self._defense_threat(self.seen_opponent)
         roster = [self.cards[name] for name in drafted if name in self.cards]
-        comps = viable_comps(drafted, candidate_ids, self.cards, speed_mode=mode)
-        self.draft_visibility["viable_compositions"] = comps
         existing_counters = {t["species"]: max((draft_counter(owned, t)[0] for owned in roster), default=0)
                              for t in threats}
 
@@ -400,15 +408,18 @@ class PracticeLineup:
             same_role = sum(card_role(owned)[3] == role for owned in roster) if role else 0
             score = best + 6 * attacks + 4 * utility - 8 * same_role
             name = species_id(card.get("species", ""))
-            bonus, opportunity = self._pool_value(name, drafted, candidate_ids)
+            bonus, opportunity = self._pool_value(name, drafted, candidate_ids, composition=comp)
             score += bonus
             synergy = []
-            if any(name in CORES.get(comp, ()) for comp in comps):
-                score += 22
-                synergy.append("completes part of the composition core")
-            if set(comps) & COMP_IDS.get(name, set()):
+            if name in REQUIRED_MEMBERS.get(comp, ()):
+                score += 55
+                synergy.append("adds a required member of the committed composition")
+            elif name in CORES.get(comp, ()):
+                score += 36
+                synergy.append("adds a core member of the committed composition")
+            elif name in FLEX.get(comp, ()) or comp in COMP_IDS.get(name, ()):
                 score += 16
-                synergy.append("fits a viable composition")
+                synergy.append("supports the committed composition")
             for core, answers in DENIAL_CORES:
                 if core & known_opponents:
                     if name in core - known_opponents:
@@ -490,7 +501,7 @@ class PracticeLineup:
         return {"counters": sorted(threats & PSYSPAM_LEAD_COUNTERS), "unsafe_setup": unsafe_setup,
                 "hatterene_damage_upper": round(setter, 2), "indeedee_damage_upper": round(redirector, 2)}
 
-    def choose(self, roster, observation, seat=None, agent_id=None, *, lead_pool=None, speed_mode=None):
+    def choose(self, roster, observation, seat=None, agent_id=None, *, lead_pool=None, speed_mode=None, composition=None):
         opponent_ids = self._opponent_ids(observation, seat, agent_id) or self.seen_opponent
         predicted = max(
             (pair for pair in self.openings if set(pair) <= opponent_ids),
@@ -503,7 +514,7 @@ class PracticeLineup:
                 forecast_source = "pokechamp_vgc_replays"
         threats = predicted or opponent_ids
         team = {species_id(name) for name in roster}
-        comp = execution_comp(team, self.cards, speed_mode=speed_mode)
+        comp = composition or execution_comp(team, self.cards, speed_mode=speed_mode)
         scripts = list(scripted_leads(comp))
         required = REQUIRED_MEMBERS.get(comp, set())
         risk = self._psyspam_lead_risk(set(threats)) if self.guard_psyspam_leads and comp == "COMP-04" and threats else {}
@@ -605,7 +616,7 @@ class PracticeLineup:
         reserves.sort(key=lambda name: (species_id(name) in required, needs_setter and name in setters,
                                         reserve_score(name)), reverse=True)
         bring = leads + reserves[:2]
-        comp = execution_comp({species_id(name) for name in bring}, self.cards, speed_mode=speed_mode)
+        comp = composition or execution_comp({species_id(name) for name in bring}, self.cards, speed_mode=speed_mode)
         self.lead_reason["composition"] = comp
         self.lead_reason["trick_room_setters"] = trick_room_setters(bring, self.cards)
         self.lead_reason["required_reserves"] = [name for name in reserves[:2] if species_id(name) in required]
@@ -664,12 +675,13 @@ class PracticeLineup:
             return
         self.recorded = True
 
-    def record_result(self, outcome, context, decisions, termination_reason, *, policy=PRACTICE_POLICY, terminal_events=(), frozen=False):
+    def record_result(self, outcome, context, decisions, termination_reason, *, policy=PRACTICE_POLICY,
+                      terminal_events=(), frozen=False, composition=None):
         if self.directory is None or outcome not in OUTCOME_POINTS:
             return
         lineup = next((row["action"] for row in decisions if row["phase"] == "team_preview"), {})
         match = sha256(context.session_id.encode()).hexdigest()[:20]
-        comp = execution_comp({species_id(n) for n in lineup.get("bring", ())}, self.cards)
+        comp = composition or execution_comp({species_id(n) for n in lineup.get("bring", ())}, self.cards)
         composition_pool = ({"composition": comp, **counter_situation(
             comp, self.draft_pool_names, self.drafted, self.seen_opponent)}
             if comp and self.draft_pool_names else {})

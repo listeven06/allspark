@@ -2,7 +2,6 @@
 import csv
 from pathlib import Path
 import re
-from collections import Counter
 
 from examples.llm.pokemon_presets import trick_room_setters
 
@@ -34,15 +33,6 @@ TRICK_ROOM_COMPS = {"COMP-04", "COMP-08"}
 
 def speed_compatible_comp(comp, mode):
     return not (mode == "tailwind" and comp in TRICK_ROOM_COMPS or mode == "trickroom" and comp == "COMP-02")
-
-
-def viable_comps(owned, remaining, cards=None, *, speed_mode=None):
-    support = Counter(comp for name in owned for comp in COMP_IDS.get(name, ()))
-    available = Counter(comp for name in remaining for comp in COMP_IDS.get(name, ()))
-    ranked = sorted(support, key=lambda comp: (-support[comp], -available[comp], comp))
-    room_available = trick_room_setters(owned | remaining, cards)
-    return [comp for comp in ranked if available[comp] and (comp not in TRICK_ROOM_COMPS or room_available)
-            and speed_compatible_comp(comp, speed_mode)][:2]
 
 
 def guide_context(names, phase):
@@ -95,13 +85,31 @@ REQUIRED_MEMBERS = {
 }
 
 
+def can_field_comp(comp, team, cards=None, *, speed_mode=None):
+    return (comp in CORES and len(team & CORES[comp]) >= 2
+            and REQUIRED_MEMBERS.get(comp, set()) <= team
+            and (comp not in TRICK_ROOM_COMPS or bool(trick_room_setters(team, cards)))
+            and speed_compatible_comp(comp, speed_mode))
+
+
 def execution_comp(team, cards=None, *, speed_mode=None):
     """Prefer a core that the current roster can actually field."""
-    room_available = trick_room_setters(team, cards)
-    eligible = [key for key in COMPOSITIONS if len(team & CORES[key]) >= 2
-                and REQUIRED_MEMBERS.get(key, set()) <= team and (key not in TRICK_ROOM_COMPS or room_available)
-                and speed_compatible_comp(key, speed_mode)]
+    eligible = [key for key in COMPOSITIONS if can_field_comp(key, team, cards, speed_mode=speed_mode)]
     return max(eligible, key=lambda key: (len(team & CORES[key]), len(team & FLEX[key])), default=None)
+
+
+def viable_comps(owned, remaining, cards=None, *, speed_mode=None, limit=2):
+    reachable = owned | remaining
+    viable = []
+    for comp, core in CORES.items():
+        required = owned | REQUIRED_MEMBERS.get(comp, set())
+        missing_core = max(0, 2 - len(core & required))
+        if (core & owned and len(required) + missing_core <= 6
+                and (len(core & reachable) >= 3 or can_field_comp(comp, owned, cards, speed_mode=speed_mode))
+                and can_field_comp(comp, reachable, cards, speed_mode=speed_mode)):
+            viable.append(comp)
+    return sorted(viable, key=lambda comp: (-len(CORES[comp] & owned), -len(FLEX[comp] & owned),
+                                            -len(CORES[comp] & reachable)))[:limit]
 
 
 def scripted_leads(comp):

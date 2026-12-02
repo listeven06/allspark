@@ -1100,6 +1100,64 @@ def test_joint_turn_rejects_conflicting_speed_setup_and_keeps_a_legal_fallback()
     assert [option["move_id"] for option in committed.prompt["slots"][1]["options"]] == ["protect"]
 
 
+def test_draft_keeps_one_archetype_until_required_partner_is_taken():
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.llm.pokemon_presets import TEAM_SHEET
+
+    lineup = PracticeLineup(None)
+    ours = [TEAM_SHEET[name] for name in ("pelipper", "amoonguss")]
+
+    def draft(open_pool):
+        cards = [TEAM_SHEET[name] for name in open_pool]
+        state = _state(*_draft(*(card["card_id"] for card in cards)), phase="draft",
+                       observation={"your_roster": ours, "opponent_roster": [], "available_cards": cards})
+        lineup.observe(state.raw["observation"])
+        return lineup.choose_draft(state.legal_actions, state.raw["observation"], 0)
+
+    draft(("archaludon", "basculegion"))
+    assert lineup.draft_composition == "COMP-03"
+    ours.extend(TEAM_SHEET[name] for name in ("fluttermane", "incineroar"))
+    draft(("archaludon", "basculegion", "rillaboom", "urshifurapidstrike"))
+    assert lineup.draft_visibility["viable_compositions"] == ["COMP-03"]
+    draft(("basculegion", "rillaboom", "urshifurapidstrike"))
+    assert lineup.draft_visibility["viable_compositions"] == ["COMP-01"]
+
+
+def test_committed_lineup_and_playbook_are_refed_on_consecutive_turns():
+    from examples.llm import pokemon
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    roster = ["Porygon2", "Ursaluna", "Incineroar", "Cresselia", "Flutter Mane", "Amoonguss"]
+    template = _lineup()
+    template["input"]["action"]["roster"] = roster
+    bring = roster[:4]
+    leads = bring[:2]
+    provider = FakeProvider(
+        _answer(bring=[roster[0], *roster[2:5]], leads=["Porygon2", "Incineroar"], trick_room_setter="Porygon2"),
+        _answer(bring=bring, leads=leads, trick_room_setter="Porygon2"),
+        _answer(slot_0=0, slot_1=0), _answer(slot_0=0, slot_1=0),
+    )
+    lineup = PracticeLineup(None)
+    lineup.draft_composition = "COMP-08"
+    agent = _agent(provider, pokemon_lineup=lineup, pokemon_strategy="Use the agreed team plan.",
+                   adapters={**pokemon.ADAPTERS, "doubles_turn": numbered_doubles_choice})
+    preview = agent.choose_action(_state(template, phase="team_preview"), POKEMON)
+    assert preview.action["bring"] == bring
+    assert "Bring a playable lineup for COMP-08" in provider.calls[1]["messages"][-1]["content"]
+    for turn in (1, 2):
+        agent.choose_action(_state(_doubles([_move("protect", [])], [_move("protect", [])]),
+                                   observation={"turn": turn}), POKEMON)
+
+    for index in (2, 3):
+        prompt = provider.prompt(index)
+        assert prompt["team_plan"] == {"composition": "COMP-08", "speed_plan": "trickroom", "bring": bring,
+                                       "leads": leads, "reserves": bring[2:], "trick_room_setter": "Porygon2"}
+        assert [row["id"] for row in prompt["relevant_compositions"]] == ["COMP-08"]
+        assert "Turn2_To_Endgame_Loop" in prompt["relevant_compositions"][0]
+        assert "Use the agreed team plan." in provider.calls[index]["messages"][0]["content"]
+
+
 def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_path, monkeypatch):
     from examples import pokemon_llm_agent
 

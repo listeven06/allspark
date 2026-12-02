@@ -14,6 +14,7 @@ Use the cards, rosters, field state, and legal options in this request. Standard
 - Give each pick a job against the actual draft. Identify the specific threat it can outspeed, survive, or help knock out. If two cards fill the same job, favor the one that also improves a second lead pair or covers another threat.
 - Avoid very slow attackers such as Torkoal if your roster lacks a confirmed Trick Room setter. Prefer faster cards until you have a viable way to get the slow attacker moving first.
 - Commit to one speed plan once you draft a verified setter. Prefer partners that benefit from that plan. Leave opposing speed setters out of the draft and bring-four when compatible choices are available.
+- When a committed archetype is listed in the team plan, draft toward its core and bring a lineup that can execute it. Use that playbook on each turn. If the core can no longer execute in battle, use your surviving team to take the best available endgame line.
 - In your draft explanation, cite a fact from the selected card and the matchup it helps. If the card does not show a move, ability, item, or stat, leave that detail out.
 
 ## Bring four and lead two
