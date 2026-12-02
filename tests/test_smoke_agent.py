@@ -685,6 +685,56 @@ def test_switch_replies_include_an_immunity_into_the_attacked_slot():
     assert replies[0][1]["species"] == "garchomp"
 
 
+@pytest.mark.parametrize("reserve_state", ["seen", "drafted", "fainted", "none"])
+def test_battle_search_brings_coverage_into_the_beam_for_a_credible_immune_switch(monkeypatch, reserve_state):
+    from examples.llm import pokemon_search as search
+    from examples.llm.pokemon_presets import TEAM_SHEET
+    from examples.llm.pokemon_projection import combatant
+
+    monkeypatch.setattr(search, "MAX_CANDIDATES", 4)
+    active = combatant({"species": "ironhands", "current_hp_fraction": 1}, TEAM_SHEET)
+    kingambit = combatant({"species": "kingambit", "current_hp_fraction": .15}, TEAM_SHEET)
+    reserve = combatant({"species": "gholdengo", "current_hp_fraction": .6,
+                         "confirmed_brought": reserve_state == "seen", "fainted": reserve_state == "fainted"}, TEAM_SHEET)
+    slots = [{"active": active, "options": [
+        {**_attack("closecombat", 120, "physical", "fighting"), "target_position": 1, "damage_stat": "atk"},
+        {**_attack("firepunch", 75, "physical", "fire"), "target_position": 1, "damage_stat": "atk"},
+    ]}, {"options": [PASS]}]
+    ranked = [{"slot_0": 0, "slot_1": 0}, {"slot_0": 1, "slot_1": 0}]
+    cards = {**TEAM_SHEET, "kingambit": {**TEAM_SHEET["kingambit"], "card_id": "test-set", "moves": ["kowtowcleave"]}}
+    kingambit["moves"] = ["kowtowcleave"]
+    results = search.battle_search(slots, [kingambit, {}], ranked, cards, [80, None, 70, None],
+                                   reserves=() if reserve_state == "none" else [reserve])
+    if reserve_state in {"seen", "drafted"}:
+        assert results[0]["slot_0"] == 1
+        assert results[0]["immune_switch_coverage"] == [
+            {"foe_slot": 1, "switch_in": "gholdengo", "confirmed_brought": reserve_state == "seen"},
+        ]
+        direct = results[1]
+        assert direct["slot_0"] == 0
+        assert direct["reply_count"] == results[0]["reply_count"]
+        assert direct["target_immunity_risks"] == [{"cause": "switch", "slot": 0, "foe": "gholdengo"}]
+    else:
+        assert [row["slot_0"] for row in results] == [0]
+        assert results[0]["hp_after_worst_reply"][2] == 0
+
+
+def test_battle_lookahead_reads_opponent_reserves_from_the_live_roster():
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    template = _doubles([_attack("closecombat", 120, "physical", "fighting")], [PASS])
+    template["input"]["action"]["slots"][0]["active"] = {"species": "ironhands", "speed": 80}
+    state = _state(template)
+    state.raw["observation"] = {
+        "turn": 3, "opponent_roster": ["kingambit", "gholdengo"],
+        "opponent_active_pokemon": [{"species": "kingambit", "current_hp_fraction": .2}],
+    }
+    choice = numbered_doubles_choice(state.legal_actions[0], state, seat_position=0, battle_lookahead=True)
+    assert choice.prompt["battle_lookahead"][0]["target_immunity_risks"] == [
+        {"cause": "switch", "slot": 0, "foe": "Gholdengo"},
+    ]
+
+
 @pytest.mark.parametrize("enemy_speed,early", [(150, True), (90, True), (210, False)])
 def test_tailwind_ko_window(enemy_speed, early):
     allies = [{"species": "tornadus", "ability": "Prankster"}, {"species": "gholdengo", "speed": 100}]

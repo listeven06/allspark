@@ -261,6 +261,11 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     current_turn = observation.get("turn", turn)
     if seat_position is None:
         seat_position = state.raw.get("your_position", observation.get("your_position"))
+    _, revealed_opponent, _ = draft_rosters(observation, seat_position)
+    revealed_opponent_names = {_species_id(mon["species"] if isinstance(mon, dict) else mon)
+                               for mon in revealed_opponent
+                               if isinstance(mon, str) or isinstance(mon, dict) and isinstance(mon.get("species"), str)}
+    opponent_roster = set(opponent_roster) | revealed_opponent_names
     own_side = f"p{seat_position + 1}" if seat_position in (0, 1) else None
     if own_side is None:
         matching_sides = {
@@ -283,7 +288,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     if battle_lookahead and use_team_sheet:
         active_names = {_species_id(mon["species"]) for mon in [*foes, *(slot.get("active") for slot in choice.prompt["slots"])]
                         if mon and isinstance(mon.get("species"), str)}
-        visible = active_names | set(opponent_roster) | {_species_id(name) for name in team}
+        visible = active_names | opponent_roster | {_species_id(name) for name in team}
         cards = {**cards, **{name: card for name in visible if (card := preset_card(name, cards)).get("species")}}
     opponent_side = {"p1": "p2", "p2": "p1"}.get(own_side)
     shown_moves = {}
@@ -484,7 +489,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     }
     visible_foe_names = {_species_id(foe.get("species") or "") for foe in foes if foe}
     seen_opponents.update(visible_foe_names)
-    plausible_roster = seen_opponents if len(seen_opponents) >= 4 else set(opponent_roster) | seen_opponents
+    plausible_roster = seen_opponents if len(seen_opponents) >= 4 else opponent_roster | seen_opponents
     reserve_names = plausible_roster - visible_foe_names - defeated_opponents
     reserve_cards = [cards[name] for name in sorted(reserve_names) if cards.get(name, {}).get("species")]
     team_names = {_species_id(name) for name in team}
@@ -1257,11 +1262,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     bench = {o["species"]: o for slot in slots for o in slot["options"] if o["type"] == "switch"}
     foe_names = {_species_id(foe.get("species") or "") for foe in foes if foe}
     own_bench_names = {_species_id(name) for name in bench}
-    _, revealed_opponent, _ = draft_rosters(observation, seat_position)
-    opponent_reserves = {_species_id(mon["species"] if isinstance(mon, dict) else mon)
-                         for mon in revealed_opponent
-                         if isinstance(mon, str) or isinstance(mon, dict) and isinstance(mon.get("species"), str)}
-    opponent_reserves -= foe_names
+    opponent_reserves = revealed_opponent_names - foe_names
     visible_names = own_names | foe_names | own_bench_names | opponent_reserves
     active_mons = [*(slot.get("active") for slot in slots), *foes]
     board_moves = {option["move_id"] for slot in slots for option in slot["options"] if option.get("move_id")}
@@ -1316,6 +1317,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             **({"battle_choice_comparison": comparison} if comparison else {}),
             **({"battle_lookahead": search_results[:6], "recent_opponent_moves": observed_moves[-8:]}
                if search_results else {}),
+            **({"immune_switch_alternatives": switch_coverage} if (switch_coverage := [
+                {key: row[key] for key in ("slot_0", "slot_1", "immune_switch_coverage", "worst", "average")}
+                for row in search_results if "immune_switch_coverage" in row
+            ]) else {}),
             **({"replay_opponent_tendencies": replay_evidence} if replay_evidence else {}),
             "instructions": (
                 "Return one id from each slot's list. Each id already includes its target. "
@@ -1331,6 +1336,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     "how the reserve enters safely and compare next_turn_speed_setup_delta when lookahead has it. "
                     "When battle_lookahead is available, compare the worst replies and the resulting ally/foe HP. "
                     "Check target_immunity_risks for a likely immune switch-in or a wasted attack after an earlier KO. "
+                    "Compare immune_switch_alternatives with the direct KO line. Weigh the visible board more heavily "
+                    "when the possible reserve has not been seen in battle. "
                     "Use coverage, split targets, or pivot when that improves the pair. Double up if both hits are needed. "
                     "Opponent replies and switches are hypotheses. Pick the legal pair that best advances your plan. "
                     "Replay tendencies and unconfirmed replies estimate opponent behavior. Use live cards and options for legal moves, items, and stats. "

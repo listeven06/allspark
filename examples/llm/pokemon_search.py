@@ -163,6 +163,62 @@ def _targeted_switch_replies(actions, allies, enemies, reserves, lines, terrain,
                     yield (switch, partner) if i == 0 else (partner, switch)
 
 
+def _switch_coverage_pair(ranked, primary, slots, allies, enemies, position, reserve, terrain, gravity, wide_guard):
+    """Find a pair that pressures the threatened slot whether it stays or switches."""
+    targets = list(enemies)
+    foe = targets[position]
+    targets[position] = reserve
+    hp = _health(foe)
+    reserve_hp = _health(reserve)
+    if not hp or not reserve_hp:
+        return None
+    cache = {}
+
+    def damage_at(row, incoming):
+        total = 0.
+        board = targets if incoming else enemies
+        for i, slot in enumerate(slots):
+            index = row[f"slot_{i}"]
+            key = i, index, incoming
+            if key not in cache:
+                action = slot["options"][index]
+                target = action.get("target_position")
+                if (_spread(action) or target == position + 1) and not (
+                    incoming and action.get("move_id") == "suckerpunch"
+                ):
+                    cache[key] = sum(dmg for pos, dmg, _ in _damage(
+                        action, allies[i], board, target, terrain, gravity, wide_guard,
+                    ) if pos == position)
+                else:
+                    cache[key] = 0.
+            total += cache[key]
+        return total
+
+    stay_damage = damage_at(primary, False)
+    switch_damage = damage_at(primary, True)
+    confirmed = reserve.get("confirmed_brought")
+    pressure_threshold = min(.4, hp * .7) if confirmed else hp
+    if stay_damage < pressure_threshold or switch_damage >= reserve_hp:
+        return None
+
+    def pressure(damage, health):
+        return min(damage, health) + (1.25 if damage >= health else 0.)
+
+    # Give the visible target more weight, especially when the switch-in is only drafted.
+    stay_weight = .6 if confirmed else .75
+    candidates = []
+    for row in ranked:
+        if row == primary:
+            continue
+        incoming = damage_at(row, True)
+        if min(incoming, reserve_hp) - switch_damage < min(.15, reserve_hp):
+            continue
+        score = (stay_weight * pressure(damage_at(row, False), hp)
+                 + (1 - stay_weight) * pressure(incoming, reserve_hp))
+        candidates.append((score, row))
+    return max(candidates, key=lambda entry: entry[0])[1] if candidates else None
+
+
 def _opponent_options(foe, allies, moves, reserves, terrain, gravity, protect_success, last_move, priors=None, phase="later"):
     if not _health(foe):
         return [PASS]
@@ -454,6 +510,7 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
     enemies = [(foes[i] or {}) if i < len(foes) else {} for i in range(2)]
     if not any(_health(mon) for mon in allies) or not any(_health(mon) for mon in enemies):
         return []
+    reserves = [reserve for reserve in reserves if _health(reserve)]
     lines = []
     for i, mon in enumerate(enemies):
         name = _identity(mon, "species")
@@ -498,8 +555,36 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
                 if row not in beam:
                     beam.append(row)
                 break
-    table = []
     immunity_cache = {}
+    coverage_pairs = {}
+    checked_positions = set()
+    # Add only the first credible coverage line for each threatened enemy slot.
+    for row in list(beam) if reserves else ():
+        if len(checked_positions) == 2:
+            break
+        options = [slots[i]["options"][row[f"slot_{i}"]] for i in range(2)]
+        switches = {}
+        for reply in _targeted_switch_replies(options, allies, enemies, reserves, lines, terrain, gravity, immunity_cache):
+            i = 0 if reply[0]["type"] == "switch" else 1
+            switch = reply[i]
+            switches.setdefault((i, switch["species"]), []).append(reply)
+        for (i, name), replies in switches.items():
+            if i in checked_positions:
+                continue
+            reserve = replies[0][i]["combatant"]
+            coverage = _switch_coverage_pair(ranked, row, slots, allies, enemies, i, reserve, terrain, gravity, wide_guard)
+            if coverage is None:
+                continue
+            checked_positions.add(i)
+            # Every candidate sees the same credible reply, even when its own move would hit the reserve.
+            branches.extend(reply for reply in replies if reply not in branches)
+            key = (coverage["slot_0"], coverage["slot_1"])
+            coverage_pairs.setdefault(key, []).append({"foe_slot": i + 1, "switch_in": name,
+                                                        "confirmed_brought": bool(reserve.get("confirmed_brought"))})
+            if coverage not in beam:
+                beam.append(coverage)
+
+    table = []
     for row in beam:
         options = [slots[i]["options"][row[f"slot_{i}"]] for i in range(2)]
         our_actions = [{**action, "combatant": combatant(action, cards)} if action["type"] == "switch" else action
@@ -538,7 +623,9 @@ def battle_search(slots, foes, ranked, cards, speeds, *, terrain=None, gravity=F
         worst, forecast, reply, future, setup_delta = min(continuations, key=lambda item: item[0])
         average = sum(branch[0][0] * weight for branch, weight in zip(forecasts, reply_weights)) / weight_total
         risks = sorted({failure for forecast_row, _ in forecasts for failure in forecast_row[6]})
+        coverage = coverage_pairs.get((row["slot_0"], row["slot_1"]))
         table.append({"slot_0": row["slot_0"], "slot_1": row["slot_1"], "worst": round(worst, 3), "average": round(average, 3),
+                      **({"immune_switch_coverage": coverage} if coverage else {}),
                       **({"target_immunity_risks": [{"cause": cause, "slot": slot, "foe": foe}
                                                    for cause, slot, foe in risks]} if risks else {}),
                       **({"next_turn_value": round(future, 3)} if future is not None else {}),
