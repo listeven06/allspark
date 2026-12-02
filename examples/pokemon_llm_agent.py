@@ -249,7 +249,8 @@ def _leftovers_recovery(mon, item):
 
 def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=None, cards=None, battle_policy=None,
                             audit=None, project_replies=True, battle_lookahead=False, replay_priors=None,
-                            team=(), opponent_roster=(), committed_speed=None, committed_composition=None):
+                            team=(), opponent_roster=(), committed_speed=None, committed_composition=None,
+                            hybrid_plan=None):
     choice = pokemon.doubles_choice(action, state)
     slots = []
     answers = {}
@@ -276,6 +277,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     foes = foes if isinstance(foes, list) else []
     cards = cards if cards is not None else {}
     committed_speed = committed_speed or speed_plan(team, cards)
+    hybrid_plan = hybrid_plan or {}
+    strict_speed = hybrid_plan.get("id") == "HYB-09"
     use_team_sheet = getattr(cards, "use_team_sheet", True)
     if battle_lookahead and use_team_sheet:
         active_names = {_species_id(mon["species"]) for mon in [*foes, *(slot.get("active") for slot in choice.prompt["slots"])]
@@ -540,6 +543,8 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 if option.get("type") == "switch":
                     weather_setter = {"COMP-03": ("drizzle", "rain"), "COMP-06": ("drought", "sun"),
                                       "COMP-12": ("sandstream", "sandstorm")}.get(comp)
+                    if hybrid_plan.get("id") == "HYB-04" and hybrid_plan.get("mode") == "A" and weather in {"rain", "sandstorm"}:
+                        weather_setter = ("drought", "sun")
                     if weather_setter and weather != weather_setter[1] and (
                             _species_id(str(option.get("ability") or "")) == weather_setter[0]):
                         composition_positioning = 30
@@ -558,8 +563,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     or (move and "encore" in effects and (unproductive_encore or lock and move != lock))
                     or (move == "fakeout" and not fresh_entry) or move in active_setup
                     or (move == "tailwind" and (trick_room or committed_speed == "trickroom"))
-                    or (move == "trickroom" and not trick_room
-                        and (committed_speed == "tailwind" or "tailwind" in active_setup)),
+                    or (move == "trickroom" and (
+                        strict_speed and committed_speed == "tailwind"
+                        or not trick_room and (committed_speed == "tailwind" or "tailwind" in active_setup))),
                     {
                         **details,
                         "target": label,
@@ -931,7 +937,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "strategy_guide": guide_context(visible_names, "battle") if matchup_facts else {},
             "fixed_presets": fixed_presets(cards, visible_names),
             "composition_phase": "opening" if current_turn == 1 else "midgame_or_endgame",
-            "relevant_compositions": composition_context([comp], visible_names) if matchup_facts else [],
+            "relevant_compositions": composition_context([comp], visible_names) if matchup_facts and not hybrid_plan else [],
             "revealed_opponent_roster_candidates": sorted(opponent_reserves),
 
             "threat_categories": threats,
@@ -950,6 +956,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
             "instructions": (
                 "Return one id from each slot's list. Each id already includes its target. "
                 "Start from team_plan and its one playbook. Commit to its speed plan. Never pair Tailwind and Trick Room. "
+                "When using a hybrid mode, follow its execution rule. Verify every reference tactic against the live set and legal options. "
                 "If the core cannot execute on this board, preserve its healthy members or take the best available endgame line. " + (
                     "Use speed_order for same-priority actions. Equal speeds are ties. "
                     "When battle_lookahead is available, compare the worst replies and the resulting ally/foe HP. "

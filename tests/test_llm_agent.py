@@ -1158,6 +1158,58 @@ def test_committed_lineup_and_playbook_are_refed_on_consecutive_turns():
         assert "Use the agreed team plan." in provider.calls[index]["messages"][0]["content"]
 
 
+def test_hybrid_substitutes_a_live_trick_room_setter_and_benches_tailwind():
+    from examples.llm import pokemon
+    from examples.llm.pokemon_hybrids import SCRIPTS, select_hybrid
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.llm.pokemon_presets import TEAM_SHEET
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    roster = ["Tornadus", "Flutter Mane", "Urshifu-Rapid-Strike", "Ursaluna", "Incineroar", "Replacement Setter"]
+    ours = [TEAM_SHEET["".join(c for c in name.lower() if c.isalnum())] for name in roster[:-1]]
+    ours.append({"species": "Replacement Setter", "card_id": "vgc-replacement-setter",
+                 "moves": ["Trick Room", "Psychic", "Protect", "Recover"]})
+    foes = [TEAM_SHEET[name] for name in ("tornadus", "fluttermane", "chiyu")]
+    template = _lineup()
+    template["input"]["action"]["roster"] = roster
+    bring = ["Replacement Setter", "Incineroar", "Ursaluna", "Urshifu-Rapid-Strike"]
+    provider = FakeProvider(
+        _answer(bring=bring, leads=bring[:2], trick_room_setter=bring[0]),
+        _answer(slot_0=0, slot_1=0),
+    )
+    agent = _agent(provider, pokemon_lineup=PracticeLineup(None),
+                   adapters={**pokemon.ADAPTERS, "doubles_turn": numbered_doubles_choice})
+    preview = _state(template, phase="team_preview", observation={"your_roster": ours, "opponent_roster": foes})
+    assert agent.choose_action(preview, POKEMON).action["bring"] == bring
+    plan = provider.prompt()["team_plan"]["hybrid"]
+    assert len(SCRIPTS) == 18
+    assert (plan["id"], plan["mode"], plan["speed_plan"]) == ("HYB-09", "B", "trickroom")
+    assert plan["substitutes"] == {"Cresselia": "Replacement Setter"}
+    assert "Tornadus" not in provider.prompt()["roster"]
+
+    turn = _state(_doubles([_move("trickroom", []), _move("protect", [])], [_move("protect", [])]))
+    agent.choose_action(turn, POKEMON)
+    assert provider.prompt(1)["team_plan"]["hybrid"] == plan
+    assert provider.prompt(1)["relevant_compositions"] == []
+
+    reference_roster = [*roster[:-1], "Cresselia"]
+    with_cresselia = select_hybrid(reference_roster, {"tornadus", "fluttermane", "chiyu"}, TEAM_SHEET)
+    assert (with_cresselia["id"], with_cresselia["speed_plan"]) == ("HYB-09", "tailwind")
+
+
+def test_hybrid_weather_exception_keeps_torkoal_in_reserve():
+    from examples.llm.pokemon_hybrids import select_hybrid
+    from examples.llm.pokemon_presets import TEAM_SHEET
+
+    roster = ["Tornadus", "Chi-Yu", "Flutter Mane", "Torkoal", "Great Tusk", "Urshifu-Rapid-Strike"]
+    rain = select_hybrid(roster, {"pelipper", "archaludon"}, TEAM_SHEET)
+    assert (rain["id"], rain["mode"], rain["speed_plan"]) == ("HYB-04", "A", "tailwind")
+    assert "Torkoal" in rain["bring"][2:]
+    neutral = select_hybrid(roster, {"gholdengo"}, TEAM_SHEET)
+    assert neutral["mode"] == "B"
+    assert "Torkoal" not in neutral["bring"]
+
+
 def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_path, monkeypatch):
     from examples import pokemon_llm_agent
 

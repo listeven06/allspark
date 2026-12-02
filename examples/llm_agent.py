@@ -255,12 +255,21 @@ class LLMAgent:
                         "composition": lineup.draft_composition,
                     }
                     from examples.llm.pokemon_guide import composition_context, guide_context, guide_id
+                    from examples.llm.pokemon_hybrids import draft_role_options
                     from examples.llm.pokemon_lineup import draft_rosters, fixed_presets
 
                     choice = _with_draft_move_citation(choice, observation)
                     shortlist = {r["action_id"].removeprefix("draft_pick:vgc-") for r in lineup.draft_rankings}
                     shortlist |= {guide_id(n) for n in lineup.draft_visibility.get("opponent_revealed", [])}
                     ours, theirs, _ = draft_rosters(observation, context.seat_position, context.agent_id)
+                    action_ids = {action.action_id for action in actions}
+                    available = lineup._roster_ids([
+                        card for card in (observation or {}).get("available_cards", ())
+                        if isinstance(card, dict) and f"draft_pick:{card.get('card_id')}" in action_ids
+                    ]) if isinstance(observation, dict) else set()
+                    role_options = draft_role_options(
+                        lineup.draft_composition, lineup._roster_ids(ours), available, lineup.cards,
+                    )
                     return replace(choice, fallback=lambda: fallback, prompt={
                         **choice.prompt, "draft_scoring": lineup.draft_rankings,
                         "draft_evidence": lineup.draft_visibility,
@@ -268,7 +277,8 @@ class LLMAgent:
                         "guide": guide_context(shortlist, "draft"),
                         "composition_playbook": composition_context(lineup.draft_visibility.get("viable_compositions", []),
                                                                     shortlist, "draft"),
-                        "instructions": "Select a legal pick that advances the team's committed archetype and speed plan, when present. Draft its remaining core, partners that enable it, or an answer to a threat that would stop it. Use draft_evidence.trick_room_setters to verify a Trick Room plan. If a move on your pick matters, put its exact preset name in preset_move. Otherwise use an empty string. Cite named moves only in preset_move. Give the single most important reason for the pick in reasoning_summary.",
+                        **({"verified_role_options": role_options} if role_options else {}),
+                        "instructions": "Select a legal pick that advances the team's committed archetype and speed plan, when present. Draft its remaining core, partners that enable it, or an answer to a threat that would stop it. Use verified_role_options to fill an open role with a live set. Use draft_evidence.trick_room_setters to verify a Trick Room plan. If a move on your pick matters, put its exact preset name in preset_move. Otherwise use an empty string. Cite named moves only in preset_move. Give the single most important reason for the pick in reasoning_summary.",
                     })
                 return choice
             return _discrete_choice(state.legal_actions)
@@ -284,46 +294,56 @@ class LLMAgent:
             return factory(templates[0], state, seat_position=context.seat_position, cards=lineup.cards,
                            audit=getattr(self, "_turn_audit", None), team=getattr(self, "_pokemon_bring", ()),
                            opponent_roster=lineup.seen_opponent, committed_speed=self._pokemon_team_plan.get("speed_plan"),
-                           committed_composition=self._pokemon_team_plan.get("composition"))
+                           committed_composition=self._pokemon_team_plan.get("composition"),
+                           hybrid_plan=self._pokemon_team_plan.get("hybrid"))
         choice = factory(templates[0], state)
         if lineup and context and template_type == "select_lineup":
             from examples.llm.pokemon_guide import can_field_comp, composition_context, guide_context, guide_id
+            from examples.llm.pokemon_hybrids import select_hybrid
             from examples.llm.pokemon_lineup import fixed_presets
             from examples.llm.pokemon_presets import fits_speed_plan, preset_card, speed_plan, trick_room_setters
             roster = choice.prompt["roster"]
+            opponent_ids = lineup._opponent_ids(observation, context.seat_position, context.agent_id) or lineup.seen_opponent
+            hybrid = select_hybrid(roster, opponent_ids, lineup.cards, lineup.draft_composition)
             mode = self._pokemon_team_plan.get("speed_plan") or speed_plan(roster, lineup.cards)
-            if mode:
+            if hybrid:
+                mode = hybrid["speed_plan"] or "balanced"
+                compatible = hybrid["bring"]
+            elif mode:
                 compatible = [name for name in roster
                               if fits_speed_plan(name, preset_card(name, lineup.cards)["moves"], mode)]
             else:
                 compatible = roster
             eligible_roster = compatible if len(compatible) >= 4 else roster
-            eligible_leads = compatible if len(compatible) >= 2 else eligible_roster
+            eligible_leads = hybrid["leads"] if hybrid else compatible if len(compatible) >= 2 else eligible_roster
             comp = lineup.draft_composition
             comp_brings = [
                 four for four in combinations(eligible_roster, 4)
                 if len(set(four) & set(eligible_leads)) >= 2
                 and can_field_comp(comp, set(map(guide_id, four)), lineup.cards, speed_mode=mode)
             ] if comp else []
-            comp = comp if comp_brings else None
+            comp = hybrid["composition"] if hybrid else comp if comp_brings else None
             setters = trick_room_setters(eligible_roster, lineup.cards) if mode != "tailwind" else []
-            recommended = lineup.choose(eligible_roster, observation, context.seat_position, context.agent_id,
-                                        lead_pool=eligible_leads, speed_mode=mode, composition=comp)
-            if comp and not can_field_comp(comp, set(map(guide_id, recommended["bring"])), lineup.cards, speed_mode=mode):
+            recommended = ({"type": "select_lineup", "bring": hybrid["bring"], "leads": hybrid["leads"]}
+                           if hybrid else lineup.choose(eligible_roster, observation, context.seat_position, context.agent_id,
+                                                        lead_pool=eligible_leads, speed_mode=mode, composition=comp))
+            if not hybrid and comp and not can_field_comp(comp, set(map(guide_id, recommended["bring"])), lineup.cards, speed_mode=mode):
                 four = max(comp_brings, key=lambda option: len(set(option) & set(recommended["bring"])))
                 recommended = lineup.choose(list(four), observation, context.seat_position, context.agent_id,
                                             lead_pool=[name for name in four if name in eligible_leads],
                                             speed_mode=mode, composition=comp)
-            names = {guide_id(n) for n in roster} | lineup._opponent_ids(observation, context.seat_position, context.agent_id)
+            names = {guide_id(n) for n in roster} | opponent_ids
             lineup.drafted = {guide_id(name) for name in roster}
-            lineup.seen_opponent.update(lineup._opponent_ids(observation, context.seat_position, context.agent_id))
+            lineup.seen_opponent.update(opponent_ids)
             self._pokemon_team_plan = {"speed_plan": mode, "composition": comp}
+            if hybrid:
+                self._pokemon_team_plan["hybrid"] = hybrid
 
             def build_lineup(answer):
                 value = choice.build(answer)
                 if not set(value["bring"]) <= set(eligible_roster) or not set(value["leads"]) <= set(eligible_leads):
                     raise InvalidChoice(f"Use the listed bring-four and lead options to preserve the {mode} speed plan.")
-                if comp and not can_field_comp(comp, set(map(guide_id, value["bring"])), lineup.cards, speed_mode=mode):
+                if not hybrid and comp and not can_field_comp(comp, set(map(guide_id, value["bring"])), lineup.cards, speed_mode=mode):
                     raise InvalidChoice(f"Bring a playable lineup for {comp}. Use one of composition_lineups.")
                 setter = answer.get("trick_room_setter")
                 if setter != "" and (setter not in setters or setter not in value["bring"]):
@@ -335,13 +355,13 @@ class LLMAgent:
                                     "trick_room_setter": {"type": "string", "enum": ["", *setters]}}, reasoning=False)
             return replace(choice, build=build_lineup, schema=schema, fallback=lambda: recommended, prompt={
                 **choice.prompt, "roster": eligible_roster, "eligible_leads": eligible_leads, "speed_plan": mode,
-                **({"composition_lineups": comp_brings} if comp else {}),
-                "recommended_lineup": recommended, "lead_evidence": lineup.lead_reason,
+                **({"composition_lineups": comp_brings} if comp_brings and not hybrid else {}),
+                "recommended_lineup": recommended, "lead_evidence": {"hybrid": hybrid["id"]} if hybrid else lineup.lead_reason,
                 "fixed_presets": fixed_presets(lineup.cards, names),
                 "trick_room_setters": setters,
                 "guide": guide_context(names, "preview"),
-                "composition_playbook": composition_context([lineup.lead_reason.get("composition")], names, "preview"),
-                "instructions": "Choose four to bring and two leads from the listed roster. Follow the committed speed plan when present. If your plan uses your own Trick Room, name a verified setter from the bring-four in trick_room_setter. Otherwise use an empty string. Describe which Pokémon will set Trick Room only in that field. Check lead_evidence for unsafe Psyspam openings and possible double targets. In reasoning_summary explain the lead matchup and the reserve plan.",
+                "composition_playbook": [] if hybrid else composition_context([lineup.lead_reason.get("composition")], names, "preview"),
+                "instructions": "Choose four to bring and two leads from the listed roster. Follow the committed speed plan when present. Use the selected hybrid's verified roles and execution rule if one is in team_plan. Treat its reference opening as conditional on the legal moves, and do not attribute the old Pokémon's moves or abilities to a substitute. If your plan uses your own Trick Room, name a verified setter from the bring-four in trick_room_setter. Otherwise use an empty string. Describe which Pokémon will set Trick Room only in that field. Check lead_evidence for unsafe Psyspam openings and possible double targets. In reasoning_summary explain the lead matchup and the reserve plan.",
             })
         return choice
 
