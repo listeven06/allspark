@@ -25,7 +25,7 @@ from examples.llm.pokemon_matchups import (
     STATUS_MOVES,
     EXPOSURE_MOVES,
     ally_hit_multiplier,
-    estimated_speed,
+    speed_estimate,
     friendly_fire_cost,
     incoming_type_pressure,
     move_facts,
@@ -401,21 +401,31 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     weather_id = _species_id(str(observation.get("weather") or ""))
     weather = {"raindance": "rain", "sunnyday": "sun", "snowscape": "snow"}.get(weather_id, weather_id)
 
-    def speed_for(active, stages, tailwind):
+    def speed_details(active, stages, tailwind):
         species = _species_id((active or {}).get("species") or "")
-        return estimated_speed(active, cards.get(species, {}), DRAFT_DATA["base_speed"].get(species),
-                               stages, tailwind, weather)
+        return speed_estimate(active, cards.get(species, {}), DRAFT_DATA["base_speed"].get(species),
+                              stages, tailwind, weather)
 
-    own_speeds = []
+    def speed_for(active, stages, tailwind):
+        return speed_details(active, stages, tailwind).get("speed")
+
+    own_speed_details = []
     for slot in choice.prompt["slots"]:
         active = slot.get("active") or {}
         position = "ab"[slot["slot"]]
         stages = _current_stages(active, logged_boosts.get((own_side or "") + position, {}))
-        own_speeds.append(speed_for(active, stages, "tailwind" in active_setup))
+        own_speed_details.append(speed_details(active, stages, "tailwind" in active_setup))
+    own_speeds = [detail.get("speed") for detail in own_speed_details]
     foe_wind = ("tailwind" in _condition_ids(observation.get("opponent_side_conditions"))
                 or logged_sides.get(opponent_side, {}).get("tailwind"))
-    foe_speeds = [speed_for(foe, foe.get("stat_stages", {}), foe_wind)
-                  for foe in foes if isinstance(foe, dict)]
+    foes = [
+        {**foe, "stat_stages": foe.get("stat_stages") or _current_stages(
+            foe, logged_boosts.get((opponent_side or "") + position, {}),
+        )} if isinstance(foe, dict) and foe else None
+        for position, foe in zip("ab", foes)
+    ]
+    foe_speed_details = [speed_details(foe, foe.get("stat_stages", {}), foe_wind) if foe else {} for foe in foes]
+    foe_speeds = [detail.get("speed") for detail in foe_speed_details]
     gravity = "gravity" in field_conditions
     immunities = recent_immunities(observation.get("protocol_log"), observation.get("turn")) if matchup_facts else ()
     known_types = {
@@ -791,7 +801,7 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                     option["matchup_samples"] = samples
     projection = None
     if project_replies and matchup_facts:
-        projected_speeds = [speed_for(foe, foe.get("stat_stages", {}), foe_wind) if foe else None for foe in foes]
+        projected_speeds = foe_speeds
         projection = prepare_projection(slots, foes, threat_evidence, cards, own_speeds, projected_speeds,
                                         active_setup, trick_room, gravity, terrain)
     scored_pairs = ranked_attack_pairs(slots, gravity=gravity, terrain=terrain, threats=threats,
@@ -973,10 +983,10 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
     board_moves = {option["move_id"] for slot in slots for option in slot["options"] if option.get("move_id")}
     board_moves.update(_species_id(move) for foe in foes if foe for move in preset_move_names(foe))
     edges = battle_edge_context(active_mons, board_moves, field_conditions | active_setup | {terrain}) if matchup_facts else {}
-    speed_rows = [{"species": (slot.get("active") or {}).get("species"), "side": "ally", "speed": speed}
-                  for slot, speed in zip(slots, own_speeds) if speed is not None]
-    speed_rows += [{"species": foe.get("species"), "side": "foe", "speed": speed}
-                   for foe, speed in zip([f for f in foes if isinstance(f, dict)], foe_speeds) if speed is not None]
+    speed_rows = [{"species": (slot.get("active") or {}).get("species"), "side": "ally", **detail}
+                  for slot, detail in zip(slots, own_speed_details) if detail]
+    speed_rows += [{"species": foe.get("species"), "side": "foe", **detail}
+                   for foe, detail in zip(foes, foe_speed_details) if detail]
     speed_rows.sort(key=lambda row: row["speed"], reverse=not trick_room)
     bench_speeds = {name: speed_for(option, {}, "tailwind" in active_setup) for name, option in bench.items()}
 
@@ -1021,7 +1031,9 @@ def numbered_doubles_choice(action, state, *, matchup_facts=True, seat_position=
                 "Start from team_plan and its one playbook. Commit to its speed plan. Never pair Tailwind and Trick Room. "
                 "When using a hybrid mode, follow its execution rule. Verify every reference tactic against the live set and legal options. "
                 "If the core cannot execute on this board, preserve its healthy members or take the best available endgame line. " + (
-                    "Use speed_order for same-priority actions. Equal speeds are ties. "
+                    "Use speed_order for same-priority actions. Equal known speeds are ties. "
+                    "A range_with_known_modifiers covers possible EV, IV, and nature builds under shown effects. "
+                    "Treat overlapping ranges and unrevealed Speed boosts as uncertain. "
                     "When battle_lookahead is available, compare the worst replies and the resulting ally/foe HP. "
                     "Opponent replies and switches are hypotheses. Pick the legal pair that best advances your plan. "
                     "Replay tendencies and unconfirmed replies estimate opponent behavior. Use live cards and options for legal moves, items, and stats. "

@@ -1287,6 +1287,28 @@ def test_unified_guide_sends_current_composition_phase_and_relevant_micro_strats
     assert "Trick Room" in composition_context(["COMP-08"], {"ursaluna"}, "battle")[0]["Turn1_Execution_Protocol"]
 
 
+def test_unfamiliar_opponent_uses_live_base_speed_and_marks_hidden_build():
+    from examples.llm.pokemon_lineup import PracticeLineup
+    from examples.pokemon_llm_agent import numbered_doubles_choice
+
+    provider = FakeProvider(_answer(slot_0=0, slot_1=0))
+    agent = _agent(provider, pokemon_lineup=PracticeLineup(None),
+                   adapters={"doubles_turn": numbered_doubles_choice})
+    foe = {"species": "New Opponent", "base_stats": {"spe": 101}, "level": 50,
+           "boosts": {"spe": 1}, "status": "PAR"}
+    template = _doubles([_move("protect", [])], [_move("protect", [])])
+    state = _state(template, observation={"turn": 1, "opponent_active_pokemon": [None, foe],
+                                          "opponent_side_conditions": {"tailwind": 2}})
+    agent.choose_action(state, POKEMON)
+
+    rows = provider.prompt()["speed_order"]["normal_priority"]
+    assert next(row for row in rows if row["side"] == "foe") == {
+        "species": "New Opponent", "side": "foe", "speed": 180, "source": "base_speed_estimate",
+        "range_with_known_modifiers": [142, 252],
+    }
+    assert "stat_stages" not in foe
+
+
 def test_pokemon_provider_receives_the_same_shared_history_in_all_phases(tmp_path, monkeypatch):
     from examples import pokemon_llm_agent
 

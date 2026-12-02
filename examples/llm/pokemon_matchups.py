@@ -539,33 +539,60 @@ def _support_value(option, ally_score):
 
 
 def estimated_speed(active, card, base_speed, stages, tailwind, weather=None):
+    return speed_estimate(active, card, base_speed, stages, tailwind, weather).get("speed")
+
+
+def speed_estimate(active, card, base_speed, stages, tailwind, weather=None):
     if not active or active.get("fainted"):
-        return None
+        return {}
     speed = _shown_speed(active)
-    if speed is None and base_speed:
-        level = card.get("level") or 50
-        iv = (card.get("ivs") or {}).get("spe", 31)
-        ev = (card.get("evs") or {}).get("spe", 0)
-        speed = ((2 * base_speed + iv + ev // 4) * level // 100) + 5
-        nature = str(card.get("nature") or "").lower()
-        if nature in {"jolly", "timid", "hasty", "naive"}:
-            speed = speed * 11 // 10
-        elif nature in {"brave", "quiet", "relaxed", "sassy"}:
-            speed = speed * 9 // 10
+    source = "live_stat"
+    bounds = ()
     if speed is None:
-        return None
-    speed = int(speed * stage_multiplier(stages.get("spe", 0)))
+        live_base = active.get("base_stats") or card.get("base_stats")
+        if isinstance(live_base, dict) and live_base.get("spe"):
+            base_speed = live_base["spe"]
+        if type(base_speed) is not int or base_speed <= 0:
+            return {}
+        level = active.get("level") or card.get("level") or 50
+        ivs, evs = (active.get(key) if isinstance(active.get(key), dict) else card.get(key) for key in ("ivs", "evs"))
+        iv = ivs.get("spe", 31) if isinstance(ivs, dict) else None
+        ev = evs.get("spe", 0) if isinstance(evs, dict) else None
+        nature = str(active.get("nature") or card.get("nature") or "").lower()
+        nature_mod = (110 if nature in {"jolly", "timid", "hasty", "naive"}
+                      else 90 if nature in {"brave", "quiet", "relaxed", "sassy"} else 100)
+
+        def stat(speed_iv, speed_ev, modifier):
+            return (((2 * base_speed + speed_iv + speed_ev // 4) * level // 100) + 5) * modifier // 100
+
+        speed = stat(iv if iv is not None else 31, ev if ev is not None else 0, nature_mod)
+        source = "verified_build"
+        if iv is None or ev is None or not nature:
+            source = "base_speed_estimate"
+            bounds = (
+                stat(iv if iv is not None else 0, ev if ev is not None else 0, nature_mod if nature else 90),
+                stat(iv if iv is not None else 31, ev if ev is not None else 252, nature_mod if nature else 110),
+            )
     ability = _id(str(active.get("ability", card.get("ability")) or ""))
-    if (ability, weather) in {("swiftswim", "rain"), ("chlorophyll", "sun"), ("sandrush", "sandstorm"),
-                              ("slushrush", "snow")}:
-        speed *= 2
-    if active.get("speed_boosted_by_paradox"):
-        speed = int(speed * 1.5)
-    if active.get("status") in ("par", "paralyzed"):
-        speed //= 2
-    if _id(str(active.get("item", card.get("item")) or "")) == "choicescarf":
-        speed = int(speed * 1.5)
-    return speed * (2 if tailwind else 1)
+    doubled = (ability, weather) in {("swiftswim", "rain"), ("chlorophyll", "sun"), ("sandrush", "sandstorm"),
+                                   ("slushrush", "snow")}
+    scarf = _id(str(active.get("item", card.get("item")) or "")) == "choicescarf"
+    paralyzed = _id(str(active.get("status") or "")) in {"par", "paralyzed"}
+
+    def modified(value):
+        value = int(value * stage_multiplier(stages.get("spe", 0)))
+        if doubled:
+            value *= 2
+        if active.get("speed_boosted_by_paradox"):
+            value = int(value * 1.5)
+        if paralyzed:
+            value //= 2
+        if scarf:
+            value = int(value * 1.5)
+        return max(1, value * (2 if tailwind else 1))
+
+    return {"speed": modified(speed), "source": source,
+            **({"range_with_known_modifiers": [modified(value) for value in bounds]} if bounds else {})}
 
 
 def speed_control_value(allies, foes, trick_room, move):
